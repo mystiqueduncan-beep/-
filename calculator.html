@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#f7f4ee">
+<title>藥妝門市｜損益兩平 × 獲利敏感度試算</title>
+<link rel="icon" href="favicon.ico">
+<style>
+:root{color-scheme:light;--paper:#f7f4ee;--card:#fffdf8;--ink:#293c35;--muted:#58665d;--line:#d8ded2;--green:#37684f;--red:#a23848;--rose:#f4e6e5;--sage:#e7eee3}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,"Noto Sans TC",sans-serif;line-height:1.6}a{color:var(--green)}button,input{font:inherit}button,a,input{touch-action:manipulation}:focus-visible{outline:3px solid #416f66;outline-offset:3px}main,header,footer{width:min(1120px,calc(100% - 32px));margin:auto}header{padding:22px 0 12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.back{display:inline-block;padding:8px 15px;border:1px solid #879b87;border-radius:99px;text-decoration:none;background:var(--card);font-weight:700}.eyebrow{font-size:.76rem;letter-spacing:.15em;font-weight:800;color:var(--green)}.hero{padding:28px 0 22px;border-bottom:1px solid var(--line);margin-bottom:20px}h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(1.65rem,4vw,3rem);line-height:1.28;margin:8px 0 12px;overflow-wrap:anywhere}h2{font-size:1.15rem;margin:0 0 12px}p{margin:0 0 10px}.muted,small{color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;align-items:start}.panel,.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.controls{background:var(--sage)}.control{padding:15px 0;border-top:1px solid #cbd8c9}.control label{font-weight:750;display:block;margin-bottom:6px}.value-row{display:flex;align-items:center;gap:8px}.value-row input{width:100%;min-width:0;padding:7px 9px;border:1px solid #869b88;border-radius:8px;background:#fff;color:var(--ink)}input[type=range]{width:100%;margin:12px 0 1px;accent-color:var(--green);cursor:pointer;min-height:30px}.limits{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted)}button{border:1px solid #56755c;background:var(--card);border-radius:99px;padding:9px 15px;color:var(--green);cursor:pointer;font-weight:700;width:100%}.results{display:grid;gap:16px;min-width:0}.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.kpi{padding:16px 13px}.kpi h2{font-size:.83rem;color:var(--muted);margin:0 0 8px}.metric{display:block;font-weight:800;line-height:1.25;font-size:clamp(1.1rem,2.1vw,1.7rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.kpi small{display:block;margin-top:7px;font-size:.75rem}.profit{color:var(--green)}.loss{color:var(--red)}.neutral{color:var(--ink)}.chart-wrap{height:300px;position:relative;min-width:0}.legend-note{font-size:.82rem;margin-top:10px}.decision{background:var(--sage)}.decision[data-state=loss]{background:var(--rose)}.decision p{margin:0}.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}.mini>div{border-top:1px solid #bfcdbf;padding-top:10px;min-width:0}.mini strong{display:block;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.mini small{display:block}.sensitivity{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.sensitivity>div{border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}.sensitivity strong{display:block;overflow-wrap:anywhere;font-size:1rem}.formula{font-size:.85rem}.formula summary{font-weight:750;cursor:pointer}.formula p{margin:8px 0 0}footer{padding:24px 0 35px;font-size:.8rem;color:var(--muted)}.skip{position:absolute;left:12px;top:-100px;background:#fff;padding:12px;z-index:2}.skip:focus{top:12px}.status{font-size:.82rem;color:var(--muted);margin-top:8px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media(max-width:780px){.layout{grid-template-columns:1fr}.controls{padding:16px}.control{padding:11px 0}.chart-wrap{height:270px}}@media(max-width:460px){main,header,footer{width:calc(100% - 24px)}.kpis{grid-template-columns:1fr}.kpi{padding:13px 16px}.panel{padding:15px}.mini{grid-template-columns:1fr 1fr}.sensitivity{grid-template-columns:1fr 1fr}.chart-wrap{height:245px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}@media print{body{background:white}header,.controls{display:none}main{width:100%}.layout{display:block}.panel,.kpi{break-inside:avoid}.chart-wrap{height:240px}}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至主要內容</a>
+<header><span class="eyebrow">PORTFOLIO / PROJECT 02</span><a class="back" href="index.html">← 返回作品集首頁</a></header>
+<main id="main">
+<section class="hero"><div class="eyebrow">RETAIL MANAGEMENT / CVP ANALYSIS</div><h1>藥妝零售門市<br>損益兩平 × 獲利敏感度試算機</h1><p>以成本、售價與銷售量探索門市的獲利條件，將成本數量利潤分析（CVP）轉化為可操作的經營決策工具。</p><small>課堂模擬情境｜金額為新台幣，非任何實際企業財務資料。</small></section>
+<div class="layout">
+<section class="panel controls" aria-labelledby="controls-title"><h2 id="controls-title">01 / 即時參數控制</h2><p class="muted">拖動滑桿或直接輸入數字。</p><div id="controls"></div><button type="button" id="reset">恢復預設情境</button><p class="status" id="input-status" aria-live="polite"></p></section>
+<div class="results">
+<section aria-label="核心財務指標" class="kpis">
+<article class="kpi"><h2>損益兩平銷售量</h2><output class="metric" id="units">—</output><small id="units-note">件 / 月（向上取整）</small></article>
+<article class="kpi"><h2>損益兩平營業額</h2><output class="metric" id="revenue">—</output><small id="revenue-note">元 / 月（理論值）</small></article>
+<article class="kpi"><h2>預估月淨利潤 / 虧損</h2><output class="metric" id="profit">—</output><small>元 / 月（模型營運損益）</small></article>
+</section>
+<section class="panel" aria-labelledby="chart-title"><h2 id="chart-title">02 / 動態損益交叉圖</h2><p class="muted">營收線與總成本線的交點，即理論損益兩平點。</p><div class="chart-wrap"><canvas id="chart" role="img" aria-label="營收與總成本折線圖，詳細數值請見下方"></canvas></div><p id="chart-status" class="status" hidden>圖表 CDN 載入失敗；下方數值與所有試算功能仍可使用。</p><p id="chart-summary" class="legend-note"></p></section>
+<section class="panel decision" id="decision" aria-labelledby="decision-title"><h2 id="decision-title">03 / AI 經營決策建議</h2><small>依即時財務結果進行規則式智慧判讀（不需外部 AI 服務）。</small><p id="advice" aria-live="polite"></p><div class="mini"><div><small>單位邊際貢獻</small><strong id="contribution">—</strong></div><div><small>安全邊際率</small><strong id="margin">—</strong></div><div><small>預估營業額</small><strong id="sales">—</strong></div></div></section>
+<section class="panel"><h2>04 / 獲利敏感度</h2><p class="muted">其他條件不變時，各參數變動 10% 對每月利潤的影響（銷量以整件計）。</p><div class="sensitivity" id="sensitivity"></div></section>
+<details class="panel formula"><summary>計算公式與假設</summary><p>單位邊際貢獻＝售價－單位變動成本。理論損益兩平量＝固定成本 ÷ 單位邊際貢獻；最低整數銷售量向上取整。理論損益兩平營業額＝理論銷售量 × 售價。月利潤＝銷售量 × 單位邊際貢獻－固定成本。安全邊際率＝（預估銷售量－理論損益兩平量）÷ 預估銷售量 × 100%。當邊際貢獻小於或等於零時，無法靠增加銷量覆蓋固定成本；固定成本為零時則另行判讀。</p><p>假設單一平均商品售價、線性成本、銷量等於售量，不另計未列入成本的稅金與利息；結果為課堂經營情境試算。</p></details>
+</div></div></main>
+<footer>PROJECT 02 · 企業管理課堂實作｜財務參數為假設情境，非實際投資或經營預測。</footer>
+<noscript>本試算機需要啟用 JavaScript。</noscript>
+<script>
+"use strict";
+const specs=[
+{id:"p",label:"商品平均售價",unit:"元/件",min:0,max:1000,step:1,value:150},
+{id:"v",label:"單位變動成本",unit:"元/件",min:0,max:1000,step:1,value:60},
+{id:"f",label:"每月固定成本",unit:"元/月",min:0,max:1000000,step:1,value:120000},
+{id:"q",label:"預估銷售量",unit:"件/月",min:0,max:20000,step:1,value:2000}];
+const $=id=>document.getElementById(id);
+const nf=new Intl.NumberFormat("zh-TW",{maximumFractionDigits:2});
+const fmt=n=>nf.format(n===0?0:n);
+const money=n=>"NT$ "+fmt(n);
+const signed=n=>(n>0?"+":n<0?"−":"")+"NT$ "+fmt(Math.abs(n));
+const state=Object.fromEntries(specs.map(s=>[s.id,s.value]));
+function calculate(p,v,f,q){
+ const c=p-v, sales=p*q, cost=f+v*q, profit=c*q-f;
+ const be=c>0?f/c:f===0?0:null;
+ const units=be===null?null:Math.ceil(be), revenue=be===null?null:be*p;
+ const margin=c>0&&q>0?(q-be)/q*100:null;
+ return {c,sales,cost,profit,be,units,revenue,margin};
+}
+function mount(){
+ for(const s of specs){
+ const el=document.createElement("div");el.className="control";
+ el.innerHTML='<label for="'+s.id+'-number">'+s.label+'</label><div class="value-row"><input type="number" inputmode="numeric" id="'+s.id+'-number" min="'+s.min+'" max="'+s.max+'" step="'+s.step+'" value="'+s.value+'" aria-label="'+s.label+'（'+s.unit+'）"><small>'+s.unit+'</small></div><input type="range" id="'+s.id+'-range" min="'+s.min+'" max="'+s.max+'" step="'+s.step+'" value="'+s.value+'" aria-label="'+s.label+'滑桿"><div class="limits"><span>'+fmt(s.min)+'</span><span>'+fmt(s.max)+'</span></div>';
+ $("controls").append(el);
+ const num=$(s.id+"-number"), range=$(s.id+"-range");
+ function set(n){state[s.id]=n;range.value=String(n);render()}
+ range.addEventListener("input",()=>{num.value=range.value;$("input-status").textContent="";set(Number(range.value))});
+ num.addEventListener("input",()=>{if(num.value===""||!num.validity.valid){$("input-status").textContent=s.label+"請輸入 "+fmt(s.min)+" 至 "+fmt(s.max)+" 的整數。";return}$("input-status").textContent="";set(Number(num.value))});
+ num.addEventListener("change",()=>{const raw=num.valueAsNumber;const n=Number.isFinite(raw)?Math.min(s.max,Math.max(s.min,Math.round(raw))):state[s.id];num.value=String(n);$("input-status").textContent="";set(n)});
+ }
+ $("reset").addEventListener("click",()=>{for(const s of specs){state[s.id]=s.value;$(s.id+"-number").value=s.value;$(s.id+"-range").value=s.value}$("input-status").textContent="已恢復預設情境。";render()});
+}
+let chart=null;
+function drawChart(p,v,f,q,a){
+ if(!window.Chart){$("chart-status").hidden=false;return}
+ const max=Math.max(100,Math.ceil(Math.max(q,a.be||0)*1.25));
+ const xs=[...new Set([0,q,...(a.be!==null?[a.be]:[]),max])].sort((x,y)=>x-y);
+ const lines=[
+ {label:"總營收",data:xs.map(x=>({x,y:p*x})),borderColor:"#37684f",backgroundColor:"#37684f",borderWidth:2.5,pointRadius:0},
+ {label:"總成本",data:xs.map(x=>({x,y:f+v*x})),borderColor:"#a23848",backgroundColor:"#a23848",borderWidth:2.5,pointRadius:0},
+ {label:"損益兩平點",data:a.be!==null?[{x:a.be,y:a.be*p}]:[],showLine:false,pointRadius:6,pointHoverRadius:8,backgroundColor:"#b18443",borderColor:"#77531f"}];
+ if(!chart){chart=new Chart($("chart"),{type:"line",data:{datasets:lines},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:"nearest",intersect:false,axis:"x"},scales:{x:{type:"linear",min:0,max,title:{display:true,text:"每月銷售量（件）"},ticks:{maxTicksLimit:6,callback:n=>fmt(n)}},y:{beginAtZero:true,title:{display:true,text:"金額（NT$）"},ticks:{maxTicksLimit:6,callback:n=>fmt(n)}}},plugins:{legend:{labels:{boxWidth:12,font:{size:11}}},tooltip:{callbacks:{title:items=>"銷售量 "+fmt(items[0].parsed.x)+" 件",label:item=>item.dataset.label+"："+money(item.parsed.y)}}}}})}
+ else{chart.data.datasets=lines;chart.options.scales.x.max=max;chart.update("none")}
+}
+function render(){
+ const {p,v,f,q}=state,a=calculate(p,v,f,q);
+ $("units").textContent=a.units===null?"無法達成":fmt(a.units);
+ $("revenue").textContent=a.revenue===null?"無法達成":money(a.revenue);
+ $("units-note").textContent=a.c===0&&f===0?"任意銷量皆為零利潤":a.c<0&&f===0?"僅零銷量不虧損":"件 / 月（最低整數銷量）";
+ $("revenue-note").textContent=a.units===null?"售價不足以覆蓋成本":"理論值；整件門檻 "+money(a.units*p);
+ $("profit").textContent=signed(a.profit);$("profit").className="metric "+(a.profit>0?"profit":a.profit<0?"loss":"neutral");
+ $("contribution").textContent=money(a.c);$("margin").textContent=a.margin===null?"不適用":fmt(a.margin)+"%";$("sales").textContent=money(a.sales);
+ $("decision").dataset.state=a.profit<0?"loss":"normal";
+ let msg;
+ if(a.c<=0)msg=a.c===0&&f===0?"售價等於變動成本且無固定成本，任何銷量都沒有利潤。建議提高商品邊際貢獻。":a.c<0?"每多賣一件就增加 "+money(-a.c)+" 的虧損；應優先改善售價或進貨成本，再考慮擴大銷量。":"單位邊際貢獻為零，無法以增加銷量覆蓋固定成本；建議調整售價或商品組合。";
+ else if(a.profit<0)msg="目前未達損益兩平，預估虧損 "+money(-a.profit)+"。至少需再銷售 "+fmt(Math.max(0,a.units-q))+" 件；亦可評估提高毛利率或降低固定成本。";
+ else if(a.profit===0)msg="目前剛好損益兩平，尚無獲利緩衝。建議增加高邊際貢獻商品銷量或控制成本。";
+ else if(a.margin>=35)msg="目前安全邊際率為 "+fmt(a.margin)+"%，在本試算情境中具有較高銷量緩衝；建議持續監控成本與商品組合。";
+ else msg="目前已獲利，安全邊際率為 "+fmt(a.margin)+"%，仍需留意需求下降與成本上升，建議提高高毛利商品占比。";
+ $("advice").textContent=msg;
+ $("chart-summary").textContent="預估銷量 "+fmt(q)+" 件：總營收 "+money(a.sales)+"；總成本 "+money(a.cost)+"。"+(a.c===0&&f===0?"兩線完全重合。":a.c<0&&f===0?"兩線只在零銷量交會。":a.be===null?"兩線不存在非負銷量的損益兩平交點。":"理論交點為 "+fmt(a.be)+" 件、"+money(a.revenue)+"。");
+ const cases=[["售價 +10%",calculate(p*1.1,v,f,q)],["變動成本 −10%",calculate(p,v*.9,f,q)],["固定成本 −10%",calculate(p,v,f*.9,q)],["銷量 +10%",calculate(p,v,f,Math.round(q*1.1))]];
+ $("sensitivity").replaceChildren(...cases.map(([label,res])=>{const el=document.createElement("div");const name=document.createElement("small"),val=document.createElement("strong");name.textContent=label;val.textContent=signed(res.profit-a.profit);val.className=res.profit>a.profit?"profit":res.profit<a.profit?"loss":"neutral";el.append(name,val);return el}));
+ drawChart(p,v,f,q,a);
+}
+window.addEventListener("DOMContentLoaded",()=>{mount();render()});
+</script>
+</body></html>
