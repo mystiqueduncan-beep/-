@@ -20,7 +20,7 @@ def restore_natural_html(name, html):
     if name in project_classes:
         project_link = ('\n<a class="' + project_classes[name]
                         + ' home-action-pill home-action-pill--project" href="calculator.html">'
-                        + '<span>財務試算專案 02</span></a>')
+                        + '<span>損益分析專題 02</span></a>')
         assert html.count(project_link) == 1, (name, "Project 02 entry missing or changed")
         assert (Path(__file__).resolve().parents[1] / "calculator.html").is_file(), "Project 02 file missing"
         html = html.replace(project_link, "", 1)
