@@ -12,6 +12,18 @@ PATCHES=json.loads(Path(__file__).with_name("natural_palette_html.json").read_te
 REGIONS=re.compile(r'<style\b[^>]*>[\s\S]*?</style>|\bstyle="[^"]*"',re.I)
 
 def restore_natural_html(name, html):
+    # Project 02 is an explicitly requested additive navigation entry.
+    # Verify the exact new link and target, then reconstruct the original
+    # homepage for all historical offset, text and content integrity checks.
+    project_classes = {"index.html": "mag-btn mag-btn-primary",
+                       "mobile.html": "btn-action-primary"}
+    if name in project_classes:
+        project_link = ('\n<a class="' + project_classes[name]
+                        + ' home-action-pill home-action-pill--project" href="calculator.html">'
+                        + '<span>財務試算專案 02</span></a>')
+        assert html.count(project_link) == 1, (name, "Project 02 entry missing or changed")
+        assert (Path(__file__).resolve().parents[1] / "calculator.html").is_file(), "Project 02 file missing"
+        html = html.replace(project_link, "", 1)
     # Exact cache-key-only release normalization; preserve the immutable
     # historical offsets, hashes, approved content and all subsequent checks.
     widget_pages = {"index.html", "mobile.html", "contact.html", "mobile-contact.html", "trend.html", "mobile-trend.html", "data-visualization.html"}
