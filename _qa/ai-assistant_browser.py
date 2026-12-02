@@ -250,7 +250,7 @@ try:
         ):
             guide_page = browser.new_page(viewport={"width":1440,"height":900}, reduced_motion="reduce")
             guide_page.route("https://**/*", lambda route: route.abort())
-            guide_page.add_init_script(f"""() => {{
+            guide_page.add_init_script(f"""(() => {{
                 Math.random = () => 0;
                 const candidates = ['{forbidden}','{expected}'];
                 const topics = ["introduction","motivation","skills","cases","experience","proposal","research","market","competition","consumer","location","digital","people","strategy","roadmap","metrics","sources","education","region","contact","data"];
@@ -258,7 +258,7 @@ try:
                   seen:true, nextAt:Date.now()+1200, last:"", lastTarget:"",
                   used:[], usedTargets:topics.filter(topic => !candidates.includes(topic))
                 }}));
-            }}""")
+            }})()""")
             guide_page.goto(f"{base}/{path}?view=desktop", wait_until="domcontentloaded")
             guide_page.locator(selector).evaluate("""e=>{
                 document.body.style.paddingBottom='100vh';
