@@ -10,35 +10,13 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 rows=[]
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.environ.get('CHROME_PATH'),args=['--no-sandbox'])
- for name in ['index','trend','mobile','mobile-trend']:
-  mobile=name.startswith('mobile')
+ for name,mobile in [('index',False),('trend',False),('index',True),('trend',True)]:
   page=browser.new_page(viewport={'width':390 if mobile else 1440,'height':844},
                         has_touch=mobile,is_mobile=mobile)
   page.route('https://**/*',lambda r:r.abort())
   url=f'http://127.0.0.1:{server.server_port}/{name}.html?view='+('mobile' if mobile else 'desktop')
   page.goto(url)
-  if mobile:
-   # A single existing bottom bar replaces the redundant top chapter strip.
-   expect(page.locator('[data-keycap-marquee]')).to_have_count(0)
-   bottom=page.locator('nav.mobile-bottom-bar')
-   expect(bottom).to_have_count(1)
-   assert bottom.is_visible(),name
-   assert bottom.evaluate('e=>getComputedStyle(e).position')=='fixed',name
-   assert page.locator('meta[name=viewport]').get_attribute('content').find('user-scalable=no')<0
-   if name=='mobile':
-    for fragment in ['#top','#advantages','#cases','#career']:
-     anchor=bottom.locator('a[href="'+fragment+'"]')
-     expect(anchor).to_have_count(1)
-     assert page.locator(fragment).count()==1,(name,fragment)
-    bottom.locator('a[href="#cases"]').click()
-    assert page.evaluate('location.hash')=='#cases',name
-   else:
-    assert bottom.locator('a[aria-current="page"][href="mobile-trend.html"]').count()==1,name
-    assert bottom.locator('a[href="mobile.html"]').count()==1,name
-    assert bottom.locator('a[href="mobile-contact.html"]').count()==1,name
-   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),name
-   rows.append({'page':name,'topChapterNav':'removed','bottomNavigation':'pass'})
-  elif name=="trend":
+  if name=="trend":
    guide=page.locator(".reader-guide")
    expect(guide.locator(".reader-index-link")).to_have_count(11)
    expect(page.locator("nav.trend-bilingual-nav")).to_be_hidden()
@@ -72,8 +50,7 @@ with sync_playwright() as p:
  page.go_back();page.wait_for_timeout(800);assert page.locator('h1').inner_text()=='黃博詩'
  # A malformed percent escape in a shared link must not abort page
  # initialization or subsequent valid chapter navigation.
- for name in ['index','mobile','trend','mobile-trend']:
-  mobile=name.startswith('mobile')
+ for name,mobile in [('index',False),('trend',False),('index',True),('trend',True)]:
   page=browser.new_page(viewport={'width':390 if mobile else 1440,'height':844},
                         reduced_motion='reduce')
   page.route('https://**/*',lambda r:r.abort())

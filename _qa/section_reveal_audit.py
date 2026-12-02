@@ -16,7 +16,7 @@ threading.Thread(target=server.serve_forever, daemon=True).start()
 rows = []
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.environ.get('CHROME_PATH'), args=['--no-sandbox'])
-    for name in ('index', 'mobile', 'trend', 'mobile-trend', 'contact', 'mobile-contact'):
+    for name in ('index', 'trend', 'contact'):
         mobile = name.startswith('mobile')
         url = f'http://127.0.0.1:{server.server_port}/{name}.html?view={"mobile" if mobile else "desktop"}'
         page = browser.new_page(viewport={'width': 390 if mobile else 1440, 'height': 844})

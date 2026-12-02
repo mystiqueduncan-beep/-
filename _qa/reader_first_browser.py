@@ -22,8 +22,8 @@ try:
         browser=pw.chromium.launch()
         for file,width,height,view in (
             ("trend.html",1440,900,"desktop"),
-            ("mobile-trend.html",390,844,"mobile"),
-            ("mobile-trend.html",320,640,"mobile")):
+            ("trend.html",390,844,"mobile"),
+            ("trend.html",320,640,"mobile")):
             page=browser.new_page(viewport={"width":width,"height":height},reduced_motion="reduce")
             page.route("https://**/*",lambda route:route.abort())
             page.goto(f"{root}/{file}?view={view}",wait_until="domcontentloaded")
@@ -112,7 +112,7 @@ try:
                 "({scroll:document.documentElement.scrollWidth,window:innerWidth})")
             assert overflow["scroll"]<=width+2,(file,overflow)
             page.close()
-        for file,view in (("index.html","desktop"),("mobile.html","mobile")):
+        for file,view in (("index.html","desktop"),("index.html","mobile")):
             page=browser.new_page(viewport={"width":390 if view=="mobile" else 1440,"height":844})
             page.route("https://**/*",lambda route:route.abort())
             page.goto(f"{root}/{file}?view={view}",wait_until="domcontentloaded")

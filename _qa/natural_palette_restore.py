@@ -11,7 +11,12 @@ CONTACT_PATCHES=json.loads(Path(__file__).with_name("contact_specs_approved.json
 PATCHES=json.loads(Path(__file__).with_name("natural_palette_html.json").read_text(encoding="utf-8"))
 REGIONS=re.compile(r'<style\b[^>]*>[\s\S]*?</style>|\bstyle="[^"]*"',re.I)
 
+UNIFIED_NAVIGATION=json.loads(Path(__file__).with_name("unified_navigation_approved.json").read_text(encoding="utf-8"))
+
 def restore_natural_html(name, html):
+    for anchor, old in reversed(UNIFIED_NAVIGATION.get(name, [])):
+        assert html.count(anchor) == 1 and old not in html, (name, "retired version switch")
+        html = html.replace(anchor, old + anchor, 1)
     # Project 02 is an explicitly requested additive navigation entry.
     # Verify the exact new link and target, then reconstruct the original
     # homepage for all historical offset, text and content integrity checks.
@@ -28,9 +33,13 @@ def restore_natural_html(name, html):
     # historical offsets, hashes, approved content and all subsequent checks.
     widget_pages = {"index.html", "mobile.html", "contact.html", "mobile-contact.html", "trend.html", "mobile-trend.html", "data-visualization.html"}
     if name in widget_pages:
-        current = 'href="assets/ai-assistant.css?v=20261126-isolated-motion"'
+        current = 'href="assets/ai-assistant.css?v=20261202-shared-clock"'
         previous = 'href="assets/ai-assistant.css?v=20261125-shared-bubble"'
         assert html.count(current) == 1 and previous not in html, (name, "reading widget CSS release key")
+        html = html.replace(current, previous, 1)
+        current = 'src="assets/ai-assistant.js?v=20261203-cross-section"'
+        previous = 'src="assets/ai-assistant.js?v=20261125-shared-bubble"'
+        assert html.count(current) == 1 and previous not in html, (name, "reading widget JS release key")
         html = html.replace(current, previous, 1)
     if name in widget_pages - {"data-visualization.html"}:
         current = 'src="assets/page-transitions.js?v=20261126-isolated-motion"'

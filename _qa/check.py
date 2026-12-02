@@ -11,6 +11,7 @@ from contact_link_labels import restore_historical_contact_link_labels
 from roadmap_approval import restore_approved_roadmap
 from footer_badge_labels import restore_historical_footer_badge, restore_approved_footer_layout
 ROOT=Path(__file__).resolve().parents[1]
+RETIRED={"mobile.html","mobile-contact.html","mobile-trend.html","mobile/index.html","mobile/contact.html","mobile/trend.html"}
 class Page(HTMLParser):
  def __init__(self,s):
   super().__init__(convert_charrefs=True);self.hidden=0;self.suppressed=0;self.text=[];self.tags=[];self.feed(s)
@@ -226,6 +227,7 @@ if resume_html.count('href="resume.pdf"')!=1 or resume_html.count('download="黃
  errors.append('Dedicated downloadable PDF action missing')
 if '列印／另存 PDF' in resume_html:errors.append('Combined print/save action still present')
 for rel,old in base.items():
+ if rel in RETIRED:continue
  f=ROOT/rel;p=Page(strip_approved_japanese_ui(rel, restore_natural_html(rel, f.read_text(encoding='utf-8'))));ids=[a['id'] for t,a in p.tags if 'id' in a]
  if len(ids)!=len(set(ids)):errors.append(rel+': duplicate id')
  # Exact source files supplied and approved by user replace only the two
@@ -437,16 +439,10 @@ else:
 if 'href="contact.html"' not in home:
  errors.append('index.html: missing separate contact link')
 # Verify all visible version-switch and contact-link labels are consistent.
-for rel in ('index.html','mobile.html','contact.html','mobile-contact.html','trend.html','mobile-trend.html'):
+for rel in ('index.html','contact.html','trend.html'):
  html=(ROOT/rel).read_text(encoding='utf-8')
- switches=re.findall(r'<a\b[^>]*href="[^"]+\?view=(desktop|mobile)"[^>]*>(.*?)</a>',html,re.S)
- if len(switches)!=1:
-  errors.append(rel+': expected exactly one view switch')
- else:
-  view,body=switches[0]
-  label=re.sub(r'<[^>]*>','',body).strip()
-  if label!=('電腦版' if view=='desktop' else '手機版'):
-   errors.append(rel+': inconsistent version switch label '+label)
+ if '?view=mobile' in html or 'assets/view-router.js' in html:
+  errors.append(rel+': retired mobile routing still present')
  contact_refs=re.findall(r'<a\b[^>]*href="(?:mobile-)?contact\.html"[^>]*>(.*?)</a>',html,re.S)
  for body in contact_refs:
   label=re.sub(r'<[^>]*>','',body).strip()
@@ -461,11 +457,11 @@ for rel in ('index.html','mobile.html','contact.html','mobile-contact.html','tre
 # Verify availability information is visible only on the personal contact pages.
 # Keep historical sources on the unchanged resume, but validate the replacement
 # report against its own provided source list and conceptual (non-performance) KPIs.
-for rel in ('index.html','mobile.html'):
+for rel in ('index.html',):
  html=(ROOT/rel).read_text(encoding='utf-8')
  for origin in ('moea.gov.tw','ixresearch.com'):
   if origin not in html:errors.append(rel+': resume research source missing '+origin)
-for rel in ('trend.html','mobile-trend.html'):
+for rel in ('trend.html',):
  html=(ROOT/rel).read_text(encoding='utf-8')
  p=Page(html)
  ids={a.get('id') for t,a in p.tags}
@@ -528,7 +524,7 @@ else:
  if (not avatar_data.startswith(b'RIFF') or b'WEBP' not in avatar_data[:16]
      or hashlib.sha256(avatar_data).hexdigest()!='7da8cb136aa8f2a9104d0ff36fdd021e58f34eec0d99a19fab8eabb44ebb0840'):
   errors.append('new profile photo: WebP does not match the approved user-provided cafe conversion')
-for rel in ('contact.html','mobile-contact.html'):
+for rel in ('contact.html',):
  html=(ROOT/rel).read_text(encoding='utf-8')
  if len(re.findall(r'<img\b',html))!=1:
   errors.append(rel+': expected exactly one personal portrait image')
@@ -542,21 +538,19 @@ for rel in ('contact.html','mobile-contact.html'):
   errors.append(rel+': reduced pixel dimensions not declared')
  if 'https://mystiqueduncan-beep.github.io/-/assets/portrait-cafe-iphone17.webp' not in html:
   errors.append(rel+': social preview not updated')
-for rel in ('index.html','mobile.html','trend.html','mobile-trend.html'):
+for rel in ('index.html','trend.html'):
  if 'assets/portrait-img3264.webp' in (ROOT/rel).read_text(encoding='utf-8'):
   errors.append(rel+': new portrait must stay contact-only')
 # Shared top-positioned version switch and contact-only photo reveal.
-for rel in ('index.html','mobile.html','trend.html','mobile-trend.html','contact.html','mobile-contact.html'):
+for rel in ('index.html','trend.html','contact.html'):
  html=(ROOT/rel).read_text(encoding='utf-8')
- for resource in (('assets/mobile-home.bundle.css' if rel=='mobile.html' else 'assets/view-mode-switch.css'),'assets/view-mode-switch.js'):
-  if html.count(resource)!=1:errors.append(rel+': missing unique top version selector '+resource)
- if rel in ('contact.html','mobile-contact.html'):
+ if 'assets/view-mode-switch.' in html:
+  errors.append(rel+': retired version selector still present')
+ if rel in ('contact.html',):
   if 'portrait-reveal-js' not in html or html.count('assets/contact-portrait-reveal.js')!=1:
    errors.append(rel+': visible-entry photo fade initialization missing')
  else:
   if 'assets/contact-portrait-reveal.js' in html:errors.append(rel+': photo fade must stay contact-only')
-from mobile_css_bundle import check as check_mobile_css_bundle
-check_mobile_css_bundle()
 manifest=json.loads((ROOT/'_audit/original-manifest.json').read_text(encoding='utf-8'))
 for name,item in manifest.items():
  if name.endswith('.jpg') and hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=item['sha256']:errors.append(name+': original image changed')

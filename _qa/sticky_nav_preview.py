@@ -33,7 +33,7 @@ with sync_playwright() as playwright:
     browser = playwright.chromium.launch(
         executable_path=os.environ.get("CHROME_PATH"), args=["--no-sandbox"]
     )
-    for name, width, mobile in (("index", 1440, False), ("mobile", 390, True)):
+    for name, width, mobile in (("index", 1440, False),):
         page = browser.new_page(
             viewport={"width": width, "height": 860 if mobile else 900},
             is_mobile=mobile,

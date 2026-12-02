@@ -6,21 +6,12 @@
 (() => {
   "use strict";
 
-  const home = { desktop: "index.html", mobile: "mobile.html" };
-  const pages = {
-    trend: { desktop: "trend.html", mobile: "mobile-trend.html" },
-    contact: { desktop: "contact.html", mobile: "mobile-contact.html" }
-  };
+  const routes = { home:"index.html", trend:"trend.html", contact:"contact.html", resume:"resume.html" };
   const reduceMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
-  const mobileVariant = currentPage === "mobile.html" || currentPage.indexOf("mobile-") === 0;
-  const mode = mobileVariant ? "mobile" : "desktop";
-
   function destination(target, section) {
-    const route = target === "home" ? home[mode] :
-      target === "resume" ? "resume.html" : pages[target] && pages[target][mode];
-    return route ? route + (section ? "#" + section : "") : home[mode];
+    return (routes[target] || routes.home) + (section ? "#" + section : "");
   }
 
   // Text is drawn from the site's published work experience, skills, study
@@ -277,6 +268,50 @@
     root.append(panel, dock);
     document.body.append(root);
 
+    // One frame clock for both faces. A hidden bubble still shares the current
+    // phase when it appears, and neither of the actual buttons is translated.
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motionPeriod = 2700, motionHeight = 6;
+    let motionFrame = null, lastMotionFrame = null, motionElapsed = 0;
+    let motionHover = matchMedia("(hover: hover)").matches && dock.matches(":hover");
+    function updateMotion() {
+      const enabled = panel.hidden && !motionPreference.matches;
+      const paused = !enabled || document.hidden || motionHover || !!dock.querySelector(":focus-visible");
+      if (paused) {
+        if (motionFrame !== null) cancelAnimationFrame(motionFrame);
+        motionFrame = null;
+        lastMotionFrame = null;
+        if (!enabled) {
+          motionElapsed = 0;
+          dock.style.removeProperty("--bs-reading-offset");
+        }
+      } else if (motionFrame === null) {
+        motionFrame = requestAnimationFrame(animateMotion);
+      }
+    }
+    function animateMotion(now) {
+      if (lastMotionFrame !== null) motionElapsed = (motionElapsed + now - lastMotionFrame) % motionPeriod;
+      lastMotionFrame = now;
+      const offset = -motionHeight * (1 - Math.cos(motionElapsed * 2 * Math.PI / motionPeriod)) / 2;
+      dock.style.setProperty("--bs-reading-offset", offset.toFixed(3) + "px");
+      motionFrame = requestAnimationFrame(animateMotion);
+    }
+    dock.addEventListener("pointerenter", event => {
+      if (event.pointerType === "touch") return;
+      motionHover = true;
+      updateMotion();
+    });
+    dock.addEventListener("pointerleave", event => {
+      if (event.pointerType === "touch") return;
+      motionHover = false;
+      updateMotion();
+    });
+    dock.addEventListener("focusin", updateMotion);
+    dock.addEventListener("focusout", () => queueMicrotask(updateMotion));
+    motionPreference.addEventListener("change", updateMotion);
+    document.addEventListener("visibilitychange", updateMotion);
+    updateMotion();
+
     let openedOnce = false;
     let busy = false;
     let composing = false, previousTopic = "", replyTimer = 0, typingLine = null, menuMode = true;
@@ -289,51 +324,49 @@
       return candidates.filter(s=>s.box.top<=y).sort((a,b)=>b.box.top-a.box.top)[0] || candidates[0] || {id:"overview",topic:menus[pageKind][0],phrase:"想先看看重點嗎？"};
     }
     let active = visibleSection(), pendingSection = false, sectionTimer = 0;
-    const sectionAlternatives = {
-      profile:["想先認識我嗎？","想了解應徵方向嗎？"],
-      motivation:["想了解應徵動機嗎？","想了解職涯方向嗎？"],
-      competencies:["想了解管理能力嗎？","想了解核心專長嗎？"],
-      cases:["想了解改善構想嗎？","想看看門市改善方法嗎？"],
-      career:["想了解工作經歷嗎？","想了解店長經驗嗎？"],
-      proposal:["想了解工作構想嗎？","想看看到任後的規劃嗎？"],
-      research:["想看看產業研究嗎？","想了解研究重點嗎？"],
-      market:["想了解市場趨勢嗎？","想了解商品結構嗎？"],
-      competition:["想了解品牌競爭嗎？","想看看品牌定位嗎？"],
-      consumer:["想了解消費者行為嗎？","想了解顧客需求嗎？"],
-      location:["想了解展店策略嗎？","想了解商圈評估嗎？"],
-      digital:["想了解數位轉型嗎？","想看看數位工具嗎？"],
-      people:["想了解人才管理嗎？","想了解新人帶訓嗎？"],
-      experience:["想了解跨店管理嗎？","想了解門市實務嗎？"],
-      strategy:["想了解改善方針嗎？","想看看六項改善構想嗎？"],
-      roadmap:["想了解執行計畫嗎？","想看看90天計畫嗎？"],
-      metrics:["想了解評估指標嗎？","想了解如何衡量成效嗎？"],
-      sources:["想查看研究來源嗎？","想了解研究依據嗎？"],
-      education:["想了解教育背景嗎？","想了解目前學歷嗎？"],
-      contact:["想找聯絡方式嗎？","想了解聯絡管道嗎？"],
-      resume:["想了解應徵方向嗎？","想了解職涯背景嗎？"]
-    };
     let afterClose = 0;
     function updateContext() {
       contextLabel.textContent = "正在閱讀："+(cards[active.topic]?.[1] || "作品集");
     }
 
-    // Contextual prompts: all approved copy, no tracking or question storage.
-    const common = ["想找什麼嗎？", "需要我帶路嗎？", "有什麼想了解的嗎？",
-      "想先看看重點嗎？", "不知道從哪裡看起嗎？",
-      "有需要我幫忙的嗎？", "想讓我為你介紹嗎？"];
-    const contextual = currentPage.includes("trend") || currentPage === "data-visualization.html"
-      ? ["想看看產業研究嗎？", "想了解管理能力嗎？"]
-      : currentPage.includes("contact")
-        ? ["想找聯絡方式嗎？", "想了解教育背景嗎？"]
-        : ["想了解工作經歷嗎？", "想了解管理能力嗎？", "想了解應徵動機嗎？"];
+    // Once greeted, suggest only topics outside the visible section.
+    const directions = [
+      ["introduction",["home:profile"],["想了解個人背景嗎？","想看看職涯方向嗎？"]],
+      ["motivation",["home:motivation"],["想了解應徵動機嗎？","想了解職涯規劃嗎？"]],
+      ["skills",["home:competencies"],["想了解管理能力嗎？","想看看核心專長嗎？"]],
+      ["cases",["home:cases"],["想了解改善構想嗎？","想看看門市改善方法嗎？"]],
+      ["experience",["home:career","trend:experience"],["想了解工作經歷嗎？","想看看門市實務嗎？"]],
+      ["proposal",["home:proposal"],["想了解工作構想嗎？","想看看到任後的規劃嗎？"]],
+      ["research",["home:research","trend:*"],["想看看產業研究嗎？","想了解研究重點嗎？"]],
+      ["market",["trend:market"],["想了解市場趨勢嗎？","想看看商品結構嗎？"]],
+      ["competition",["trend:competition"],["想了解品牌競爭嗎？","想看看品牌定位嗎？"]],
+      ["consumer",["trend:consumer"],["想了解消費者行為嗎？","想了解顧客需求嗎？"]],
+      ["location",["trend:location"],["想了解展店策略嗎？","想了解商圈評估嗎？"]],
+      ["digital",["trend:digital"],["想了解數位轉型嗎？","想看看數位工具嗎？"]],
+      ["people",["trend:people"],["想了解人才管理嗎？","想了解新人帶訓嗎？"]],
+      ["strategy",["trend:strategy"],["想了解改善方針嗎？","想看看六項改善構想嗎？"]],
+      ["roadmap",["trend:roadmap"],["想了解執行計畫嗎？","想看看90天計畫嗎？"]],
+      ["metrics",["trend:metrics"],["想了解評估指標嗎？","想了解如何衡量成效嗎？"]],
+      ["sources",["trend:sources"],["想查看研究來源嗎？","想了解研究依據嗎？"]],
+      ["education",["contact:education"],["想了解教育背景嗎？","想看看學習經歷嗎？"]],
+      ["region",["contact:profile","contact:resume"],["想了解應徵方向嗎？","想看看求職條件嗎？"]],
+      ["contact",["contact:contact"],["想了解聯絡方式嗎？","想看看聯絡管道嗎？"]],
+      ["data",["trend:market","trend:consumer","trend:metrics","data:*"],["想看看數據分析嗎？","想了解數據重點嗎？"]]
+    ];
+    function excluded(direction) {
+      const context = pageKind+":"+active.id;
+      return direction[1].includes(context) || direction[1].includes(pageKind+":*") ||
+        (currentPage==="data-visualization.html" && ["market","consumer","metrics","data","research"].includes(direction[0]));
+    }
     const key = "bs-ai-guide-timing-v1";
     const timing = { first:2000, enter:400, char:140, hold:10000, fade:600, gap:20000, idle:2000 };
-    let state = { seen:false, nextAt:Date.now()+timing.first, last:"", used:[] };
+    let state = { seen:false, nextAt:Date.now()+timing.first, last:"", lastTarget:"", used:[], usedTargets:[] };
     try {
       const saved = JSON.parse(sessionStorage.getItem(key) || "null");
       if (saved && typeof saved.seen === "boolean" && Number.isFinite(saved.nextAt)
         && typeof saved.last === "string" && Array.isArray(saved.used)) {
-        state = { seen:saved.seen, nextAt:saved.nextAt, last:saved.last, used:saved.used.slice(-12) };
+        state = { seen:saved.seen, nextAt:saved.nextAt, last:saved.last, lastTarget:typeof saved.lastTarget==="string"?saved.lastTarget:"", used:saved.used.slice(-42),
+          usedTargets:Array.isArray(saved.usedTargets)?saved.usedTargets.slice(-21):[] };
       }
     } catch (_) { /* Storage can be denied; reminders still work within the page. */ }
     const save = () => { try { sessionStorage.setItem(key, JSON.stringify(state)); } catch (_) {} };
@@ -353,26 +386,14 @@
       cursor.hidden = true;
     }
     function pickPhrase() {
-      if (!state.seen) return common[0];
-      const specificPool = [...new Set([active.phrase,...contextual])];
-      if (pendingSection) {
-        pendingSection=false;
-        const options=[...new Set([active.phrase,...(sectionAlternatives[active.id]||[])])].filter(s=>s!==state.last);
-        const pool=options.length?options:[active.phrase];
-        return pool[Math.floor(Math.random()*pool.length)];
-      }
-      const pool = common.concat(specificPool);
-      let available = pool.filter(s => s !== state.last && !state.used.includes(s));
-      if (!available.length) {
-        state.used = [];
-        available = pool.filter(s => s !== state.last);
-      }
-      const general = available.filter(s => common.includes(s));
-      const specific = available.filter(s => specificPool.includes(s));
-      const group = general.length && specific.length
-        ? (Math.random() < .65 ? general : specific)
-        : available;
-      return group[Math.floor(Math.random()*group.length)];
+      if (!state.seen) return {target:"",phrase:"想找什麼嗎？"};
+      const eligible = directions.filter(direction => !excluded(direction) && direction[0] !== state.lastTarget);
+      let pool = eligible.filter(direction => !state.usedTargets.includes(direction[0]));
+      if (!pool.length) { state.usedTargets = []; pool = eligible; }
+      const [target,,phrases] = pool[Math.floor(Math.random() * pool.length)];
+      const unused = phrases.filter(phrase => !state.used.includes(phrase));
+      const options = unused.length ? unused : phrases;
+      return {target,phrase:options[Math.floor(Math.random() * options.length)]};
     }
     function scheduleHint() {
       if (hintVisible) return;
@@ -393,16 +414,19 @@
     function showHint() {
       if (hintVisible || !panel.hidden || document.hidden) return;
       clearScheduledHint();
-      const phrase = pickPhrase();
+      const {target,phrase} = pickPhrase();
       pendingSection = false;
       const letters = Array.from(phrase);
       const duration = reduceMotion ? 0 : timing.enter+letters.length*timing.char;
       state.seen = true;
       state.last = phrase;
-      state.used = state.used.concat(phrase).slice(-12);
+      state.lastTarget = target;
+      if (target) state.usedTargets = state.usedTargets.concat(target).slice(-21);
+      state.used = state.used.concat(phrase).slice(-42);
       state.nextAt = Date.now()+duration+timing.hold+(reduceMotion ? 0 : timing.fade)+timing.gap;
       save();
       hintVisible = true;
+      hint.dataset.target = target;
       hintText.textContent = reduceMotion ? phrase : "";
       cursor.hidden = reduceMotion;
       hint.classList.add("is-visible");
@@ -449,6 +473,14 @@
       if (!panel.hidden) { if(menuMode && !busy) renderMenu(); return; }
       if (!state.seen || document.hidden) return;
       pendingSection = true;
+      // After scrolling settles, do not keep advertising the newly active
+      // section. Never dismiss the bubble while a keyboard user is on it.
+      if (hintVisible && document.activeElement !== hint &&
+          directions.some(direction => direction[0] === state.lastTarget && excluded(direction))) {
+        window.clearTimeout(phaseTimer);
+        endHint();
+        return;
+      }
       if (!hintVisible) {
         state.nextAt = Math.max(Date.now(), afterClose, fadeUntil);
         save();
@@ -527,6 +559,7 @@
     function setOpen(open) {
       panel.hidden = !open;
       root.classList.toggle("bs-ai-root--open", open);
+      updateMotion();
       launcher.setAttribute("aria-expanded", String(open));
       launcher.setAttribute("aria-label", open ? "收合閱讀小助手" : "開啟閱讀小助手");
       pendingSection=false;
@@ -541,7 +574,7 @@
           openedOnce = true;
           renderMenu();
         } else if(menuMode&&!busy) renderMenu();
-        if(!mobileVariant) input.focus({ preventScroll: true });
+        if (!matchMedia("(pointer: coarse)").matches) input.focus({ preventScroll: true });
         else reset.focus({preventScroll:true});
       } else {
         launcher.focus({ preventScroll: true });
@@ -590,7 +623,7 @@
     function makeCard(k,fixed=false,short=false) {
       const b=element("button","bs-ai-chip"+(fixed?" bs-ai-chip--fixed":""));
       b.type="button";b.dataset.topic=k;
-      const title=mobileVariant&&k==="introduction"?"快速認識":mobileVariant&&k==="contact"?"有哪些聯絡方式？":cards[k][0];
+      const title=cards[k][0];
       b.setAttribute("aria-label",title);
       b.append(element("strong","",title));
       if(!short)b.append(element("small","",cards[k][1]));
@@ -603,7 +636,7 @@
       promptLabel.textContent="QUICK QUESTIONS / 快速提問";
       chips.replaceChildren();
       const all=[...new Set([active.topic,...menus[pageKind],...menus.home])];
-      const fixed=mobileVariant?[]:["introduction","contact"];
+      const fixed=["introduction","contact"];
       const choices=all.filter(k=>cards[k]&&!fixed.includes(k));
       [...fixed,...choices.slice(0,6-fixed.length)].forEach(k=>chips.append(makeCard(k,fixed.includes(k))));
     }
@@ -612,7 +645,7 @@
       chips.classList.add("bs-ai-chips--follow");
       promptLabel.textContent="接下來想了解什麼呢？";
       chips.replaceChildren();
-      const options=[...new Set([...(followTopics[k]||menus[pageKind].slice(0,3)),...(!mobileVariant?["contact"]:[])])];
+      const options=[...new Set([...(followTopics[k]||menus[pageKind].slice(0,3)),"contact"])];
       options.filter(x=>cards[x]&&x!==k).slice(0,4).forEach(x=>chips.append(makeCard(x,false,true)));
       const back=element("button","bs-ai-chip bs-ai-back","返回主選單");
       back.type="button";back.addEventListener("click",()=>{renderMenu();chips.querySelector("button")?.focus({preventScroll:true});});chips.append(back);

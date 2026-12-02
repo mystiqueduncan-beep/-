@@ -55,7 +55,7 @@ if __name__ == '__main__':
     arguments = argparse.ArgumentParser()
     arguments.add_argument('--check', action='store_true')
     options = arguments.parse_args()
-    for name in ('mobile.html', 'index.html'):
+    for name in ('index.html',):
         page = Path(__file__).resolve().parents[1] / name
         original = page.read_text(encoding='utf-8')
         updated = subset_page(original)

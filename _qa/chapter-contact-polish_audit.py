@@ -19,9 +19,7 @@ with sync_playwright() as p:
 
     for name, target in [
         ("index", "competencies"),
-        ("mobile", "competencies"),
         ("trend", "experience"),
-        ("mobile-trend", "experience"),
     ]:
         mobile = name.startswith("mobile")
         page = browser.new_page(viewport={"width":390 if mobile else 1440, "height":844})
@@ -121,7 +119,7 @@ with sync_playwright() as p:
             ),name
         page.close()
 
-    for name in ("contact", "mobile-contact"):
+    for name in ("contact",):
         mobile = name.startswith("mobile")
         page = browser.new_page(viewport={"width":390 if mobile else 1440, "height":844})
         page.route("https://**/*", lambda route: route.abort())

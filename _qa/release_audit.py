@@ -12,7 +12,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 rows=[]
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.environ.get('CHROME_PATH'),args=['--no-sandbox'])
- for name,width in [('index.html',1440),('mobile.html',390),('trend.html',1440),('mobile-trend.html',390),('contact.html',1440),('mobile-contact.html',390)]:
+ for name,width in [(name,width) for name in ('index.html','trend.html','contact.html') for width in (1440,390)]:
   page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
   errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto('http://127.0.0.1:8765/'+name+'?view='+('mobile' if name.startswith('mobile') else 'desktop'),wait_until='networkidle')
@@ -26,11 +26,11 @@ with sync_playwright() as p:
   row.update(file=name,width=width,errors=errors)
   rows.append(row)
   page.evaluate('scrollTo({top:0,behavior:"instant"})')
-  page.screenshot(path=str(out/(name+'-top.png')))
+  page.screenshot(path=str(out/(f'{name}-{width}-top.png')))
   if page.locator('#career').count():
    page.locator('#career').scroll_into_view_if_needed()
-   page.screenshot(path=str(out/(name+'-career.png')))
-  page.screenshot(path=str(out/(name+'-full.png')),full_page=True)
+   page.screenshot(path=str(out/(f'{name}-{width}-career.png')))
+  page.screenshot(path=str(out/(f'{name}-{width}-full.png')),full_page=True)
   page.close()
  browser.close()
  chrome=os.environ.get('CHROME_PATH') or p.chromium.executable_path
@@ -39,9 +39,9 @@ print('ONLINE_IMAGES_AND_LAYOUT='+json.dumps(rows),flush=True)
 env=dict(os.environ,CHROME_PATH=chrome)
 npx_cmd = shutil.which('npx') or 'npx'
 summaries=[]
-for name,view in [('index.html','desktop'),('mobile.html','mobile')]:
+for name,view in [('index.html','desktop'),('index.html','mobile')]:
  for attempt in range(3):
-  report=out/(name+f'-{attempt+1}-lighthouse.json')
+  report=out/(name+f'-{view}-{attempt+1}-lighthouse.json')
   cmd=[npx_cmd,'--yes','lighthouse@12.8.2','http://127.0.0.1:8765/'+name+'?view='+view,'--chrome-flags=--no-sandbox --headless','--output=json','--output-path='+str(report),'--quiet']
   if view=='desktop':cmd+=['--preset=desktop']
   subprocess.run(cmd,env=env,check=True)

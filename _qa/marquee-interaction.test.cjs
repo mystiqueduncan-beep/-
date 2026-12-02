@@ -101,17 +101,7 @@ test("one stationary shortcut per chapter and no repeating animation loop",()=>{
     targets.forEach(id=>assert.ok(html.includes('id="'+id+'"'),page+" missing target "+id));
   }
 });
-test("dedicated mobile pages contain only the existing bottom navigation",()=>{
-  for(const page of ["mobile.html","mobile-trend.html"]){
-    const html=fs.readFileSync(path.join(root,page),"utf8");
-    assert.doesNotMatch(html,/data-keycap-marquee|class="bilingual-mobile-strip|class="trend-subnav-strip/);
-    assert.doesNotMatch(html,/src="assets\/trend-marquee\.js/);
-    assert.match(html,/<nav class="mobile-bottom-bar"[^>]*aria-label="[^"]+"/);
-    assert.match(html,/href="mobile-contact\.html"/);
-    assert.match(html,/href="mobile-trend\.html"|class="bottom-nav-item active" href="mobile-trend\.html"/);
-  }
-});
-test("desktop headings stay visible, while mobile uses bottom navigation",()=>{
+test("chapter navigation remains responsive to narrow viewports",()=>{
   assert.match(css,/Calm static section navigation \/ 2026-11-20/);
   assert.match(css,/flex-flow:row wrap !important/);
   assert.match(css,/scroll-snap-type:x proximity !important/);

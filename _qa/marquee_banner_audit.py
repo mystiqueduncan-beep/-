@@ -16,7 +16,7 @@ from urllib.parse import urljoin
 from playwright.sync_api import sync_playwright, expect
 
 WIDTHS = (390,430,768,1024,1440,1920)
-PAGES = ("index.html","trend.html","mobile.html","mobile-trend.html")
+PAGES = ("index.html","trend.html")
 parser=argparse.ArgumentParser()
 parser.add_argument("--root",default=str(Path(__file__).resolve().parents[1]))
 parser.add_argument("--out",required=True)

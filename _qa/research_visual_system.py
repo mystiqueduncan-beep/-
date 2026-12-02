@@ -43,7 +43,7 @@ def assert_ready(page):
 
 
 def test_view(browser, base, filename, width):
-    mobile = filename.startswith("mobile-")
+    mobile = width < 720
     page=browser.new_page(viewport={"width": width, "height": 900},
                           is_mobile=mobile,has_touch=mobile)
     page.route("https://**/*", lambda r: r.abort())
@@ -126,8 +126,8 @@ def main():
             for filename,width in (
                 ("trend.html",1440),
                 ("trend.html",1024),
-                ("mobile-trend.html",390),
-                ("mobile-trend.html",640),
+                ("trend.html",390),
+                ("trend.html",640),
             ):
                 test_view(browser,base,filename,width)
             browser.close()

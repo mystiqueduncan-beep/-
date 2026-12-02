@@ -13,7 +13,7 @@ class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*_):pass
 
 def run(browser,base,name,width):
-    mobile=name.startswith("mobile-")
+    mobile=width < 720
     page=browser.new_page(viewport={"width":width,"height":900},
                           is_mobile=mobile,has_touch=mobile)
     page.route("https://**/*",lambda route:route.abort())
@@ -98,7 +98,7 @@ def main():
             browser=pw.chromium.launch(executable_path=os.environ.get("CHROME_PATH"),args=["--no-sandbox"])
             base=f"http://127.0.0.1:{server.server_port}"
             for name,width in (("trend.html",1440),("trend.html",1024),
-                               ("mobile-trend.html",390),("mobile-trend.html",640)):
+                               ("trend.html",390),("trend.html",640)):
                 run(browser,base,name,width)
             browser.close()
     finally:
