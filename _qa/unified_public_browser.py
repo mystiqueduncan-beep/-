@@ -5,7 +5,7 @@ import threading
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import Error, sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 server = http.server.ThreadingHTTPServer(
@@ -30,7 +30,11 @@ try:
             page.route("https://**/*", lambda r:r.abort())
             page.add_init_script('localStorage.setItem("portfolioPreferredView","mobile")')
             for old, canonical, fragment, expected in aliases:
-                page.goto(f"{base}/{old}?view=mobile&ref=bookmark#{fragment}", wait_until="domcontentloaded")
+                try:
+                    page.goto(f"{base}/{old}?view=mobile&ref=bookmark#{fragment}", wait_until="commit")
+                except Error as exc:
+                    if "ERR_ABORTED" not in str(exc) and "interrupted" not in str(exc).lower():
+                        raise
                 end = f"{base}/{canonical}?ref=bookmark"+("#"+expected if expected else "")
                 expect(page).to_have_url(end)
                 if expected:
