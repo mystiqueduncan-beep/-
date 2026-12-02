@@ -13,7 +13,13 @@ REGIONS=re.compile(r'<style\b[^>]*>[\s\S]*?</style>|\bstyle="[^"]*"',re.I)
 
 UNIFIED_NAVIGATION=json.loads(Path(__file__).with_name("unified_navigation_approved.json").read_text(encoding="utf-8"))
 
+CONTENT_DEDUP=json.loads(Path(__file__).with_name("content_dedup_approved.json").read_text(encoding="utf-8"))
+
 def restore_natural_html(name, html):
+    for change in reversed(CONTENT_DEDUP.get(name, [])):
+        old, new = change["before"], change["after"]
+        assert html.count(new) == 1 and old not in html, (name, "approved content consolidation")
+        html = html.replace(new, old, 1)
     for anchor, old in reversed(UNIFIED_NAVIGATION.get(name, [])):
         assert html.count(anchor) == 1 and old not in html, (name, "retired version switch")
         html = html.replace(anchor, old + anchor, 1)

@@ -31,17 +31,15 @@ with sync_playwright() as p:
             assert page.locator(".mag-footer .footer-inner > div").count() == 1
             assert "Matsumoto Kiyoshi" not in page.locator("body").inner_text()
             assert "志願應徵職位：" not in page.locator("body").inner_text()
-        # Homepage charts retain their automatic bars; research charts are now
-        # rendered inline as an accessible product-mix ring and vertical channel comparison.
         if "trend" in name:
             chart_bars = page.locator(".viz-ring-arc, .viz-channel-rows > li")
             assert page.locator(".inline-research-viz").count() == 2, (name, "inline research charts missing")
+            assert chart_bars.count() > 0, (name, "chart data should remain")
             assert page.locator(".portfolio-chart").count() == 0, (name, "research chart should use inline layout")
             assert not any("查看數據視覺化示範" in text for text in page.locator("a").all_text_contents()), (name, "no separate chart demo link")
         else:
-            chart_bars = page.locator("#research .data-bar-fill")
-            assert page.locator(".portfolio-chart").count() >= 1, (name, "chart enhancement missing")
-        assert chart_bars.count() > 0, (name, "chart data should remain")
+            assert page.locator("#research .portfolio-chart, #research .data-bars-container").count() == 0
+            assert page.locator('#research a[href="trend.html#market"]').count() == 1
         assert page.locator(".portfolio-chart-replay").count() == 0, (name, "replay button was removed")
         if mobile:
             assert page.locator("[data-keycap-marquee]").count()==0,name
@@ -135,8 +133,15 @@ with sync_playwright() as p:
         assert specs.evaluate("e=>e.scrollWidth<=e.clientWidth+1"), name
         assert page.locator("#education").count() == 1, name
         assert "萬能科技大學" in page.locator("#education").inner_text(), name
-        assert "Tomod's 6 年日系藥妝經驗" in page.locator("body").inner_text(), name
-        assert "動物醫院任職 4 年期間兼任新人帶訓" in page.locator("body").inner_text(), name
+        intro = page.locator(".candidate-intro-lead")
+        assert intro.locator('a[href="index.html#career"]').count() == 1, name
+        assert "藥妝經驗" not in intro.inner_text(), name
+        career = browser.new_page(viewport={"width":1440,"height":844})
+        career.route("https://**/*", lambda route: route.abort())
+        career.goto(base+"index.html#career")
+        assert "藥妝經歷 6 年（含門市店長 3 年）" in career.locator("#career").inner_text()
+        assert "任職時間：4 年（期間兼任新人帶訓工作）" in career.locator("#career").inner_text()
+        career.close()
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), name
         cards = page.locator("div.method-card")
         assert cards.count() == 3, name
