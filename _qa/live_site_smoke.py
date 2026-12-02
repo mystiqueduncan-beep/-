@@ -35,6 +35,8 @@ ASSETS = (
     "assets/portfolio-polish.css",
     "assets/ai-assistant.css",
     "assets/ai-assistant.js",
+    "assets/home-action-buttons.css",
+    "assets/legacy-mobile-redirect.js",
 )
 BASE_SHA = os.environ.get("EXPECTED_BASE_SHA", "").strip()
 REQUEST_ID = os.environ.get("GITHUB_RUN_ID", "check")
@@ -69,11 +71,13 @@ def verify():
                 raise RuntimeError(f"{page}: does not declare the new 16/32 flower ICO")
             if b'favicon-floral-20261114.svg' in content:
                 raise RuntimeError(f"{page}: still points at the older SVG icon URL")
-        if page in ("index.html", "mobile.html", "trend.html", "mobile-trend.html", "contact.html", "mobile-contact.html"):
+        if page in ("index.html", "mobile.html", "trend.html", "mobile-trend.html", "contact.html", "mobile-contact.html") or (not BASE_SHA and page.startswith("mobile/")):
             if hashlib.sha256(content).digest() != hashlib.sha256(expected_file(page)).digest():
                 raise RuntimeError(f"{page}: published chart/home content differs from expected revision")
         print(f"OK {page}: HTTP 200, HTML and favicon reference verified", flush=True)
     for path in ASSETS:
+        if BASE_SHA and path == "assets/legacy-mobile-redirect.js":
+            continue
         actual = remote_file(path)
         expected = expected_file(path)
         if hashlib.sha256(actual).digest() != hashlib.sha256(expected).digest():

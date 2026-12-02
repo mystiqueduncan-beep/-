@@ -34,8 +34,8 @@ jobs:
           node --check assets/page-transitions.js
           node --check assets/view-mode-switch.js
           node --check assets/contact-portrait-reveal.js
-      - name: Automatic device routing and manual override tests
-        run: node --test _qa/device-routing.test.cjs _qa/view-selector.test.cjs
+      - name: Canonical website and retired mobile route tests
+        run: node --test _qa/legacy-routing.test.cjs
       - name: Desktop marquee interaction regression
         run: node --test _qa/marquee-interaction.test.cjs _qa/trend-charts.test.cjs
       - name: HTML structure
@@ -50,6 +50,8 @@ jobs:
           python3 -m pip install playwright==1.51.0
           python3 -m playwright install --with-deps chromium webkit
           npm install --no-save --package-lock=false axe-core@4.10.3
+      - name: Unified site and legacy redirects on desktop and iPhone emulation
+        run: python3 _qa/unified_public_browser.py
       - name: Portfolio AI chat interactions, routing and responsive access
         run: python3 _qa/ai-assistant_browser.py
       - name: Reader-first section navigation and focus-mode UX

@@ -15,7 +15,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 result=[]
 with sync_playwright() as browserapi:
  browser=browserapi.chromium.launch(executable_path=os.environ.get("CHROME_PATH"),args=["--no-sandbox"])
- for name,width,mobile in (("trend",1440,False),("mobile-trend",390,True)):
+ for name,width,mobile in (("trend",1440,False),):
   page=browser.new_page(viewport={"width":width,"height":860},is_mobile=mobile,has_touch=mobile,reduced_motion="reduce")
   page.route("https://**/*",lambda r:r.abort())
   page.goto(f"http://127.0.0.1:{server.server_port}/{name}.html?view="+("mobile" if mobile else "desktop"),wait_until="domcontentloaded")

@@ -8,9 +8,7 @@ from playwright.sync_api import sync_playwright, expect
 root = Path(__file__).resolve().parents[1]
 pages = {
     "index": (2, "trend.html"),
-    "mobile": (2, "mobile-trend.html"),
     "contact": (2, "trend.html"),
-    "mobile-contact": (2, "mobile-trend.html"),
 }
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args): pass
@@ -104,7 +102,7 @@ with sync_playwright() as p:
     # The same pop/glimmer rhythm covers utility and chapter controls on
     # all six desktop/mobile editions; a long article never strobe-flashes
     # all its navigation keys at the same instant.
-    for name in ("index","mobile","trend","mobile-trend","contact","mobile-contact"):
+    for name in ("index","trend","contact"):
         mobile=name.startswith("mobile")
         url=f'http://127.0.0.1:{server.server_port}/{name}.html?view={"mobile" if mobile else "desktop"}'
         page=browser.new_page(viewport={"width":390 if mobile else 1440,"height":844})

@@ -6,7 +6,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = ("trend.html", "mobile-trend.html")
+PAGES = ("trend.html",)
 
 
 class Quiet(SimpleHTTPRequestHandler):

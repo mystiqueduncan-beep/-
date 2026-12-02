@@ -1,0 +1,56 @@
+{
+  "index.html": [
+    [
+      "  <!-- Masthead -->\n  <header class=\"mag-header\" id=\"top\">\n    <div class=\"",
+      "  <!-- Top Bar -->\n  <aside class=\"mag-top-ticker\" aria-label=\"專刊資訊\">\n    <div class=\"container ticker-inner\">\n      <div>\n        <a href=\"mobile.html?view=mobile\" class=\"top-switch-link\" title=\"手機版\">手機版</a>\n      </div>\n    </div>\n  </aside>\n\n"
+    ],
+    [
+      "\n  <link rel=\"stylesheet\" href=\"assets/research-cta.css\">\n  <link rel=\"styl",
+      "  <script src=\"assets/view-mode-switch.js\" defer></script>\n"
+    ],
+    [
+      "  <link rel=\"stylesheet\" href=\"assets/desktop-compact.css\">\n\n  <link rel=\"s",
+      "  <link rel=\"stylesheet\" href=\"assets/view-mode-switch.css\">\n"
+    ],
+    [
+      "  <link rel=\"stylesheet\" href=\"assets/ai-assistant.css?v=20261202-shared-cl",
+      "  <script src=\"assets/view-router.js\"></script>\n"
+    ]
+  ],
+  "trend.html": [
+    [
+      "</header><nav aria-label=\"專題導覽\" class=\"trend-subnav-strip trend-bilingual-n",
+      "<div class=\"container analysis-switch-bar\"><a class=\"top-switch-link\" href=\"mobile-trend.html?view=mobile\">手機版</a></div>"
+    ],
+    [
+      "\n  <link rel=\"stylesheet\" href=\"assets/research-marquee-pastel.css\">\n  <lin",
+      "  <script src=\"assets/view-mode-switch.js\" defer></script>\n"
+    ],
+    [
+      "  <link rel=\"stylesheet\" href=\"assets/desktop-compact.css\">\n\n  <link rel=\"s",
+      "  <link rel=\"stylesheet\" href=\"assets/view-mode-switch.css\">\n"
+    ],
+    [
+      "  <link rel=\"stylesheet\" href=\"assets/ai-assistant.css?v=20261202-shared-cl",
+      "<script src=\"assets/view-router.js\"></script>\n"
+    ]
+  ],
+  "contact.html": [
+    [
+      "  <!-- Header -->\n  <header class=\"mag-header\">\n    <div class=\"container m",
+      "  <!-- Top Ticker -->\n  <aside class=\"mag-top-ticker\" aria-label=\"專刊資訊\">\n    <div class=\"container ticker-inner\">\n      <div>\n        <a href=\"mobile-contact.html?view=mobile\" style=\"color: var(--mk-yellow); text-decoration: none; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px; border: 1px solid var(--mk-yellow); border-radius: 2px;\">手機版</a>\n      </div>\n    </div>\n  </aside>\n\n"
+    ],
+    [
+      "  <script>\n    document.documentElement.classList.add(\"portrait-reveal-js\")",
+      "  <script src=\"assets/view-mode-switch.js\" defer></script>\n"
+    ],
+    [
+      "  <script>\n    document.documentElement.classList.add(\"portrait-reveal-js\")",
+      "  <link rel=\"stylesheet\" href=\"assets/view-mode-switch.css\">\n"
+    ],
+    [
+      "  <link rel=\"stylesheet\" href=\"assets/ai-assistant.css?v=20261202-shared-cl",
+      "  <script src=\"assets/view-router.js\"></script>\n"
+    ]
+  ]
+}

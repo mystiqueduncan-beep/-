@@ -124,6 +124,7 @@ if __name__=='__main__':
  approved=json.loads((ROOT/'_audit/regional-analysis-approved-sha1.json').read_text())['pages']
  current={}
  for name,expected in manifest['pages'].items():
+  if name in ('mobile.html','mobile-trend.html','mobile-contact.html'):continue
   if name in ('trend.html','mobile-trend.html'):
    # Pin the exact user-approved inline-chart publication. This preserves a byte-level guard
    # over the expanded research pages while allowing no general text exemption.

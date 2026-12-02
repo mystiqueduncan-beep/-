@@ -12,28 +12,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start();base=f'http://
 results=[]
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.environ.get('CHROME_PATH'),args=['--no-sandbox'])
- # Verify parsed CSSOM rules and declaration order against the nine originals.
- from mobile_css_bundle import NAMES
- css_page=browser.new_page()
- css_page.route('https://**/*',lambda r:r.abort())
- css_page.goto(base+'mobile.html?view=mobile')
- equivalent=css_page.evaluate("""async (names) => {
-   async function rules(name) {
-     const response=await fetch(new URL('assets/'+name,location.href));
-     if (!response.ok) throw new Error('Cannot load '+name);
-     const sheet=new CSSStyleSheet();
-     sheet.replaceSync(await response.text());
-     return [...sheet.cssRules].map(rule=>rule.cssText);
-   }
-   const originals=(await Promise.all(names.map(rules))).flat();
-   const bundle=await rules('mobile-home.bundle.css');
-   const mismatch=originals.findIndex((rule,index)=>rule!==bundle[index]);
-   return {originalCount:originals.length,bundleCount:bundle.length,mismatch};
- }""",NAMES)
- assert equivalent['originalCount']==equivalent['bundleCount'] and equivalent['mismatch']==-1,('CSS rule parity',equivalent)
- print('Mobile CSS rule parity:',equivalent,flush=True)
- css_page.close()
- for name in ['index.html','contact.html','trend.html','mobile.html','mobile-contact.html','mobile-trend.html']:
+ for name in ['index.html','contact.html','trend.html']:
   for width in [320,375,390,428,768,820,900,1024,1440,1920]:
    page=browser.new_page(viewport={'width':width,'height':(1024 if width==768 else 768 if width==1024 else 844)});errors=[]
    page.on('pageerror',lambda e:errors.append(str(e)))
@@ -54,23 +33,7 @@ with sync_playwright() as p:
    row=page.evaluate('''()=>({overflow:document.documentElement.scrollWidth>innerWidth,externalImagesNotChecked:[...document.images].filter(i=>new URL(i.src).origin!==location.origin).map(i=>i.src),brokenImages:[...document.images].filter(i=>new URL(i.src).origin===location.origin&&(!i.complete||!i.naturalWidth)).map(i=>i.currentSrc)})''')
    row.update(file=name,width=width,errors=errors)
    if name in ('index.html','trend.html','mobile.html','mobile-trend.html') and width in (390,1440):
-    if name.startswith('mobile'):
-     # Dedicated phone pages have ONE bottom navigation, never a top strip.
-     expect(page.locator('[data-keycap-marquee]')).to_have_count(0)
-     expect(page.locator('nav.mobile-bottom-bar')).to_have_count(1)
-     bottom=page.locator('nav.mobile-bottom-bar')
-     assert bottom.is_visible(),name
-     assert bottom.evaluate('e=>getComputedStyle(e).position')=='fixed',name
-     assert bottom.locator('a[href="mobile-contact.html"]').count()==1,name
-     assert bottom.locator('a[href="mobile-trend.html"]').count()==1,name
-     if name=='mobile.html':
-      for href in ('#top','#advantages','#cases','#career'):
-       assert bottom.locator('a[href="'+href+'"]').count()==1,(name,href)
-       assert page.locator(href).count()==1,(name,href)
-     else:
-      assert bottom.locator('a[href="mobile.html"]').count()==1,name
-     row['mobile_bottom_navigation']='passed'
-    elif name=="trend.html":
+    if name=="trend.html":
      expect(page.locator("nav.trend-bilingual-nav")).to_be_hidden()
      expect(page.locator(".reader-index-link")).to_have_count(11)
      assert page.locator(".reader-compact").count()==1
@@ -117,49 +80,21 @@ with sync_playwright() as p:
            for identity in ('phoneText','emailText','lineIdText')]
  assert all(approved), "source contact page has missing detail"
  contact_source.close()
- for name in ('index.html','mobile.html','trend.html','mobile-trend.html',
-              'contact.html','mobile-contact.html'):
-  is_mobile=name.startswith('mobile')
-  page=browser.new_page(viewport={'width':390 if is_mobile else 1440,'height':844})
-  page.goto(base+name+'?view='+('mobile' if is_mobile else 'desktop'))
-  visible_text=page.evaluate('() => document.body.innerText')
-  personal=name in ('contact.html','mobile-contact.html')
-  for value in approved:
-   assert (value in visible_text)==personal, ("contact scope",name,personal)
-  if name=='index.html':
-   assert not page.locator('.mag-top-ticker span').filter(
-       has_text=approved[0]).is_visible(), "desktop top ticker phone still showing"
-  if name=='mobile.html':
-   assert page.locator('.specs-table.pastel-profile-notes .spec-row:visible').count()==1, (
-       "only the retained preferred region row may be visible")
-   assert page.locator(".specs-table .portfolio-target-role").is_visible()
-   assert page.locator('a[href="mobile-contact.html"]').count()>0, (
-       "personal page action was removed")
-  page.close()
- print("Contact details appear only on contact pages in all six screen views.")
-
+ for name in ('index.html','trend.html','contact.html'):
+  for width in (390,1440):
+   page=browser.new_page(viewport={'width':width,'height':844})
+   page.goto(base+name)
+   visible_text=page.evaluate('() => document.body.innerText')
+   for value in approved:
+    assert (value in visible_text)==(name=='contact.html'), ("contact scope",name,width)
+   page.close()
  # Explicit tablet and navigation acceptance checks on all six versions.
- for name in ['index.html','contact.html','trend.html','mobile.html','mobile-contact.html','mobile-trend.html']:
+ for name in ['index.html','contact.html','trend.html']:
   is_mobile=name.startswith('mobile')
   page=browser.new_page(viewport={'width':820 if not is_mobile else 390,'height':1100})
   page.goto(base+name+'?view='+('mobile' if is_mobile else 'desktop'))
-  switchbar=page.locator('body > nav.view-mode-switch[aria-label="瀏覽版本切換"]')
-  expect(switchbar).to_have_count(1)
-  switch=switchbar.locator('a.view-mode-switch__option')
-  expect(switch).to_have_count(3)
-  assert [x.strip() for x in switch.all_text_contents()]==['電腦版','手機版','自動'],name
-  current=switchbar.locator('a[aria-current="page"]')
-  expect(current).to_have_count(1)
-  assert current.text_content().strip()==('手機版' if is_mobile else '電腦版'),name
-  other=switchbar.locator('a:not([aria-current="page"]):not(.view-mode-switch__auto)')
-  assert other.get_attribute('href').endswith('?view='+('desktop' if is_mobile else 'mobile')),name
-  automatic=switchbar.locator('a.view-mode-switch__auto')
-  expect(automatic).to_have_count(1)
-  assert automatic.get_attribute('href').endswith('?view=auto'),name
-  assert automatic.get_attribute('aria-label')=='恢復依裝置自動切換版本',name
-  assert switchbar.evaluate('(e)=>e.getBoundingClientRect().top<25'),name
-  assert other.evaluate('(e)=>getComputedStyle(e).backgroundColor')=='rgb(83, 100, 87)',name
-  destination='mobile-contact.html' if is_mobile else 'contact.html'
+  expect(page.locator('nav.view-mode-switch, nav.mobile-bottom-bar')).to_have_count(0)
+  destination='contact.html'
   for link in page.locator('a[href="'+destination+'"]').all():
    assert link.text_content().strip()=='個人聯絡資訊',(name,link.text_content())
   if name in ('index.html','mobile.html'):
@@ -182,7 +117,7 @@ with sync_playwright() as p:
   page.close()
  # Print-card relocation and deleted download must work on desktop, tablet,
  # and mobile widths. The card is a website action, not printed resume content.
- for name in ('contact.html','mobile-contact.html'):
+ for name in ('contact.html',):
   for width in (390,820,1440):
    page=browser.new_page(viewport={'width':width,'height':844})
    page.goto(base+name+'?view='+('mobile' if name.startswith('mobile') else 'desktop'))
@@ -233,7 +168,7 @@ with sync_playwright() as p:
  print('Contact print card intact; downloadable PDF is available only on resume page.')
 
  # Restore only the three work-history photos, not the hero portrait.
- for name in ('index.html','mobile.html'):
+ for name in ('index.html',):
   page=browser.new_page(viewport={'width':390 if name.startswith('mobile') else 1440,'height':844})
   page.goto(base+name+'?view='+('mobile' if name.startswith('mobile') else 'desktop'))
   expect(page.locator('.career-photo img')).to_have_count(3)
@@ -247,7 +182,7 @@ with sync_playwright() as p:
   assert all(x=='0s' for x in page.locator('.career-photo').evaluate_all(
    '(es)=>es.map(e=>getComputedStyle(e).transitionDuration)')),name
   page.close()
- for name in ('contact.html','mobile-contact.html'):
+ for name in ('contact.html',):
   # Short viewport keeps the photo below the fold: must stay transparent
   # until visible, then take 0.8s to fade in once without position changes.
   page=browser.new_page(viewport={'width':390 if name.startswith('mobile') else 1440,'height':240})

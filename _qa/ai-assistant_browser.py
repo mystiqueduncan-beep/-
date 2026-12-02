@@ -26,11 +26,11 @@ try:
         browser = playwright.chromium.launch()
         for file_name, width, height, variant in (
             ("index.html", 1440, 900, "desktop"),
-            ("mobile.html", 390, 844, "mobile"),
+            ("index.html", 390, 844, "mobile"),
             ("trend.html", 1440, 900, "desktop"),
-            ("mobile-trend.html", 390, 844, "mobile"),
+            ("trend.html", 390, 844, "mobile"),
             ("contact.html", 1440, 900, "desktop"),
-            ("mobile-contact.html", 390, 844, "mobile"),
+            ("contact.html", 390, 844, "mobile"),
             ("data-visualization.html", 390, 844, None),
         ):
             page = browser.new_page(viewport={"width": width, "height": height})
@@ -60,15 +60,8 @@ try:
             assert box is not None
             assert box["x"] >= -1 and box["x"] + box["width"] <= width + 1, (file_name, box)
             assert box["y"] >= -1 and box["y"] + box["height"] <= height + 1, (file_name, box)
-            if "mobile" in file_name:
-                nav = page.locator(".mobile-bottom-bar")
-                if nav.count() and nav.is_visible():
-                    button_box = page.locator(".bs-ai-launcher").bounding_box()
-                    nav_box = nav.bounding_box()
-                    assert button_box["y"] + button_box["height"] <= nav_box["y"] + 1 or button_box["x"] >= nav_box["x"] + nav_box["width"] or button_box["x"] + button_box["width"] <= nav_box["x"], (file_name, button_box, nav_box)
-            if variant != "mobile":
-                expect(panel.get_by_role("button", name="請自我介紹", exact=True)).to_be_visible()
-                expect(panel.get_by_role("button", name="如何聯絡", exact=True)).to_be_visible()
+            expect(panel.get_by_role("button", name="請自我介紹", exact=True)).to_be_visible()
+            expect(panel.get_by_role("button", name="如何聯絡", exact=True)).to_be_visible()
             assert not any("簡歷" in x for x in panel.locator(".bs-ai-chip").all_text_contents())
             intro = panel.get_by_role("button", name="請自我介紹", exact=True)
             if intro.count():
@@ -82,10 +75,7 @@ try:
             prompt.fill("介紹你的產業分析專題")
             prompt.press("Enter")
             expect(panel.get_by_text("改善提案，不代表已實施", exact=False)).to_be_visible(timeout=3000)
-            target = "mobile-trend.html#market" if "mobile" in file_name else "trend.html#market"
-            if file_name == "data-visualization.html":
-                target = "trend.html#market"
-            assert panel.get_by_role("link", name="閱讀完整產業研究").get_attribute("href") == target
+            assert panel.get_by_role("link", name="閱讀完整產業研究").get_attribute("href") == "trend.html#market"
             prompt = panel.get_by_role("textbox", name="輸入作品集相關問題")
             prompt.fill("Levi's 的工作內容")
             prompt.press("Enter")
@@ -102,7 +92,7 @@ try:
         guide = browser.new_page(viewport={"width": 390, "height": 844})
         guide.route("https://**/*", lambda route: route.abort())
         guide.clock.install()
-        guide.goto(f"{base}/mobile-trend.html?view=mobile", wait_until="domcontentloaded")
+        guide.goto(f"{base}/trend.html?view=mobile", wait_until="domcontentloaded")
         hint=guide.locator(".bs-ai-guide-hint")
         words=hint.locator(".bs-ai-guide-hint-text")
         guide.clock.run_for(2100)
@@ -117,16 +107,17 @@ try:
         guide.clock.run_for(2000)
         expect(hint).to_have_attribute("aria-hidden","true")
         # Cross-page session timing does not reset to the first greeting.
-        guide.goto(f"{base}/mobile-contact.html?view=mobile", wait_until="domcontentloaded")
+        guide.goto(f"{base}/contact.html?view=mobile", wait_until="domcontentloaded")
         hint=guide.locator(".bs-ai-guide-hint")
         words=hint.locator(".bs-ai-guide-hint-text")
         guide.clock.run_for(3000)
         expect(hint).to_have_attribute("aria-hidden","true")
         guide.clock.run_for(20000)
-        assert words.inner_text() in ["需要我帶路嗎？","有什麼想了解的嗎？","想先看看重點嗎？","不知道從哪裡看起嗎？","有需要我幫忙的嗎？","想讓我為你介紹嗎？","想找聯絡方式嗎？","想了解教育背景嗎？","想了解應徵方向嗎？"],words.inner_text()
+        assert re.fullmatch(r"想[^我]+嗎？", words.inner_text()), words.inner_text()
+        assert hint.get_attribute("data-target")
         # Sample throughout a full cycle on the real browser clock (not a forced phase).
         safari = playwright.webkit.launch()
-        for engine,file,view,width,height in ((browser,"index.html","desktop",1440,900),(browser,"mobile.html","mobile",390,844),(safari,"mobile.html","mobile",390,844)):
+        for engine,file,view,width,height in ((browser,"index.html","desktop",1440,900),(browser,"index.html","mobile",390,844),(safari,"index.html","mobile",390,844)):
             if engine==safari:
                 live_motion=engine.new_page(**playwright.devices["iPhone 13"])
             else:
@@ -183,8 +174,9 @@ try:
         # Real scroll events and real typing time: do not assume the browser
         # dispatched the scroll event at the moment scrollIntoView returned.
         contextual = browser.new_page(viewport={"width":390,"height":844})
+        contextual.add_init_script("Math.random = () => 0")
         contextual.route("https://**/*",lambda route:route.abort())
-        contextual.goto(f"{base}/mobile-trend.html?view=mobile",wait_until="domcontentloaded")
+        contextual.goto(f"{base}/trend.html?view=mobile",wait_until="domcontentloaded")
         hint=contextual.locator(".bs-ai-guide-hint")
         words=hint.locator(".bs-ai-guide-hint-text")
         expect(words).to_have_text("想找什麼嗎？",timeout=6000)
@@ -203,7 +195,8 @@ try:
           document.getElementById('roadmap').scrollIntoView({behavior:'instant',block:'start'});
         }""")
         expect(hint).to_have_class("bs-ai-guide-hint is-visible",timeout=5000)
-        expect(words).to_have_text(re.compile(r"^(想了解執行計畫嗎？|想看看90天計畫嗎？)$"),timeout=3500)
+        expect(words).to_have_text("想了解個人背景嗎？",timeout=3500)
+        assert hint.get_attribute("data-target") == "introduction"
         geometry=contextual.evaluate("""()=>{const r=document.getElementById('roadmap').getBoundingClientRect();return {top:r.top,bottom:r.bottom,y:innerHeight*.32}}""")
         assert geometry["top"]<=geometry["y"]<=geometry["bottom"],geometry
         trace=contextual.evaluate("window.__qaHintTrace")
@@ -226,7 +219,8 @@ try:
         assert contextual.evaluate("window.__qaHintTrace.shows.length")==1
         expect(hint).to_have_attribute("aria-hidden","true",timeout=12000)
         expect(hint).to_have_class("bs-ai-guide-hint is-visible",timeout=3500)
-        expect(words).to_have_text(re.compile(r"^(想了解消費者行為嗎？|想了解顧客需求嗎？)$"),timeout=3500)
+        expect(words).to_have_text("想了解應徵動機嗎？",timeout=3500)
+        assert hint.get_attribute("data-target") == "motivation"
         trace=contextual.evaluate("window.__qaHintTrace")
         assert len(trace["shows"])==2 and len(trace["hides"])==1,trace
         assert 9800<=trace["hides"][0]-letters[-1]["at"]<=11000,trace
@@ -236,16 +230,48 @@ try:
         assert hint.evaluate("e=>e.parentElement.classList.contains('bs-ai-dock')")
         assert contextual.locator(".bs-ai-launcher").evaluate("e=>e.parentElement.classList.contains('bs-ai-dock')")
         contextual.locator(".bs-ai-launcher").click()
-        expect(contextual.locator(".bs-ai-chip").first).to_have_attribute("data-topic","roadmap")
-        contextual.locator(".bs-ai-chip").first.click()
+        expect(contextual.locator('.bs-ai-chip[data-topic="roadmap"]')).to_be_visible()
+        contextual.locator('.bs-ai-chip[data-topic="roadmap"]').click()
         contextual.get_by_role("button",name="重新開始對話",exact=False).click()
         contextual.wait_for_timeout(2000)
         expect(contextual.locator(".bs-ai-chip")).to_have_count(6)
         expect(contextual.locator(".bs-ai-message--user")).to_have_count(0)
         contextual.close()
 
+        # A fixed random value makes each active-topic exclusion observable.
+        # Seed tab history so each visible topic would be picked first unless excluded.
+        for path, selector, forbidden, expected in (
+            ("index.html", "#career", "experience", "proposal"),
+            ("trend.html", "#market", "market", "competition"),
+            ("contact.html", "#education", "education", "region"),
+        ):
+            guide_page = browser.new_page(viewport={"width":1440,"height":900}, reduced_motion="reduce")
+            guide_page.route("https://**/*", lambda route: route.abort())
+            guide_page.add_init_script(f"""() => {{
+                Math.random = () => 0;
+                const candidates = ['{forbidden}','{expected}'];
+                const topics = ["introduction","motivation","skills","cases","experience","proposal","research","market","competition","consumer","location","digital","people","strategy","roadmap","metrics","sources","education","region","contact","data"];
+                sessionStorage.setItem("bs-ai-guide-timing-v1", JSON.stringify({{
+                  seen:true, nextAt:Date.now()+1200, last:"", lastTarget:"",
+                  used:[], usedTargets:topics.filter(topic => !candidates.includes(topic))
+                }}));
+            }}""")
+            guide_page.goto(f"{base}/{path}?view=desktop", wait_until="domcontentloaded")
+            guide_page.locator(selector).evaluate("""e=>{
+                document.body.style.paddingBottom='100vh';
+                const box=e.getBoundingClientRect();
+                window.scrollBy({top:box.top+Math.min(20,box.height/2)-innerHeight*.32,behavior:'instant'});
+            }""")
+            active_geometry=guide_page.locator(selector).evaluate("""e=>{
+                const box=e.getBoundingClientRect(), sample=innerHeight*.32;
+                return box.top<=sample && sample<=box.bottom;
+            }""")
+            assert active_geometry, (path,selector)
+            expect(guide_page.locator(".bs-ai-guide-hint")).to_have_attribute("data-target",expected,timeout=6000)
+            guide_page.close()
+
         narrow = browser.new_page(viewport={"width": 320, "height": 568}, reduced_motion="reduce")
-        narrow.goto(f"{base}/mobile.html?view=mobile", wait_until="domcontentloaded")
+        narrow.goto(f"{base}/index.html?view=mobile", wait_until="domcontentloaded")
         narrow_opener=narrow.get_by_role("button", name="開啟閱讀小助手")
         assert narrow.locator(".bs-ai-launcher-face").evaluate("e=>getComputedStyle(e).transform")=="none"
         narrow_opener.click()
@@ -256,7 +282,7 @@ try:
         narrow.get_by_role("textbox", name="輸入作品集相關問題").fill("如何聯絡")
         narrow.get_by_role("textbox", name="輸入作品集相關問題").press("Enter")
         expect(narrow.get_by_role("link", name="前往聯絡資訊")).to_be_visible(timeout=1500)
-        assert narrow.get_by_role("link", name="前往聯絡資訊").get_attribute("href") == "mobile-contact.html"
+        assert narrow.get_by_role("link", name="前往聯絡資訊").get_attribute("href") == "contact.html"
         narrow.close()
         browser.close()
 finally:

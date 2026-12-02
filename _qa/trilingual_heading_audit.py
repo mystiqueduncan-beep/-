@@ -54,11 +54,8 @@ MOBILE = [
 NAME = [("HUANG BO-SHIH", "HUANG BO-SHIH", "コウ・ハクシ")]
 EXPECT = {
     "index": HOME + NAME,
-    "mobile": MOBILE + NAME,
     "trend": RESEARCH + [("藥妝產業趨勢研究", "DRUGSTORE INDUSTRY TRENDS & REGIONAL OPERATIONS PROPOSAL", "ドラッグストア業界の動向調査とエリア運営改善提案")],
-    "mobile-trend": RESEARCH + [("藥妝產業趨勢研究", "DRUGSTORE INDUSTRY TRENDS & REGIONAL OPERATIONS PROPOSAL", "ドラッグストア業界の動向調査とエリア運営改善提案")],
     "contact": [("教育背景", "EDUCATION", "学歴")] + NAME,
-    "mobile-contact": [("教育背景", "EDUCATION", "学歴")] + NAME,
 }
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=os.environ.get("CHROME_PATH"), args=["--no-sandbox"])
