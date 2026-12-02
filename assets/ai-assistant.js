@@ -277,6 +277,50 @@
     root.append(panel, dock);
     document.body.append(root);
 
+    // One frame clock for both faces. A hidden bubble still shares the current
+    // phase when it appears, and neither of the actual buttons is translated.
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motionPeriod = 2700, motionHeight = 6;
+    let motionFrame = null, lastMotionFrame = null, motionElapsed = 0;
+    let motionHover = matchMedia("(hover: hover)").matches && dock.matches(":hover");
+    function updateMotion() {
+      const enabled = panel.hidden && !motionPreference.matches;
+      const paused = !enabled || document.hidden || motionHover || !!dock.querySelector(":focus-visible");
+      if (paused) {
+        if (motionFrame !== null) cancelAnimationFrame(motionFrame);
+        motionFrame = null;
+        lastMotionFrame = null;
+        if (!enabled) {
+          motionElapsed = 0;
+          dock.style.removeProperty("--bs-reading-offset");
+        }
+      } else if (motionFrame === null) {
+        motionFrame = requestAnimationFrame(animateMotion);
+      }
+    }
+    function animateMotion(now) {
+      if (lastMotionFrame !== null) motionElapsed = (motionElapsed + now - lastMotionFrame) % motionPeriod;
+      lastMotionFrame = now;
+      const offset = -motionHeight * (1 - Math.cos(motionElapsed * 2 * Math.PI / motionPeriod)) / 2;
+      dock.style.setProperty("--bs-reading-offset", offset.toFixed(3) + "px");
+      motionFrame = requestAnimationFrame(animateMotion);
+    }
+    dock.addEventListener("pointerenter", event => {
+      if (event.pointerType === "touch") return;
+      motionHover = true;
+      updateMotion();
+    });
+    dock.addEventListener("pointerleave", event => {
+      if (event.pointerType === "touch") return;
+      motionHover = false;
+      updateMotion();
+    });
+    dock.addEventListener("focusin", updateMotion);
+    dock.addEventListener("focusout", () => queueMicrotask(updateMotion));
+    motionPreference.addEventListener("change", updateMotion);
+    document.addEventListener("visibilitychange", updateMotion);
+    updateMotion();
+
     let openedOnce = false;
     let busy = false;
     let composing = false, previousTopic = "", replyTimer = 0, typingLine = null, menuMode = true;
@@ -527,6 +571,7 @@
     function setOpen(open) {
       panel.hidden = !open;
       root.classList.toggle("bs-ai-root--open", open);
+      updateMotion();
       launcher.setAttribute("aria-expanded", String(open));
       launcher.setAttribute("aria-label", open ? "收合閱讀小助手" : "開啟閱讀小助手");
       pendingSection=false;

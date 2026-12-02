@@ -43,13 +43,13 @@ try:
             expect(opener.locator(".bs-ai-launcher-caption")).to_have_text("找資料・直達章節")
             expect(opener.locator(".bs-ai-launcher-emblem")).to_have_text("♥")
             expect(opener.locator(".bs-ai-launcher-star")).to_have_count(2)
-            assert page.locator(".bs-ai-launcher-face").evaluate("e=>getComputedStyle(e).animationName")=="bs-reading-shared-float"
+            assert page.locator(".bs-ai-launcher-face").evaluate("e=>getComputedStyle(e).animationName")=="none"
             assert opener.locator(".bs-ai-launcher-emblem").evaluate("e=>getComputedStyle(e).animationName")=="bs-ai-heartbeat"
             assert opener.locator(".bs-ai-launcher-star").first.evaluate("e=>getComputedStyle(e).animationIterationCount")=="infinite"
             assert opener.locator(".bs-ai-launcher-face").evaluate("e=>getComputedStyle(e,'::after').animationName")=="bs-ai-halo"
             expect(page.locator(".bs-ai-guide-hint")).to_have_attribute("aria-hidden", "true")
             opener.click()
-            assert page.locator(".bs-ai-dock").evaluate("e=>getComputedStyle(e).animationName")=="none"
+            assert opener.locator(".bs-ai-launcher-face").evaluate("e=>getComputedStyle(e).transform")=="none"
             assert opener.locator(".bs-ai-launcher-emblem").evaluate("e=>getComputedStyle(e).animationName")=="none"
             panel = page.get_by_role("region", name="黃博詩的閱讀小助手")
             expect(panel).to_be_visible()
@@ -124,18 +124,6 @@ try:
         expect(hint).to_have_attribute("aria-hidden","true")
         guide.clock.run_for(20000)
         assert words.inner_text() in ["需要我帶路嗎？","有什麼想了解的嗎？","想先看看重點嗎？","不知道從哪裡看起嗎？","有需要我幫忙的嗎？","想讓我為你介紹嗎？","想找聯絡方式嗎？","想了解教育背景嗎？","想了解應徵方向嗎？"],words.inner_text()
-        # Sample actual running motion WITHOUT aligning or manually changing animation clocks.
-        motion = guide.evaluate("""async () => {
-          const a=document.querySelector('.bs-ai-launcher-face'), b=document.querySelector('.bs-ai-guide-face'), dock=document.querySelector('.bs-ai-dock');
-          const values=[];
-          const x=a.getBoundingClientRect().top,y=b.getBoundingClientRect().top;
-          values.push([x,y,x-y]);
-          return {values,clock:dock.getAnimations().map(x=>x.animationName),faces:[a,b].map(e=>getComputedStyle(e).animationName)};
-        }""")
-        assert motion["clock"]==[],motion
-        assert motion["faces"]==["bs-reading-shared-float","bs-reading-shared-float"],motion
-        gaps=[v[2] for v in motion["values"]]
-        assert max(gaps)-min(gaps)<0.5,motion
         # Sample throughout a full cycle on the real browser clock (not a forced phase).
         safari = playwright.webkit.launch()
         for engine,file,view,width,height in ((browser,"index.html","desktop",1440,900),(browser,"mobile.html","mobile",390,844),(safari,"mobile.html","mobile",390,844)):
@@ -157,19 +145,27 @@ try:
             if view=="desktop":
                 live_motion.mouse.move(10,10)
             dock=live_motion.locator(".bs-ai-dock")
-            print("Passive motion state",file,engine.browser_type.name,dock.evaluate("""e=>({state:getComputedStyle(e).animationPlayState,hover:e.matches(\":hover\"),focus:!!e.querySelector(\":focus-visible\"),animations:e.getAnimations().map(a=>({state:a.playState,time:a.currentTime})),y:getComputedStyle(e).getPropertyValue(\"--bs-reading-y\")})"""),flush=True)
-            assert dock.evaluate("e=>[...e.querySelectorAll(\'.bs-ai-launcher-face,.bs-ai-guide-face\')].map(f=>getComputedStyle(f).animationDuration)")==["2.7s","2.7s"]
             samples=live_motion.evaluate("""async()=>{const a=document.querySelector('.bs-ai-launcher-face'),b=document.querySelector('.bs-ai-guide-face'),out=[];for(let i=0;i<16;i++){out.push([a.getBoundingClientRect().top,b.getBoundingClientRect().top,a.parentElement.getBoundingClientRect().top,b.parentElement.getBoundingClientRect().top]);await new Promise(r=>setTimeout(r,180));}return out;}""")
             assert 5.2<=max(x[0] for x in samples)-min(x[0] for x in samples)<=6.5,samples
             assert max(x[0]-x[1] for x in samples)-min(x[0]-x[1] for x in samples)<0.5,samples
             assert all(max(x[i] for x in samples)-min(x[i] for x in samples)<0.5 for i in (2,3)),samples
             if view=="desktop":
+                offset_stays_fixed = """async e => {
+                  const positions = () => [...e.querySelectorAll('.bs-ai-launcher-face,.bs-ai-guide-face')]
+                    .map(face => face.getBoundingClientRect().top);
+                  const initial = positions();
+                  for (let i = 0; i < 3; i++) {
+                    await new Promise(resolve => setTimeout(resolve, 120));
+                    if (positions().some((top, j) => Math.abs(top - initial[j]) >= 0.1)) return false;
+                  }
+                  return true;
+                }"""
                 live_motion.locator(".bs-ai-launcher").hover()
-                assert dock.evaluate("e=>[...e.querySelectorAll(\'.bs-ai-launcher-face,.bs-ai-guide-face\')].map(f=>getComputedStyle(f).animationPlayState)")==["paused","paused"]
+                assert dock.evaluate(offset_stays_fixed), (file, "the shared motion should pause")
                 live_motion.mouse.move(10,10)
                 live_motion.keyboard.press("Tab")
                 live_motion.locator(".bs-ai-launcher").focus()
-                assert dock.evaluate("e=>[...e.querySelectorAll(\'.bs-ai-launcher-face,.bs-ai-guide-face\')].map(f=>getComputedStyle(f).animationPlayState)")==["paused","paused"]
+                assert dock.evaluate(offset_stays_fixed), (file, "the shared motion should pause")
             live_motion.close()
         safari.close()
         hint.click()
@@ -251,7 +247,7 @@ try:
         narrow = browser.new_page(viewport={"width": 320, "height": 568}, reduced_motion="reduce")
         narrow.goto(f"{base}/mobile.html?view=mobile", wait_until="domcontentloaded")
         narrow_opener=narrow.get_by_role("button", name="開啟閱讀小助手")
-        assert narrow.locator(".bs-ai-dock").evaluate("e=>getComputedStyle(e).animationName")=="none"
+        assert narrow.locator(".bs-ai-launcher-face").evaluate("e=>getComputedStyle(e).transform")=="none"
         narrow_opener.click()
         box = narrow.locator("#bs-ai-panel").bounding_box()
         assert box and box["x"] >= -1 and box["y"] >= -1, box
