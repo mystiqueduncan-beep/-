@@ -1,6 +1,8 @@
 """Browser acceptance tests for the no-API portfolio assistant."""
 import functools
 import re
+import subprocess
+import sys
 import http.server
 import threading
 from pathlib import Path
@@ -8,6 +10,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
+subprocess.run([sys.executable, str(ROOT / '_qa' / 'unified_public_browser.py')], check=True)
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
