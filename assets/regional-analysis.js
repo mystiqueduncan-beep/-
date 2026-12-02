@@ -217,14 +217,8 @@
   buttons.forEach(btn => {
    btn.disabled = false;
    btn.addEventListener("click", () => select(btn.dataset.vizIndex));
-   btn.addEventListener("focus", () => mark(btn.dataset.vizIndex,"is-hovered"));
-   btn.addEventListener("blur", () => mark(null,"is-hovered"));
   });
   host.querySelectorAll(".viz-ring-arc").forEach(arc => arc.addEventListener("click", () => select(arc.dataset.vizIndex)));
-  host.querySelectorAll(".viz-ring-arc, .viz-key, .viz-channel-button").forEach(el => {
-   el.addEventListener("pointerenter", event => {if(event.pointerType === "mouse") mark(el.dataset.vizIndex,"is-hovered");});
-   el.addEventListener("pointerleave", () => mark(null,"is-hovered"));
-  });
   host.classList.add("chart-interactive");
   if (reduced?.matches || !("IntersectionObserver" in window)) return;
   let observer, played = false;

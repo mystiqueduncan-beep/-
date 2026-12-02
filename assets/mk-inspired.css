@@ -222,7 +222,7 @@ main.mobile-content > :is(.mobile-card, .timeline-job-card):nth-of-type(even) {
   outline-offset: 4px;
 }
 @media (hover: hover) and (pointer: fine) {
-  :is(.editorial-card, .feature-card, .wide-star-case, .career-entry-card, .timeline-job-card, .mobile-case-box, .method-card):hover {
+  body:not(.page-trend) :is(.editorial-card, .feature-card, .wide-star-case, .career-entry-card, .timeline-job-card, .mobile-case-box, .method-card):hover {
     box-shadow: var(--mk-inspired-shadow-hover);
   }
   :is(.mag-btn, .btn-action-primary, .btn-contact-action, .method-action-btns a):hover {
