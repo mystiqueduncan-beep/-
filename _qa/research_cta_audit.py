@@ -16,8 +16,9 @@ server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Han
 threading.Thread(target=server.serve_forever, daemon=True).start()
 with sync_playwright() as p:
     browser = p.chromium.launch()
-    for name, (count, href) in pages.items():
-        mobile = name.startswith("mobile")
+    for name, width in ((name, width) for name in pages for width in (390, 1440)):
+        count, href = pages[name]
+        mobile = width == 390
         url = f'http://127.0.0.1:{server.server_port}/{name}.html?view={"mobile" if mobile else "desktop"}'
         page = browser.new_page(viewport={"width": 390 if mobile else 1440, "height": 844})
         page.route("https://**/*", lambda route: route.abort())
@@ -33,11 +34,10 @@ with sync_playwright() as p:
                 after:getComputedStyle(e,"::after").content,
                 color:c.color,animation:c.animationName,radius:c.borderRadius};
             }""")
-            # Polaroid frame is shared by both report links.
+            # Preserve the pill/elevation while removing the decorative tape and heart.
             assert "gradient" in style["background"], (name, style)
             assert float(style["border"].replace("px","")) >= 8, (name, style)
-            assert style["before"] == '""', (name, style)
-            assert "♡" in style["after"], (name, style)
+            assert style["before"] == style["after"] == "none", (name, width, style)
             assert link.evaluate('(e)=>e.classList.contains("site-button-motion")'),(name,"shared button contract")
             assert link.locator(".research-meteor").count() == 1, (name, "meteor")
             assert link.evaluate("""e => {
@@ -45,7 +45,7 @@ with sync_playwright() as p:
                 return overlay.getBoundingClientRect().width >= e.getBoundingClientRect().width*.6;
             }"""), (name, "full button light beam")
             # Animation assertions run after the button enters the viewport,
-            # when its 0.52-second pop and 6.4-second blush glow are active.
+            # when its one-time entrance and four-second satin sweep are active.
             # Reveals once when scrolled to, then stays revealed.
             link.evaluate('(e)=>e.scrollIntoView({block:"center",behavior:"instant"})')
             expect(link).to_have_class(__import__("re").compile(".*research-pop-in.*"), timeout=5000)
@@ -59,21 +59,25 @@ with sync_playwright() as p:
               shineIterations:getComputedStyle(e.querySelector(".research-meteor"),"::before").animationIterationCount,
               flow:getComputedStyle(e.querySelector(".research-meteor"),"::after").animationName,
               flowIterations:getComputedStyle(e.querySelector(".research-meteor"),"::after").animationIterationCount,
-              flowBackground:getComputedStyle(e.querySelector(".research-meteor"),"::after").backgroundImage
+              sweepDuration:getComputedStyle(e.querySelector(".research-meteor"),"::before").animationDuration,
+              sweepBackground:getComputedStyle(e.querySelector(".research-meteor"),"::before").backgroundImage,
+              flowContent:getComputedStyle(e.querySelector(".research-meteor"),"::after").content
             })""")
-            assert "site-button-pop-once" in animated["names"],(name,animated)
-            assert "site-button-blush-pulse" in animated["names"],(name,animated)
-            assert animated["iterations"].replace(" ","")=="1,infinite",(name,animated)
-            assert animated["durations"].replace(" ","")=="0.52s,6.4s",(name,animated)
-            assert animated["shine"]=="research-dream-sweep",(name,animated)
-            assert animated["flow"]=="research-dream-flow",(name,animated)
-            assert animated["flowIterations"]=="infinite",(name,animated)
-            assert "gradient" in animated["flowBackground"],(name,animated)
-            assert animated["shineIterations"]=="infinite",(name,animated)
+            assert animated["names"] == "site-button-pop-once", (name, width, animated)
+            assert animated["iterations"] == "1" and animated["durations"] == "0.52s", (name, width, animated)
+            assert animated["shine"] == "research-satin-sweep", (name, width, animated)
+            assert animated["sweepDuration"] == "4s" and animated["shineIterations"] == "infinite", (name, width, animated)
+            assert "linear-gradient" in animated["sweepBackground"] and animated["flowContent"] == "none", (name, width, animated)
+            link.focus()
+            assert link.evaluate('(e)=>getComputedStyle(e).outlineStyle') == 'solid', (name, width)
+            assert link.evaluate("""e=>getComputedStyle(e.querySelector('.research-meteor'),'::before').animationPlayState""") == "paused", (name, width)
+            link.blur()
         page.evaluate("scrollTo({top:0,behavior:'instant'})")
         for link in links.all():
             assert "research-pop-in" in (link.get_attribute("class") or ""), name
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), name
+        link.press("Enter")
+        page.wait_for_url("**/trend.html", timeout=8000)
         page.close()
 
         reduced = browser.new_page(
@@ -86,7 +90,7 @@ with sync_playwright() as p:
             assert "research-pop-wait" not in (link.get_attribute("class") or ""), name
             state = link.evaluate("(e)=>({opacity:getComputedStyle(e).opacity,animation:getComputedStyle(e).animationName})")
             assert state == {"opacity":"1","animation":"none"}, (name, state)
-            assert link.locator(".research-meteor").evaluate("e=>getComputedStyle(e,'::after').animationName")=="none",name
+            assert link.locator(".research-meteor").evaluate("e=>getComputedStyle(e).display")=="none",(name,width)
         reduced.close()
 
         fallback = browser.new_page(viewport={"width":390 if mobile else 1440,"height":844})
@@ -110,7 +114,7 @@ with sync_playwright() as p:
         page.goto(url,wait_until="domcontentloaded")
         controls=page.locator(".site-button-motion")
         assert controls.count()>=3,(name,controls.count())
-        first=page.locator(".site-button-motion:visible").first
+        first=page.locator('.site-button-motion:visible:not(a[href="trend.html"])').first
         assert first.count()==1,name
         first.evaluate('(e)=>e.scrollIntoView({block:"center",behavior:"instant"})')
         expect(first).to_have_class(__import__("re").compile(".*site-button-active.*"),timeout=5000)
