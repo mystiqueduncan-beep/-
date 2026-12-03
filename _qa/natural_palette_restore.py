@@ -19,7 +19,7 @@ CONTENT_DEDUP=json.loads(Path(__file__).with_name("content_dedup_approved.json")
 
 def restore_natural_html(name, html):
     if name in {"index.html", "contact.html"}:
-        current = 'assets/portfolio-polish.css?v=20261203-satin-sweep"'
+        current = 'assets/portfolio-polish.css?v=20261203-unified-research-pill"'
         previous = 'assets/portfolio-polish.css?v=20261120-unified-v3"'
         assert html.count(current) == 1 and previous not in html, (name, "research satin-sweep release key")
         html = html.replace(current, previous, 1)

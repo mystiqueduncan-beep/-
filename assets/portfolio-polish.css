@@ -210,10 +210,6 @@
     box-shadow:none!important;
   }
   body.page-home.page-desktop .home-quick-actions a:hover {transform:translateY(-2px)!important;}
-  body.page-home.page-desktop .home-project-action {
-    background:linear-gradient(135deg,#fdfbf6 0%,#e4eae2 100%)!important;color:#405542!important;
-    border:1.5px solid #8ba88e!important;border-bottom-width:8px!important;
-  }
   body.page-home.page-desktop .mag-main.container {
     max-width:1160px;padding-top:clamp(24px,4vw,48px);
   }
@@ -2926,9 +2922,20 @@
   }
 }
 
-/* Approved option A: a satin sweep on the dedicated research entry buttons.
-   Keep the original pill, elevation, label and keyboard outline. */
-body :is(a.home-project-action,a.nav-btn-mk)[href="trend.html"] { animation:none!important; }
+/* Approved option A: the same research pill on home and contact.
+   Width remains a layout choice; paint, elevation and motion are shared. */
+body:is(.page-home,.page-contact) :is(a.home-project-action,a.nav-btn-mk)[href="trend.html"] {
+  min-height:62px!important;
+  padding:12px 20px 10px!important;
+  border:1.5px solid #8ba88e!important;
+  border-bottom-width:8px!important;
+  border-radius:999px!important;
+  background:linear-gradient(135deg,#fdfbf6 0%,#e4eae2 100%)!important;
+  box-shadow:none!important;
+  color:#405542!important;
+  font-size:1rem!important;
+  animation:none!important;
+}
 body :is(a.home-project-action,a.nav-btn-mk)[href="trend.html"]::before,
 body :is(a.home-project-action,a.nav-btn-mk)[href="trend.html"]::after { content:none!important;display:none!important; }
 body :is(a.home-project-action,a.nav-btn-mk)[href="trend.html"] .research-meteor { border-radius:inherit; }
