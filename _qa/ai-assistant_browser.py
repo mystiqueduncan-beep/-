@@ -294,6 +294,15 @@ try:
         trial.get_by_role("link",name=re.compile("線上損益試算")).click()
         trial.wait_for_url("**/calculator.html")
         expect(trial.get_by_role("heading",name="線上損益試算",exact=True)).to_be_visible()
+        assert not re.search(r"課堂|作業|經營實作|PROJECT\s*02", trial.locator("body").inner_text(), re.I)
+        for group, heading_count in ((".hero", 1), (".controls", 1), (".kpis", 3), (".results > section.panel", 3)):
+            titles = trial.locator(f"{group} .calc-title-block")
+            expect(titles).to_have_count(heading_count)
+            for title in titles.all():
+                for language in ("en", "ja"):
+                    expect(title.locator(f'.calc-title-meta [lang="{language}"]')).to_be_visible()
+        expect(trial.locator(".hero .calc-title-meta [lang=en]")).to_have_text("ONLINE PROFIT & LOSS CALCULATOR")
+        expect(trial.locator(".hero .calc-title-meta [lang=ja]")).to_have_text("オンライン損益シミュレーション")
         expect(trial.locator("#units")).to_have_text("1,334")
         expect(trial.locator("#revenue")).to_have_text("NT$ 200,000")
         expect(trial.locator("#profit")).to_have_text("+NT$ 60,000")

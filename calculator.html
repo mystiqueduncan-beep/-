@@ -32,6 +32,19 @@ button{border-radius:19px 19px 19px 5px;min-height:44px}
 .formula summary{color:#425f49;font-size:.96rem}
 footer{border-top:1px dashed #aebfa9;margin-top:25px;padding-top:14px}
 @media print{.hero{background:#fff}}
+
+/* Chinese-first trilingual headings use the portfolio's compact editorial hierarchy. */
+.calc-title-block{margin:0 0 12px;min-width:0}
+.calc-title-block h2{margin:0 0 4px}
+.calc-title-meta{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.4rem;row-gap:2px;color:#536457;font-size:.73rem;font-weight:700;line-height:1.5}
+.calc-title-meta [lang="en"]{letter-spacing:.05em}
+.calc-title-meta [lang="ja"]{color:#526557;letter-spacing:.015em;font-weight:650}
+.calc-title-divider{color:#718574}
+.hero .calc-title-block{margin:0 0 14px}
+.hero .calc-title-meta{font-size:clamp(.72rem,1.6vw,.9rem)}
+.kpi .calc-title-block{margin-bottom:8px}
+.kpi .calc-title-meta{font-size:.65rem}
+.formula summary .calc-title-meta{margin:4px 0 0 15px}
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
@@ -39,21 +52,21 @@ footer{border-top:1px dashed #aebfa9;margin-top:25px;padding-top:14px}
 <a class="skip" href="#main">跳至主要內容</a>
 <header><span class="eyebrow">個人作品集 ｜ PORTFOLIO</span><a class="back" href="index.html">← 返回作品集首頁</a></header>
 <main id="main">
-<section class="hero"><div class="eyebrow">經營實作 ｜ PROJECT 02</div><h1>線上損益試算</h1><p>輸入售價、成本和每月銷量，看看門市要賣多少才能打平，以及銷量或成本變動時，損益會怎麼變。</p><small>課堂模擬｜金額以新台幣計，並非企業實際財務資料。</small></section>
+<section class="hero"><div class="eyebrow">門市營運工具 ｜ RETAIL TOOLS</div><div class="calc-title-block"><h1>線上損益試算</h1><span class="calc-title-meta"><span lang="en">ONLINE PROFIT &amp; LOSS CALCULATOR</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">オンライン損益シミュレーション</span></span></div><p>輸入售價、成本和每月銷量，看看門市要賣多少才能打平，以及銷量或成本變動時，損益會怎麼變。</p><small>金額以新台幣計。結果依輸入條件試算，不代表實際門市績效。</small></section>
 <div class="layout">
-<section class="panel controls" aria-labelledby="controls-title"><h2 id="controls-title">01｜門市條件</h2><p class="muted">可拖曳滑桿，也可直接輸入數字。</p><div id="controls"></div><button type="button" id="reset">還原試算條件</button><p class="status" id="input-status" aria-live="polite"></p></section>
+<section class="panel controls" aria-labelledby="controls-title"><div class="calc-title-block"><h2 id="controls-title">01｜門市條件</h2><span class="calc-title-meta"><span lang="en">STORE INPUTS</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">店舗条件</span></span></div><p class="muted">可拖曳滑桿，也可直接輸入數字。</p><div id="controls"></div><button type="button" id="reset">還原試算條件</button><p class="status" id="input-status" aria-live="polite"></p></section>
 <div class="results">
 <section aria-label="核心財務指標" class="kpis">
-<article class="kpi"><h2>損益兩平銷售量</h2><output class="metric" id="units">—</output><small id="units-note">件 / 月（向上取整）</small></article>
-<article class="kpi"><h2>損益兩平營業額</h2><output class="metric" id="revenue">—</output><small id="revenue-note">元 / 月（理論值）</small></article>
-<article class="kpi"><h2>預估每月損益</h2><output class="metric" id="profit">—</output><small>元 / 月（模型營運損益）</small></article>
+<article class="kpi"><div class="calc-title-block"><h2>損益兩平銷售量</h2><span class="calc-title-meta"><span lang="en">BREAK-EVEN UNITS</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">損益分岐点販売数量</span></span></div><output class="metric" id="units">—</output><small id="units-note">件 / 月（向上取整）</small></article>
+<article class="kpi"><div class="calc-title-block"><h2>損益兩平營業額</h2><span class="calc-title-meta"><span lang="en">BREAK-EVEN REVENUE</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">損益分岐点売上高</span></span></div><output class="metric" id="revenue">—</output><small id="revenue-note">元 / 月（理論值）</small></article>
+<article class="kpi"><div class="calc-title-block"><h2>預估每月損益</h2><span class="calc-title-meta"><span lang="en">ESTIMATED MONTHLY PROFIT &amp; LOSS</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">月間損益（見込み）</span></span></div><output class="metric" id="profit">—</output><small>元 / 月（模型營運損益）</small></article>
 </section>
-<section class="panel" aria-labelledby="chart-title"><h2 id="chart-title">02｜營收與成本</h2><p class="muted">兩條線相交時，營收正好等於總成本。</p><div class="chart-wrap"><canvas id="chart" role="img" aria-label="營收與總成本折線圖，詳細數值請見下方"></canvas></div><p id="chart-status" class="status" hidden>圖表目前無法載入，數字與試算仍可使用。</p><p id="chart-summary" class="legend-note"></p></section>
-<section class="panel decision" id="decision" aria-labelledby="decision-title"><h2 id="decision-title">03｜損益怎麼看</h2><small>依你輸入的條件整理重點，不使用外部 AI。</small><p id="advice" aria-live="polite"></p><div class="mini"><div><small>單位邊際貢獻</small><strong id="contribution">—</strong></div><div><small>安全邊際率</small><strong id="margin">—</strong></div><div><small>預估營業額</small><strong id="sales">—</strong></div></div></section>
-<section class="panel"><h2>04｜條件變動時的損益</h2><p class="muted">一次變動一個條件 10%，比較每月損益的差異。銷量以整件計。</p><div class="sensitivity" id="sensitivity"></div></section>
-<details class="panel formula"><summary>計算公式與假設</summary><p>單位邊際貢獻＝售價－單位變動成本。理論損益兩平量＝固定成本 ÷ 單位邊際貢獻；最低整數銷售量向上取整。理論損益兩平營業額＝理論銷售量 × 售價。月利潤＝銷售量 × 單位邊際貢獻－固定成本。安全邊際率＝（預估銷售量－理論損益兩平量）÷ 預估銷售量 × 100%。當邊際貢獻小於或等於零時，無法靠增加銷量覆蓋固定成本；固定成本為零時則另行判讀。</p><p>假設單一平均商品售價、線性成本、銷量等於售量，不另計未列入成本的稅金與利息；結果為課堂經營情境試算。</p></details>
+<section class="panel" aria-labelledby="chart-title"><div class="calc-title-block"><h2 id="chart-title">02｜營收與成本</h2><span class="calc-title-meta"><span lang="en">REVENUE &amp; COSTS</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">売上高と費用</span></span></div><p class="muted">兩條線相交時，營收正好等於總成本。</p><div class="chart-wrap"><canvas id="chart" role="img" aria-label="營收與總成本折線圖，詳細數值請見下方"></canvas></div><p id="chart-status" class="status" hidden>圖表目前無法載入，數字與試算仍可使用。</p><p id="chart-summary" class="legend-note"></p></section>
+<section class="panel decision" id="decision" aria-labelledby="decision-title"><div class="calc-title-block"><h2 id="decision-title">03｜損益怎麼看</h2><span class="calc-title-meta"><span lang="en">INTERPRETING RESULTS</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">損益結果の見方</span></span></div><small>依你輸入的條件整理重點，不使用外部 AI。</small><p id="advice" aria-live="polite"></p><div class="mini"><div><small>單位邊際貢獻</small><strong id="contribution">—</strong></div><div><small>安全邊際率</small><strong id="margin">—</strong></div><div><small>預估營業額</small><strong id="sales">—</strong></div></div></section>
+<section class="panel"><div class="calc-title-block"><h2>04｜條件變動時的損益</h2><span class="calc-title-meta"><span lang="en">SENSITIVITY ANALYSIS</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">感度分析</span></span></div><p class="muted">一次變動一個條件 10%，比較每月損益的差異。銷量以整件計。</p><div class="sensitivity" id="sensitivity"></div></section>
+<details class="panel formula"><summary>計算公式與假設<span class="calc-title-meta"><span lang="en">FORMULAS &amp; ASSUMPTIONS</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">計算式と前提条件</span></span></summary><p>單位邊際貢獻＝售價－單位變動成本。理論損益兩平量＝固定成本 ÷ 單位邊際貢獻；最低整數銷售量向上取整。理論損益兩平營業額＝理論銷售量 × 售價。月利潤＝銷售量 × 單位邊際貢獻－固定成本。安全邊際率＝（預估銷售量－理論損益兩平量）÷ 預估銷售量 × 100%。當邊際貢獻小於或等於零時，無法靠增加銷量覆蓋固定成本；固定成本為零時則另行判讀。</p><p>假設商品採單一平均售價，成本隨銷量線性變動；未列入成本的稅金與利息不納入。結果僅適用於輸入的情境。</p></details>
 </div></div></main>
-<footer>企業管理課堂實作 ｜ PROJECT 02</footer>
+<footer>© 2026 BO-SHIH HUANG. ALL RIGHTS RESERVED.</footer>
 <noscript>本試算機需要啟用 JavaScript。</noscript>
 <script>
 "use strict";
