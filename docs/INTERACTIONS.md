@@ -7,7 +7,7 @@
 | 研究目錄 | 正文 11 章原本就可讀。完整目錄的每個章節色彩一致；只有緊湊浮動索引追蹤閱讀章節。點章節可走既有 hash。「單章閱讀」需使用者主動開啟，退出還原正文，列印顯示所有章；不用彈窗替代正文 | `mk-inspired.js/css`、`portfolio-polish.css`；`_qa/reader_first_browser.py` |
 | 研究卡片／圖表／計畫 | 摘要、五力卡片及其他單純閱讀區塊不因 hover 浮起、也不裝成展開按鈕。真正可操作的方針篩選、詳情、圖例、計畫階段才提供 click／鍵盤狀態。保留來源連結與無 JS 原始內容 | `regional-analysis.js`、`research-editorial.css`、`portfolio-polish.css`；`_qa/research_visual_system.py`、`_qa/roadmap_interactions.py` |
 | 聯絡、簡歷、試算 | 剪貼簿失敗有文字備援；列印只叫出系統對話，下載用實際 PDF。試算數值欄與滑桿同步，輸出／圖更新，重設回預設；不可用的損益兩平值顯示說明而非 NaN 或 0 假值 | `contact.js`、`resume.html`、`calculator.html` |
-| AI 小助手與試算 dock | 兩按鈕共用位移時鐘，試算在左、AI 小助手在右、導覽提醒氣泡在上。固定命中區與預留氣泡尺寸；等待首輪佈局穩定才顯示，避開可操作元素，不因逐字顯示整組跳位。動畫週期 2.7 秒、垂直振幅最大 6px，開啟對話、頁面隱藏、hover、鍵盤焦點或減少動態時停止推進 | `ai-assistant.js/css` 的 `mount`、`animateMotion`、`placeDock`；`_qa/ai-assistant_browser.py`、`_qa/unified_public_browser.py` |
+| AI 小助手與試算 dock | 兩按鈕共用位移時鐘，試算在左、AI 小助手在右、導覽提醒氣泡在上。固定命中區與預留氣泡尺寸，等待首輪佈局穩定才顯示，不因逐字顯示整組跳位。桌機保留既有控件避讓；粗指標且寬 ≤960px 或寬 ≤760px、高 ≤500px 的視窗固定右下角，不因捲動和章節而改位。頁尾留可捲空間讓按鈕下方的連結能移出遮擋；開啟對話時以 visual viewport 和 safe-area 因應軟鍵盤。動畫週期 2.7 秒、垂直振幅最大 6px，開啟對話、頁面隱藏、hover、鍵盤焦點或減少動態時停止推進 | `ai-assistant.js/css` 的 `mount`、`animateMotion`、`placeDock`；`_qa/ai-assistant_browser.py`、`_qa/unified_public_browser.py` |
 
 ## 小助手：對話與閱讀提醒是兩套狀態
 
