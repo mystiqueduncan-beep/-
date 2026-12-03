@@ -7,8 +7,8 @@ from playwright.sync_api import sync_playwright, expect
 
 root = Path(__file__).resolve().parents[1]
 pages = {
-    "index": (2, "trend.html"),
-    "contact": (2, "trend.html"),
+    "index": (1, "trend.html"),
+    "contact": (1, "trend.html"),
 }
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args): pass
@@ -33,7 +33,7 @@ with sync_playwright() as p:
                 after:getComputedStyle(e,"::after").content,
                 color:c.color,animation:c.animationName,radius:c.borderRadius};
             }""")
-            # Polaroid frame is the same on all four pages.
+            # Polaroid frame is shared by both report links.
             assert "gradient" in style["background"], (name, style)
             assert float(style["border"].replace("px","")) >= 8, (name, style)
             assert style["before"] == '""', (name, style)

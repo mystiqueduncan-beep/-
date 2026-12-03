@@ -457,10 +457,9 @@ for rel in ('index.html','contact.html','trend.html'):
 # Verify availability information is visible only on the personal contact pages.
 # Keep historical sources on the unchanged resume, but validate the replacement
 # report against its own provided source list and conceptual (non-performance) KPIs.
-for rel in ('index.html',):
- html=(ROOT/rel).read_text(encoding='utf-8')
- for origin in ('moea.gov.tw','ixresearch.com'):
-  if origin not in html:errors.append(rel+': resume research source missing '+origin)
+research_owner = (ROOT/'trend.html').read_text(encoding='utf-8')
+for origin in ('moea.gov.tw','ixresearch.com'):
+ if origin not in research_owner:errors.append('trend.html: canonical research source missing '+origin)
 for rel in ('trend.html',):
  html=(ROOT/rel).read_text(encoding='utf-8')
  p=Page(html)

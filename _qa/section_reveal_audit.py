@@ -229,38 +229,11 @@ with sync_playwright() as p:
         if name == 'mobile':
             assert page.locator('.timeline-job-card.mk-motion-item').count() == 3
             assert page.locator('.mobile-case-box.mk-motion-item').count() == 3
-        # Chart regression: preserve the original percentages and shared rose
-        # palette; each chart finishes its entrance and stays filled on revisit.
-        chart_specs = {
-            'index': [('#research .data-bars-container', [47.7, 21.4, 13.7, 7.3, 7.0])],
-            'mobile': [('#research .portfolio-chart', [47.7, 21.4, 13.7, 7.3, 7.0])],
-        }
-        for chart_selector, values in chart_specs.get(name, []):
-            chart = page.locator(chart_selector)
-            expect(chart).to_have_count(1)
-            expect(chart).to_have_class(re.compile(r'.*portfolio-chart.*'))
-            bars = chart.locator('.portfolio-bar')
-            expect(bars).to_have_count(len(values))
-            chart.evaluate('(e)=>{e.scrollIntoView({block:"center",behavior:"instant"});dispatchEvent(new Event("scroll"))}')
-            expect(chart).to_have_class(re.compile(r'.*portfolio-chart-active.*'))
-            for i, value in enumerate(values):
-                bar = bars.nth(i)
-                expect(bar).to_have_css('transform', 'matrix(1, 0, 0, 1, 0, 0)', timeout=6500)
-                info = bar.evaluate('''e=>({width:parseFloat(e.style.width),
-                    ratio:100*e.getBoundingClientRect().width/e.parentElement.getBoundingClientRect().width,
-                    color:getComputedStyle(e).backgroundColor,
-                    delay:e.style.getPropertyValue("--portfolio-bar-delay")})''')
-                assert abs(info['width']-value)<.01 and abs(info['ratio']-value)<1, (name, chart_selector, value, info)
-                colors = ['rgb(83, 100, 87)', 'rgb(180, 160, 109)',
-                          'rgb(140, 157, 145)', 'rgb(169, 179, 150)', 'rgb(154, 136, 120)']
-                assert info['color']==colors[i], (name, i, info)
-                assert info['delay']==str(i*110)+'ms', (name, info)
-            page.evaluate('scrollTo({top:0,behavior:"instant"})')
-            chart.evaluate('(e)=>{e.scrollIntoView({block:"center",behavior:"instant"});dispatchEvent(new Event("scroll"))}')
-            expect(chart).to_have_class(re.compile(r'.*portfolio-chart-active.*'))
-            for bar in bars.all():
-                expect(bar).to_have_css('transform', 'matrix(1, 0, 0, 1, 0, 0)')
-            print('CHART_REGRESSION_PASS', name, chart_selector, values, flush=True)
+        if name == 'index':
+            # Chart values have one owner: the research page.
+            expect(page.locator("#research .portfolio-chart, #research .data-bars-container")).to_have_count(0)
+            expect(page.locator('#research a[href="trend.html#market"]')).to_have_count(1)
+            expect(page.locator('#research a[href="trend.html#consumer"]')).to_have_count(1)
         inline_chart_specs = {
             'trend': [('.inline-research-viz--mix', [47.7, 21.4, 13.7, 7.3, 7.0, 2.9]),
                       ('.inline-research-viz--channels', [45.2, 42.5, 28.7, 24.4])],
