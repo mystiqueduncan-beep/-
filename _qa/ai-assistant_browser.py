@@ -42,7 +42,8 @@ try:
             page.goto(f"{base}/{file_name}{mode}", wait_until="domcontentloaded")
             opener = page.locator(".bs-ai-launcher")
             expect(opener).to_be_visible()
-            calc = page.get_by_role("link", name=re.compile("線上損益試算"))
+            tools = page.get_by_role("navigation", name="作品集工具")
+            calc = tools.get_by_role("link", name=re.compile("線上損益試算"))
             expect(calc).to_have_count(1)
             expect(calc).to_have_attribute("href", "calculator.html")
             assert calc.bounding_box()["x"] + calc.bounding_box()["width"] < opener.bounding_box()["x"]
