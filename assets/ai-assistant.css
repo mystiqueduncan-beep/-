@@ -1,5 +1,5 @@
 /* A softly editorial, self-contained portfolio chat widget.
- * Every selector is scoped to .bs-ai-root to avoid changing resume layout.
+ * Widget styling is scoped; the pinned-dock clearance is screen-only.
  */
 @media screen {
   .bs-ai-root {
@@ -549,4 +549,31 @@
     .bs-ai-root .bs-ai-dock .bs-ai-launcher-label {font-size:13px;}
     .bs-ai-root .bs-ai-dock .bs-ai-launcher-caption {display:none;}
   }
+}
+
+
+/* Reserve the painted buttons, their shared bob and the reading reminder
+   at the end of the scroll. There is no second layout or document mode. */
+.bs-ai-dock-clearance { display: none; }
+@media screen {
+  html.bs-ai-dock-pinned {
+    --bs-dock-clearance: calc(114px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: var(--bs-dock-clearance);
+  }
+  html.bs-ai-dock-pinned .bs-ai-dock-clearance {
+    display: block;
+    block-size: var(--bs-dock-clearance);
+    pointer-events: none;
+  }
+  html.bs-ai-dock-pinned .bs-ai-root {
+    --bs-dock-bottom: max(18px, env(safe-area-inset-bottom, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: calc(var(--bs-dock-bottom) + var(--bs-dock-keyboard-height, 0px));
+    translate: none;
+  }
+  html.bs-ai-dock-pinned .bs-ai-root .bs-ai-panel {
+    height: min(560px, calc(var(--bs-dock-visible-height, 100dvh) - var(--bs-dock-bottom) - 80px));
+    max-height: none;
+  }
+  html.bs-ai-dock-pinned .bs-ai-root .bs-ai-messages { min-height: 0; }
 }

@@ -390,7 +390,9 @@
     dock.setAttribute("aria-label", "作品集工具");
     dock.append(calculator, launcher, hint);
     root.append(panel, dock);
-    document.body.append(root);
+    const dockClearance = element("div", "bs-ai-dock-clearance");
+    dockClearance.setAttribute("aria-hidden", "true");
+    document.body.append(root, dockClearance);
     // Keep the original homepage route as a fallback when JavaScript is disabled.
     document.querySelector("a.home-action-pill--project")?.remove();
 
@@ -440,14 +442,37 @@
 
     // Preserve the ordinary bottom-right dock unless it would cover a page
     // control. Choose another position for the whole dock, not its faces.
-    // Placement does not affect the shared animation clock or page layout.
+    // On phones and compact, short windows, scrolling content passes above
+    // a predictable fixed dock instead of pushing the buttons into the page.
     // Reserve the reading bubble's footprint even before it appears. A
     // changing measured text width used to move both launcher buttons.
     const blockersSelector = "a[href], button, input, select, textarea, summary, [role=button], [role=tab], [contenteditable=true]";
+    const pinDock = matchMedia("(pointer: coarse) and (max-width: 960px), (max-width: 760px) and (max-height: 500px)");
     let placementFrame = 0, dockX = 0, dockY = 0;
     let placementReady = false;
     function schedulePlacement() {
-      if (placementReady && !placementFrame) placementFrame = requestAnimationFrame(placeDock);
+      if (!pinDock.matches && placementReady && !placementFrame) {
+        placementFrame = requestAnimationFrame(placeDock);
+      }
+    }
+    function syncDockViewport() {
+      const viewport = window.visualViewport;
+      if (!pinDock.matches || panel.hidden || !viewport || viewport.scale !== 1) {
+        root.style.removeProperty("--bs-dock-keyboard-height");
+        root.style.removeProperty("--bs-dock-visible-height");
+        return;
+      }
+      // iOS can pan the layout viewport and shorten the visual viewport
+      // without resizing CSS viewport units when the keyboard opens.
+      const inset = Math.max(0, innerHeight - viewport.height - viewport.offsetTop);
+      root.style.setProperty("--bs-dock-keyboard-height", inset + "px");
+      root.style.setProperty("--bs-dock-visible-height", viewport.height + "px");
+    }
+    function syncDockMode() {
+      document.documentElement.classList.toggle("bs-ai-dock-pinned", pinDock.matches);
+      if (pinDock.matches) setDockPosition(0, 0);
+      else schedulePlacement();
+      syncDockViewport();
     }
     function setDockPosition(x, y) {
       if (x === dockX && y === dockY) return;
@@ -457,7 +482,7 @@
     }
     function placeDock() {
       placementFrame = 0;
-      if (!panel.hidden) { setDockPosition(0, 0); return; }
+      if (pinDock.matches || !panel.hidden) { setDockPosition(0, 0); return; }
       // Don't move a tool out from under a reader using its pointer or keys.
       if (dock.querySelector(":focus-visible") ||
           (matchMedia("(hover: hover)").matches && dock.matches(":hover"))) return;
@@ -544,7 +569,11 @@
     window.addEventListener("scroll", event => {
       if (!(event.target instanceof Node) || !root.contains(event.target)) schedulePlacement();
     }, {capture:true, passive:true});
-    window.addEventListener("resize", schedulePlacement, {passive:true});
+    window.addEventListener("resize", syncDockMode, {passive:true});
+    pinDock.addEventListener("change", syncDockMode);
+    window.visualViewport?.addEventListener("resize", syncDockViewport, {passive:true});
+    window.visualViewport?.addEventListener("scroll", syncDockViewport, {passive:true});
+    syncDockMode();
     window.addEventListener("load", schedulePlacement, {once:true});
     window.addEventListener("pageshow", schedulePlacement);
     document.addEventListener("focusout", schedulePlacement);
@@ -806,6 +835,7 @@
       if (open) setDockPosition(0, 0);
       else schedulePlacement();
       root.classList.toggle("bs-ai-root--open", open);
+      syncDockViewport();
       updateMotion();
       launcher.setAttribute("aria-expanded", String(open));
       launcher.setAttribute("aria-label", open ? "收合AI小助手" : "開啟AI小助手");

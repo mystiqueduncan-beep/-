@@ -24,6 +24,62 @@ server = http.server.ThreadingHTTPServer(
 threading.Thread(target=server.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{server.server_port}"
 
+def check_pinned_phone_dock(engine, profile):
+    phone = engine.new_page(**profile, reduced_motion="reduce")
+    phone.route("https://**/*", lambda route: route.abort())
+    phone.goto(f"{base}/trend.html", wait_until="networkidle")
+    launch = phone.locator(".bs-ai-launcher")
+    expect(launch).to_be_visible()
+    group = phone.locator(".reader-index-group").first
+    expect(group).to_be_visible()
+    origin = group.evaluate("(e) => e.getBoundingClientRect().top + scrollY")
+    # The first group is wider than the room beside the tools. On the
+    # previous build, this drove the dock 300px or more above the edge.
+    for step in (90, 180, 270, 360, 450, 540):
+        pos = phone.evaluate("""async ([origin, step]) => {
+          scrollTo({top: origin - innerHeight + step, behavior:'instant'});
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+          const root = document.querySelector('.bs-ai-root');
+          const ai = root.querySelector('.bs-ai-launcher').getBoundingClientRect();
+          const calc = root.querySelector('.bs-ai-calculator').getBoundingClientRect();
+          return [innerHeight-ai.bottom, innerWidth-ai.right, ai.top-calc.top,
+                  ai.left-calc.right, getComputedStyle(root).translate];
+        }""", [origin, step])
+        assert 10 <= pos[0] <= 42 and 8 <= pos[1] <= 48, (engine.browser_type.name, step, pos)
+        assert abs(pos[2]) < .5 and pos[3] > 0 and pos[4] == "none", pos
+
+    content_link = group.locator('a[href="#competition"]')
+    expect(content_link).to_be_visible()
+    content_link.evaluate("(e) => e.scrollIntoView({block:'center',behavior:'instant'})")
+    content_link.click()
+    expect(phone).to_have_url(re.compile(r"#competition$"))
+
+    # On a phone, the final link also has enough scroll space to clear the
+    # tool and its reminder when the visitor reaches the page's very end.
+    phone.goto(f"{base}/index.html", wait_until="networkidle")
+    expect(phone.locator(".bs-ai-launcher")).to_be_visible()
+    end = phone.locator('a[href="#top"]').first.evaluate("""async e => {
+      scrollTo({top:document.body.scrollHeight,behavior:'instant'});
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const r = e.getBoundingClientRect();
+      const hint = document.querySelector('.bs-ai-guide-hint').getBoundingClientRect();
+      return [r.bottom <= hint.top, e.contains(document.elementFromPoint(
+        r.left + r.width/2, r.top + r.height/2))];
+    }""")
+    assert end == [True, True], (engine.browser_type.name, end)
+
+    phone.set_viewport_size({"width":640,"height":360})
+    phone.locator(".bs-ai-launcher").click()
+    prompt = phone.get_by_role("textbox", name="輸入作品集相關問題")
+    expect(prompt).to_be_visible()
+    can_type = prompt.evaluate("""e => {
+      const r = e.getBoundingClientRect();
+      return e === document.elementFromPoint(r.left + r.width/2, r.top + r.height/2);
+    }""")
+    assert can_type, (engine.browser_type.name, "input clipped in a short phone viewport")
+    phone.close()
+
+
 try:
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
@@ -209,6 +265,11 @@ try:
         assert hint.get_attribute("data-target")
         # Sample throughout a full cycle on the real browser clock (not a forced phase).
         safari = playwright.webkit.launch()
+        for engine in (browser, safari):
+            check_pinned_phone_dock(engine, playwright.devices["iPhone 13"])
+        # A narrow laptop window with short usable height also pins the dock,
+        # even when its mouse remains the primary pointer.
+        check_pinned_phone_dock(browser, {"viewport":{"width":500,"height":480}})
         for engine,file,view,width,height in ((browser,"index.html","desktop",1440,900),(browser,"index.html","mobile",390,844),(safari,"index.html","mobile",390,844)):
             if engine==safari:
                 live_motion=engine.new_page(**playwright.devices["iPhone 13"])
