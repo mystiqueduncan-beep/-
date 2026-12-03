@@ -26,10 +26,11 @@ def assert_ready(page):
         "#competition .mag-swot .feature-card": 4,
         "#consumer .mag-customer-journey > .compare-row": 5,
         "#location .mag-trade-selector > .mag-trade-choice": 4,
-        "#digital .mag-digital-steps > .compare-row": 3,
-        "#people .mag-people-methods > .feature-card": 4,
+        "#digital a[href^='#strategy-']": 3,
+        "#people .mag-people-methods > .feature-card": 3,
         "#strategy .mag-strategy-board > .strategy": 6,
-        "#strategy .swim-grid > .lane-task": 12,
+        "#strategy .swim-grid": 0,
+        "#roadmap article[data-phase-card]": 3,
         "#metrics .mag-metric-pairs > .metric-tile": 6,
         "#metrics .mag-branching": 1,
         "#competition .editorial-five-forces.five-force-interactive": 1,
@@ -58,7 +59,7 @@ def test_view(browser, base, filename, width):
             "#market .mag-strategy-flow .compare-row",
             "#competition .mag-swot .feature-card",
             "#consumer .mag-customer-journey .compare-row",
-            "#digital .mag-digital-steps .compare-row",
+            "#digital .research-inline-source",
             "#people .mag-people-methods .feature-card",
             "#experience .exp.feature-card",
             "#strategy .mag-strategy-board .strategy",
@@ -99,6 +100,24 @@ def test_view(browser, base, filename, width):
     expect(chart).to_have_attribute("aria-pressed", "true")
     chart.click()
     expect(chart).to_have_attribute("aria-pressed", "false")
+
+    page.locator('#strategy [data-filter="hq"]').click()
+    expect(page.locator("#strategy-01")).to_be_hidden()
+    for source,target in (
+        ("#digital", "#strategy-01"), ("#digital", "#strategy-05"),
+        ("#digital", "#strategy-06"), ("#people", "#strategy-03"),
+        ("#strategy", "#roadmap"),
+    ):
+        link=page.locator(f'{source} a[href="{target}"]')
+        expect(link).to_have_count(1)
+        link.click()
+        page.wait_for_url(f"**/*{target}")
+        expect(page.locator(target)).to_be_visible()
+    formula=page.locator("#metrics .formula-details")
+    expect(formula).not_to_have_attribute("open", "")
+    formula.locator("summary").click()
+    expect(formula.locator("tbody tr")).to_have_count(6)
+    expect(formula.locator("tbody tr").last).to_be_visible()
 
     flow=page.locator("#market .mag-strategy-flow > .compare-row").first
     display=flow.evaluate("(el) => getComputedStyle(el).display")

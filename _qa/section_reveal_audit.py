@@ -125,7 +125,7 @@ with sync_playwright() as p:
             # No auto-generated disclosure controls or inert panels in cards.
             research_groups = {
                 'competition':4, 'consumer':2, 'location':2,
-                'digital':4, 'people':4
+                'digital':0, 'people':3
             }
             for section_id, expected in research_groups.items():
                 cards=page.locator(f'#{section_id} > .cards-2x2-grid > .feature-card')

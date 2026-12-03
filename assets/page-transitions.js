@@ -1250,18 +1250,9 @@
       reveal(trade.host, rows);
     }
 
-    // The three rollout stages are a horizontal pathway on desktop,
-    // a vertical sequence on phones. No inferred milestone percentages.
-    const digital = compare("digital", "導入流程", 3);
-    if (digital) {
-      digital.host.classList.add("mag-digital-steps");
-      focusable(digital.rows);
-      reveal(digital.host, digital.rows);
-    }
-
     const people = document.querySelector("#people .cards-2x2-grid");
     const peopleCards=[...(people?.querySelectorAll(":scope > .feature-card")||[])];
-    if (peopleCards.length===4) {
+    if (peopleCards.length>=3) {
       people.classList.add("mag-people-methods");
       focusable(peopleCards);
       reveal(people, peopleCards);

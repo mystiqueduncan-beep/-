@@ -7,6 +7,17 @@
   filters.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
   cards.forEach(x=>{x.hidden=b.dataset.filter!=="all"&&x.dataset.owner!==b.dataset.filter;});
  }));
+ // A chapter link must still reveal its card if an earlier filter hid it.
+ const revealLinkedStrategy=()=>{
+  const id=window.location.hash.slice(1);
+  if(!/^strategy-0[1356]$/.test(id))return;
+  const target=document.getElementById(id);
+  if(!target?.hidden)return;
+  filters.find(button=>button.dataset.filter==="all")?.click();
+  if(!target.hidden)target.scrollIntoView({block:"start"});
+ };
+ window.addEventListener("hashchange",revealLinkedStrategy);
+ revealLinkedStrategy();
  const summaries=[
  "第一階段：先建立可比較的門市基準，確認改善問題。",
  "第二階段：聚焦 1–2 項措施，選店試行並記錄每週回饋。",

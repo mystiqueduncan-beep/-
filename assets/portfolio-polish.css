@@ -2373,6 +2373,9 @@
     grid-template-columns:repeat(2,minmax(0,1fr)) !important;
     gap:16px !important;
   }
+  @media (min-width:1050px) {
+    body.page-trend #people .mag-people-methods {grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
+  }
   body.page-trend #people .mag-people-methods > .feature-card {
     position:relative;
     border:1px solid #cad6c6 !important;
@@ -3119,3 +3122,5 @@
     font-size:.80rem;
   }
 }
+
+body.page-trend #strategy article[id^="strategy-"] {scroll-margin-top:120px;}
