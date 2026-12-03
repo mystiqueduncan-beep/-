@@ -18,6 +18,11 @@ UNIFIED_NAVIGATION=json.loads(Path(__file__).with_name("unified_navigation_appro
 CONTENT_DEDUP=json.loads(Path(__file__).with_name("content_dedup_approved.json").read_text(encoding="utf-8"))
 
 def restore_natural_html(name, html):
+    if name in {"index.html", "contact.html"}:
+        current = 'assets/portfolio-polish.css?v=20261203-satin-sweep"'
+        previous = 'assets/portfolio-polish.css?v=20261120-unified-v3"'
+        assert html.count(current) == 1 and previous not in html, (name, "research satin-sweep release key")
+        html = html.replace(current, previous, 1)
     if name in {"index.html", "trend.html", "contact.html", "data-visualization.html"}:
         for asset, previous in (("css", "20261202-shared-clock"), ("js", "20261203-cross-section")):
             current = "20261203-synced-tools" if asset == "css" else "20261203-tools-landmark"

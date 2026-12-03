@@ -1784,44 +1784,7 @@
     animation:none !important;
     filter:none !important;
   }
-  /* The original scrapbook CTA frame, tape and tiny heart stay intact.
-     Its independent meteor returns once per 6.4s cycle, synchronized
-     to the button glow, with no competing 4.5/5.2s loops. */
-  body:is(.page-home,.page-contact)
-    a[href="trend.html"].site-button-motion.site-button-active,
-  body:is(.page-home,.page-contact)
-    a[href="mobile-trend.html"].site-button-motion.site-button-active {
-    --site-button-peak:1.075;
-  }
-  body:is(.page-home,.page-contact)
-    a[href="trend.html"].site-button-motion.site-button-active .research-meteor::before,
-  body:is(.page-home,.page-contact)
-    a[href="mobile-trend.html"].site-button-motion.site-button-active .research-meteor::before {
-    animation:site-project-light-sweep 6.4s ease-in-out
-      var(--site-button-glow-delay,1.25s) infinite !important;
-  }
-  body:is(.page-home,.page-contact)
-    a[href="trend.html"].site-button-motion.site-button-active .research-meteor::after,
-  body:is(.page-home,.page-contact)
-    a[href="mobile-trend.html"].site-button-motion.site-button-active .research-meteor::after {
-    animation:site-project-light-haze 6.4s ease-in-out
-      var(--site-button-glow-delay,1.25s) infinite !important;
-  }
-  body:is(.page-home,.page-contact)
-    a[href="trend.html"].site-button-motion.site-button-active:is(:hover,:focus-visible,:focus-within)
-      .research-meteor::before,
-  body:is(.page-home,.page-contact)
-    a[href="trend.html"].site-button-motion.site-button-active:is(:hover,:focus-visible,:focus-within)
-      .research-meteor::after,
-  body:is(.page-home,.page-contact)
-    a[href="mobile-trend.html"].site-button-motion.site-button-active:is(:hover,:focus-visible,:focus-within)
-      .research-meteor::before,
-  body:is(.page-home,.page-contact)
-    a[href="mobile-trend.html"].site-button-motion.site-button-active:is(:hover,:focus-visible,:focus-within)
-      .research-meteor::after {
-    animation-play-state:paused !important;
-    opacity:0 !important;
-  }
+
 }
 @media screen and (prefers-reduced-motion:reduce) {
   body:is(.page-home,.page-trend,.page-contact) .site-button-motion {
@@ -2963,32 +2926,36 @@
   }
 }
 
-/* C / Dreamy flowing light for research CTAs only.
-   The source CTA background, scrapbook tape, heart, link and one-time pop
-   are preserved. The colored flow lives below the label, not on the text. */
-@keyframes research-dream-flow {
-  0%,100% {background-position:0% 50%;opacity:.43;}
-  50% {background-position:100% 50%;opacity:.61;}
-}
-@keyframes research-dream-sweep {
-  0%,22% {opacity:0;transform:translate3d(-100%,0,0) skewX(-22deg);}
-  32% {opacity:.7;}
-  54% {opacity:.9;transform:translate3d(270%,0,0) skewX(-22deg);}
-  68%,100% {opacity:0;transform:translate3d(360%,0,0) skewX(-22deg);}
+/* Approved option A: a satin sweep on the dedicated research entry buttons.
+   Keep the original pill, elevation, label and keyboard outline. */
+body :is(a.home-project-action,a.nav-btn-mk)[href="trend.html"] { animation:none!important; }
+body :is(a.home-project-action,a.nav-btn-mk)[href="trend.html"]::before,
+body :is(a.home-project-action,a.nav-btn-mk)[href="trend.html"]::after { content:none!important;display:none!important; }
+body :is(a.home-project-action,a.nav-btn-mk)[href="trend.html"] .research-meteor { border-radius:inherit; }
+body :is(a.home-project-action,a.nav-btn-mk)[href="trend.html"] .research-meteor::after { content:none!important; }
+
+@keyframes research-satin-sweep {
+  0%,12% {transform:translateX(-45%) skewX(-25deg);}
+  55%,100% {transform:translateX(340%) skewX(-25deg);}
 }
 @media screen and (prefers-reduced-motion:no-preference) {
-  body:is(.page-home,.page-contact) :is(a[href="trend.html"],a[href="mobile-trend.html"]).site-button-motion.site-button-active .research-meteor {
-    border-radius:inherit;
+  body:is(.page-home,.page-contact)
+    :is(a.home-project-action,a.nav-btn-mk)[href="trend.html"].site-button-motion.site-button-active:not(:disabled):not([aria-disabled="true"]) {
+    animation:site-button-pop-once .52s cubic-bezier(.2,.78,.26,1.22) 0s 1 backwards!important;
   }
-  body:is(.page-home,.page-contact) :is(a[href="trend.html"],a[href="mobile-trend.html"]).site-button-motion.site-button-active .research-meteor::before {
-    animation:research-dream-sweep 3.8s ease-in-out infinite!important;
-    z-index:1;
+  body :is(a.home-project-action,a.nav-btn-mk)[href="trend.html"] .research-meteor::before {
+    inset:-65% auto -65% -48%;width:48%;
+    background:linear-gradient(90deg,transparent 0%,#c4d9be88 23%,#e9f2da 41%,#fff 49%,#fff 56%,#fdf3c9df 64%,#b5d0ad70 78%,transparent 100%)!important;
+    opacity:1;filter:none;mix-blend-mode:normal;
+    animation:research-satin-sweep 4s ease-in-out infinite!important;
   }
-  body:is(.page-home,.page-contact) :is(a[href="trend.html"],a[href="mobile-trend.html"]).site-button-motion.site-button-active .research-meteor::after {
-    background:linear-gradient(110deg,#fdfbf6 0%,#e6dfd1 28%,#d9e1d5 54%,#e0cdb4 78%,#fdfbf6 100%)!important;
-    background-size:280% 100%!important;
-    animation:research-dream-flow 4s ease-in-out infinite!important;
+  body :is(a.home-project-action,a.nav-btn-mk)[href="trend.html"]:is(:hover,:focus-visible,:focus-within) .research-meteor::before {
+    animation-play-state:paused!important;
+    opacity:0;
   }
+}
+@media (prefers-reduced-motion:reduce), print {
+  body :is(a.home-project-action,a.nav-btn-mk)[href="trend.html"] .research-meteor {display:none!important;}
 }
 
 /* C — Japanese natural selection: stable semantic palette for the main pages. */
