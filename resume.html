@@ -67,9 +67,17 @@
 .skill .t{font-family:'Noto Serif CJK TC','Noto Serif TC',serif;color:var(--mk-navy);font-size:8.4pt;font-weight:900;margin:.5mm 0}
 .skill .d{font-size:7.7pt;line-height:1.39;color:var(--ink-secondary)}
 .print-tag{display:inline-block;background:#4c654e;color:#c8d4c4;font-size:7.6pt;font-weight:900;letter-spacing:.07em;padding:1.1mm 2.5mm}
-@media screen and (max-width:850px){.paper{transform-origin:top center;zoom:.82;margin:15px auto}.screen-control{max-width:680px}}
+/* Keep the A4 sheet intact and fit the entire preview to the screen. */
+@media screen and (max-width:850px){.paper{zoom:.82;margin:15px auto}.screen-control{max-width:680px}}
 @media screen and (max-width:690px){.paper{zoom:.64}.screen-control{max-width:540px}}
-@media screen and (max-width:500px){.paper{zoom:.43}.screen-control{max-width:390px;line-height:1.6}}
+@media screen and (max-width:530px){.paper{zoom:.43}}
+@media screen and (max-width:500px){.screen-control{max-width:390px;line-height:1.6}}
+@media screen and (max-width:365px){.paper{zoom:.37}}
+@supports (zoom:calc(100px / 100px)) {
+  @media screen and (max-width:850px) {
+    .paper { zoom:clamp(0,calc((100vw - 24px) / 210mm),1); }
+  }
+}
 @page {size:A4 portrait;margin:0}
 @media print { html,body{background:white;margin:0;padding:0}.screen-control{display:none!important}.paper{width:210mm;height:297mm;box-shadow:none;margin:0;zoom:1;page-break-after:always;break-after:page} .paper:last-of-type{page-break-after:auto;break-after:auto} .dossier{box-shadow:1.2mm 1.2mm 0 #c4d1bf} *{-webkit-print-color-adjust:exact;print-color-adjust:exact} }
 

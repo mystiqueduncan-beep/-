@@ -25,7 +25,7 @@ def restore_natural_html(name, html):
         html = html.replace(current, previous, 1)
     if name in {"index.html", "trend.html", "contact.html", "data-visualization.html"}:
         for asset, previous in (("css", "20261202-shared-clock"), ("js", "20261203-cross-section")):
-            current = "20261203-synced-tools" if asset == "css" else "20261203-approved-greeting"
+            current = "20261203-clear-dock"
             new = f'assets/ai-assistant.{asset}?v={current}"'
             assert html.count(new) == 1, (name, "shared tools release key")
             html = html.replace(new, f'assets/ai-assistant.{asset}?v={previous}"', 1)
@@ -42,8 +42,8 @@ def restore_natural_html(name, html):
         for before, after in (
             ('assets/mk-inspired.css"', 'assets/mk-inspired.css?v=20261203-click-only"'),
             ('assets/research-editorial.css?v=20261125-connectors"', 'assets/research-editorial.css?v=20261203-click-only"'),
-            ('assets/portfolio-polish.css?v=20261120-unified-v3"', 'assets/portfolio-polish.css?v=20261203-short-research"'),
-            ('assets/page-transitions.js?v=20261126-isolated-motion"', 'assets/page-transitions.js?v=20261203-short-research"'),
+            ('assets/portfolio-polish.css?v=20261120-unified-v3"', 'assets/portfolio-polish.css?v=20261203-static-five-forces"'),
+            ('assets/page-transitions.js?v=20261126-isolated-motion"', 'assets/page-transitions.js?v=20261203-static-five-forces"'),
             ('assets/regional-analysis.js?v=20261125-charts"', 'assets/regional-analysis.js?v=20261203-short-research"'),
         ):
             assert html.count(after) == 1 and before not in html, (name, "research asset version")
