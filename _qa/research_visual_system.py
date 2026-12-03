@@ -33,7 +33,7 @@ def assert_ready(page):
         "#roadmap article[data-phase-card]": 3,
         "#metrics .mag-metric-pairs > .metric-tile": 6,
         "#metrics .mag-branching": 1,
-        "#competition .editorial-five-forces.five-force-interactive": 1,
+        "#competition .editorial-five-forces": 1,
     }
     for selector, expected in checks.items():
         got = page.locator(selector).count()
@@ -78,22 +78,30 @@ def test_view(browser, base, filename, width):
             page.wait_for_timeout(300)
             assert item.evaluate(style)==before, (width,selector,before,item.evaluate(style))
 
-    # Selection requires activation, not pointer entry or tab focus.
-    force=page.locator("#competition .editorial-five-forces__node").first
+    # The Five Forces diagram is static, including on small screens.
+    diagram = page.locator("#competition .editorial-five-forces")
+    forces = diagram.locator(".editorial-five-forces__node")
+    expect(forces).to_have_count(5)
+    expect(diagram.locator("button, [role=button], [tabindex], [aria-expanded], [aria-pressed]")).to_have_count(0)
+    state = """e=>{const s=getComputedStyle(e);return [s.transform,s.opacity,
+        s.animationName,s.transitionDuration,s.borderColor,s.backgroundColor,s.boxShadow]}"""
+    for force in forces.all():
+        expect(force.locator(":scope > span:nth-child(3)")).to_be_visible()
+        assert force.evaluate("(e)=>getComputedStyle(e).cursor") == "default"
+    first = forces.first
+    first.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+    before = first.evaluate(state)
+    assert before[:4] == ["none", "1", "none", "0s"], (width,before)
+    if not mobile:
+        first.hover()
+        assert first.evaluate(state) == before, (width,"hover changed the force card")
+    first.click()
+    assert first.evaluate(state) == before, (width,"pointer activation changed the force card")
+    expect(diagram.locator(".is-active")).to_have_count(0)
     chart=page.locator("#market .viz-key").first
     if not mobile:
-        force.hover()
-        assert not page.locator("#competition .has-five-force-focus").count()
         chart.hover()
         assert not page.locator("#market .viz-key.is-selected, #market .viz-key.is-hovered").count()
-    compact=width<=800
-    force_attrs="aria-expanded" if compact else "aria-pressed"
-    force.focus()
-    expect(force).to_have_attribute(force_attrs, "false")
-    force.press("Enter")
-    expect(force).to_have_attribute(force_attrs, "true")
-    force.press("Escape")
-    expect(force).to_have_attribute(force_attrs, "false")
     chart.focus()
     expect(chart).to_have_attribute("aria-pressed", "false")
     chart.press("Space")
@@ -161,6 +169,8 @@ def test_view(browser, base, filename, width):
 
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), (filename,width,"horizontal overflow")
     page.emulate_media(media="print")
+    for response in forces.locator(":scope > span:nth-child(3)").all():
+        assert response.is_visible(), (filename, "printed Five Forces response hidden")
     for card in store.all():
         assert card.locator("strong").is_visible(),(filename,"print hides original response")
     assert not help_text.is_visible(),(filename,"print displays interaction guidance")
@@ -173,6 +183,10 @@ def test_view(browser, base, filename, width):
     context=browser.new_context(viewport={"width":width,"height":900},java_script_enabled=False)
     static=context.new_page()
     static.goto(f"{base}/{filename}",wait_until="load")
+    baseline_forces=static.locator("#competition .viz-comparison .compare-row:visible")
+    assert baseline_forces.count()==5 and all(
+        response.is_visible() for response in baseline_forces.locator(":scope > span:nth-child(3)").all()
+    ), (filename, "no-JS Five Forces response hidden")
     assert static.locator("#market .viz-comparison .compare-row:visible").count()==4
     assert static.locator("#location .viz-comparison .compare-row:visible").count()==4
     for result in static.locator("#location .viz-comparison .compare-row > strong").all():
