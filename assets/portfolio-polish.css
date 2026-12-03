@@ -513,7 +513,7 @@
   body:is(.page-home,.page-contact,.page-trend) :is(a.mag-btn,a.nav-btn-mk,.method-action-btns a,.personal-resume-link) {
     transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease !important;
   }
-  body:is(.page-home,.page-contact,.page-trend) :is(a.mag-btn,a.nav-btn-mk,.method-action-btns a,.personal-resume-link):hover {
+  body:is(.page-home,.page-contact) :is(a.mag-btn,a.nav-btn-mk,.method-action-btns a,.personal-resume-link):hover {
     transform:translateY(-2px) !important;
   }
 }
@@ -1096,8 +1096,7 @@
     transition:opacity .56s ease-out var(--magazine-delay,0ms),
       transform .72s cubic-bezier(.21,.82,.23,1) var(--magazine-delay,0ms) !important;
   }
-  body.page-home #competencies :is(.editorial-card,.adv-dim-card):hover,
-  body.page-trend #competition .feature-card:hover {
+  body.page-home #competencies :is(.editorial-card,.adv-dim-card):hover {
     box-shadow:0 12px 25px rgb(55 73 56 / 10%) !important;
   }
   body.page-home .magazine-training-flow.magazine-flow-played
@@ -2154,14 +2153,6 @@
     transition:color .25s ease,transform .25s ease;
     pointer-events:none;
   }
-  body.page-trend #market .mag-strategy-flow > .compare-row:is(:hover,:focus-visible) {
-    transform:translateY(-3px) !important;
-    filter:saturate(1.07);
-  }
-  body.page-trend #market .mag-strategy-flow > .compare-row:is(:hover,:focus-visible) > :is(:first-child,:nth-child(2))::after {
-    color:#557158;
-    transform:translate(3px,-50%);
-  }
 
   /* 2. SWOT four-quadrant magazine matrix: all original hypotheses stay visible. */
   body.page-trend #competition .mag-swot > .cards-2x2-grid {
@@ -2185,14 +2176,6 @@
   body.page-trend #competition .mag-swot > .cards-2x2-grid > .feature-card:nth-child(2) {--mag-card-bg:#f4f6f3;--mag-card-color:#8da585;}
   body.page-trend #competition .mag-swot > .cards-2x2-grid > .feature-card:nth-child(3) {--mag-card-bg:#faf9f7;--mag-card-color:#c0b29a;}
   body.page-trend #competition .mag-swot > .cards-2x2-grid > .feature-card:nth-child(4) {--mag-card-bg:#f2f4f3;--mag-card-color:#97aa9f;}
-  body.page-trend #competition .mag-swot .feature-card:is(:hover,:focus-visible) {
-    transform:translateY(-4px) scale(1.008) !important;
-    box-shadow:0 14px 30px rgb(55 73 56 / 14%) !important;
-    opacity:1 !important;
-  }
-  body.page-trend #competition .mag-swot > .cards-2x2-grid:has(> .feature-card:is(:hover,:focus-visible)) > .feature-card:not(:hover,:focus-visible) {
-    opacity:.76;
-  }
   body.page-trend #competition .mag-swot .feature-card .label {
     font-weight:800;
     letter-spacing:.04em;
@@ -2274,10 +2257,6 @@
     z-index:3;
     font-weight:800;
   }
-  body.page-trend #consumer .mag-customer-journey > .compare-row:is(:hover,:focus-visible) {
-    transform:translateY(-4px) !important;
-    box-shadow:0 13px 28px rgb(70 92 71 / 15%) !important;
-  }
 
   /* 4. Store-type atlas: existing four observation cards are clickable.
      Source response remains within each card, visible only when expanded. */
@@ -2306,7 +2285,7 @@
   body.page-trend #location .editorial-trade-diagram.mag-trade-selector > .mag-trade-choice.mag-selected > :nth-child(3) {
     display:block !important;
   }
-  body.page-trend #location .editorial-trade-diagram.mag-trade-selector > .mag-trade-choice:is(:hover,:focus-visible,.mag-selected) {
+  body.page-trend #location .editorial-trade-diagram.mag-trade-selector > .mag-trade-choice.mag-selected {
     transform:translateY(-3px) !important;
     box-shadow:0 12px 25px rgb(61 80 62 / 14%) !important;
     border-color:#83a186 !important;
@@ -2386,10 +2365,6 @@
     color:#6d9070;
     z-index:2;
   }
-  body.page-trend #digital .mag-digital-steps > .compare-row:is(:hover,:focus-visible) {
-    transform:translateY(-4px) !important;
-    box-shadow:0 12px 26px rgb(60 80 62 / 13%) !important;
-  }
 
   /* 6. People, management board, owner lanes, paired metrics.
      Supporting views complement the four main infographic variations. */
@@ -2410,10 +2385,6 @@
   body.page-trend #people .mag-people-methods > .feature-card:nth-child(2) {--mag-people-color:#92a98a;--mag-people-bg:#f9faf8;}
   body.page-trend #people .mag-people-methods > .feature-card:nth-child(3) {--mag-people-color:#b8a98e;--mag-people-bg:#fdfcfb;}
   body.page-trend #people .mag-people-methods > .feature-card:nth-child(4) {--mag-people-color:#99aca1;--mag-people-bg:#f8f9f8;}
-  body.page-trend #people .mag-people-methods > .feature-card:is(:hover,:focus-visible) {
-    transform:translateY(-3px) !important;
-    box-shadow:0 13px 26px rgb(55 73 56 / 12%) !important;
-  }
   body.page-trend #strategy .mag-strategy-board {
     gap:16px !important;
   }
@@ -2427,10 +2398,6 @@
   body.page-trend #strategy .mag-strategy-board > .strategy[data-owner="hq"] {
     border-left-color:#96a99e !important;
     background:#f9faf9 !important;
-  }
-  body.page-trend #strategy .mag-strategy-board > .strategy:is(:hover,:focus-visible) {
-    transform:translateY(-3px) !important;
-    box-shadow:0 12px 28px rgb(55 73 56 / 13%) !important;
   }
   body.page-trend #metrics .mag-metric-pairs {
     display:grid !important;
@@ -2453,10 +2420,6 @@
   body.page-trend #metrics .mag-metric-pairs > .metric-tile:nth-child(6) {
     --mag-metric-color:#9eb0a6;--mag-metric-bg:#f9faf9;
   }
-  body.page-trend #metrics .mag-metric-pairs > .metric-tile:is(:hover,:focus-visible) {
-    transform:translateY(-3px) !important;
-    box-shadow:0 11px 26px rgb(55 73 56 / 12%) !important;
-  }
   body.page-trend #metrics .mag-metric-pairs > .metric-tile:focus-visible,
   body.page-trend #metrics .mag-branching :is(.decision-question,.decision-result):focus-visible,
   body.page-trend #strategy .mag-strategy-board > .strategy:focus-visible {
@@ -2465,10 +2428,6 @@
   }
   body.page-trend #metrics .mag-branching :is(.decision-question,.decision-result) {
     transition:box-shadow .25s ease,transform .25s ease !important;
-  }
-  body.page-trend #metrics .mag-branching :is(.decision-question,.decision-result):is(:hover,:focus-visible) {
-    transform:translateY(-2px) !important;
-    box-shadow:0 11px 24px rgb(55 73 56 / 12%) !important;
   }
   body.page-trend #roadmap .mag-roadmap-tabs .phase-tab:focus-visible {
     outline:3px solid #557057 !important;
@@ -2494,9 +2453,6 @@
     right:50%;
     top:auto;
     bottom:-19px;
-    transform:translateX(50%);
-  }
-  body.page-trend #market .mag-strategy-flow > .compare-row:is(:hover,:focus-visible) > :is(:first-child,:nth-child(2))::after {
     transform:translateX(50%);
   }
   body.page-trend #digital .mag-digital-steps {
@@ -2808,12 +2764,6 @@
      project-CTA glow. Avoid visual noise from hovering every data tile. */
   body.page-trend .trend-main
     :is(.feature-card,.strategy,.metric-tile,.compare-row,.decision-question,.decision-result)
-    :is(:hover,:focus-visible) {
-    transform:none !important;
-    box-shadow:0 4px 12px rgba(41,54,42,.065) !important;
-  }
-  body.page-trend .trend-main
-    :is(.feature-card,.strategy,.metric-tile,.compare-row,.decision-question,.decision-result)
     :focus-visible {
     outline:3px solid #557158 !important;
     outline-offset:3px;
@@ -2891,7 +2841,7 @@
     color:#403c34!important;text-decoration:none!important;font-size:.9rem;font-weight:700;
     transition:background-color .22s ease,color .22s ease,transform .22s ease;
   }
-  body.page-trend .reader-index-link:hover {background:#fbfcfa;transform:translateX(2px);}
+  body.page-trend .reader-index-link:hover {background:#fbfcfa;}
   body.page-trend .reader-index-link[aria-current="location"] {background:#d9e1d5;color:#35463b!important;}
   body.page-trend .reader-index-link-number {font:750 .72rem/1 var(--font-mono,ui-monospace,monospace);color:#403c34!important;}
   body.page-trend .reader-index-arrow {margin-left:auto;color:#62564d;font-size:1.2rem;}

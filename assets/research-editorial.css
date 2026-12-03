@@ -499,8 +499,8 @@ body.page-trend .viz-key {
 body.page-trend .viz-key i {width:11px;height:11px;border-radius:3px;background:var(--tone);}
 body.page-trend .viz-key:disabled,body.page-trend .viz-channel-button:disabled {opacity:1;cursor:default;}
 body.page-trend .chart-interactive :is(.viz-key,.viz-channel-button) {cursor:pointer;}
-body.page-trend .viz-key.is-selected,body.page-trend .viz-key.is-hovered {background:#e6eadf;border-color:#b7c1b0;}
-body.page-trend .viz-ring-arc.is-selected,body.page-trend .viz-ring-arc.is-hovered {stroke-width:64;}
+body.page-trend .viz-key.is-selected {background:#e6eadf;border-color:#b7c1b0;}
+body.page-trend .viz-ring-arc.is-selected {stroke-width:64;}
 body.page-trend .viz-key:focus-visible,body.page-trend .viz-channel-button:focus-visible {outline:2px solid #536457;outline-offset:2px;}
 body.page-trend .viz-channel-chart {display:grid;grid-template-columns:29px minmax(0,1fr);gap:5px;padding-top:16px;margin:4px 0 15px;--plot-height:clamp(150px,23vw,210px);}
 body.page-trend .viz-channel-axis {height:var(--plot-height);display:flex;flex-direction:column;justify-content:space-between;color:#62564d;font-size:.67rem;transform:translateY(-.45em);}
@@ -515,8 +515,8 @@ body.page-trend .viz-channel-stem {position:absolute;left:50%;bottom:0;width:4px
 body.page-trend .viz-channel-stem i {position:absolute;left:50%;top:0;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);background:var(--tone);border:1px solid #fdfbf6;}
 body.page-trend .viz-channel-value {position:absolute;top:calc(var(--plot-height) * var(--remaining) - 25px);left:0;right:0;text-align:center;white-space:nowrap;font-size:clamp(.65rem,1.15vw,.86rem);color:#403c34;}
 body.page-trend .viz-channel-name {display:block;min-height:3em;padding:8px 1px 0;font-size:clamp(.68rem,1.2vw,.84rem);line-height:1.4;overflow-wrap:anywhere;}
-body.page-trend .viz-channel-button.is-selected,body.page-trend .viz-channel-button.is-hovered {background:#e6eadf;}
-body.page-trend .viz-channel-button.is-selected .viz-channel-stem i,body.page-trend .viz-channel-button.is-hovered .viz-channel-stem i {outline:2px solid #536457;outline-offset:2px;}
+body.page-trend .viz-channel-button.is-selected {background:#e6eadf;}
+body.page-trend .viz-channel-button.is-selected .viz-channel-stem i {outline:2px solid #536457;outline-offset:2px;}
 @media screen and (prefers-reduced-motion:no-preference) {
  body.page-trend .chart-ready:not(.chart-played) .viz-ring-arc {stroke-dasharray:0 100;}
  body.page-trend .chart-ready.chart-played .viz-ring-arc {animation:research-ring-grow var(--duration) linear var(--delay) both;}
@@ -610,4 +610,12 @@ body.page-trend .viz-channel-button.is-selected .viz-channel-stem i,body.page-tr
     white-space:normal;
     overflow-wrap:normal;
   }
+}
+
+/* Pointer hover may signal a link by color, but must not move the layout.
+   Native focus rings, scroll entrances, and activated disclosure states
+   retain their own styles. The home page keeps its own styling. */
+body.page-trend :is(.matsukiyo-logo-badge,.nav-btn-mk,.portfolio-back-to-top__link):hover,
+body.page-trend .keycap-marquee__group a:hover {
+  transform:none !important;
 }

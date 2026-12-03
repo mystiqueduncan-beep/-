@@ -26,6 +26,17 @@ def restore_natural_html(name, html):
         assert html == subset_page(html), (name, "unapproved font subset change")
         html, count = re.subn(pattern, lambda m: m[1] + historical, html)
         assert count == 2, (name, "expected two homepage font subset URLs")
+    if name == "trend.html":
+        # Reverse only exact cache keys; keep the complete research content guard.
+        for before, after in (
+            ('assets/mk-inspired.css"', 'assets/mk-inspired.css?v=20261203-click-only"'),
+            ('assets/research-editorial.css?v=20261125-connectors"', 'assets/research-editorial.css?v=20261203-click-only"'),
+            ('assets/portfolio-polish.css?v=20261120-unified-v3"', 'assets/portfolio-polish.css?v=20261203-click-only"'),
+            ('assets/page-transitions.js?v=20261126-isolated-motion"', 'assets/page-transitions.js?v=20261203-click-only"'),
+            ('assets/regional-analysis.js?v=20261125-charts"', 'assets/regional-analysis.js?v=20261203-click-only"'),
+        ):
+            assert html.count(after) == 1 and before not in html, (name, "research asset version")
+            html = html.replace(after, before, 1)
     for change in reversed(CONTENT_DEDUP.get(name, [])):
         old, new = change["before"], change["after"]
         assert html.count(new) == 1 and old not in html, (name, "approved content consolidation")

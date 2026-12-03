@@ -9,7 +9,7 @@ from pathlib import Path
 from threading import Thread
 import os
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -50,6 +50,55 @@ def test_view(browser, base, filename, width):
     view="mobile" if mobile else "desktop"
     page.goto(f"{base}/{filename}?view={view}",wait_until="load")
     assert_ready(page)
+
+    if not mobile:
+        # Run with normal motion, not the reduced-motion fallback. Wait for
+        # the one-time scroll entrance before comparing real pointer hover.
+        for selector in (
+            "#market .mag-strategy-flow .compare-row",
+            "#competition .mag-swot .feature-card",
+            "#consumer .mag-customer-journey .compare-row",
+            "#digital .mag-digital-steps .compare-row",
+            "#people .mag-people-methods .feature-card",
+            "#experience .exp.feature-card",
+            "#strategy .mag-strategy-board .strategy",
+            "#metrics .mag-metric-pairs .metric-tile",
+            "#metrics .mag-branching .decision-question",
+            ".reader-guide .reader-index-link",
+        ):
+            item = page.locator(selector).first
+            item.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+            page.mouse.move(0, 0)
+            page.wait_for_timeout(900)
+            style = """e=>{const s=getComputedStyle(e);
+                return [s.transform,s.translate,s.scale,s.boxShadow,s.opacity,s.filter]}"""
+            before=item.evaluate(style)
+            item.hover()
+            page.wait_for_timeout(300)
+            assert item.evaluate(style)==before, (width,selector,before,item.evaluate(style))
+
+    # Selection requires activation, not pointer entry or tab focus.
+    force=page.locator("#competition .editorial-five-forces__node").first
+    chart=page.locator("#market .viz-key").first
+    if not mobile:
+        force.hover()
+        assert not page.locator("#competition .has-five-force-focus").count()
+        chart.hover()
+        assert not page.locator("#market .viz-key.is-selected, #market .viz-key.is-hovered").count()
+    compact=width<=800
+    force_attrs="aria-expanded" if compact else "aria-pressed"
+    force.focus()
+    expect(force).to_have_attribute(force_attrs, "false")
+    force.press("Enter")
+    expect(force).to_have_attribute(force_attrs, "true")
+    force.press("Escape")
+    expect(force).to_have_attribute(force_attrs, "false")
+    chart.focus()
+    expect(chart).to_have_attribute("aria-pressed", "false")
+    chart.press("Space")
+    expect(chart).to_have_attribute("aria-pressed", "true")
+    chart.click()
+    expect(chart).to_have_attribute("aria-pressed", "false")
 
     flow=page.locator("#market .mag-strategy-flow > .compare-row").first
     display=flow.evaluate("(el) => getComputedStyle(el).display")
