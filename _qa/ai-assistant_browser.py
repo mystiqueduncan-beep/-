@@ -96,7 +96,7 @@ try:
         for file_name, width, height, selector, footer in (
             ("index.html", 320, 568, 'a.home-project-action', False),
             ("index.html", 320, 568, '.home-quick-actions a[href="contact.html"]', False),
-            ("trend.html", 390, 844, '.hero a[href="#roadmap"]', False),
+            ("trend.html", 390, 844, '.report-lead-quote a[href="#roadmap"]', False),
             ("index.html", 390, 844, 'a[href="#top"]', True),
             ("data-visualization.html", 390, 844, 'a[href$="#product-mix-chart"]', False),
             ("contact.html", 1440, 900, "#copyPhoneBtn", False),
