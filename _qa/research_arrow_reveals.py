@@ -86,7 +86,9 @@ def run(browser,base,name,width):
     static.goto(f"{base}/{name}",wait_until="load")
     assert static.locator("#experience .exp .exp-application:visible").count()==3
     assert static.locator("#strategy .strategy .action-measure:visible").count()==6
-    assert static.locator("#strategy .swim-grid .lane-task:visible").count()==12
+    assert static.locator("#strategy .swim-grid").count()==0
+    assert static.locator("#roadmap .deliver:visible").count()==3
+    assert all("分工：" in row.inner_text() for row in static.locator("#roadmap .deliver").all())
     context.close()
     print(f"{name}@{width}: one-time downward / rightward reveals, fixed labels, keyboard-free, print, reduced motion, no JS: PASS")
 
