@@ -118,14 +118,15 @@
     experience: ["以前在哪上班","以前在哪工作","之前做什麼","做過什麼","做過哪些","在哪工作過","做過哪幾份","帶過店","職場背景","從業背景","零售經驗","過去在哪","work experience","career"],
     tomods: ["tomod","tomods","拖莫","特美事","日系藥妝店","藥妝店經歷"],
     zhuxin: ["動物診所","寵物醫院"],
-    education: ["在哪念書","哪裡念書","念哪間","念什麼","念什麼系","讀哪間","讀哪所","讀哪裡","讀哪個系","在哪讀書","還在念書","學生","education"],
+    education: ["教育背景","學校背景","就學背景","就讀科系","在哪念書","哪裡念書","念哪間","念什麼","念什麼系","讀哪間","讀哪所","讀哪裡","讀哪個系","在哪讀書","還在念書","學生","education"],
     contact: ["怎麼跟你聯絡","怎麼找到你","怎麼聯繫","怎麼約你","約面談","聯絡得到","寄信","加好友","打給你","手機號碼","contact"],
     motivation: ["想做區域經理","想做區域營運","想做區經理","為什麼想去","為何想去","想應徵什麼","下一份想做什麼","職涯目標","想挑戰什麼"],
     roadmap: ["前三個月","前90天","前九十天","前3個月","三個月規劃","三個月計畫","前三月","90day"],
     strategy: ["怎麼改善門市","怎麼讓門市更好","怎麼提升營運","六個改善","六項方針"],
     people: ["怎麼教新人","如何教新人","新人怎麼帶","怎麼帶新人","怎麼訓練新人","員工訓練"],
-    research: ["這份研究","這個專題","研究重點","研究寫了什麼","研究做了什麼","研究在談什麼","產業報告"],
-    sources: ["根據什麼","根據哪些","資料哪來","數據哪來","資料從哪","有什麼依據","引用什麼"],
+    research: ["研究報告","專題報告","藥妝報告","這份研究","這個專題","研究重點","研究寫了什麼","研究做了什麼","研究在談什麼","產業報告"],
+    sources: ["研究資料來源","統計出處","這份資料哪來","根據什麼","根據哪些","資料哪來","數據哪來","資料從哪","有什麼依據","引用什麼"],
+    competition: ["品牌比較","通路競爭","競爭分析","競品分析","競爭定位"],
     metrics: ["怎麼衡量","怎麼知道有效","如何衡量","怎麼驗證成效","看哪些數字"],
     location: ["怎麼選點","店開在哪","開店選址"],
     digital: ["電子標籤","數位化","智慧補貨","ai補貨"],
@@ -133,6 +134,9 @@
     calculator: ["怎麼算損益","損益試算","損益兩平","損益平衡","打平","試算機","試算表","breakeven","break even"]
   };
   const extra = {
+    inventory:{answer:"先分清楚是有貨沒上架、配送延遲，還是需求預估有落差，再用主力商品查補表在尖峰前巡補。",links:[["查看熱銷缺貨改善做法","trend","strategy-01"]]},
+    researchYears:{answer:"營業額引用 2026 年 1 至 7 月統計；商品結構採 2024 年銷售資料。兩組資料的期間不同。",links:[["查看統計年份與來源","trend","market"]]},
+    matsukiyoCompetition:{answer:"研究把台灣松本清的獨家品牌與會員經營，和其他藥妝通路的藥師諮詢、在地選品及門市取貨等做法比較。",links:[["查看品牌競爭與通路比較","trend","competition"]]},
     calculator:{answer:"兩平銷售量是固定成本除以每件的邊際貢獻。輸入售價、成本和銷量，就能試算要賣幾件才打平。",links:[["開啟線上損益試算","calculator",""]]},
     training:{answer:"帶新人時，先把收銀、補貨、諮詢和退換貨拆成步驟，再針對卡住的地方給回饋。",links:knowledge.skills.links},
     staffing:{answer:"門市排班依平假日客流調整，優先確保尖峰時段的人力。",links:knowledge.skills.links},
@@ -169,6 +173,7 @@
     experience:["工作","經驗","職歷","工作內容","做過甚麼"],
     education:["學歷","教育","念書","讀書","哪間學校","讀哪裡"],
     research:["研究","專題","藥妝研究"], strategy:["策略","改善"],
+    inventory:["缺貨","補貨","庫存改善"], competition:["競爭","品牌比較"],
     roadmap:["三個月","90日","九十日","進度計畫"], sources:["來源","引用","出處"],
     metrics:["成效","指標"], contact:["聯絡","聯繫","聯絡方式","聯絡方法","聯絡管道"],
     calculator:["損益","兩平","試算","在哪試算"], resume:["列印","履歷下載"],
@@ -188,8 +193,7 @@
     }
 
     const short = shortSubjects.get(value.replace(/^(?:請問|我想問|我想了解|那麼|那)/,"").replace(/[嗎呢]$/,""));
-    const linkedWork = /^(那|所以|這份|那份|這段).*(工作內容|職責|負責什麼|平常做什麼|工作是什麼)$/.test(value);
-    if (linkedWork && employers.includes(previous)) return combine([previous]);
+    const linkedWork = /^(?:那|所以|這份|那份|這段|這個職位)(?:你|他|她|主要|平常|在那裡)*(?:工作內容|職責|做什麼|做了什麼|負責什麼|工作是什麼)(?:呢|嗎)?$/.test(value);
     const allKeys = new Set([...patterns.map(([key])=>key),...Object.keys(aliases)]);
     const ranked = [...allKeys].filter(key=>key!=="greeting").map(key=>{
       const terms = [...new Set([...(aliases[key] || []), ...(patterns.find(entry=>entry[0]===key)?.[1] || [])])];
@@ -199,6 +203,18 @@
     }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score);
     const matched = key => ranked.some(item=>item.key===key);
     const companies = employers.filter(matched);
+    // Give the specific, sourced section priority over a broad research or
+    // employer mention. The dates refer to the two charts in the report.
+    if ((/哪[一幾]?年|年份|資料期間|統計期間|資料年度|統計年度/.test(value) &&
+        (/研究|資料|數據|統計|調查|圖表|營業額|商品結構/.test(value) || /47\.7/.test(question))) &&
+        !/學歷|教育|學校|入學|畢業/.test(value)) return combine(["researchYears"]);
+    if (/松本清/.test(value) && /競爭|競品|品牌比較|和.*比|跟.*比/.test(value)) {
+      return combine(["matsukiyoCompetition"]);
+    }
+    if (short === "inventory" ||
+        (/(缺貨|補貨|庫存)/.test(value) && /(怎麼|怎樣|如何|處理|調整|改善|解決|對策|建議)/.test(value) &&
+        !/缺貨率.*(?:計算|怎麼算|公式)|報損成本率|安全庫存量.*(?:計算|怎麼算)/.test(value) &&
+        !/智慧補貨|ai補貨/.test(value))) return combine(["inventory"]);
     if (linkedWork && !companies.length && employers.includes(previous)) return combine([previous]);
     const follow = /^(那|所以|接著|接下來|還有|然後|例如|可以再|能再|它|這個|這些)|呢$/.test(value);
     const askingTenure = /多久|幾年|多少年|年資/.test(value);

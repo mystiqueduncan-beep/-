@@ -136,6 +136,11 @@ try:
             prompt = panel.get_by_role("textbox", name="輸入作品集相關問題")
             turns = [
                 ("能力？", "四項核心管理能力", "index.html#competencies"),
+                ("缺貨怎麼處理？", "配送延遲", "trend.html#strategy-01"),
+                ("你的教育背景是什麼？", "目前就讀萬能科技大學企業管理系", "contact.html#education"),
+                ("研究資料是哪一年？", "商品結構採 2024 年銷售資料", "trend.html#market"),
+                ("查一下松本清的競爭分析", "獨家品牌與會員經營", "trend.html#competition"),
+                ("有沒有研究報告？", "六項改善提案", "trend.html#market"),
                 ("自我介紹", "目前就讀萬能科技大學", "index.html#career"),
                 ("能力？", "四項核心管理能力", "index.html#competencies"),
                 ("專業能力？", "四項核心管理能力", "index.html#competencies"),
@@ -145,7 +150,7 @@ try:
                 ("以前在哪上班？", "築心動物醫院 4 年", "index.html#career"),
                 ("那 Tomod’s 呢？", "從門市正職走向門市店長", "index.html#career"),
                 ("那當店長多久？", "約 3 年擔任門市店長", "index.html#career"),
-                ("那 Levi’s 的工作內容呢？", "在 Levi's 任職約 2 年", "index.html#career"),
+                ("那 Levi’s 的工作內容？", "在 Levi's 任職約 2 年", "index.html#career"),
                 ("那在那裡做了多久？", "在 Levi’s 約 2 年", "index.html#career"),
                 ("那畢業了嗎？", "預計 2030 年 6 月畢業", "contact.html#education"),
                 ("那當店長多久？", "你想知道哪一段做了多久", None),

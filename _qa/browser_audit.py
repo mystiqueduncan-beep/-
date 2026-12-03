@@ -250,6 +250,13 @@ with sync_playwright() as p:
   assert page.locator('.screen-control a.btn-download[href="resume.pdf"][download]').count()==1,('real PDF download action',width)
   assert page.locator('.screen-control a[href$="/contact.html"]').count()==1,('retain return link',width)
   assert page.locator('.screen-control__actions').count()==1,('one coordinated action row',width)
+  if args.axe and width in (390,1440):
+   page.add_script_tag(path=args.axe)
+   contrast=page.evaluate("""async()=>{const {violations}=await axe.run(document,{
+     runOnly:['color-contrast']
+   });return violations.flatMap(rule=>rule.nodes.map(node=>({target:node.target,
+     summary:node.failureSummary})));}""")
+   assert not contrast,('resume screen text contrast',width,contrast)
   # Printing opens only the print dialog; it must never start a file download.
   page.evaluate('() => { window.__printCalls=0;window.print=()=>window.__printCalls++; }')
   page.locator('.btn-print').click()

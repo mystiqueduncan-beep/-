@@ -16,8 +16,16 @@ REGIONS=re.compile(r'<style\b[^>]*>[\s\S]*?</style>|\bstyle="[^"]*"',re.I)
 UNIFIED_NAVIGATION=json.loads(Path(__file__).with_name("unified_navigation_approved.json").read_text(encoding="utf-8"))
 
 CONTENT_DEDUP=json.loads(Path(__file__).with_name("content_dedup_approved.json").read_text(encoding="utf-8"))
+TAIWAN_PUBLIC_SOURCES=json.loads(Path(__file__).with_name("taiwan_public_sources_approved.json").read_text(encoding="utf-8"))
 
 def restore_natural_html(name, html):
+    if name == "trend.html":
+        # Apply only exact citation/denomination changes authorized for the
+        # equivalent Taiwan government releases, before historic hashes.
+        for change in reversed(TAIWAN_PUBLIC_SOURCES):
+            before, after = change["before"], change["after"]
+            assert html.count(after) == 1 and before not in html, (name, "approved Taiwan public source")
+            html = html.replace(after, before, 1)
     if name in {"index.html", "contact.html"}:
         current = 'assets/portfolio-polish.css?v=20261203-unified-research-pill"'
         previous = 'assets/portfolio-polish.css?v=20261120-unified-v3"'
@@ -25,7 +33,7 @@ def restore_natural_html(name, html):
         html = html.replace(current, previous, 1)
     if name in {"index.html", "trend.html", "contact.html", "data-visualization.html"}:
         for asset, previous in (("css", "20261202-shared-clock"), ("js", "20261203-cross-section")):
-            current = "20261203-stable-dock" if asset == "css" else "20261203-brief-guidance"
+            current = "20261203-stable-dock" if asset == "css" else "20261203-grounded-research-replies"
             new = f'assets/ai-assistant.{asset}?v={current}"'
             assert html.count(new) == 1, (name, "shared tools release key")
             html = html.replace(new, f'assets/ai-assistant.{asset}?v={previous}"', 1)
