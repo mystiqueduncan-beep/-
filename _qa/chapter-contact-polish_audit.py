@@ -55,7 +55,7 @@ with sync_playwright() as p:
             assert not page.locator("nav.trend-bilingual-nav").is_visible()
             section=page.locator("#"+target)
             section.evaluate('(el)=>{el.scrollIntoView({block:"start",behavior:"instant"});dispatchEvent(new Event("scroll"));}')
-            page.wait_for_function('() => document.querySelector(".reader-index-link[aria-current=location]")?.hash==="#experience"')
+            page.wait_for_function('() => document.querySelector(".reader-quick-link[aria-current=location]")?.hash==="#experience"')
             assert page.locator(".reader-compact").is_visible()
         else:
             nav=page.locator("[data-keycap-marquee]")

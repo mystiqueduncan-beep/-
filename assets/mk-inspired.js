@@ -398,7 +398,6 @@
     const intro=create("p","reader-guide__intro","可以自由選章節閱讀");
     const grid=create("nav","reader-index-grid");
     grid.setAttribute("aria-label","研究章節目次");
-    const links=[];
     groups.forEach(([name,en,items],gi)=>{
       const group=create("div","reader-index-group");
       const heading=create("h3","reader-index-heading");
@@ -416,7 +415,7 @@
         const arrow=create("span","reader-index-arrow","›");
         arrow.setAttribute("aria-hidden","true");
         a.append(n,create("span","reader-index-link-name",label),arrow);
-        li.append(a);list.append(li);links.push(a);
+        li.append(a);list.append(li);
       });
       group.append(heading,english,list);grid.append(group);
     });
@@ -522,10 +521,12 @@
       track.setAttribute("aria-valuenow",String(index+1));
       track.setAttribute("aria-valuetext",number(index)+" / "+entries.length+" "+entries[index][1]);
       fill.style.width=((index+1)/entries.length*100)+"%";
-      [links,menuLinks].forEach(list=>list.forEach((link,i)=>{
+      // The full contents is a neutral list; only the in-reading menu
+      // indicates the current chapter.
+      menuLinks.forEach((link,i)=>{
         if(i===index)link.setAttribute("aria-current","location");
         else link.removeAttribute("aria-current");
-      }));
+      });
       sections.forEach((s,i)=>s.classList.toggle("reader-current",i===index));
       prev.disabled=index===0;next.disabled=index===entries.length-1;
       prev.title=index>0?"上一章："+entries[index-1][1]:"已是第一章";
