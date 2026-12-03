@@ -104,6 +104,7 @@ try:
             check = browser.new_page(viewport={"width":width,"height":height}, reduced_motion="reduce")
             check.route("https://**/*", lambda route: route.abort())
             check.goto(f"{base}/{file_name}", wait_until="networkidle")
+            expect(check.locator(".bs-ai-launcher")).to_be_visible()
             if footer:
                 check.evaluate("window.scrollTo(0, document.body.scrollHeight)")
             check.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
@@ -198,10 +199,11 @@ try:
                 live_motion=engine.new_page(viewport={"width":width,"height":height})
             live_motion.route("https://**/*",lambda route:route.abort())
             live_motion.goto(f"{base}/{file}?view={view}",wait_until="domcontentloaded")
-            live_motion.locator(".bs-ai-guide-hint-text").wait_for(state="attached")
+            # Positions are committed while the dock is still hidden. Sample
+            # from its first visible frame, through the first bubble typing.
+            expect(live_motion.locator(".bs-ai-launcher")).to_be_visible()
             # The site-wide pop/glimmer must never attach to the widget.
-            # Capture hit-target geometry immediately, before the greeting.
-            initial=live_motion.evaluate("""async()=>{const a=document.querySelector('.bs-ai-launcher'),b=document.querySelector('.bs-ai-guide-hint'),out=[];for(let i=0;i<12;i++){out.push([a.getBoundingClientRect().top,b.getBoundingClientRect().top,getComputedStyle(a).animationName,getComputedStyle(b).animationName,a.classList.contains('site-button-motion'),b.classList.contains('site-button-motion')]);await new Promise(r=>setTimeout(r,100));}return out;}""")
+            initial=live_motion.evaluate("""async()=>{const a=document.querySelector('.bs-ai-launcher'),b=document.querySelector('.bs-ai-guide-hint'),out=[];for(let i=0;i<26;i++){out.push([a.getBoundingClientRect().top,b.getBoundingClientRect().top,getComputedStyle(a).animationName,getComputedStyle(b).animationName,a.classList.contains('site-button-motion'),b.classList.contains('site-button-motion')]);await new Promise(r=>setTimeout(r,100));}return out;}""")
             assert all(row[2:]==["none","none",False,False] for row in initial), (file,initial)
             assert all(max(row[i] for row in initial)-min(row[i] for row in initial)<0.5 for i in (0,1)), (file,initial)
             expect(live_motion.locator(".bs-ai-guide-hint-text")).to_have_text("想找什麼嗎？",timeout=6000)

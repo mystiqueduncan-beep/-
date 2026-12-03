@@ -15,6 +15,7 @@
     text-align: left;
     -webkit-text-size-adjust: 100%;
   }
+  .bs-ai-root:not(.bs-ai-dock-ready) .bs-ai-dock { visibility: hidden; }
   .bs-ai-root *, .bs-ai-root *::before, .bs-ai-root *::after { box-sizing: border-box; }
   .bs-ai-root [hidden] { display: none !important; }
   .bs-ai-root button, .bs-ai-root input { font: inherit; }

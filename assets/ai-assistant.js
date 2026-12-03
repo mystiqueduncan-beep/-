@@ -406,10 +406,13 @@
     // Preserve the ordinary bottom-right dock unless it would cover a page
     // control. Choose another position for the whole dock, not its faces.
     // Placement does not affect the shared animation clock or page layout.
+    // Reserve the reading bubble's footprint even before it appears. A
+    // changing measured text width used to move both launcher buttons.
     const blockersSelector = "a[href], button, input, select, textarea, summary, [role=button], [role=tab], [contenteditable=true]";
     let placementFrame = 0, dockX = 0, dockY = 0;
+    let placementReady = false;
     function schedulePlacement() {
-      if (!placementFrame) placementFrame = requestAnimationFrame(placeDock);
+      if (placementReady && !placementFrame) placementFrame = requestAnimationFrame(placeDock);
     }
     function setDockPosition(x, y) {
       if (x === dockX && y === dockY) return;
@@ -428,11 +431,17 @@
       const base = dock.getBoundingClientRect();
       if (!base.width || !base.height) return;
       const pad = 7;
-      const boxes = [calculator, launcher, ...(hint.classList.contains("is-visible") ? [hint] : [])].map(e => {
+      const boxes = [calculator, launcher].map(e => {
         const r = e.getBoundingClientRect();
         return {left:r.left-dockX-pad, right:r.right-dockX+pad,
                 top:r.top-dockY-pad-motionHeight, bottom:r.bottom-dockY+pad};
       });
+      const reminder = hint.getBoundingClientRect();
+      // Reserve enough for every existing question plus the cursor and face
+      // padding. The hint is right-anchored, so typing never affects this.
+      const reminderWidth = Math.min(184, viewportWidth - 45);
+      boxes.push({left:reminder.right-dockX-reminderWidth-pad, right:reminder.right-dockX+pad,
+                  top:reminder.top-dockY-pad-motionHeight, bottom:reminder.bottom-dockY+pad});
       const margin = Math.min(16, viewportWidth * .04);
       const leftmost = Math.min(...boxes.map(r => r.left)) + pad;
       const rightmost = Math.max(...boxes.map(r => r.right)) - pad;
@@ -497,12 +506,13 @@
           !overlapArea(dockX,dockY)) return;
       setDockPosition(best.x,best.y);
     }
-    window.addEventListener("scroll", schedulePlacement, {capture:true, passive:true});
+    window.addEventListener("scroll", event => {
+      if (!(event.target instanceof Node) || !root.contains(event.target)) schedulePlacement();
+    }, {capture:true, passive:true});
     window.addEventListener("resize", schedulePlacement, {passive:true});
     window.addEventListener("load", schedulePlacement, {once:true});
     window.addEventListener("pageshow", schedulePlacement);
     document.addEventListener("focusout", schedulePlacement);
-    document.addEventListener("transitionend", schedulePlacement);
     document.addEventListener("toggle", schedulePlacement, true);
     dock.addEventListener("pointerleave", schedulePlacement);
     document.fonts?.ready?.then(schedulePlacement);
@@ -511,7 +521,14 @@
       layoutObserver.observe(document.body);
       layoutObserver.observe(dock);
     }
-    schedulePlacement();
+    // Let the first-screen entrance settle before exposing a clickable
+    // dock. Measure and reveal in one frame, with no visible relocation.
+    window.setTimeout(() => requestAnimationFrame(() => {
+      placementReady = true;
+      placeDock();
+      root.classList.add("bs-ai-dock-ready");
+      scheduleHint();
+    }), 850);
 
     let openedOnce = false;
     let busy = false;
@@ -580,7 +597,6 @@
     function hideHint() {
       hintVisible = false;
       hint.classList.remove("is-visible");
-      schedulePlacement();
       hint.tabIndex = -1;
       hint.setAttribute("aria-hidden", "true");
       cursor.hidden = true;
@@ -612,7 +628,7 @@
       }, delay);
     }
     function showHint() {
-      if (hintVisible || !panel.hidden || document.hidden) return;
+      if (!placementReady || hintVisible || !panel.hidden || document.hidden) return;
       clearScheduledHint();
       const {target,phrase} = pickPhrase();
       pendingSection = false;
@@ -630,7 +646,6 @@
       hintText.textContent = reduceMotion ? phrase : "";
       cursor.hidden = reduceMotion;
       hint.classList.add("is-visible");
-      schedulePlacement();
       hint.tabIndex = 0;
       hint.removeAttribute("aria-hidden");
       const finish = () => {
@@ -641,7 +656,6 @@
       const type = () => {
         if (!hintVisible) return;
         hintText.textContent = letters.slice(0, ++i).join("");
-        schedulePlacement();
         if (i < letters.length) phaseTimer = window.setTimeout(type, timing.char);
         else finish();
       };
