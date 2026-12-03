@@ -190,9 +190,9 @@ with sync_playwright() as p:
   photo=page.locator('img[src="assets/portrait-contact-20261204.webp"]')
   expect(photo).to_have_count(1)
   photo.evaluate('(e)=>e.decode()')
-  # Approved 2026-11-23 cafe WebP: 640 x 800; its exact SHA-256 is pinned in check.py.
+  # Approved 2026-12-04 close-crop WebP: 676 x 846; its exact SHA-256 is pinned in check.py.
   intrinsic=photo.evaluate('(e)=>({complete:e.complete,width:e.naturalWidth,height:e.naturalHeight})')
-  assert intrinsic=={'complete':True,'width':640,'height':800},(name,'approved portrait intrinsic dimensions',intrinsic)
+  assert intrinsic=={'complete':True,'width':676,'height':846},(name,'approved portrait intrinsic dimensions',intrinsic)
   assert photo.evaluate('(e)=>getComputedStyle(e.closest(".photo-frame")).borderRadius==="15px"')
   assert photo.evaluate('(e)=>getComputedStyle(e).objectPosition==="50% 0%"'),(name,'portrait crop must preserve full hairline')
   assert photo.evaluate('(e)=>{const r=e.getBoundingClientRect();return Math.abs(r.width/r.height-.8)<.02}'),(name,'portrait crop must remain 4:5')
