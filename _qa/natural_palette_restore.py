@@ -25,7 +25,7 @@ def restore_natural_html(name, html):
         html = html.replace(current, previous, 1)
     if name in {"index.html", "trend.html", "contact.html", "data-visualization.html"}:
         for asset, previous in (("css", "20261202-shared-clock"), ("js", "20261203-cross-section")):
-            current = "20261203-stable-dock" if asset == "css" else "20261203-portfolio-note"
+            current = "20261203-stable-dock" if asset == "css" else "20261203-independent-topics"
             new = f'assets/ai-assistant.{asset}?v={current}"'
             assert html.count(new) == 1, (name, "shared tools release key")
             html = html.replace(new, f'assets/ai-assistant.{asset}?v={previous}"', 1)
