@@ -140,7 +140,8 @@ with sync_playwright() as p:
         career.route("https://**/*", lambda route: route.abort())
         career.goto(base+"index.html#career")
         assert "藥妝經歷 6 年（含門市店長 3 年）" in career.locator("#career").inner_text()
-        assert "任職時間：4 年（期間兼任新人帶訓工作）" in career.locator("#career").inner_text()
+        assert "任職時間：4 年" in career.locator("#career").inner_text()
+        assert "（期間兼任新人帶訓工作）" not in career.locator("body").inner_text()
         career.close()
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), name
         cards = page.locator("div.method-card")
