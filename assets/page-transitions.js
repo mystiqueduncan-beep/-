@@ -849,9 +849,8 @@
       ["30px","-12px"],["-30px","-12px"]
     ];
     let pinned=null;
-    let hovered=null;
     const setState=()=>{
-      const focused=hovered===null?pinned:hovered;
+      const focused=pinned;
       diagram.classList.toggle("has-five-force-focus",focused!==null);
       rows.forEach((row,i)=>{
         const active=i===focused;
@@ -874,29 +873,16 @@
       row.classList.add("editorial-diagram-visible");
       row.setAttribute("role","button");
       row.setAttribute("tabindex","0");
-      row.addEventListener("pointerenter",event=>{
-        if(!compact.matches && event.pointerType!=="touch"){
-          hovered=i;setState();
-        }
-      });
-      row.addEventListener("pointerleave",()=>{
-        hovered=null;setState();
-      });
-      row.addEventListener("focus",()=>{
-        if(!compact.matches){hovered=i;setState();}
-        reveal();
-      });
-      row.addEventListener("blur",()=>{hovered=null;setState();});
+      row.addEventListener("focus",()=>reveal());
       row.addEventListener("click",()=>{
         pinned=pinned===i?null:i;
-        hovered=null;
         setState();
       });
       row.addEventListener("keydown",event=>{
         if(event.key==="Enter"||event.key===" "){
           event.preventDefault();row.click();
         }else if(event.key==="Escape"){
-          pinned=null;hovered=null;setState();
+          pinned=null;setState();
         }else if(["ArrowDown","ArrowRight","ArrowUp","ArrowLeft"].includes(event.key)){
           event.preventDefault();
           const delta=["ArrowDown","ArrowRight"].includes(event.key)?1:-1;
@@ -941,7 +927,7 @@
     window.addEventListener("resize",drawLinks,{passive:true});
     window.addEventListener("load",drawLinks,{once:true});
     document.fonts?.ready?.then(drawLinks);
-    compact.addEventListener?.("change",()=>{hovered=null;setState();drawLinks();});
+    compact.addEventListener?.("change",()=>{setState();drawLinks();});
     requestAnimationFrame(drawLinks);
 
     // One coherent sequence for the diagram, center first and original

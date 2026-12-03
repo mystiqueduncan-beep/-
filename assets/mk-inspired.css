@@ -84,7 +84,7 @@ body {
   transition: transform .42s cubic-bezier(.2,.7,.2,1), filter .35s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  :is(.hero-photo-frame, .candidate-photo-frame, .photo-frame, .source-photo-image):hover img {
+  body:not(.page-trend) :is(.hero-photo-frame, .candidate-photo-frame, .photo-frame, .source-photo-image):hover img {
     transform: scale(1.035);
   }
 }
@@ -222,10 +222,10 @@ main.mobile-content > :is(.mobile-card, .timeline-job-card):nth-of-type(even) {
   outline-offset: 4px;
 }
 @media (hover: hover) and (pointer: fine) {
-  :is(.editorial-card, .feature-card, .wide-star-case, .career-entry-card, .timeline-job-card, .mobile-case-box, .method-card):hover {
+  body:not(.page-trend) :is(.editorial-card, .feature-card, .wide-star-case, .career-entry-card, .timeline-job-card, .mobile-case-box, .method-card):hover {
     box-shadow: var(--mk-inspired-shadow-hover);
   }
-  :is(.mag-btn, .btn-action-primary, .btn-contact-action, .method-action-btns a):hover {
+  body:not(.page-trend) :is(.mag-btn, .btn-action-primary, .btn-contact-action, .method-action-btns a):hover {
     transform: translateY(-2px);
   }
 }
@@ -384,10 +384,6 @@ main.mobile-content > :is(.mobile-card, .timeline-job-card):nth-of-type(even) {
   min-width: 0;
   transition: color .2s ease;
 }
-#roadmap .phase-tab:hover .phase-dot {
-  box-shadow: 0 6px 14px rgba(67, 88, 68, .17);
-  transform: scale(1.07);
-}
 #roadmap .phase-tab:focus-visible,
 #roadmap .roadmap-step-button:focus-visible {
   outline: 3px solid #4b634d !important;
@@ -468,7 +464,6 @@ main.mobile-content > :is(.mobile-card, .timeline-job-card):nth-of-type(even) {
 }
 #roadmap .roadmap-step-button:not(:disabled):hover {
   background: #e0e7dd;
-  transform: translateY(-2px);
 }
 #roadmap .roadmap-step-button:disabled {
   opacity: .4;
