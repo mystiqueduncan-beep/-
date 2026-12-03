@@ -6,6 +6,8 @@ import json
 import re
 from pathlib import Path
 
+from mobile_font_subset import subset_page
+
 EDITORIAL_PATCHES=json.loads(Path(__file__).with_name("editorial_style_approved.json").read_text(encoding="utf-8"))
 CONTACT_PATCHES=json.loads(Path(__file__).with_name("contact_specs_approved.json").read_text(encoding="utf-8"))
 PATCHES=json.loads(Path(__file__).with_name("natural_palette_html.json").read_text(encoding="utf-8"))
@@ -16,6 +18,14 @@ UNIFIED_NAVIGATION=json.loads(Path(__file__).with_name("unified_navigation_appro
 CONTENT_DEDUP=json.loads(Path(__file__).with_name("content_dedup_approved.json").read_text(encoding="utf-8"))
 
 def restore_natural_html(name, html):
+    if name == "index.html":
+        # Validate both current font URLs against the live HTML, then restore
+        # only their historical query payload so all old offsets still apply.
+        pattern = r'(&display=swap&text=)[^"<>]*'
+        historical = Path(__file__).with_name("historical_home_font_subset.txt").read_text().strip()
+        assert html == subset_page(html), (name, "unapproved font subset change")
+        html, count = re.subn(pattern, lambda m: m[1] + historical, html)
+        assert count == 2, (name, "expected two homepage font subset URLs")
     for change in reversed(CONTENT_DEDUP.get(name, [])):
         old, new = change["before"], change["after"]
         assert html.count(new) == 1 and old not in html, (name, "approved content consolidation")
