@@ -145,6 +145,13 @@ html { background:#e6ebe4; }
   .screen-control__actions .btn { padding:9px 12px; font-size:13px; }
 }
 
+/* Darken small preview labels without changing the printed palette. */
+@media screen {
+  .spec-item .k { color:#706457; }
+  .name-label,.method-label,.skills-title small,.skill .k,
+  .work-title .eng,.work-title .note,.job-role { color:#526e54; }
+}
+
 @media print {
   html,body { background:#fff !important; }
   .paper { background-color:#fbfaf8 !important; }

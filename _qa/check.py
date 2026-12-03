@@ -467,8 +467,12 @@ for rel in ('trend.html',):
  expected_sections={'market','competition','consumer','location','digital','people','experience','strategy','roadmap','metrics','sources'}
  if not expected_sections.issubset(ids):errors.append(rel+': missing approved regional analysis sections')
  if len(re.findall(r'<section\b[^>]*id=',html))!=11:errors.append(rel+': expected eleven analysis sections')
- for origin in ('mnscdn.moea.gov.tw','www.mirai.com.tw'):
-  if origin not in html:errors.append(rel+': regional report source missing '+origin)
+ for href in (
+  'https://www.moea.gov.tw/Mns/populace/news/EpaperDetail.aspx?volume=20260907',
+  'https://www.moea.gov.tw/MNS/populace/news/wHandNews_File.ashx?file_id=125007#page=3',
+  'https://data.gov.tw/dataset/6842',
+ ):
+  if html.count('href="'+href+'"')!=1:errors.append(rel+': equivalent official source missing or duplicated '+href)
  for token in ('2,160','+5.4%','1,272','47.7%','21.4%','13.7%','7.3%','7.0%','2.9%',
                '六項營運改善方針','90 天','待建立基準','不代表已任職區域經理'):
   if token not in ''.join(p.text):errors.append(rel+': regional report approved statement missing '+token)

@@ -47,7 +47,8 @@ try:
             assert page.locator("#strategy .strategy").count()==6
             assert page.locator("#metrics .metric-tile").count()==6
             assert page.locator("#roadmap [data-phase]").count()==3
-            assert page.locator('a[href*="mnscdn.moea.gov.tw"]').count()>=1
+            expect(page.locator('#market a[href="https://www.moea.gov.tw/Mns/populace/news/EpaperDetail.aspx?volume=20260907"]')).to_have_count(1)
+            expect(page.locator('#market a[href="https://www.moea.gov.tw/MNS/populace/news/wHandNews_File.ashx?file_id=125007#page=3"]')).to_have_count(1)
             guide.locator('a[href="#strategy"]').click()
             expect(compact).to_be_visible()
             expect(compact.locator(".reader-compact-name")).to_have_text("改善方針")
