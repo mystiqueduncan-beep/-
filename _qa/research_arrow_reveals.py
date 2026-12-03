@@ -25,11 +25,12 @@ def run(browser,base,name,width):
     assert page.locator(".exp-arrow-button,.measure-reveal-trigger").count()==0
     exp_text=[
         "將巡店缺失、尖峰排班與補貨問題整理成每週行動清單",
-        "觀摩 → 演練 → 陪同操作 → 獨立確認",
+        "由交接與帶訓經驗整理出跨店可用的檢核重點",
         "以需求詢問、商品比較與陳列維護為服務帶訓內容",
     ]
     assert cards.count()==3
     assert rows.count()==6
+    expect(cards.nth(1).locator('a[href="#strategy-03"]')).to_have_count(1)
 
     for i in range(3):
         card=cards.nth(i)
