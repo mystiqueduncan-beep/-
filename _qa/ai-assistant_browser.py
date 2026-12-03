@@ -74,7 +74,7 @@ try:
             prompt = panel.get_by_role("textbox", name="輸入作品集相關問題")
             prompt.fill("請自我介紹")
             prompt.press("Enter")
-            expect(panel.get_by_text("您好，我是黃博詩，目前就讀", exact=False)).to_be_visible(timeout=3000)
+            expect(panel.get_by_text("目前就讀萬能科技大學企業管理系", exact=False)).to_be_visible(timeout=3000)
             prompt.fill("介紹你的產業分析專題")
             prompt.press("Enter")
             expect(panel.get_by_text("改善提案，不代表已實施", exact=False)).to_be_visible(timeout=3000)
@@ -136,7 +136,7 @@ try:
             prompt = panel.get_by_role("textbox", name="輸入作品集相關問題")
             turns = [
                 ("能力？", "四項核心管理能力", "index.html#competencies"),
-                ("自我介紹", "您好，我是黃博詩", "index.html#career"),
+                ("自我介紹", "目前就讀萬能科技大學", "index.html#career"),
                 ("能力？", "四項核心管理能力", "index.html#competencies"),
                 ("專業能力？", "四項核心管理能力", "index.html#competencies"),
                 ("你有什麼本事", "四項核心管理能力", "index.html#competencies"),
@@ -155,6 +155,7 @@ try:
                 ("請問怎麼寄信給你？", "複製信箱地址", "contact.html"),
                 ("賣多少才會打平？", "固定成本除以每件的邊際貢獻", "calculator.html"),
                 ("管理？", "還是作品集提出的跨店管理構想", None),
+                ("學歷和聯絡方式？", "預計 2030 年 6 月畢業", "contact.html"),
                 ("今天台北會下雨，天氣如何？", "作品集沒有提供這項資訊", None),
             ]
             for count, (question, snippet, href) in enumerate(turns, 2):
@@ -165,7 +166,9 @@ try:
                 expect(replies.last).to_contain_text(snippet)
                 expect(replies.last).not_to_contain_text("可以改問")
                 last = panel.locator(".bs-ai-message--bot").last
+                assert len(replies.last.inner_text()) <= 90, question
                 if href:
+                    expect(last.locator("a")).to_have_count(1)
                     expect(last.locator("a").first).to_have_attribute("href", href)
                 else:
                     expect(last.locator("a")).to_have_count(0)

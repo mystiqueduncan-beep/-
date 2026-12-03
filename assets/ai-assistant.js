@@ -18,57 +18,57 @@
   // dates and proposal; proposals are never presented as achieved results.
   const knowledge = {
     introduction: {
-      answer: "您好，我是黃博詩，目前就讀萬能科技大學企業管理系，並以台灣松本清的區域營運經理為職涯發展目標。\n\n我具備 6 年 Tomod’s 日系藥妝經驗，其中 3 年擔任門市店長，負責門市營運、人力調度、商品庫存、營收與成本檢視，以及總部方針與門市之間的協調。\n\n此外，我曾在築心動物醫院任職 4 年，期間兼任新人帶訓，並具備 2 年 Levi’s 服飾零售經驗。不同產業的服務經歷，讓我更加重視顧客需求、標準作業流程、人員培育與團隊合作。\n\n我希望將既有的單店管理經驗與企業管理知識，延伸至跨店協調、巡店及店長輔導。因此，我也整理了藥妝產業趨勢研究，提出六項營運改善方針與 90 天推進構想，作為未來區域營運管理的思考基礎。",
+      answer: "目前就讀萬能科技大學企業管理系。曾在 Tomod’s 任職約 6 年，其中約 3 年擔任店長，職涯目標是區域營運管理。",
       links: [["查看工作經歷", "home", "career"], ["了解應徵動機", "home", "motivation"]]
     },
     experience: {
-      answer: "工作經歷包含：Tomod's 日系藥妝約 6 年（其中門市店長約 3 年）；築心動物醫院 4 年，擔任櫃台助理兼新人帶訓；Levi's 連鎖服飾 2 年，從事門市銷售、陳列和庫存工作。各段經歷的實際職責可在作品集中查看。",
+      answer: "主要經歷有三段：Tomod’s 藥妝約 6 年（含店長約 3 年）、築心動物醫院 4 年、Levi’s 服飾 2 年。",
       links: [["查看完整工作經歷", "home", "career"]]
     },
     tomods: {
-      answer: "在 Tomod's，從門市正職走向門市店長。作品集記載的工作包括賣場營運、日常排班、人員帶訓、營收與成本檢視、商品研習，以及主持門市例會、參與總部月會。藥妝工作經歷約 6 年，其中店長約 3 年。",
+      answer: "在 Tomod's，從門市正職走向門市店長，任職約 6 年、其中約 3 年是店長，負責排班、帶訓、庫存與營運檢視。",
       links: [["查看 Tomod's 經歷", "home", "career"]]
     },
     levis: {
-      answer: "在 Levi's 任職約 2 年，負責主動銷售、依身型與穿搭需求提供建議，也參與陳列、商品整燙、補貨與庫存清點。這是服飾門市的工作經歷，不是區域經理職務。",
+      answer: "在 Levi's 任職約 2 年，負責銷售與穿搭建議，也參與門市陳列、補貨和盤點。",
       links: [["查看 Levi's 經歷", "home", "career"]]
     },
     zhuxin: {
-      answer: "在築心動物醫院任職約 4 年，擔任櫃台助理兼新人帶訓。工作涉及門診預約掛號、收費、飼主溝通、就診引導，以及新人的實務操作帶訓。",
+      answer: "在築心動物醫院任職約 4 年，負責櫃台服務、就診引導，也兼任新人帶訓。",
       links: [["查看築心工作經歷", "home", "career"]]
     },
     skills: {
-      answer: "作品集列出四項核心管理能力：① 門市營運與人力調度；② 新人帶訓與工作指導；③ 顧客服務與客訴處理；④ 總部方針與營運協調。這些能力主要來自既有門市實務。",
+      answer: "四項核心管理能力：門市營運與人力調度、新人帶訓、顧客服務與客訴處理、總部方針與門市協調。",
       links: [["閱讀核心管理能力", "home", "competencies"]]
     },
     research: {
-      answer: "藥妝產業研究從市場與競爭、消費者行為、商圈展店、數位轉型及人才管理切入，延伸提出六項門市改善方針、90 天區域營運推進計畫與衡量指標。它是研究與改善提案，不代表已實施或獲得企業驗證的成果。",
+      answer: "這份研究分析藥妝市場、消費者與門市經營，並提出六項改善提案，不代表已實施。",
       links: [["閱讀完整產業研究", "trend", "market"], ["查看六項改善方針", "trend", "strategy"]]
     },
     strategy: {
-      answer: "改善提案的六個方向是：熱銷缺貨與即期庫存、尖峰排班與現場服務、商品諮詢與新人帶訓、體驗陳列與特色商品、會員回購與跨通路承接、數位工具與作業成本。90 天計畫依序建立基準、選店試行、比較成效。這些是待評估的方案，不是已完成的績效。",
+      answer: "六項方針聚焦庫存、排班、帶訓、商品陳列、會員回購和數位工具。它們是待評估的改善方案。",
       links: [["查看六項改善方針", "trend", "strategy"], ["查看 90 天計畫", "trend", "roadmap"]]
     },
     education: {
-      answer: "目前就讀萬能科技大學企業管理系，2026 年 10 月入學，預計 2030 年 6 月畢業。網站明確標示為就讀中，並非已畢業。",
+      answer: "目前就讀萬能科技大學企業管理系，2026 年 10 月入學，預計 2030 年 6 月畢業。",
       links: [["查看教育背景", "contact", "education"]]
     },
     motivation: {
-      answer: "作品集以台灣松本清區域營運經理為應徵目標，說明希望將既有的單店管理、帶訓與營運協調經驗，延伸到跨店營運改善的思考。相關措施是到任後構想，而非已任職或已完成的成果。",
+      answer: "應徵目標是台灣松本清區域營運經理，希望把單店管理、帶訓和營運協調的經驗用在跨店管理。",
       links: [["閱讀應徵動機", "home", "motivation"], ["查看到任後構想", "home", "proposal"]]
     },
     resume: {
-      answer: "可於個人聯絡資訊頁找到原有個人簡歷入口，並使用該頁的 A4 列印與 PDF 功能。",
+      answer: "個人聯絡資訊頁可開啟 A4 簡歷，並列印或下載 PDF。",
       links: [["前往個人聯絡資訊", "contact", ""]]
     },
     contact: {
-      answer: "您可以透過行動電話、Email 或 LINE 與我聯絡。個人聯絡資訊頁提供直接撥打電話、開啟郵件、LINE 及複製資訊的功能。",
+      answer: "可透過電話、Email 或 LINE 聯絡，聯絡頁可以直接開啟或複製資訊。",
       links: [["前往聯絡資訊", "contact", ""]]
     },
 
   };
 
-  Object.assign(knowledge, {"cases":{"answer":"改善構想包含新人帶訓流程標準化、尖峰排班與補貨調度、總部方針與門市例會，以過往實務延伸為區域巡店管理的構想。具體細節與成效於面談確認。","links":[["查看門市營運改善構想","home","cases"]]},"proposal":{"answer":"到任後先熟悉規範及商圈特性，再與主管和店長確認優先改善重點，經核可後選店試行、記錄回饋及檢討成效。實際安排依公司制度與主管指示調整。","links":[["查看到任後工作構想","home","proposal"]]},"market":{"answer":"研究由市場趨勢及商品結構切入，作為門市資源配置與營運決策的起點。","links":[["查看市場趨勢與營運決策","trend","market"]]},"competition":{"answer":"研究討論特色商品、電子會員、專業照護、在地選品、門市取貨與虛實通路等競爭面向。","links":[["查看品牌競爭與市場定位","trend","competition"]]},"consumer":{"answer":"研究探討美妝保養品購買管道、價格與成分考量，以及價值感知、體驗及信任。","links":[["查看消費者行為與購物心理","trend","consumer"]]},"location":{"answer":"研究以商圈資料及實地查核、投資效益與風險作為展店策略的考量。","links":[["查看商圈研究與展店策略","trend","location"]]},"digital":{"answer":"研究涵蓋庫存與效期管理、AI 輔助補貨、電子標籤與掃碼、會員與門市承接。","links":[["查看零售數位轉型","trend","digital"]]},"people":{"answer":"專題提出清楚的工作標準、分階段新人帶訓、具體行為回饋，並兼顧人效與工作負荷。","links":[["查看人才管理","trend","people"]]},"roadmap":{"answer":"90 天計畫分三階段：建立基準及確認優先問題、選店試行及每週追蹤、比較成效並決定是否擴大。這是推進構想，不是已實施的成果。","links":[["查看90 天推進計畫","trend","roadmap"]]},"metrics":{"answer":"評估面向包含同店營收、毛利額與毛利率、抽查缺貨率、報損成本率、人時營業額及會員回購率，屬於評估構想。","links":[["查看營運成效與成本評估","trend","metrics"]]},"sources":{"answer":"專題末尾列出資料來源及研究限制，可前往查閱原始研究依據。","links":[["查看資料來源","trend","sources"]]},"region":{"answer":"應徵職位為區域營運經理，志願區域為桃竹苗及大台北；到職與排班安排於面談確認。","links":[["查看應徵資訊","contact",""]]}});
+  Object.assign(knowledge, {"cases":{"answer":"改善構想來自新人帶訓、尖峰排班及門市例會的經驗，供未來巡店管理參考。","links":[["查看門市營運改善構想","home","cases"]]},"proposal":{"answer":"到任後先了解店況，再和主管、店長確認優先事項，經核可後試行與檢討。","links":[["查看到任後工作構想","home","proposal"]]},"market":{"answer":"市場研究從商品結構和市場趨勢切入，作為門市資源配置的參考。","links":[["查看市場趨勢與營運決策","trend","market"]]},"competition":{"answer":"品牌競爭重點包括選品、會員、服務，以及線上購物和門市取貨如何銜接。","links":[["查看品牌競爭與市場定位","trend","competition"]]},"consumer":{"answer":"研究關注顧客在哪裡買，以及價格、成分與試用體驗如何影響選擇。","links":[["查看消費者行為與購物心理","trend","consumer"]]},"location":{"answer":"選點會比對商圈資料與實地觀察，再評估投資效益及風險。","links":[["查看商圈研究與展店策略","trend","location"]]},"digital":{"answer":"數位改善聚焦庫存與效期、補貨、電子標籤，以及會員與門市取貨。","links":[["查看零售數位轉型","trend","digital"]]},"people":{"answer":"人才管理從清楚的工作標準開始，搭配分階段帶訓與具體回饋。","links":[["查看人才管理","trend","people"]]},"roadmap":{"answer":"90 天計畫分三階段：建立基準、選店試行、比較成效。這是規劃，不是既有成績。","links":[["查看90 天推進計畫","trend","roadmap"]]},"metrics":{"answer":"成效可看同店營收、毛利、缺貨、報損、人時營業額和回購率。","links":[["查看營運成效與成本評估","trend","metrics"]]},"sources":{"answer":"原始資料和研究限制都列在專題最後一章。","links":[["查看資料來源","trend","sources"]]},"region":{"answer":"志願區域是桃竹苗及大台北；到職與排班安排面談確認。","links":[["查看應徵資訊","contact",""]]}});
   const patterns = [
     ["region", ["志願區域","區域任職","任職區域","希望在哪些區域","到職與排班"]],
     ["roadmap", ["90天","九十天","推進計畫"]],
@@ -133,11 +133,11 @@
     calculator: ["怎麼算損益","損益試算","損益兩平","損益平衡","打平","試算機","試算表","breakeven","break even"]
   };
   const extra = {
-    calculator:{answer:"右下角的「線上損益試算」可以輸入售價、每件變動成本、固定成本和每月銷量，查看需要賣多少才打平。兩平銷售量是固定成本除以每件的邊際貢獻；要算至少幾件時，結果往上取整。",links:[["開啟線上損益試算","calculator",""]]},
-    training:{answer:"帶新人時，黃博詩把收銀、補貨、諮詢和退換貨拆成步驟，再依照同仁卡住的地方給具體回饋。從步驟指引到回饋，都是作品集列出的實務做法。",links:knowledge.skills.links},
-    staffing:{answer:"在門市排班上，黃博詩會依平日、假日的客流調人，把人力留給關鍵時段。營運工作也包括定期盤點、缺貨查補和檢視營收與耗損。",links:knowledge.skills.links},
-    service:{answer:"遇到客訴時，黃博詩會先聽完整、釐清發生了什麼，再依門市規範協助。平時則先理解顧客需求，再提供商品選購建議。",links:knowledge.skills.links},
-    coordination:{answer:"黃博詩把總部月會的促銷、陳列要求整理成門市檢查重點，再用週會與團隊確認，也會協調物流配送與檔期陳列進度。",links:knowledge.skills.links}
+    calculator:{answer:"兩平銷售量是固定成本除以每件的邊際貢獻。輸入售價、成本和銷量，就能試算要賣幾件才打平。",links:[["開啟線上損益試算","calculator",""]]},
+    training:{answer:"帶新人時，先把收銀、補貨、諮詢和退換貨拆成步驟，再針對卡住的地方給回饋。",links:knowledge.skills.links},
+    staffing:{answer:"門市排班依平假日客流調整，優先確保尖峰時段的人力。",links:knowledge.skills.links},
+    service:{answer:"處理客訴時，會先聽完整、釐清問題，再依門市規範協助。",links:knowledge.skills.links},
+    coordination:{answer:"把總部的促銷與陳列要求整理成門市檢查重點，再透過週會和團隊確認。",links:knowledge.skills.links}
   };
   Object.assign(knowledge,extra);
   const knownFacets = [
@@ -154,14 +154,11 @@
   };
 
   function combine(topics) {
-    const seen = new Set();
-    const links = topics.flatMap(key => knowledge[key].links).filter(([,page,hash]) => {
-      const id = page + "#" + hash;
-      if (seen.has(id)) return false;
-      seen.add(id);
-      return true;
-    });
-    return {answer:topics.map(key=>knowledge[key].answer).join("\n\n"),links,topics};
+    const items = topics.map(key => knowledge[key]);
+    // Answer all identified parts, then give one destination rather than a
+    // row of competing links. No link is added for clarifying questions.
+    const firstLink = items.find(item => item.links.length)?.links[0];
+    return {answer:items.map(item=>item.answer).join("\n"),links:firstLink ? [firstLink] : [],topics};
   }
 
   // Short subjects are meaningful even in a new conversation. Treat these
@@ -184,10 +181,10 @@
     // one for a pronoun or a duration question.
     const previous = context.topics.length === 1 ? context.topics[0] : "";
     if (/^(你好|您好|嗨+|哈囉|hello|hi|謝謝(你)?|感謝(你)?)$/.test(value)) {
-      return {answer:/謝|感謝/.test(value) ? "不客氣。有想接著了解的，直接問我就好。" : "你好！想先認識黃博詩，還是看看這份藥妝研究的重點？", links:[],topics:[]};
+      return {answer:/謝|感謝/.test(value) ? "不客氣！想接著了解哪一部分？" : "你好！想看工作經歷，還是了解藥妝研究？", links:[],topics:[]};
     }
     if (/天氣|股價|最新新聞|明牌|政治立場|住址|身分證|身份證|銀行帳號|家人電話|生日|性別|健康狀況|前一份薪水|薪資待遇/.test(value)) {
-      return {answer:"作品集沒有提供這項資訊，我不能替它補答案。你是想了解黃博詩的公開背景、工作經驗，還是找聯絡方式？",links:[],topics:[]};
+      return {answer:"作品集沒有提供這項資訊。你是想了解工作背景，還是找聯絡方式？",links:[],topics:[]};
     }
 
     const short = shortSubjects.get(value.replace(/^(?:請問|我想問|我想了解|那麼|那)/,"").replace(/[嗎呢]$/,""));
@@ -211,12 +208,12 @@
       return {...combine(topics),answer:topics.map(key=>durations[key]).join("\n\n")};
     }
     if (askingTenure && !ranked.length) {
-      return {answer:"你想知道哪一段做了多久？黃博詩有 Tomod’s、築心動物醫院和 Levi’s 三段公開經歷。",links:[],topics:[]};
+      return {answer:"你想知道哪一段做了多久：Tomod’s、築心動物醫院，還是 Levi’s？",links:[],topics:[]};
     }
     const stage = value.match(/(第[一二三123]|最後一|最後|第一個月|第二個月|第三個月)(階段|步|個月|期)?/);
     if (stage && (matched("roadmap") || (!short && !ranked.length && previous==="roadmap" && /^(?:那|所以|接著)?(?:第[一二三123]|最後)/.test(value)))) {
       const phase=/一|1/.test(stage[0])&&!/最後/.test(stage[0]) ? 0 : /二|2/.test(stage[0]) ? 1 : 2;
-      const steps=["第一階段先建立各店的基準，和主管及店長確認最優先的問題，不急著一起改所有門市。","第二階段選店試行、每週追蹤指標與門市回饋，記下哪些做法能落地、哪些需要調整。","第三階段把試行成果與基準做比較，再決定擴大、調整或停止。這是規劃，不是已完成的成果。"];
+      const steps=["第一階段先建立各店基準，和主管及店長確認優先改善的問題。","第二階段選店試行，每週追蹤指標與門市回饋。","第三階段比較試行結果與基準，再決定擴大、調整或停止。"];
       return {...combine(["roadmap"]),answer:steps[phase]};
     }
     const facet=knownFacets.find(([,re])=>re.test(value))?.[0];
@@ -225,23 +222,23 @@
     }
     if (companies.length && !/還有|以及|跟.*(?:聯絡|學校)|同時|分別/.test(value)) return combine(companies);
     if (matched("contact") && /寄信|郵件|信箱|email|mail/.test(value)) {
-      return {...combine(["contact"]),answer:"你可以到聯絡頁的 Email 區塊直接開啟郵件，也可以複製信箱地址。"};
+      return {...combine(["contact"]),answer:"在聯絡頁的 Email 區塊可以開啟郵件或複製信箱地址。"};
     }
     if (short && !ranked.some(item=>item.key!==short && item.score>=4)) return combine([short]);
     if (!ranked.length) {
       if (previous && /^(那|可不可以|能不能|可以|請|接著)?再?(多|更|仔細|詳細|具體)?(說|講|介紹|聊|解釋|補充)(詳情|一點|一些|一下|一個|更多|詳細一點|看看)?(呢|嗎)?$/.test(value)) {
         const more={
-          skills:"可以。以人力調度為例，會看平日和假日的客流來安排人手；碰到顧客反映問題，則先聽清楚再依規範協助。你想多了解帶訓、排班，還是客服？",
-          roadmap:"可以。這份構想不會一開始就全面改店，而是先盤點各店狀況，再找店試做，最後看數字和現場回饋決定要不要推廣。你想先看哪個階段？",
-          experience:"可以。藥妝累積的是門市管理和人力調度，動物醫院偏櫃台服務與帶訓，服飾則偏銷售與陳列。你想深入哪一段？",
-          tomods:"可以。除了日常排班和帶訓，店長工作會檢視營收與成本、主持門市例會，也要把總部的方針轉成門市執行項目。你想先了解職責，還是店長做了多久？"
+          skills:"以人力調度為例，平日和假日會依客流調整班表。你想多了解排班還是帶訓？",
+          roadmap:"先盤點再選店試行，最後看數據和門市回饋。你想了解哪一階段？",
+          experience:"藥妝偏門市管理，動物醫院偏櫃台和帶訓，服飾偏銷售與陳列。想先看哪一段？",
+          tomods:"店長也會檢視營收和成本、主持門市例會。你想了解職責，還是任職時間？"
         }[previous];
         if(more) return {...combine([previous]),answer:more};
-        return {...combine([previous]),answer:"你想深入了解剛剛哪一部分？我可以把資料指到更具體的段落。"};
+        return {...combine([previous]),answer:"你想深入了解剛剛的哪一部分？"};
       }
       if (/^管理(呢|方面|相關|經驗)?$/.test(value)) return {answer:"你想了解實際的門市管理經驗，還是作品集提出的跨店管理構想？",links:[],topics:[]};
-      if (previous && follow) return {answer:"你是在接著問上一題，還是想換個主題？可以多給我一點線索。",links:[],topics:[],keepContext:true};
-      return {answer:"我還不確定你指的是哪一部分。是想了解工作背景、藥妝研究，還是找聯絡方式？",links:[],topics:[]};
+      if (previous && follow) return {answer:"你是在接著問上一題，還是想換個主題？",links:[],topics:[],keepContext:true};
+      return {answer:"你想了解工作背景、藥妝研究，還是找聯絡方式？",links:[],topics:[]};
     }
     if (matched("roadmap")) {
       const other=ranked.find(item=>["contact","education","calculator","resume"].includes(item.key));
@@ -841,10 +838,9 @@
         const response = answerFor(question,conversation);
         const topics=response.topics||[];
         if (!response.keepContext) conversation.topics = topics;
-        const line=message("bot", response.answer, response.links);
+        message("bot", response.answer, response.links);
         setBusy(false);
         if (!panel.hidden && document.activeElement===document.body) input.focus({ preventScroll: true });
-        if(topics[0]==="introduction") messages.scrollTop=line.offsetTop-messages.offsetTop;
       }, reduceMotion ? 0 : Math.min(780, 320 + question.length * 17));
     }
 
