@@ -1,4 +1,4 @@
-/* Portfolio AI guide: entirely local, knowledge-based demo for GitHub Pages.
+/* Portfolio AI guide: entirely local, portfolio guide for GitHub Pages.
  * No external service, API key, analytics or user-message transmission. Only
  * reminder timing and phrase history use tab-local session storage.
  * Answers are limited to verified facts already published in this portfolio.
@@ -6,7 +6,7 @@
 (() => {
   "use strict";
 
-  const routes = { home:"index.html", trend:"trend.html", contact:"contact.html", resume:"resume.html" };
+  const routes = { home:"index.html", trend:"trend.html", contact:"contact.html", resume:"resume.html", calculator:"calculator.html" };
   const reduceMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
@@ -65,14 +65,7 @@
       answer: "您可以透過行動電話、Email 或 LINE 與我聯絡。個人聯絡資訊頁提供直接撥打電話、開啟郵件、LINE 及複製資訊的功能。",
       links: [["前往聯絡資訊", "contact", ""]]
     },
-    greeting: {
-      answer: "您好！想了解黃博詩的工作經歷、核心管理能力、藥妝產業研究，或取得聯絡方式嗎？可以點選上方的快捷問題，也可以直接輸入問題。",
-      links: []
-    },
-    fallback: {
-      answer: "這個版本是依作品集內容運作的本機問答導覽，無法回答網站未提供的資訊。可以改問「Tomod's 的工作內容」、「90 天改善計畫」、「核心管理能力」或「如何聯絡」，我會帶你找到相應內容。",
-      links: [["瀏覽作品集", "home", ""], ["閱讀產業專題", "trend", ""]]
-    }
+
   };
 
   Object.assign(knowledge, {"cases":{"answer":"改善構想包含新人帶訓流程標準化、尖峰排班與補貨調度、總部方針與門市例會，以過往實務延伸為區域巡店管理的構想。具體細節與成效於面談確認。","links":[["查看門市營運改善構想","home","cases"]]},"proposal":{"answer":"到任後先熟悉規範及商圈特性，再與主管和店長確認優先改善重點，經核可後選店試行、記錄回饋及檢討成效。實際安排依公司制度與主管指示調整。","links":[["查看到任後工作構想","home","proposal"]]},"market":{"answer":"研究由市場趨勢及商品結構切入，作為門市資源配置與營運決策的起點。","links":[["查看市場趨勢與營運決策","trend","market"]]},"competition":{"answer":"研究討論特色商品、電子會員、專業照護、在地選品、門市取貨與虛實通路等競爭面向。","links":[["查看品牌競爭與市場定位","trend","competition"]]},"consumer":{"answer":"研究探討美妝保養品購買管道、價格與成分考量，以及價值感知、體驗及信任。","links":[["查看消費者行為與購物心理","trend","consumer"]]},"location":{"answer":"研究以商圈資料及實地查核、投資效益與風險作為展店策略的考量。","links":[["查看商圈研究與展店策略","trend","location"]]},"digital":{"answer":"研究涵蓋庫存與效期管理、AI 輔助補貨、電子標籤與掃碼、會員與門市承接。","links":[["查看零售數位轉型","trend","digital"]]},"people":{"answer":"專題提出清楚的工作標準、分階段新人帶訓、具體行為回饋，並兼顧人效與工作負荷。","links":[["查看人才管理","trend","people"]]},"roadmap":{"answer":"90 天計畫分三階段：建立基準及確認優先問題、選店試行及每週追蹤、比較成效並決定是否擴大。這是推進構想，不是已實施的成果。","links":[["查看90 天推進計畫","trend","roadmap"]]},"metrics":{"answer":"評估面向包含同店營收、毛利額與毛利率、抽查缺貨率、報損成本率、人時營業額及會員回購率，屬於評估構想。","links":[["查看營運成效與成本評估","trend","metrics"]]},"sources":{"answer":"專題末尾列出資料來源及研究限制，可前往查閱原始研究依據。","links":[["查看資料來源","trend","sources"]]},"region":{"answer":"應徵職位為區域營運經理，志願區域為桃竹苗及大台北；到職與排班安排於面談確認。","links":[["查看應徵資訊","contact",""]]}});
@@ -118,32 +111,125 @@
     return normalize(question).includes(normalize(word));
   }
 
-  function answerFor(question, previous = "") {
-    const value = normalize(question);
-    const found = patterns.filter(([key, words]) =>
-      key !== "greeting" && words.some(word => matches(question, word))
-    ).map(([key]) => key);
-    // A company-specific question usually needs only that company's answer.
-    // Retain an explicitly requested general career overview, however.
-    const companies = ["tomods", "levis", "zhuxin"];
-    const broadCareer = /工作經歷|工作經驗|所有經歷|完整經歷|全部經歷|做過哪些工作/.test(value);
-    const topics = found.filter(key =>
-      !(key === "experience" && found.some(item => companies.includes(item)) && !broadCareer)
-    );
-    if (!topics.length) {
-      const greeting = patterns.find(([key]) => key === "greeting");
-      const key = greeting[1].some(word => value === normalize(word)) ? "greeting" : previous && /^(請|可以|能不能|再|說|講|更|一些|多|一點|詳細|具體|更多|介紹|呢|嗎|一下)+$/.test(value) ? previous : "fallback";
-      return {...knowledge[key],topics:[key]};
-    }
-    if (topics.length === 1) return {...knowledge[topics[0]],topics};
-    const answers = topics.map(key => knowledge[key]);
-    const links = [];
+  // Prioritize what the visitor is asking about, not which exact phrase
+  // they happen to type. Keep answers grounded in the public portfolio.
+  const aliases = {
+    skills: ["專業能力","專業技能","你會什麼","會什麼","拿手","擅長什麼","強在哪","有什麼本事","有什麼能力","能做什麼","管理面向","你能帶來什麼","專長","强項","competencies","professional skills","skills","得意なこと","強み"],
+    experience: ["以前在哪上班","以前在哪工作","之前做什麼","做過什麼","做過哪些","在哪工作過","做過哪幾份","帶過店","職場背景","從業背景","零售經驗","過去在哪","work experience","career"],
+    tomods: ["tomod","tomods","拖莫","特美事","日系藥妝店","藥妝店經歷"],
+    zhuxin: ["動物診所","寵物醫院"],
+    education: ["在哪念書","哪裡念書","念哪間","念什麼","念什麼系","讀哪間","讀哪所","讀哪裡","讀哪個系","在哪讀書","還在念書","學生","education"],
+    contact: ["怎麼跟你聯絡","怎麼找到你","怎麼聯繫","怎麼約你","約面談","聯絡得到","寄信","加好友","打給你","手機號碼","contact"],
+    motivation: ["想做區域經理","想做區域營運","想做區經理","為什麼想去","為何想去","想應徵什麼","下一份想做什麼","職涯目標","想挑戰什麼"],
+    roadmap: ["前三個月","前90天","前九十天","前3個月","三個月規劃","三個月計畫","前三月","90day"],
+    strategy: ["怎麼改善門市","怎麼讓門市更好","怎麼提升營運","六個改善","六項方針"],
+    people: ["怎麼教新人","如何教新人","新人怎麼帶","怎麼帶新人","怎麼訓練新人","員工訓練"],
+    research: ["這份研究","這個專題","研究重點","研究寫了什麼","研究做了什麼","研究在談什麼","產業報告"],
+    sources: ["根據什麼","根據哪些","資料哪來","數據哪來","資料從哪","有什麼依據","引用什麼"],
+    metrics: ["怎麼衡量","怎麼知道有效","如何衡量","怎麼驗證成效","看哪些數字"],
+    location: ["怎麼選點","店開在哪","開店選址"],
+    digital: ["電子標籤","數位化","智慧補貨","ai補貨"],
+    resume: ["列印作品集","履歷檔","resume"],
+    calculator: ["怎麼算損益","損益試算","損益兩平","損益平衡","打平","試算機","試算表","breakeven","break even"]
+  };
+  const extra = {
+    calculator:{answer:"右下角的「線上損益試算」可以輸入售價、每件變動成本、固定成本和每月銷量，查看需要賣多少才打平。兩平銷售量是固定成本除以每件的邊際貢獻；要算至少幾件時，結果往上取整。",links:[["開啟線上損益試算","calculator",""]]},
+    training:{answer:"帶新人時，黃博詩把收銀、補貨、諮詢和退換貨拆成步驟，再依照同仁卡住的地方給具體回饋。從步驟指引到回饋，都是作品集列出的實務做法。",links:knowledge.skills.links},
+    staffing:{answer:"在門市排班上，黃博詩會依平日、假日的客流調人，把人力留給關鍵時段。營運工作也包括定期盤點、缺貨查補和檢視營收與耗損。",links:knowledge.skills.links},
+    service:{answer:"遇到客訴時，黃博詩會先聽完整、釐清發生了什麼，再依門市規範協助。平時則先理解顧客需求，再提供商品選購建議。",links:knowledge.skills.links},
+    coordination:{answer:"黃博詩把總部月會的促銷、陳列要求整理成門市檢查重點，再用週會與團隊確認，也會協調物流配送與檔期陳列進度。",links:knowledge.skills.links}
+  };
+  Object.assign(knowledge,extra);
+  const knownFacets = [
+    ["training",/新人|帶訓|帶人|教同事|培訓|培育|訓練員工|訓練同仁/],
+    ["staffing",/排班|人力|調班|調度|缺人|尖峰/],
+    ["service",/客訴|抱怨|奧客|顧客服務|顧客不滿/],
+    ["coordination",/總部|跨部門|門市週會|門市例會/]
+  ];
+  const employers = ["tomods","zhuxin","levis"];
+  const durations = {
+    tomods:"黃博詩在 Tomod’s 約 6 年，其中約 3 年擔任門市店長。",
+    zhuxin:"黃博詩在築心動物醫院約 4 年，任職期間也兼任新人帶訓。",
+    levis:"黃博詩在 Levi’s 約 2 年，從事服飾門市銷售與營運。"
+  };
+
+  function combine(topics) {
     const seen = new Set();
-    answers.forEach(item => item.links.forEach(link => {
-      const id = link[1] + "#" + link[2];
-      if (!seen.has(id)) { seen.add(id); links.push(link); }
-    }));
-    return { answer: answers.map(item => item.answer).join("\n\n"), links, topics };
+    const links = topics.flatMap(key => knowledge[key].links).filter(([,page,hash]) => {
+      const id = page + "#" + hash;
+      if (seen.has(id)) return false;
+      seen.add(id);
+      return true;
+    });
+    return {answer:topics.map(key=>knowledge[key].answer).join("\n\n"),links,topics};
+  }
+
+  function answerFor(question, context) {
+    const value = normalize(question);
+    const previous = context.topics[0];
+    if (/^(你好|您好|嗨+|哈囉|hello|hi|謝謝(你)?|感謝(你)?)$/.test(value)) {
+      return {answer:/謝|感謝/.test(value) ? "不客氣。有想接著了解的，直接問我就好。" : "你好！想先認識黃博詩，還是看看這份藥妝研究的重點？", links:[],topics:[]};
+    }
+    if (/天氣|股價|最新新聞|明牌|政治立場|住址|身分證|身份證|銀行帳號|家人電話|生日|性別|健康狀況|前一份薪水|薪資待遇/.test(value)) {
+      return {answer:"作品集沒有提供這項資訊，我不能替它補答案。你是想了解黃博詩的公開背景、工作經驗，還是找聯絡方式？",links:[],topics:[]};
+    }
+
+    const allKeys = new Set([...patterns.map(([key])=>key),...Object.keys(aliases)]);
+    const ranked = [...allKeys].filter(key=>key!=="greeting").map(key=>{
+      const terms = [...new Set([...(aliases[key] || []), ...(patterns.find(entry=>entry[0]===key)?.[1] || [])])];
+      const hits = terms.filter(term => matches(question,term));
+      const score = hits.length ? Math.max(...hits.map(term=>Math.min(9,normalize(term).length))) + Math.min(3,hits.length-1) : 0;
+      return {key,score};
+    }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score);
+    const matched = key => ranked.some(item=>item.key===key);
+    const companies = employers.filter(matched);
+    const follow = previous && /^(那|所以|接著|接下来|接下來|還有|然后|然後|如果|例如|可以再|能再|它|這個|這些|第二|第三|第一)|呢$/.test(value);
+    const askingTenure = /多久|幾年|多少年|年資/.test(value);
+    if (askingTenure && (companies.length || employers.includes(previous))) {
+      const topics=companies.length ? companies : [previous];
+      return {...combine(topics),answer:topics.map(key=>durations[key]).join("\n\n")};
+    }
+    if (askingTenure && !ranked.length) {
+      return {answer:"你想知道哪一段做了多久？黃博詩有 Tomod’s、築心動物醫院和 Levi’s 三段公開經歷。",links:[],topics:[]};
+    }
+    const stage = value.match(/(第[一二三123]|最後一|最後|第一個月|第二個月|第三個月)(階段|步|個月|期)?/);
+    if (stage && (matched("roadmap") || previous==="roadmap")) {
+      const phase=/一|1/.test(stage[0])&&!/最後/.test(stage[0]) ? 0 : /二|2/.test(stage[0]) ? 1 : 2;
+      const steps=["第一階段先建立各店的基準，和主管及店長確認最優先的問題，不急著一起改所有門市。","第二階段選店試行、每週追蹤指標與門市回饋，記下哪些做法能落地、哪些需要調整。","第三階段把試行成果與基準做比較，再決定擴大、調整或停止。這是規劃，不是已完成的成果。"];
+      return {...combine(["roadmap"]),answer:steps[phase]};
+    }
+    const facet=knownFacets.find(([,re])=>re.test(value))?.[0];
+    if (facet && !companies.length && !matched("roadmap") && !/研究|策略|改進|怎麼改善|怎麼衡量/.test(value)) {
+      return combine([facet]);
+    }
+    if (companies.length && !/還有|以及|跟.*(?:聯絡|學校)|同時|分別/.test(value)) return combine(companies);
+    if (matched("contact") && /寄信|郵件|信箱|email|mail/.test(value)) {
+      return {...combine(["contact"]),answer:"你可以到聯絡頁的 Email 區塊直接開啟郵件，也可以複製信箱地址。"};
+    }
+    if (!ranked.length) {
+      if (previous && /^(那|可不可以|能不能|可以|請|接著)?再?(多|更|仔細|詳細|具體)?(說|講|介紹|聊|解釋|補充)(詳情|一點|一些|一下|一個|更多|詳細一點|看看)?(呢|嗎)?$/.test(value)) {
+        const more={
+          skills:"可以。以人力調度為例，會看平日和假日的客流來安排人手；碰到顧客反映問題，則先聽清楚再依規範協助。你想多了解帶訓、排班，還是客服？",
+          roadmap:"可以。這份構想不會一開始就全面改店，而是先盤點各店狀況，再找店試做，最後看數字和現場回饋決定要不要推廣。你想先看哪個階段？",
+          experience:"可以。藥妝累積的是門市管理和人力調度，動物醫院偏櫃台服務與帶訓，服飾則偏銷售與陳列。你想深入哪一段？",
+          tomods:"可以。除了日常排班和帶訓，店長工作會檢視營收與成本、主持門市例會，也要把總部的方針轉成門市執行項目。你想先了解職責，還是店長做了多久？"
+        }[previous];
+        if(more) return {...combine([previous]),answer:more};
+        return {...combine([previous]),answer:"你想深入了解剛剛哪一部分？我可以把資料指到更具體的段落。"};
+      }
+      if (follow && /工作|負責|做什麼|做哪些|平常|管理/.test(value) && employers.includes(previous)) return combine([previous]);
+      if (/^管理(呢|方面|相關|經驗)?$/.test(value)) return {answer:"你想了解實際的門市管理經驗，還是作品集提出的跨店管理構想？",links:[],topics:[]};
+      return {answer:previous ? "我還不確定這句是不是接著剛剛的話題。你想了解具體做法、相關經歷，還是要找另一部分？" : "我還不確定你想了解哪一塊。是黃博詩的工作背景、藥妝研究，還是怎麼聯絡？你可以照自己的方式說。",links:[],topics:[]};
+    }
+    if (matched("roadmap")) {
+      const other=ranked.find(item=>["contact","education","calculator","resume"].includes(item.key));
+      return combine(other ? ["roadmap",other.key] : ["roadmap"]);
+    }
+    const best=ranked[0].key;
+    const two=ranked.find(item=>item.key!==best && item.score>=2 &&
+      !((best==="research" && ["strategy","market"].includes(item.key)) ||
+        (best==="experience" && item.key==="skills") || (best==="skills" && item.key==="experience")));
+    return combine(two && /還有|以及|順便|和|跟|同時|分別|另外|與|，|；/.test(question) ? [best,two.key] : [best]);
   }
 
   function element(tag, className, textValue) {
@@ -210,7 +296,7 @@
     const form = element("form", "bs-ai-form");
     const input = element("input", "bs-ai-input");
     input.type = "text";
-    input.placeholder = "例如：如何聯絡？";
+    input.placeholder = "想了解什麼？";
     input.autocomplete = "off";
     input.maxLength = 200;
     input.setAttribute("aria-label", "輸入作品集相關問題");
@@ -319,7 +405,8 @@
 
     let openedOnce = false;
     let busy = false;
-    let composing = false, previousTopic = "";
+    let composing = false;
+    const conversation = {topics:[]};
     const sections = sectionDefs[pageKind].flatMap(d=>Array.from(document.querySelectorAll(d[0])).map(node=>({node,id:d[1],topic:d[2],phrase:d[3]})));
     function visibleSection() {
       const y = innerHeight * .32;
@@ -564,7 +651,7 @@
       if (open) {
         if (!openedOnce) {
           message("bot",
-            "你好，想了解哪一部分？直接打字就好。你可以問「有哪些工作經歷？」或「90 天計畫怎麼安排？」我會用作品集的資料回答。",
+            "你好，我可以幫你了解這份作品集。想知道什麼，照自己的話直接打字就好；也可以接著上一題問。",
             []);
           openedOnce = true;
         }
@@ -600,9 +687,9 @@
 
       window.setTimeout(() => {
         typing.remove();
-        const response = answerFor(question,previousTopic);
+        const response = answerFor(question,conversation);
         const topics=response.topics||[];
-        if(topics[0] && !["greeting","fallback","resume"].includes(topics[0])) previousTopic=topics[0];
+        if (topics.length) conversation.topics = topics;
         const line=message("bot", response.answer, response.links);
         setBusy(false);
         if (!panel.hidden && document.activeElement===document.body) input.focus({ preventScroll: true });
