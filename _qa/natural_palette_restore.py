@@ -18,6 +18,11 @@ UNIFIED_NAVIGATION=json.loads(Path(__file__).with_name("unified_navigation_appro
 CONTENT_DEDUP=json.loads(Path(__file__).with_name("content_dedup_approved.json").read_text(encoding="utf-8"))
 
 def restore_natural_html(name, html):
+    if name in {"index.html", "trend.html", "contact.html", "data-visualization.html"}:
+        for asset, previous in (("css", "20261202-shared-clock"), ("js", "20261203-cross-section")):
+            new = f'assets/ai-assistant.{asset}?v=20261203-synced-tools"'
+            assert html.count(new) == 1, (name, "shared tools release key")
+            html = html.replace(new, f'assets/ai-assistant.{asset}?v={previous}"', 1)
     if name == "index.html":
         # Validate both current font URLs against the live HTML, then restore
         # only their historical query payload so all old offsets still apply.
