@@ -306,7 +306,7 @@
     form.append(input, send);
 
     const note = element("p", "bs-ai-disclaimer",
-      "本機知識庫示範｜回答以本站公開資料為準，不連線外部 AI。");
+      "作品集問答｜依本站公開資料回答。");
     panel.append(header, messages, form, note);
 
     const launcher = element("button", "bs-ai-launcher");

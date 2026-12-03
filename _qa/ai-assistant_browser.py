@@ -64,6 +64,7 @@ try:
             panel = page.get_by_role("region", name="黃博詩的AI小助手")
             expect(panel).to_be_visible()
             expect(panel.locator("button")).to_have_count(2)
+            expect(panel.locator(".bs-ai-disclaimer")).to_have_text("作品集問答｜依本站公開資料回答。")
             expect(page.locator(".bs-ai-guide-hint")).to_have_attribute("aria-hidden", "true")
             expect(panel.locator(".bs-ai-message--bot .bs-ai-message-text").first).to_have_text("您好，我是 AI 小助手。想了解這份作品集中的工作經歷、管理能力或藥妝產業研究嗎？您可以直接提問，我會整理重點，並帶您找到相關章節。")
             box = panel.bounding_box()
