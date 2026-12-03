@@ -187,7 +187,7 @@ with sync_playwright() as p:
   # until visible, then take 0.8s to fade in once without position changes.
   page=browser.new_page(viewport={'width':390 if name.startswith('mobile') else 1440,'height':240})
   page.goto(base+name+'?view='+('mobile' if name.startswith('mobile') else 'desktop'))
-  photo=page.locator('img[src="assets/portrait-cafe-iphone17.webp"]')
+  photo=page.locator('img[src="assets/portrait-contact-20261204.webp"]')
   expect(photo).to_have_count(1)
   photo.evaluate('(e)=>e.decode()')
   # Approved 2026-11-23 cafe WebP: 640 x 800; its exact SHA-256 is pinned in check.py.

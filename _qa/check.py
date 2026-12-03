@@ -513,36 +513,42 @@ for rel in ('trend.html',):
              ('sources','研究來源','情報源と研究の限界')]
    if links!=expected or 'bilingual-current' in nav.group(0):
     errors.append(rel+': research bilingual chapter labels or anchors changed')
-# Preserve the earlier original contact portrait as a provenance backup.
-# The 2026-11-23 user-selected original cafe photo is cropped to 4:5 and compressed for the contact frame, without generative facial changes.
+# Retain previously approved portrait derivatives as provenance backups.
 portrait_path=ROOT/'contact-portrait-20261109.jpg'
 portrait_sha256='07b12e127431934991eb06749525344e02389b28919bd0465879848897f0ffef'
 if not portrait_path.is_file() or hashlib.sha256(portrait_path.read_bytes()).hexdigest()!=portrait_sha256:
  errors.append('contact portrait: prior original photograph differs from approved source')
-avatar_path=ROOT/'assets/portrait-cafe-iphone17.webp'
+cafe_backup=ROOT/'assets/portrait-cafe-iphone17.webp'
+if not cafe_backup.is_file() or hashlib.sha256(cafe_backup.read_bytes()).hexdigest()!='7da8cb136aa8f2a9104d0ff36fdd021e58f34eec0d99a19fab8eabb44ebb0840':
+ errors.append('contact portrait: previously approved cafe backup changed')
+# Approved 2026-12-04 contact-only render from a supplied original:
+# close crop and tone only; no generative or facial edits.
+avatar_url='assets/portrait-contact-20261204.webp'
+avatar_path=ROOT/avatar_url
 if not avatar_path.is_file():
- errors.append('new circular profile image asset missing')
+ errors.append('approved profile image asset missing')
 else:
  avatar_data=avatar_path.read_bytes()
- if (not avatar_data.startswith(b'RIFF') or b'WEBP' not in avatar_data[:16]
-     or hashlib.sha256(avatar_data).hexdigest()!='7da8cb136aa8f2a9104d0ff36fdd021e58f34eec0d99a19fab8eabb44ebb0840'):
-  errors.append('new profile photo: WebP does not match the approved user-provided cafe conversion')
+ if (not avatar_data.startswith(b'RIFF') or avatar_data[8:12]!=b'WEBP'
+     or hashlib.sha256(avatar_data).hexdigest()!='610c0122553d8b7bcde38cb0c6f56bd16451d1f230fab5daaec6c90ac636cab4'):
+  errors.append('profile photo: WebP does not match the approved crop and tone')
 for rel in ('contact.html',):
  html=(ROOT/rel).read_text(encoding='utf-8')
  if len(re.findall(r'<img\b',html))!=1:
   errors.append(rel+': expected exactly one personal portrait image')
- if len(re.findall(r'<img\b[^>]*src="assets/portrait-cafe-iphone17.webp"',html))!=1:
-  errors.append(rel+': new circular portrait missing')
+ if len(re.findall(r'<img\b[^>]*src="'+re.escape(avatar_url)+r'"',html))!=1:
+  errors.append(rel+': approved portrait missing')
  if 'contact-portrait-fade.css' not in html:
   errors.append(rel+': portrait fade style missing')
- if 'assets/portrait-cafe-iphone17.webp' not in html:
-  errors.append(rel+': new cafe portrait metadata/preload missing')
+ if f'<link rel="preload" as="image" href="{avatar_url}"' not in html:
+  errors.append(rel+': approved portrait preload missing')
  if 'width="320" height="400" class="contact-portrait-photo"' not in html:
-  errors.append(rel+': reduced pixel dimensions not declared')
- if 'https://mystiqueduncan-beep.github.io/-/assets/portrait-cafe-iphone17.webp' not in html:
+  errors.append(rel+': portrait display ratio not declared')
+ if f'<meta property="og:image" content="https://mystiqueduncan-beep.github.io/-/{avatar_url}"' not in html:
   errors.append(rel+': social preview not updated')
-for rel in ('index.html','trend.html'):
- if 'assets/portrait-img3264.webp' in (ROOT/rel).read_text(encoding='utf-8'):
+for rel in ('index.html','trend.html','resume.html','calculator.html','data-visualization.html'):
+ html=(ROOT/rel).read_text(encoding='utf-8')
+ if avatar_url in html or (rel in ('index.html','trend.html') and 'assets/portrait-img3264.webp' in html):
   errors.append(rel+': new portrait must stay contact-only')
 # Shared top-positioned version switch and contact-only photo reveal.
 for rel in ('index.html','trend.html','contact.html'):

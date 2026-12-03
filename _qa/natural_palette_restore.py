@@ -19,6 +19,20 @@ CONTENT_DEDUP=json.loads(Path(__file__).with_name("content_dedup_approved.json")
 TAIWAN_PUBLIC_SOURCES=json.loads(Path(__file__).with_name("taiwan_public_sources_approved.json").read_text(encoding="utf-8"))
 
 def restore_natural_html(name, html):
+    if name == "contact.html":
+        # Reverse only the approved portrait URL in the three exact elements;
+        # retain the historical byte offsets and all unrelated content locks.
+        portrait = "assets/portrait-contact-20261204.webp"
+        previous_portrait = "assets/portrait-cafe-iphone17.webp"
+        assert html.count(portrait) == 3 and previous_portrait not in html, (name, "approved portrait references")
+        for fragment in (
+            '<meta property="og:image" content="https://mystiqueduncan-beep.github.io/-/{portrait}">',
+            '<link rel="preload" as="image" href="{portrait}" fetchpriority="high">',
+            '<img decoding="async" fetchpriority="high" width="320" height="400" class="contact-portrait-photo" src="{portrait}" alt="黃博詩 (HUANG BO-SHIH)">',
+        ):
+            current = fragment.format(portrait=portrait)
+            assert html.count(current) == 1, (name, "approved portrait markup")
+            html = html.replace(current, fragment.format(portrait=previous_portrait), 1)
     if name == "trend.html":
         # Apply only exact citation/denomination changes authorized for the
         # equivalent Taiwan government releases, before historic hashes.
