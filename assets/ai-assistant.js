@@ -265,6 +265,8 @@
     calcFace.append(calcIcon, calcCopy);
     calculator.append(calcFace);
     const dock = element("div","bs-ai-dock");
+    dock.setAttribute("role", "navigation");
+    dock.setAttribute("aria-label", "作品集工具");
     dock.append(calculator, launcher, hint);
     root.append(panel, dock);
     document.body.append(root);
