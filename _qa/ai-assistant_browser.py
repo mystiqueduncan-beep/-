@@ -135,6 +135,9 @@ try:
             panel = freeform.locator("#bs-ai-panel")
             prompt = panel.get_by_role("textbox", name="輸入作品集相關問題")
             turns = [
+                ("能力？", "四項核心管理能力", "index.html#competencies"),
+                ("自我介紹", "您好，我是黃博詩", "index.html#career"),
+                ("能力？", "四項核心管理能力", "index.html#competencies"),
                 ("專業能力？", "四項核心管理能力", "index.html#competencies"),
                 ("你有什麼本事", "四項核心管理能力", "index.html#competencies"),
                 ("可以再多說一點嗎？", "以人力調度為例", "index.html#competencies"),
@@ -142,8 +145,13 @@ try:
                 ("以前在哪上班？", "築心動物醫院 4 年", "index.html#career"),
                 ("那 Tomod’s 呢？", "從門市正職走向門市店長", "index.html#career"),
                 ("那當店長多久？", "約 3 年擔任門市店長", "index.html#career"),
+                ("那 Levi’s 的工作內容呢？", "在 Levi's 任職約 2 年", "index.html#career"),
+                ("那在那裡做了多久？", "在 Levi’s 約 2 年", "index.html#career"),
+                ("那畢業了嗎？", "預計 2030 年 6 月畢業", "contact.html#education"),
+                ("那當店長多久？", "你想知道哪一段做了多久", None),
                 ("能說說前三個月會做什麼嗎？", "90 天計畫分三階段", "trend.html#roadmap"),
                 ("第二階段呢？", "第二階段選店試行", "trend.html#roadmap"),
+                ("工作？", "築心動物醫院 4 年", "index.html#career"),
                 ("請問怎麼寄信給你？", "複製信箱地址", "contact.html"),
                 ("賣多少才會打平？", "固定成本除以每件的邊際貢獻", "calculator.html"),
                 ("管理？", "還是作品集提出的跨店管理構想", None),

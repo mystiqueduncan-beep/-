@@ -164,9 +164,25 @@
     return {answer:topics.map(key=>knowledge[key].answer).join("\n\n"),links,topics};
   }
 
+  // Short subjects are meaningful even in a new conversation. Treat these
+  // as exact phrases so, for example, a question about company performance
+  // doesn't pick up the generic word "能力" and become a résumé answer.
+  const shortSubjects = new Map(Object.entries({
+    skills:["能力","專業","哪方面擅長","有哪些能力","有什麼技能","強項"],
+    experience:["工作","經驗","職歷","工作內容","做過甚麼"],
+    education:["學歷","教育","念書","讀書","哪間學校","讀哪裡"],
+    research:["研究","專題","藥妝研究"], strategy:["策略","改善"],
+    roadmap:["三個月","90日","九十日","進度計畫"], sources:["來源","引用","出處"],
+    metrics:["成效","指標"], contact:["聯絡","聯繫","聯絡方式","聯絡方法","聯絡管道"],
+    calculator:["損益","兩平","試算","在哪試算"], resume:["列印","履歷下載"],
+    motivation:["動機","職涯","目標"]
+  }).flatMap(([topic,words])=>words.map(word=>[normalize(word),topic])));
+
   function answerFor(question, context) {
     const value = normalize(question);
-    const previous = context.topics[0];
+    // With two plausible subjects in the last answer, don't silently choose
+    // one for a pronoun or a duration question.
+    const previous = context.topics.length === 1 ? context.topics[0] : "";
     if (/^(你好|您好|嗨+|哈囉|hello|hi|謝謝(你)?|感謝(你)?)$/.test(value)) {
       return {answer:/謝|感謝/.test(value) ? "不客氣。有想接著了解的，直接問我就好。" : "你好！想先認識黃博詩，還是看看這份藥妝研究的重點？", links:[],topics:[]};
     }
@@ -174,6 +190,9 @@
       return {answer:"作品集沒有提供這項資訊，我不能替它補答案。你是想了解黃博詩的公開背景、工作經驗，還是找聯絡方式？",links:[],topics:[]};
     }
 
+    const short = shortSubjects.get(value.replace(/^(?:請問|我想問|我想了解|那麼|那)/,"").replace(/[嗎呢]$/,""));
+    const linkedWork = /^(那|所以|這份|那份|這段).*(工作內容|職責|負責什麼|平常做什麼|工作是什麼)$/.test(value);
+    if (linkedWork && employers.includes(previous)) return combine([previous]);
     const allKeys = new Set([...patterns.map(([key])=>key),...Object.keys(aliases)]);
     const ranked = [...allKeys].filter(key=>key!=="greeting").map(key=>{
       const terms = [...new Set([...(aliases[key] || []), ...(patterns.find(entry=>entry[0]===key)?.[1] || [])])];
@@ -183,9 +202,11 @@
     }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score);
     const matched = key => ranked.some(item=>item.key===key);
     const companies = employers.filter(matched);
-    const follow = previous && /^(那|所以|接著|接下来|接下來|還有|然后|然後|如果|例如|可以再|能再|它|這個|這些|第二|第三|第一)|呢$/.test(value);
+    if (linkedWork && !companies.length && employers.includes(previous)) return combine([previous]);
+    const follow = /^(那|所以|接著|接下來|還有|然後|例如|可以再|能再|它|這個|這些)|呢$/.test(value);
     const askingTenure = /多久|幾年|多少年|年資/.test(value);
-    if (askingTenure && (companies.length || employers.includes(previous))) {
+    const tenureFollowup = /^(?:那|所以|請問)?(?:他|她|你)?(?:在那裡|在那邊|那家店|那份工作)?(?:任職|工作|做了?|當店長|擔任店長|店長)?(?:多久了?|幾年了?|多少年了?|年資)(?:呢|嗎)?$/.test(value);
+    if (askingTenure && (companies.length || (!ranked.length && tenureFollowup && employers.includes(previous)))) {
       const topics=companies.length ? companies : [previous];
       return {...combine(topics),answer:topics.map(key=>durations[key]).join("\n\n")};
     }
@@ -193,7 +214,7 @@
       return {answer:"你想知道哪一段做了多久？黃博詩有 Tomod’s、築心動物醫院和 Levi’s 三段公開經歷。",links:[],topics:[]};
     }
     const stage = value.match(/(第[一二三123]|最後一|最後|第一個月|第二個月|第三個月)(階段|步|個月|期)?/);
-    if (stage && (matched("roadmap") || previous==="roadmap")) {
+    if (stage && (matched("roadmap") || (!short && !ranked.length && previous==="roadmap" && /^(?:那|所以|接著)?(?:第[一二三123]|最後)/.test(value)))) {
       const phase=/一|1/.test(stage[0])&&!/最後/.test(stage[0]) ? 0 : /二|2/.test(stage[0]) ? 1 : 2;
       const steps=["第一階段先建立各店的基準，和主管及店長確認最優先的問題，不急著一起改所有門市。","第二階段選店試行、每週追蹤指標與門市回饋，記下哪些做法能落地、哪些需要調整。","第三階段把試行成果與基準做比較，再決定擴大、調整或停止。這是規劃，不是已完成的成果。"];
       return {...combine(["roadmap"]),answer:steps[phase]};
@@ -206,6 +227,7 @@
     if (matched("contact") && /寄信|郵件|信箱|email|mail/.test(value)) {
       return {...combine(["contact"]),answer:"你可以到聯絡頁的 Email 區塊直接開啟郵件，也可以複製信箱地址。"};
     }
+    if (short && !ranked.some(item=>item.key!==short && item.score>=4)) return combine([short]);
     if (!ranked.length) {
       if (previous && /^(那|可不可以|能不能|可以|請|接著)?再?(多|更|仔細|詳細|具體)?(說|講|介紹|聊|解釋|補充)(詳情|一點|一些|一下|一個|更多|詳細一點|看看)?(呢|嗎)?$/.test(value)) {
         const more={
@@ -217,9 +239,9 @@
         if(more) return {...combine([previous]),answer:more};
         return {...combine([previous]),answer:"你想深入了解剛剛哪一部分？我可以把資料指到更具體的段落。"};
       }
-      if (follow && /工作|負責|做什麼|做哪些|平常|管理/.test(value) && employers.includes(previous)) return combine([previous]);
       if (/^管理(呢|方面|相關|經驗)?$/.test(value)) return {answer:"你想了解實際的門市管理經驗，還是作品集提出的跨店管理構想？",links:[],topics:[]};
-      return {answer:previous ? "我還不確定這句是不是接著剛剛的話題。你想了解具體做法、相關經歷，還是要找另一部分？" : "我還不確定你想了解哪一塊。是黃博詩的工作背景、藥妝研究，還是怎麼聯絡？你可以照自己的方式說。",links:[],topics:[]};
+      if (previous && follow) return {answer:"你是在接著問上一題，還是想換個主題？可以多給我一點線索。",links:[],topics:[],keepContext:true};
+      return {answer:"我還不確定你指的是哪一部分。是想了解工作背景、藥妝研究，還是找聯絡方式？",links:[],topics:[]};
     }
     if (matched("roadmap")) {
       const other=ranked.find(item=>["contact","education","calculator","resume"].includes(item.key));
@@ -818,7 +840,7 @@
         typing.remove();
         const response = answerFor(question,conversation);
         const topics=response.topics||[];
-        if (topics.length) conversation.topics = topics;
+        if (!response.keepContext) conversation.topics = topics;
         const line=message("bot", response.answer, response.links);
         setBusy(false);
         if (!panel.hidden && document.activeElement===document.body) input.focus({ preventScroll: true });
