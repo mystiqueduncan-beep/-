@@ -234,9 +234,13 @@ with sync_playwright() as p:
   page.close()
  # The separate printable A4 résumé keeps its two-page structure,
  # while decorative/editorial notes from the supplied screenshots are removed.
- for width in (390, 1024, 1440):
+ for width in (320, 390, 530, 768, 1024, 1440):
   page=browser.new_page(viewport={'width':width,'height':900})
   page.goto(base+'resume.html',wait_until='domcontentloaded')
+  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), ('resume preview overflow',width)
+  assert page.locator('.paper').evaluate_all('''els=>els.every(e=>{
+     const r=e.getBoundingClientRect(); return r.width>0 && r.left>=-1 && r.right<=innerWidth+1;
+  })'''), ('A4 preview stays within the screen',width)
   headings=page.locator('.dossier-header .left').all_inner_texts()
   assert headings==['PERSONAL RÉSUMÉ ✦ 個人簡歷']*2,('bilingual resume headings',width,headings)
   assert page.locator('.paper').count()==2,('resume pages',width)

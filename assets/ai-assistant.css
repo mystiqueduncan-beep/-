@@ -4,6 +4,7 @@
 @media screen {
   .bs-ai-root {
     position: fixed;
+    translate: var(--bs-dock-x, 0px) var(--bs-dock-y, 0px);
     z-index: 9000;
     right: max(16px, env(safe-area-inset-right));
     bottom: max(18px, env(safe-area-inset-bottom));
@@ -485,7 +486,8 @@
   .bs-ai-root .bs-ai-dock .bs-ai-guide-hint::after {display:none;}
   .bs-ai-root .bs-ai-guide-face {position:relative;display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;border:1px solid #a7b6a2;border-radius:10px 10px 3px 10px;background:#fdfbf6;box-shadow:0 3px 8px #53645712;}
   .bs-ai-root .bs-ai-guide-face::after {content:"";position:absolute;bottom:-5px;right:7px;width:8px;height:8px;background:#fdfbf6;border-right:1px solid #a7b6a2;border-bottom:1px solid #a7b6a2;transform:skewY(35deg);pointer-events:none;}
-  .bs-ai-root .bs-ai-guide-hint::before {content:"";position:absolute;inset:-6px 0 0;pointer-events:auto;}
+  .bs-ai-root .bs-ai-guide-hint::before {content:"";position:absolute;inset:-6px 0 0;pointer-events:none;}
+  .bs-ai-root:not(.bs-ai-root--open) .bs-ai-guide-hint.is-visible::before {pointer-events:auto;}
 }
 
 /* Reserve launcher geometry independently of font metrics and loading. */
@@ -535,11 +537,15 @@
     border:0;box-shadow:none;background:none;padding:0 0 2px;min-height:0;
     border-radius:0;text-decoration:underline;text-underline-offset:3px;
   }
-  @media(max-width:365px) {
-    .bs-ai-root .bs-ai-dock {gap:9px;}
-    .bs-ai-root .bs-ai-dock .bs-ai-launcher-face {gap:5px;padding:6px 9px;}
-    .bs-ai-root .bs-ai-dock .bs-ai-launcher-emblem {width:27px;height:27px;flex-basis:27px;}
-    .bs-ai-root .bs-ai-dock .bs-ai-launcher-label {font-size:14px;}
-    .bs-ai-root .bs-ai-dock .bs-ai-launcher-caption {font-size:10px;}
+  @media(max-width:600px) {
+    .bs-ai-root .bs-ai-dock {gap:8px;}
+    .bs-ai-root .bs-ai-dock,
+    .bs-ai-root .bs-ai-dock .bs-ai-launcher,
+    .bs-ai-root .bs-ai-dock .bs-ai-launcher-face {height:44px;min-height:44px;max-height:44px;}
+    .bs-ai-root .bs-ai-dock .bs-ai-launcher {min-width:0;}
+    .bs-ai-root .bs-ai-dock .bs-ai-launcher-face {gap:5px;padding:5px 9px;}
+    .bs-ai-root .bs-ai-dock .bs-ai-launcher-emblem {width:24px;height:24px;flex-basis:24px;}
+    .bs-ai-root .bs-ai-dock .bs-ai-launcher-label {font-size:13px;}
+    .bs-ai-root .bs-ai-dock .bs-ai-launcher-caption {display:none;}
   }
 }

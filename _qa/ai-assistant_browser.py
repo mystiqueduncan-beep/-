@@ -90,6 +90,39 @@ try:
             expect(page.get_by_role("button", name="開啟AI小助手")).to_be_visible()
             page.close()
 
+        # Reproduce obstruction points without scrolling the link itself into
+        # view or moving the pointer. Hit testing proves the page, not a dock
+        # tool, actually receives pointer input where overlap used to occur.
+        for file_name, width, height, selector, footer in (
+            ("index.html", 320, 568, 'a.home-project-action', False),
+            ("index.html", 320, 568, '.home-quick-actions a[href="contact.html"]', False),
+            ("trend.html", 390, 844, '.hero a[href="#roadmap"]', False),
+            ("index.html", 390, 844, 'a[href="#top"]', True),
+            ("data-visualization.html", 390, 844, 'a[href$="#product-mix-chart"]', False),
+            ("contact.html", 1440, 900, "#copyPhoneBtn", False),
+        ):
+            check = browser.new_page(viewport={"width":width,"height":height}, reduced_motion="reduce")
+            check.route("https://**/*", lambda route: route.abort())
+            check.goto(f"{base}/{file_name}", wait_until="networkidle")
+            if footer:
+                check.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+            check.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+            target = check.locator(selector).first
+            points = target.evaluate("""e => {
+              const r = e.getBoundingClientRect();
+              return [[.5,.5],[.25,.25],[.75,.75]].map(([a,b]) => {
+                const x = r.x+a*r.width, y = r.y+b*r.height;
+                if (x < 0 || x >= innerWidth || y < 0 || y >= innerHeight) return null;
+                return e.contains(document.elementFromPoint(x,y));
+              });
+            }""")
+            assert True in points and False not in points, (file_name,width,selector,points)
+            bounds = check.locator(".bs-ai-dock").bounding_box()
+            assert bounds and bounds["x"] >= 0 and bounds["y"] >= 0, (file_name,width,bounds)
+            if width <= 600:
+                assert bounds["height"] == 44 and bounds["width"] < width*.86, (file_name,width,bounds)
+            check.close()
+
         # Real chat turns: independent phrasing, short questions, contextual
         # follow-ups, and a clarifying response without scripted commands.
         for width in (390, 1440):

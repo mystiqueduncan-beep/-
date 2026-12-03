@@ -86,7 +86,7 @@ def test_view(browser, base, filename, width):
     state = """e=>{const s=getComputedStyle(e);return [s.transform,s.opacity,
         s.animationName,s.transitionDuration,s.borderColor,s.backgroundColor,s.boxShadow]}"""
     for force in forces.all():
-        expect(force.locator(":scope > span:nth-child(3)")).to_be_visible()
+        expect(force.locator(":scope > :nth-child(3)")).to_be_visible()
         assert force.evaluate("(e)=>getComputedStyle(e).cursor") == "default"
     first = forces.first
     first.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
@@ -169,7 +169,7 @@ def test_view(browser, base, filename, width):
 
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), (filename,width,"horizontal overflow")
     page.emulate_media(media="print")
-    for response in forces.locator(":scope > span:nth-child(3)").all():
+    for response in forces.locator(":scope > :nth-child(3)").all():
         assert response.is_visible(), (filename, "printed Five Forces response hidden")
     for card in store.all():
         assert card.locator("strong").is_visible(),(filename,"print hides original response")
@@ -185,7 +185,7 @@ def test_view(browser, base, filename, width):
     static.goto(f"{base}/{filename}",wait_until="load")
     baseline_forces=static.locator("#competition .viz-comparison .compare-row:visible")
     assert baseline_forces.count()==5 and all(
-        response.is_visible() for response in baseline_forces.locator(":scope > span:nth-child(3)").all()
+        response.is_visible() for response in baseline_forces.locator(":scope > :nth-child(3)").all()
     ), (filename, "no-JS Five Forces response hidden")
     assert static.locator("#market .viz-comparison .compare-row:visible").count()==4
     assert static.locator("#location .viz-comparison .compare-row:visible").count()==4
