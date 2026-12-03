@@ -1,0 +1,24 @@
+# 重要版本與修改紀錄
+
+時間用臺灣日期（UTC+8），依近期更新至較早排列。這份檔案記重要功能、決策與維護變更，不代替 Git 歷史。新增紀錄應寫變更目的、影響頁與 PR；若 commit 尚無法知道，可先寫 PR，避免把預期部署誤記為成功。
+
+## 2026-12-04｜跨 AI 維護與交接
+
+- 新增 `AGENTS.md`、七份主題文件及本紀錄，更新 README 為現況入口，取代舊雙版本與快捷按鈕說明。
+- 盤點基準 `e588a40`；保留 HTML/CSS/JS、研究數值、圖片、PDF、測試與 GitHub 工作流。所發現的限制見 [測試](docs/TESTING.md)、[部署](docs/DEPLOYMENT.md) 和下節。
+
+## 2026-12-03｜站內工具、研究及簡歷
+
+- [#195](https://github.com/mystiqueduncan-beep/-/pull/195)：小助手改善缺貨、教育、研究期間與松本清競爭分析；提高螢幕簡歷小字對比；研究改引同口徑臺灣政府資料，網銷數字不變。`e588a40` 為後續下載 PDF bot commit。
+- [#193](https://github.com/mystiqueduncan-beep/-/pull/193)、[#194](https://github.com/mystiqueduncan-beep/-/pull/194)：問題可獨立辨識，僅相關追問延續上下文；先短答，至多一個站內連結。[#187](https://github.com/mystiqueduncan-beep/-/pull/187)、[#192](https://github.com/mystiqueduncan-beep/-/pull/192)：核准開場及底部說明。
+- [#188](https://github.com/mystiqueduncan-beep/-/pull/188)、[#190](https://github.com/mystiqueduncan-beep/-/pull/190)、[#191](https://github.com/mystiqueduncan-beep/-/pull/191)：五力卡片成為靜態，改善浮動工具首次展現，研究全目錄保持中性色、進度只由緊湊目錄提示。
+- [#183](https://github.com/mystiqueduncan-beep/-/pull/183)、[#184](https://github.com/mystiqueduncan-beep/-/pull/184)：首頁與聯絡頁研究 CTA 統一 A 款絲緞掃光。
+- [#178](https://github.com/mystiqueduncan-beep/-/pull/178)、[#179](https://github.com/mystiqueduncan-beep/-/pull/179)：研究取消被動 hover 浮動、保留點擊展開，合併重複提案段落，保留原圖表與 11 章。
+- [#180](https://github.com/mystiqueduncan-beep/-/pull/180)、[#181](https://github.com/mystiqueduncan-beep/-/pull/181)、[#182](https://github.com/mystiqueduncan-beep/-/pull/182)：試算與小助手共用浮動區、自由文字問答、試算中英日整合和無障礙 landmark。
+- `d0e7f49`：單一響應式網頁取代雙版本，舊手機網址轉址。[#176](https://github.com/mystiqueduncan-beep/-/pull/176)、[#177](https://github.com/mystiqueduncan-beep/-/pull/177)：首頁、個人頁與研究頁去重；保留實質經歷、年資與簡歷。
+
+## 歷史證據與待追蹤限制
+
+- 舊版 [編輯／配色](docs/retro-editorial-validation.md)、[色調版](docs/pastel-campaign-validation.md)、[圖表](docs/trend-chart-validation.md)及[原始稽核](_audit/report.md)僅供追溯，現行維護以 README 和新規範為準。
+- 既有外部工作照片重用授權未證實；部分官方網站依環境會回傳 403／503，不能僅以回應碼判定失效。
+- axe 的某些對比與 ARIA 結果需人工複核，模擬不能取代 iPhone 實機和 VoiceOver。既有線上 smoke 未逐位元涵蓋所有六頁及 PDF；請補做部署文件的逐檔驗證。以上不在文件交接 PR 內改程式、素材或測試。
