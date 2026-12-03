@@ -16,11 +16,12 @@ server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Han
 threading.Thread(target=server.serve_forever, daemon=True).start()
 with sync_playwright() as p:
     browser = p.chromium.launch()
-    for name, width in ((name, width) for name in pages for width in (390, 1440)):
+    shared_appearance = {}
+    for name, width in ((name, width) for name in pages for width in (320, 390, 1440)):
         count, href = pages[name]
         mobile = width == 390
         url = f'http://127.0.0.1:{server.server_port}/{name}.html?view={"mobile" if mobile else "desktop"}'
-        page = browser.new_page(viewport={"width": 390 if mobile else 1440, "height": 844})
+        page = browser.new_page(viewport={"width": width, "height": 844})
         page.route("https://**/*", lambda route: route.abort())
         page.goto(url, wait_until="domcontentloaded")
         links = page.locator(f'a[href="{href}"]')
@@ -32,12 +33,16 @@ with sync_playwright() as p:
               return {background:c.backgroundImage,border:c.borderBottomWidth,
                 before:getComputedStyle(e,"::before").content,
                 after:getComputedStyle(e,"::after").content,
-                color:c.color,animation:c.animationName,radius:c.borderRadius};
+                color:c.color,radius:c.borderRadius,topBorder:c.borderTop,shadow:c.boxShadow,
+                textSize:c.fontSize,weight:c.fontWeight,minHeight:c.minHeight};
             }""")
             # Preserve the pill/elevation while removing the decorative tape and heart.
-            assert "gradient" in style["background"], (name, style)
-            assert float(style["border"].replace("px","")) >= 8, (name, style)
+            assert "rgb(253, 251, 246)" in style["background"], (name, width, style)
+            assert style["color"] == "rgb(64, 85, 66)" and style["radius"] == "999px", (name, width, style)
+            assert style["border"] == "8px" and style["shadow"] == "none", (name, width, style)
             assert style["before"] == style["after"] == "none", (name, width, style)
+            expected = shared_appearance.setdefault(width, style)
+            assert style == expected, (name, width, expected, style)
             assert link.evaluate('(e)=>e.classList.contains("site-button-motion")'),(name,"shared button contract")
             assert link.locator(".research-meteor").count() == 1, (name, "meteor")
             assert link.evaluate("""e => {
@@ -81,7 +86,7 @@ with sync_playwright() as p:
         page.close()
 
         reduced = browser.new_page(
-            viewport={"width": 390 if mobile else 1440, "height": 844},
+            viewport={"width": width, "height": 844},
             reduced_motion="reduce"
         )
         reduced.route("https://**/*", lambda route: route.abort())
@@ -93,7 +98,7 @@ with sync_playwright() as p:
             assert link.locator(".research-meteor").evaluate("e=>getComputedStyle(e).display")=="none",(name,width)
         reduced.close()
 
-        fallback = browser.new_page(viewport={"width":390 if mobile else 1440,"height":844})
+        fallback = browser.new_page(viewport={"width":width,"height":844})
         fallback.add_init_script("window.IntersectionObserver=undefined;")
         fallback.route("https://**/*", lambda route: route.abort())
         fallback.goto(url, wait_until="domcontentloaded")
