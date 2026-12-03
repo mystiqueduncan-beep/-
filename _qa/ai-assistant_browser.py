@@ -65,7 +65,7 @@ try:
             expect(panel).to_be_visible()
             expect(panel.locator("button")).to_have_count(2)
             expect(page.locator(".bs-ai-guide-hint")).to_have_attribute("aria-hidden", "true")
-            expect(panel.locator(".bs-ai-message--bot .bs-ai-message-text").first).to_have_text("你好，想了解哪一部分？直接打字就好。你可以問「有哪些工作經歷？」或「90 天計畫怎麼安排？」我會用作品集的資料回答。")
+            expect(panel.locator(".bs-ai-message--bot .bs-ai-message-text").first).to_have_text("您好，我是 AI 小助手。想了解這份作品集中的工作經歷、管理能力或藥妝產業研究嗎？您可以直接提問，我會整理重點，並帶您找到相關章節。")
             box = panel.bounding_box()
             assert box is not None
             assert box["x"] >= -1 and box["x"] + box["width"] <= width + 1, (file_name, box)
