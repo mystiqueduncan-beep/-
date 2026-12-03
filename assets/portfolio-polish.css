@@ -2664,7 +2664,6 @@
     transition:background-color .22s ease,color .22s ease,transform .22s ease;
   }
   body.page-trend .reader-index-link:hover {background:#fbfcfa;}
-  body.page-trend .reader-index-link[aria-current="location"] {background:#d9e1d5;color:#35463b!important;}
   body.page-trend .reader-index-link-number {font:750 .72rem/1 var(--font-mono,ui-monospace,monospace);color:#403c34!important;}
   body.page-trend .reader-index-arrow {margin-left:auto;color:#62564d;font-size:1.2rem;}
   /* One-row reading HUD: narrow footprint, 44px touch targets, no spacer row. */
@@ -2922,11 +2921,6 @@ body :is(a.home-project-action,a.nav-btn-mk)[href="trend.html"] .research-meteor
   }
   body.page-trend .reader-guide .reader-index-link:is(:hover,:focus-visible) {
     background:#e1e8dc;transform:none;
-  }
-  body.page-trend .reader-guide .reader-index-link[aria-current="location"] {
-    background:#d9e1d5;
-    border-color:#85a387;
-    color:#35463b!important;
   }
   body.page-trend .reader-guide .reader-index-link-name {min-width:0;overflow-wrap:anywhere;}
   body.page-trend .reader-guide .reader-index-arrow {flex:none;margin-left:auto;font-size:1rem;}

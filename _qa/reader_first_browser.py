@@ -32,6 +32,11 @@ try:
             expect(guide.locator(".reader-guide__intro")).to_have_text("可以自由選章節閱讀")
             expect(guide.locator(".reader-index-group")).to_have_count(3)
             expect(guide.locator("a.reader-index-link")).to_have_count(11)
+            expect(guide.locator('a[aria-current]')).to_have_count(0)
+            palette = guide.locator("a.reader-index-link").evaluate_all("""es=>es.map(e=>{
+                const s=getComputedStyle(e);return [s.backgroundColor,s.borderTopColor,s.color];
+            })""")
+            assert all(color == palette[0] for color in palette), (width, palette)
             assert guide.locator("a.reader-index-link").evaluate_all("es=>es.map(e=>e.hash)") == ["#"+id for id in chapters]
             expect(guide.locator("select,button")).to_have_count(0)
             expect(page.locator("nav.trend-bilingual-nav:visible")).to_have_count(0)
@@ -65,7 +70,7 @@ try:
             page.mouse.wheel(0,-230)
             page.wait_for_timeout(150)
             assert compact.evaluate("e=>e.getBoundingClientRect().top")>=0
-            expect(guide.locator('a[aria-current="location"]')).to_have_attribute("href","#strategy")
+            expect(guide.locator('a[aria-current]')).to_have_count(0)
             compact.get_by_role("button",name="下一章：90天計畫").click()
             expect(compact.locator(".reader-compact-name")).to_have_text("90天計畫")
             compact.get_by_role("button",name="上一章：改善方針").click()

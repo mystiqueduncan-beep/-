@@ -42,7 +42,8 @@ def restore_natural_html(name, html):
         for before, after in (
             ('assets/mk-inspired.css"', 'assets/mk-inspired.css?v=20261203-click-only"'),
             ('assets/research-editorial.css?v=20261125-connectors"', 'assets/research-editorial.css?v=20261203-click-only"'),
-            ('assets/portfolio-polish.css?v=20261120-unified-v3"', 'assets/portfolio-polish.css?v=20261203-static-five-forces"'),
+            ('assets/portfolio-polish.css?v=20261120-unified-v3"', 'assets/portfolio-polish.css?v=20261203-neutral-toc"'),
+            ('assets/mk-inspired.js"', 'assets/mk-inspired.js?v=20261203-neutral-toc"'),
             ('assets/page-transitions.js?v=20261126-isolated-motion"', 'assets/page-transitions.js?v=20261203-static-five-forces"'),
             ('assets/regional-analysis.js?v=20261125-charts"', 'assets/regional-analysis.js?v=20261203-short-research"'),
         ):
