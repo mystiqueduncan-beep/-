@@ -153,9 +153,6 @@
     return node;
   }
 
-  const cards = {"introduction":["請自我介紹","認識職涯與管理理念"],"contact":["如何聯絡","了解聯絡管道"],"motivation":["為何應徵區域經理？","理解職涯方向"],"experience":["有哪些實務經驗？","比較三段職涯"],"tomods":["店長負責哪些工作？","深入藥妝管理"],"skills":["具備哪些管理能力？","四項核心專長"],"cases":["如何改善門市營運？","了解改善構想"],"proposal":["到任後會怎麼規劃？","工作構想"],"research":["研究的核心是什麼？","掌握專題重點"],"market":["市場研究看什麼？","市場與商品結構"],"competition":["品牌如何競爭？","比較競爭面向"],"consumer":["顧客重視什麼？","理解消費需求"],"location":["展店要考慮什麼？","商圈與投資風險"],"digital":["數位工具能做什麼？","理解虛實整合"],"people":["如何培育門市人才？","人才管理與帶訓"],"strategy":["有哪六項改善方針？","拆解改善方案"],"roadmap":["90 天如何執行？","三階段推進計畫"],"metrics":["如何評估改善成效？","營運與成本指標"],"sources":["研究依據在哪裡？","查閱原始資料"],"education":["目前的學歷是什麼？","了解教育背景"],"region":["希望在哪些區域任職？","了解求職條件"],"levis":["Levi’s 工作內容？","服飾零售實務"],"zhuxin":["築心的帶訓經驗？","了解服務與帶訓"]};
-  const facts = {"introduction":[["6 年","藥妝經驗"],["3 年","店長經驗"]],"experience":[["6 年","Tomod’s"],["4 年","築心"],["2 年","Levi’s"]],"tomods":[["6 年","藥妝經驗"],["3 年","店長經驗"]],"research":[["6 項","改善方針"],["90 天","推進構想"]],"roadmap":[["90 天","推進計畫"],["3 階段","執行構想"]]};
-  const followTopics = {"introduction":["tomods","skills","motivation"],"experience":["tomods","skills","research"],"tomods":["skills","cases","people"],"skills":["tomods","cases","people"],"research":["strategy","roadmap","metrics"],"strategy":["roadmap","metrics"],"roadmap":["metrics","strategy"],"contact":["region","education"],"education":["introduction","motivation"],"region":["motivation","contact"],"motivation":["tomods","skills","proposal"],"cases":["strategy","roadmap"],"proposal":["roadmap","metrics"],"market":["competition","consumer","strategy"],"competition":["consumer","digital"],"consumer":["competition","strategy"],"location":["market","metrics"],"digital":["strategy","metrics"],"people":["skills","tomods"],"metrics":["roadmap","strategy"],"sources":["research","metrics"],"levis":["experience","skills"],"zhuxin":["people","skills"]};
   const pageKind = /trend|data-visualization/.test(currentPage) ? "trend" : /contact/.test(currentPage) ? "contact" : "home";
   const menus = {
     home:["motivation","experience","tomods","skills","cases","introduction"],
@@ -186,7 +183,7 @@
 
     const panel = element("section", "bs-ai-panel");
     panel.id = "bs-ai-panel";
-    panel.setAttribute("aria-label", "黃博詩的閱讀小助手");
+    panel.setAttribute("aria-label", "黃博詩的AI小助手");
     panel.setAttribute("role", "region");
     panel.hidden = true;
 
@@ -195,16 +192,13 @@
     headerIcon.setAttribute("aria-hidden", "true");
     const titleBlock = element("div", "bs-ai-title-block");
     titleBlock.append(
-      element("strong", "bs-ai-title", "閱讀小助手"),
+      element("strong", "bs-ai-title", "AI小助手"),
       element("span", "bs-ai-kicker", "PORTFOLIO GUIDE / 作品集導覽")
     );
     const close = element("button", "bs-ai-close", "×");
     close.type = "button";
-    close.setAttribute("aria-label", "關閉閱讀小助手");
-    const reset = element("button", "bs-ai-reset", "↺ 重新開始對話");
-    reset.type = "button";
-    header.append(headerIcon, titleBlock, reset, close);
-    const contextLabel = element("p","bs-ai-context");
+    close.setAttribute("aria-label", "關閉AI小助手");
+    header.append(headerIcon, titleBlock, close);
 
     const messages = element("div", "bs-ai-messages");
     messages.id = "bs-ai-messages";
@@ -212,10 +206,6 @@
     messages.setAttribute("aria-label", "履歷導覽對話紀錄");
     messages.setAttribute("aria-live", "polite");
     messages.setAttribute("aria-relevant", "additions");
-
-    const promptLabel = element("p", "bs-ai-chips-label", "QUICK QUESTIONS / 快速提問");
-    const chips = element("div", "bs-ai-chips");
-
 
     const form = element("form", "bs-ai-form");
     const input = element("input", "bs-ai-input");
@@ -231,11 +221,11 @@
 
     const note = element("p", "bs-ai-disclaimer",
       "本機知識庫示範｜回答以本站公開資料為準，不連線外部 AI。");
-    panel.append(header, contextLabel, messages, promptLabel, chips, form, note);
+    panel.append(header, messages, form, note);
 
     const launcher = element("button", "bs-ai-launcher");
     launcher.type = "button";
-    launcher.setAttribute("aria-label", "開啟閱讀小助手");
+    launcher.setAttribute("aria-label", "開啟AI小助手");
     launcher.setAttribute("aria-expanded", "false");
     launcher.setAttribute("aria-controls", "bs-ai-panel");
     const face = element("span", "bs-ai-launcher-face");
@@ -246,14 +236,14 @@
     starOne.setAttribute("aria-hidden", "true");
     starTwo.setAttribute("aria-hidden", "true");
     const label = element("span", "bs-ai-launcher-copy");
-    label.append(element("strong", "bs-ai-launcher-label", "閱讀小助手"),
+    label.append(element("strong", "bs-ai-launcher-label", "AI小助手"),
       element("small", "bs-ai-launcher-caption", "找資料・直達章節"));
     face.append(emblem, label, starOne, starTwo);
     launcher.append(face);
     const hint = element("button", "bs-ai-guide-hint");
     hint.type = "button";
     hint.tabIndex = -1;
-    hint.setAttribute("aria-label", "開啟閱讀小助手");
+    hint.setAttribute("aria-label", "開啟AI小助手");
     hint.setAttribute("aria-hidden", "true");
     const hintText = element("span", "bs-ai-guide-hint-text");
     hintText.setAttribute("aria-hidden", "true");
@@ -263,10 +253,23 @@
     const hintFace = element("span", "bs-ai-guide-face");
     hintFace.append(hintText, cursor);
     hint.append(hintFace);
+    const calculator = element("a", "bs-ai-calculator");
+    calculator.href = "calculator.html";
+    const calcFace = element("span", "bs-ai-launcher-face");
+    const calcIcon = element("span", "bs-ai-launcher-emblem");
+    calcIcon.setAttribute("aria-hidden", "true");
+    calcIcon.innerHTML = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="4" y="2" width="12" height="16" rx="2"/><path d="M7 6h6M7 10h1m4 0h1m-6 4h1m4 0h1"/></svg>';
+    const calcCopy = element("span", "bs-ai-launcher-copy");
+    calcCopy.append(element("strong", "bs-ai-launcher-label", "線上損益試算"),
+      element("small", "bs-ai-launcher-caption", "算成本・看損益"));
+    calcFace.append(calcIcon, calcCopy);
+    calculator.append(calcFace);
     const dock = element("div","bs-ai-dock");
-    dock.append(launcher,hint);
+    dock.append(calculator, launcher, hint);
     root.append(panel, dock);
     document.body.append(root);
+    // Keep the original homepage route as a fallback when JavaScript is disabled.
+    document.querySelector("a.home-action-pill--project")?.remove();
 
     // One frame clock for both faces. A hidden bubble still shares the current
     // phase when it appears, and neither of the actual buttons is translated.
@@ -314,7 +317,7 @@
 
     let openedOnce = false;
     let busy = false;
-    let composing = false, previousTopic = "", replyTimer = 0, typingLine = null, menuMode = true;
+    let composing = false, previousTopic = "";
     const sections = sectionDefs[pageKind].flatMap(d=>Array.from(document.querySelectorAll(d[0])).map(node=>({node,id:d[1],topic:d[2],phrase:d[3]})));
     function visibleSection() {
       const y = innerHeight * .32;
@@ -325,9 +328,6 @@
     }
     let active = visibleSection(), pendingSection = false, sectionTimer = 0;
     let afterClose = 0;
-    function updateContext() {
-      contextLabel.textContent = "正在閱讀："+(cards[active.topic]?.[1] || "作品集");
-    }
 
     // Once greeted, suggest only topics outside the visible section.
     const directions = [
@@ -469,8 +469,8 @@
       const next = visibleSection();
       if (next.id === active.id) return;
       active = next;
-      updateContext();
-      if (!panel.hidden) { if(menuMode && !busy) renderMenu(); return; }
+
+      if (!panel.hidden) return;
       if (!state.seen || document.hidden) return;
       pendingSection = true;
       // After scrolling settles, do not keep advertising the newly active
@@ -505,7 +505,7 @@
         setTimeout(()=>revealTarget(pending.section,true),350);
       }
     } catch (_) {}
-    updateContext();
+
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) stopHint();
       else scheduleHint();
@@ -518,16 +518,10 @@
       messages.scrollTop = messages.scrollHeight;
     }
 
-    function message(sender, textValue, links, topics = []) {
+    function message(sender, textValue, links) {
       const line = element("div", "bs-ai-message bs-ai-message--" + sender);
       const bubble = element("div", "bs-ai-bubble");
       bubble.append(element("p", "bs-ai-message-text", textValue));
-      const data = facts[topics[0]];
-      if (data && sender==="bot") {
-        const grid=element("div","bs-ai-facts");
-        data.forEach(([v,l])=>{const card=element("div","bs-ai-fact");card.append(element("strong","",v),element("span","",l));grid.append(card);});
-        bubble.append(grid);
-      }
       if (links && links.length) {
         const actions = element("div", "bs-ai-actions");
         links.forEach(data => {
@@ -561,21 +555,19 @@
       root.classList.toggle("bs-ai-root--open", open);
       updateMotion();
       launcher.setAttribute("aria-expanded", String(open));
-      launcher.setAttribute("aria-label", open ? "收合閱讀小助手" : "開啟閱讀小助手");
+      launcher.setAttribute("aria-label", open ? "收合AI小助手" : "開啟AI小助手");
       pendingSection=false;
       if (!open) afterClose=Date.now()+timing.gap;
       restartHint();
       if (open) {
-        active=visibleSection(); updateContext();
         if (!openedOnce) {
           message("bot",
-            "您好！我是黃博詩的 AI 數位分身。想了解哪一部分呢？選擇下方主題，或直接輸入問題，我會提供內容摘要及對應章節。",
+            "你好，想了解哪一部分？直接打字就好。你可以問「有哪些工作經歷？」或「90 天計畫怎麼安排？」我會用作品集的資料回答。",
             []);
           openedOnce = true;
-          renderMenu();
-        } else if(menuMode&&!busy) renderMenu();
+        }
         if (!matchMedia("(pointer: coarse)").matches) input.focus({ preventScroll: true });
-        else reset.focus({preventScroll:true});
+        else close.focus({preventScroll:true});
       } else {
         launcher.focus({ preventScroll: true });
       }
@@ -585,18 +577,15 @@
       busy = value;
       input.disabled = value;
       send.disabled = value;
-      chips.querySelectorAll("button").forEach(button => { button.disabled = value; });
     }
 
-    function submitQuestion(rawQuestion, key = "") {
+    function submitQuestion(rawQuestion) {
       const question = String(rawQuestion).trim().slice(0, 200);
       if (!question || busy) return;
-      menuMode=false;
       message("user", question, []);
       input.value = "";
       setBusy(true);
       const typing = element("div", "bs-ai-message bs-ai-message--bot");
-      typingLine=typing;
       typing.setAttribute("aria-label", "正在整理作品集回答");
       const dots = element("div", "bs-ai-bubble bs-ai-typing");
       dots.setAttribute("aria-hidden", "true");
@@ -607,58 +596,17 @@
       messages.append(typing);
       scrollToLatest();
 
-      replyTimer=window.setTimeout(() => {
-        typing.remove(); typingLine=null;
-        const response = key ? {...knowledge[key],topics:[key]} : answerFor(question,previousTopic);
+      window.setTimeout(() => {
+        typing.remove();
+        const response = answerFor(question,previousTopic);
         const topics=response.topics||[];
         if(topics[0] && !["greeting","fallback","resume"].includes(topics[0])) previousTopic=topics[0];
-        const line=message("bot", response.answer, response.links, topics);
+        const line=message("bot", response.answer, response.links);
         setBusy(false);
-        renderFollow(topics[0]);
         if (!panel.hidden && document.activeElement===document.body) input.focus({ preventScroll: true });
         if(topics[0]==="introduction") messages.scrollTop=line.offsetTop-messages.offsetTop;
       }, reduceMotion ? 0 : Math.min(780, 320 + question.length * 17));
     }
-
-    function makeCard(k,fixed=false,short=false) {
-      const b=element("button","bs-ai-chip"+(fixed?" bs-ai-chip--fixed":""));
-      b.type="button";b.dataset.topic=k;
-      const title=cards[k][0];
-      b.setAttribute("aria-label",title);
-      b.append(element("strong","",title));
-      if(!short)b.append(element("small","",cards[k][1]));
-      b.addEventListener("click",()=>submitQuestion(title,k));
-      return b;
-    }
-    function renderMenu() {
-      menuMode=true;
-      chips.classList.remove("bs-ai-chips--follow");
-      promptLabel.textContent="QUICK QUESTIONS / 快速提問";
-      chips.replaceChildren();
-      const all=[...new Set([active.topic,...menus[pageKind],...menus.home])];
-      const fixed=["introduction","contact"];
-      const choices=all.filter(k=>cards[k]&&!fixed.includes(k));
-      [...fixed,...choices.slice(0,6-fixed.length)].forEach(k=>chips.append(makeCard(k,fixed.includes(k))));
-    }
-    function renderFollow(k) {
-      menuMode=false;
-      chips.classList.add("bs-ai-chips--follow");
-      promptLabel.textContent="接下來想了解什麼呢？";
-      chips.replaceChildren();
-      const options=[...new Set([...(followTopics[k]||menus[pageKind].slice(0,3)),"contact"])];
-      options.filter(x=>cards[x]&&x!==k).slice(0,4).forEach(x=>chips.append(makeCard(x,false,true)));
-      const back=element("button","bs-ai-chip bs-ai-back","返回主選單");
-      back.type="button";back.addEventListener("click",()=>{renderMenu();chips.querySelector("button")?.focus({preventScroll:true});});chips.append(back);
-    }
-    reset.addEventListener("click",()=>{
-      clearTimeout(replyTimer);typingLine?.remove();typingLine=null;
-      setBusy(false);previousTopic="";input.value="";
-      messages.replaceChildren();
-      message("bot","您好！我是黃博詩的 AI 數位分身。想了解哪一部分呢？選擇下方主題，或直接輸入問題，我會提供內容摘要及對應章節。",[]);
-      renderMenu();
-      reset.focus({preventScroll:true});
-    });
-    renderMenu();
 
     launcher.addEventListener("click", () => setOpen(panel.hidden));
     hint.addEventListener("click", () => setOpen(true));

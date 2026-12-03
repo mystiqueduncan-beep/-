@@ -42,11 +42,17 @@ try:
             page.goto(f"{base}/{file_name}{mode}", wait_until="domcontentloaded")
             opener = page.locator(".bs-ai-launcher")
             expect(opener).to_be_visible()
-            expect(opener.locator(".bs-ai-launcher-label")).to_have_text("閱讀小助手")
+            calc = page.get_by_role("link", name=re.compile("線上損益試算"))
+            expect(calc).to_have_count(1)
+            expect(calc).to_have_attribute("href", "calculator.html")
+            assert calc.bounding_box()["x"] + calc.bounding_box()["width"] < opener.bounding_box()["x"]
+            if file_name == "index.html":
+                expect(page.locator("a.home-action-pill--project")).to_have_count(0)
+            expect(opener.locator(".bs-ai-launcher-label")).to_have_text("AI小助手")
             expect(opener.locator(".bs-ai-launcher-caption")).to_have_text("找資料・直達章節")
             expect(opener.locator(".bs-ai-launcher-emblem")).to_have_text("♥")
             expect(opener.locator(".bs-ai-launcher-star")).to_have_count(2)
-            assert page.locator(".bs-ai-launcher-face").evaluate("e=>getComputedStyle(e).animationName")=="none"
+            assert opener.locator(".bs-ai-launcher-face").evaluate("e=>getComputedStyle(e).animationName")=="none"
             assert opener.locator(".bs-ai-launcher-emblem").evaluate("e=>getComputedStyle(e).animationName")=="bs-ai-heartbeat"
             assert opener.locator(".bs-ai-launcher-star").first.evaluate("e=>getComputedStyle(e).animationIterationCount")=="infinite"
             assert opener.locator(".bs-ai-launcher-face").evaluate("e=>getComputedStyle(e,'::after').animationName")=="bs-ai-halo"
@@ -54,27 +60,19 @@ try:
             opener.click()
             assert opener.locator(".bs-ai-launcher-face").evaluate("e=>getComputedStyle(e).transform")=="none"
             assert opener.locator(".bs-ai-launcher-emblem").evaluate("e=>getComputedStyle(e).animationName")=="none"
-            panel = page.get_by_role("region", name="黃博詩的閱讀小助手")
+            panel = page.get_by_role("region", name="黃博詩的AI小助手")
             expect(panel).to_be_visible()
-            expect(panel.locator(".bs-ai-chip")).to_have_count(6)
+            expect(panel.locator("button")).to_have_count(2)
             expect(page.locator(".bs-ai-guide-hint")).to_have_attribute("aria-hidden", "true")
-            expect(panel.get_by_text("您好！我是黃博詩的 AI 數位分身", exact=False)).to_be_visible()
+            expect(panel.get_by_text("直接打字就好", exact=False)).to_be_visible()
             box = panel.bounding_box()
             assert box is not None
             assert box["x"] >= -1 and box["x"] + box["width"] <= width + 1, (file_name, box)
             assert box["y"] >= -1 and box["y"] + box["height"] <= height + 1, (file_name, box)
-            expect(panel.get_by_role("button", name="請自我介紹", exact=True)).to_be_visible()
-            expect(panel.get_by_role("button", name="如何聯絡", exact=True)).to_be_visible()
-            assert not any("簡歷" in x for x in panel.locator(".bs-ai-chip").all_text_contents())
-            intro = panel.get_by_role("button", name="請自我介紹", exact=True)
-            if intro.count():
-                intro.click()
-                expect(panel.get_by_text("您好，我是黃博詩，目前就讀", exact=False)).to_be_visible(timeout=3000)
-                expect(panel.locator(".bs-ai-facts").first).to_be_visible()
-                panel.get_by_role("button", name="重新開始對話", exact=False).click()
-                expect(panel.locator(".bs-ai-chip")).to_have_count(6)
-                expect(panel.get_by_text("您好，我是黃博詩，目前就讀", exact=False)).to_have_count(0)
             prompt = panel.get_by_role("textbox", name="輸入作品集相關問題")
+            prompt.fill("請自我介紹")
+            prompt.press("Enter")
+            expect(panel.get_by_text("您好，我是黃博詩，目前就讀", exact=False)).to_be_visible(timeout=3000)
             prompt.fill("介紹你的產業分析專題")
             prompt.press("Enter")
             expect(panel.get_by_text("改善提案，不代表已實施", exact=False)).to_be_visible(timeout=3000)
@@ -88,7 +86,7 @@ try:
             expect(panel.get_by_text("無法回答網站未提供的資訊", exact=False)).to_be_visible(timeout=3000)
             page.keyboard.press("Escape")
             expect(panel).to_be_hidden()
-            expect(page.get_by_role("button", name="開啟閱讀小助手")).to_be_visible()
+            expect(page.get_by_role("button", name="開啟AI小助手")).to_be_visible()
             page.close()
 
         # Virtual clock exercises real production intervals without a long sleep.
@@ -139,10 +137,12 @@ try:
             if view=="desktop":
                 live_motion.mouse.move(10,10)
             dock=live_motion.locator(".bs-ai-dock")
-            samples=live_motion.evaluate("""async()=>{const a=document.querySelector('.bs-ai-launcher-face'),b=document.querySelector('.bs-ai-guide-face'),out=[];for(let i=0;i<16;i++){out.push([a.getBoundingClientRect().top,b.getBoundingClientRect().top,a.parentElement.getBoundingClientRect().top,b.parentElement.getBoundingClientRect().top]);await new Promise(r=>setTimeout(r,180));}return out;}""")
+            samples=live_motion.evaluate("""async()=>{const a=document.querySelector('.bs-ai-launcher .bs-ai-launcher-face'),b=document.querySelector('.bs-ai-guide-face'),c=document.querySelector('.bs-ai-calculator .bs-ai-launcher-face'),out=[];for(let i=0;i<16;i++){out.push([a.getBoundingClientRect().top,b.getBoundingClientRect().top,a.parentElement.getBoundingClientRect().top,b.parentElement.getBoundingClientRect().top,c.getBoundingClientRect().top,c.parentElement.getBoundingClientRect().top]);await new Promise(r=>setTimeout(r,180));}return out;}""")
             assert 5.2<=max(x[0] for x in samples)-min(x[0] for x in samples)<=6.5,samples
             assert max(x[0]-x[1] for x in samples)-min(x[0]-x[1] for x in samples)<0.5,samples
-            assert all(max(x[i] for x in samples)-min(x[i] for x in samples)<0.5 for i in (2,3)),samples
+            assert max(x[0]-x[4] for x in samples)-min(x[0]-x[4] for x in samples)<0.5,samples
+            assert all(max(x[i] for x in samples)-min(x[i] for x in samples)<0.5 for i in (2,3,5)),samples
+            assert all(x[1]+32 <= min(x[0],x[4]) for x in samples),samples
             if view=="desktop":
                 offset_stays_fixed = """async e => {
                   const positions = () => [...e.querySelectorAll('.bs-ai-launcher-face,.bs-ai-guide-face')]
@@ -154,7 +154,7 @@ try:
                   }
                   return true;
                 }"""
-                live_motion.locator(".bs-ai-launcher").hover()
+                live_motion.locator(".bs-ai-calculator").hover()
                 assert dock.evaluate(offset_stays_fixed), (file, "the shared motion should pause")
                 live_motion.mouse.move(10,10)
                 live_motion.keyboard.press("Tab")
@@ -233,12 +233,11 @@ try:
         assert hint.evaluate("e=>e.parentElement.classList.contains('bs-ai-dock')")
         assert contextual.locator(".bs-ai-launcher").evaluate("e=>e.parentElement.classList.contains('bs-ai-dock')")
         contextual.locator(".bs-ai-launcher").click()
-        expect(contextual.locator('.bs-ai-chip[data-topic="roadmap"]')).to_be_visible()
-        contextual.locator('.bs-ai-chip[data-topic="roadmap"]').click()
-        contextual.get_by_role("button",name="重新開始對話",exact=False).click()
-        contextual.wait_for_timeout(2000)
-        expect(contextual.locator(".bs-ai-chip")).to_have_count(6)
-        expect(contextual.locator(".bs-ai-message--user")).to_have_count(0)
+        composer = contextual.get_by_role("textbox", name="輸入作品集相關問題")
+        composer.fill("90 天如何執行？")
+        composer.press("Enter")
+        expect(contextual.locator(".bs-ai-message--bot .bs-ai-message-text")).to_have_count(2)
+        expect(contextual.locator("#bs-ai-panel button")).to_have_count(2)
         contextual.close()
 
         # A fixed random value makes each active-topic exclusion observable.
@@ -275,8 +274,8 @@ try:
 
         narrow = browser.new_page(viewport={"width": 320, "height": 568}, reduced_motion="reduce")
         narrow.goto(f"{base}/index.html?view=mobile", wait_until="domcontentloaded")
-        narrow_opener=narrow.get_by_role("button", name="開啟閱讀小助手")
-        assert narrow.locator(".bs-ai-launcher-face").evaluate("e=>getComputedStyle(e).transform")=="none"
+        narrow_opener=narrow.get_by_role("button", name="開啟AI小助手")
+        assert narrow_opener.locator(".bs-ai-launcher-face").evaluate("e=>getComputedStyle(e).transform")=="none"
         narrow_opener.click()
         box = narrow.locator("#bs-ai-panel").bounding_box()
         assert box and box["x"] >= -1 and box["y"] >= -1, box
@@ -287,6 +286,29 @@ try:
         expect(narrow.get_by_role("link", name="前往聯絡資訊")).to_be_visible(timeout=1500)
         assert narrow.get_by_role("link", name="前往聯絡資訊").get_attribute("href") == "contact.html"
         narrow.close()
+        # The new entry reaches the real calculator. Test the network-free
+        # fallback, defaults, numeric/range sync, losses, zero contribution and reset.
+        trial = browser.new_page(viewport={"width":320,"height":640}, reduced_motion="reduce")
+        trial.route("https://**/*", lambda route: route.abort())
+        trial.goto(f"{base}/index.html")
+        trial.get_by_role("link",name=re.compile("線上損益試算")).click()
+        trial.wait_for_url("**/calculator.html")
+        expect(trial.get_by_role("heading",name="線上損益試算",exact=True)).to_be_visible()
+        expect(trial.locator("#units")).to_have_text("1,334")
+        expect(trial.locator("#revenue")).to_have_text("NT$ 200,000")
+        expect(trial.locator("#profit")).to_have_text("+NT$ 60,000")
+        trial.locator("#q-number").fill("1000")
+        expect(trial.locator("#q-range")).to_have_value("1000")
+        expect(trial.locator("#profit")).to_have_text("−NT$ 30,000")
+        trial.locator("#p-number").fill("60")
+        expect(trial.locator("#units")).to_have_text("無法達成")
+        expect(trial.locator("#chart-status")).to_be_visible()
+        trial.get_by_role("button", name="還原試算條件").click()
+        expect(trial.locator("#profit")).to_have_text("+NT$ 60,000")
+        trial.locator(".formula summary").click()
+        expect(trial.locator(".formula p").first).to_contain_text("固定成本 ÷ 單位邊際貢獻")
+        assert trial.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+        trial.close()
         browser.close()
 finally:
     server.shutdown()

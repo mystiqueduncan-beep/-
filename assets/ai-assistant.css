@@ -515,3 +515,31 @@
     animation:none!important;transform:none!important;
   }
 }
+
+/* Sibling tools share the same reading offset; only their painted faces move.
+   The original guide keeps its own row above the right-hand assistant. */
+@media screen {
+  .bs-ai-root .bs-ai-dock {gap:11px;max-width:calc(100vw - 24px);}
+  .bs-ai-root .bs-ai-calculator {
+    pointer-events:auto;display:inline-flex;flex:0 0 auto;align-self:flex-start;
+    border-radius:999px;color:#403c34;text-decoration:none;letter-spacing:.015em;
+  }
+  .bs-ai-root .bs-ai-calculator .bs-ai-launcher-face {
+    background:linear-gradient(135deg,#f9f8f6,#e4ebe0);
+  }
+  .bs-ai-root .bs-ai-calculator .bs-ai-launcher-emblem {animation:none;}
+  .bs-ai-root .bs-ai-calculator .bs-ai-launcher-face::after {animation:none;opacity:0;}
+  .bs-ai-root .bs-ai-guide-hint {z-index:3;}
+  .bs-ai-root .bs-ai-actions {display:flex;gap:4px 12px;}
+  .bs-ai-root .bs-ai-actions .bs-ai-action-link {
+    border:0;box-shadow:none;background:none;padding:0 0 2px;min-height:0;
+    border-radius:0;text-decoration:underline;text-underline-offset:3px;
+  }
+  @media(max-width:365px) {
+    .bs-ai-root .bs-ai-dock {gap:9px;}
+    .bs-ai-root .bs-ai-dock .bs-ai-launcher-face {gap:5px;padding:6px 9px;}
+    .bs-ai-root .bs-ai-dock .bs-ai-launcher-emblem {width:27px;height:27px;flex-basis:27px;}
+    .bs-ai-root .bs-ai-dock .bs-ai-launcher-label {font-size:14px;}
+    .bs-ai-root .bs-ai-dock .bs-ai-launcher-caption {font-size:10px;}
+  }
+}
