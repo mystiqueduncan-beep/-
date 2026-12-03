@@ -84,11 +84,50 @@ try:
             expect(panel.get_by_text("在 Levi's 任職約 2 年", exact=False)).to_be_visible(timeout=3000)
             prompt.fill("今天台北的天氣如何")
             prompt.press("Enter")
-            expect(panel.get_by_text("無法回答網站未提供的資訊", exact=False)).to_be_visible(timeout=3000)
+            expect(panel.get_by_text("作品集沒有提供這項資訊", exact=False)).to_be_visible(timeout=3000)
             page.keyboard.press("Escape")
             expect(panel).to_be_hidden()
             expect(page.get_by_role("button", name="開啟AI小助手")).to_be_visible()
             page.close()
+
+        # Real chat turns: independent phrasing, short questions, contextual
+        # follow-ups, and a clarifying response without scripted commands.
+        for width in (390, 1440):
+            freeform = browser.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+            freeform.route("https://**/*", lambda route: route.abort())
+            freeform.goto(f"{base}/index.html", wait_until="domcontentloaded")
+            freeform.locator(".bs-ai-launcher").click()
+            panel = freeform.locator("#bs-ai-panel")
+            prompt = panel.get_by_role("textbox", name="輸入作品集相關問題")
+            turns = [
+                ("專業能力？", "四項核心管理能力", "index.html#competencies"),
+                ("你有什麼本事", "四項核心管理能力", "index.html#competencies"),
+                ("可以再多說一點嗎？", "以人力調度為例", "index.html#competencies"),
+                ("那如果顧客一直抱怨，你怎麼處理？", "會先聽完整", "index.html#competencies"),
+                ("以前在哪上班？", "築心動物醫院 4 年", "index.html#career"),
+                ("那 Tomod’s 呢？", "從門市正職走向門市店長", "index.html#career"),
+                ("那當店長多久？", "約 3 年擔任門市店長", "index.html#career"),
+                ("能說說前三個月會做什麼嗎？", "90 天計畫分三階段", "trend.html#roadmap"),
+                ("第二階段呢？", "第二階段選店試行", "trend.html#roadmap"),
+                ("請問怎麼寄信給你？", "複製信箱地址", "contact.html"),
+                ("賣多少才會打平？", "固定成本除以每件的邊際貢獻", "calculator.html"),
+                ("管理？", "還是作品集提出的跨店管理構想", None),
+                ("今天台北會下雨，天氣如何？", "作品集沒有提供這項資訊", None),
+            ]
+            for count, (question, snippet, href) in enumerate(turns, 2):
+                prompt.fill(question)
+                prompt.press("Enter")
+                replies = panel.locator(".bs-ai-message--bot .bs-ai-message-text")
+                expect(replies).to_have_count(count)
+                expect(replies.last).to_contain_text(snippet)
+                expect(replies.last).not_to_contain_text("可以改問")
+                last = panel.locator(".bs-ai-message--bot").last
+                if href:
+                    expect(last.locator("a").first).to_have_attribute("href", href)
+                else:
+                    expect(last.locator("a")).to_have_count(0)
+            expect(panel.locator("button")).to_have_count(2)
+            freeform.close()
 
         # Virtual clock exercises real production intervals without a long sleep.
         guide = browser.new_page(viewport={"width": 390, "height": 844})
