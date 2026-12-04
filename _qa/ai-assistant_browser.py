@@ -80,6 +80,36 @@ def check_pinned_phone_dock(engine, profile):
     phone.close()
 
 
+def check_delayed_calculator(engine, profile):
+    """Text inputs work before Chart.js and the chart starts with current values."""
+    page = engine.new_page(**profile, reduced_motion="reduce")
+    held = []
+    page.route("https://**/*", lambda route: route.abort())
+    page.route("https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js", lambda route: held.append(route))
+    page.goto(f"{base}/calculator.html", wait_until="commit")
+    expect(page.locator("#units")).to_have_text("1,334", timeout=3000)
+    expect(page.locator("#margin")).to_have_text("33.33%")
+    page.locator("#q-number").focus()
+    page.keyboard.press("ArrowUp")
+    expect(page.locator("#q-range")).to_have_value("2001")
+    expect(page.locator("#profit")).to_have_text("+NT$ 60,090")
+    expect(page.locator("#chart-status")).to_be_hidden()
+    assert len(held) == 1, "Expected one pending Chart.js request"
+    # Stub only the library boundary; no dependency on external CDNs in CI.
+    held[0].fulfill(content_type="application/javascript", body="""
+      window.Chart=class {
+        static defaults={font:{}};
+        constructor(canvas, config){ this.data=config.data; this.options=config.options; this.update(); }
+        update(){window.testChartQuantity=this.data.datasets[0].data.at(-2).x;}
+      };
+    """)
+    page.wait_for_function("window.testChartQuantity === 2001")
+    page.get_by_role("button", name="還原試算條件").click()
+    expect(page.locator("#profit")).to_have_text("+NT$ 60,000")
+    page.wait_for_function("window.testChartQuantity === 2000")
+    page.close()
+
+
 try:
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
@@ -264,7 +294,9 @@ try:
         assert re.fullmatch(r"想[^我]+嗎？", words.inner_text()), words.inner_text()
         assert hint.get_attribute("data-target")
         # Sample throughout a full cycle on the real browser clock (not a forced phase).
+        check_delayed_calculator(browser, {"viewport":{"width":1440,"height":900}})
         safari = playwright.webkit.launch()
+        check_delayed_calculator(safari, playwright.devices["iPhone 13"])
         for engine in (browser, safari):
             check_pinned_phone_dock(engine, playwright.devices["iPhone 13"])
         # A narrow laptop window with short usable height also pins the dock,
