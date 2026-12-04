@@ -46,7 +46,6 @@ footer{border-top:1px dashed #aebfa9;margin-top:25px;padding-top:14px}
 .kpi .calc-title-meta{font-size:.65rem}
 .formula summary .calc-title-meta{margin:4px 0 0 15px}
 </style>
-<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳至主要內容</a>
@@ -103,7 +102,7 @@ function mount(){
 }
 let chart=null;
 function drawChart(p,v,f,q,a){
- if(!window.Chart){$("chart-status").hidden=false;return}
+ if(!window.Chart)return;
  Chart.defaults.font.family='"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif';
  const max=Math.max(100,Math.ceil(Math.max(q,a.be||0)*1.25));
  const xs=[...new Set([0,q,...(a.be!==null?[a.be]:[]),max])].sort((x,y)=>x-y);
@@ -135,6 +134,18 @@ function render(){
  $("sensitivity").replaceChildren(...cases.map(([label,res])=>{const el=document.createElement("div");const name=document.createElement("small"),val=document.createElement("strong");name.textContent=label;val.textContent=signed(res.profit-a.profit);val.className=res.profit>a.profit?"profit":res.profit<a.profit?"loss":"neutral";el.append(name,val);return el}));
  drawChart(p,v,f,q,a);
 }
-window.addEventListener("DOMContentLoaded",()=>{mount();render()});
+// The controls and textual results do not depend on the optional chart.
+mount();
+render();
+const chartScript=document.createElement("script");
+chartScript.src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js";
+const showChartFallback=()=>{$("chart-status").hidden=false};
+chartScript.addEventListener("error",showChartFallback,{once:true});
+chartScript.addEventListener("load",()=>{
+ if(!window.Chart){showChartFallback();return}
+ const {p,v,f,q}=state;
+ drawChart(p,v,f,q,calculate(p,v,f,q));
+},{once:true});
+document.head.append(chartScript);
 </script>
 </body></html>
