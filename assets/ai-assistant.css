@@ -578,55 +578,10 @@
   html.bs-ai-dock-pinned .bs-ai-root .bs-ai-messages { min-height: 0; }
 }
 
-/* The assistant has a round stationary hit target; the calculator retains its pill. */
+/* Keep quick questions and the composer usable in shorter viewports. */
 @media screen {
-  .bs-ai-root { --bs-ai-launcher-size: 64px; }
-  .bs-ai-root .bs-ai-dock { height: var(--bs-ai-launcher-size); }
-  .bs-ai-root .bs-ai-dock > .bs-ai-calculator { align-self: flex-end; }
-  .bs-ai-root .bs-ai-dock > .bs-ai-launcher,
-  .bs-ai-root .bs-ai-dock > .bs-ai-launcher > .bs-ai-launcher-face {
-    width: var(--bs-ai-launcher-size);
-    height: var(--bs-ai-launcher-size);
-    min-width: var(--bs-ai-launcher-size);
-    min-height: var(--bs-ai-launcher-size);
-    max-height: var(--bs-ai-launcher-size);
-    border-radius: 50%;
-  }
-  .bs-ai-root .bs-ai-dock > .bs-ai-launcher > .bs-ai-launcher-face {
-    padding: 0;
-    background: radial-gradient(circle at 32% 24%, #fffdf7, #eff2e8 50%, #d3dfd0 100%);
-    box-shadow: inset 0 0 12px #fff9, 0 5px 16px #3d513f30;
-  }
-  .bs-ai-root .bs-ai-launcher .bs-ai-launcher-emblem {
-    width: 34px;
-    height: 34px;
-    flex-basis: 34px;
-    background: none;
-    box-shadow: none;
-    color: #405b46;
-    animation: none;
-  }
-  .bs-ai-root .bs-ai-launcher .bs-ai-launcher-emblem svg {
-    display: block;
-    width: 31px;
-    height: 31px;
-  }
-  .bs-ai-root .bs-ai-launcher :is(.bs-ai-launcher-copy,.bs-ai-launcher-star) { display: none; }
-  .bs-ai-root .bs-ai-launcher .bs-ai-launcher-face::after {
-    inset: -3px;
-    border-width: 1px;
-    border-color: #7a9982;
-    box-shadow: 0 0 7px #8eae9080;
-  }
-
-  .bs-ai-root .bs-ai-panel { bottom: calc(100% + 12px); overflow-y: auto; }
+  .bs-ai-root .bs-ai-panel { overflow-y: auto; }
   .bs-ai-root .bs-ai-messages { min-height: 0; }
-  html.bs-ai-dock-pinned {
-    --bs-dock-clearance: calc(130px + env(safe-area-inset-bottom, 0px));
-  }
-  html.bs-ai-dock-pinned .bs-ai-root .bs-ai-panel {
-    height: min(560px, calc(var(--bs-dock-visible-height, 100dvh) - var(--bs-dock-bottom) - var(--bs-ai-launcher-size) - 20px));
-  }
   .bs-ai-root .bs-ai-chips {
     grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 6px;
@@ -658,10 +613,6 @@
   }
   .bs-ai-root .bs-ai-chip-icon svg { display: block; width: 1em; height: 1em; }
 
-  @media (max-width:600px) {
-    .bs-ai-root { --bs-ai-launcher-size: 60px; }
-    .bs-ai-root .bs-ai-dock { min-height: var(--bs-ai-launcher-size); max-height: none; }
-  }
   @media (max-height:500px) {
     .bs-ai-root .bs-ai-header { padding-block: 5px; }
     .bs-ai-root .bs-ai-form { padding-block: 5px; }

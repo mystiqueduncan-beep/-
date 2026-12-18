@@ -14,7 +14,6 @@
     ["📬","如何聯絡你","contact"]
   ];
   const WELCOME = "你好！我是黃博詩的 AI 數位分身，可以為您介紹他的企管專長、門市營運經歷與產業專案。想先了解哪一部分？";
-  const robotIcon = '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 4v3m-8 7H3m20 0h-2"/><rect x="5" y="7" width="16" height="14" rx="4"/><path d="M11 17h4"/><circle cx="13" cy="3" r="1" fill="currentColor" stroke="none"/><circle cx="10" cy="12.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="16" cy="12.5" r="1.15" fill="currentColor" stroke="none"/></svg>';
   const reduceMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
@@ -321,8 +320,7 @@
     panel.hidden = true;
 
     const header = element("div", "bs-ai-header");
-    const headerIcon = element("span", "bs-ai-header-icon");
-    headerIcon.innerHTML = robotIcon;
+    const headerIcon = element("span", "bs-ai-header-icon", "✦");
     headerIcon.setAttribute("aria-hidden", "true");
     const titleBlock = element("div", "bs-ai-title-block");
     titleBlock.append(
@@ -376,12 +374,16 @@
     launcher.setAttribute("aria-expanded", "false");
     launcher.setAttribute("aria-controls", "bs-ai-panel");
     const face = element("span", "bs-ai-launcher-face");
-    const emblem = element("span", "bs-ai-launcher-emblem");
-    emblem.innerHTML = robotIcon;
+    const emblem = element("span", "bs-ai-launcher-emblem", "♥");
     emblem.setAttribute("aria-hidden", "true");
+    const starOne = element("span", "bs-ai-launcher-star bs-ai-launcher-star--one", "✧");
+    const starTwo = element("span", "bs-ai-launcher-star bs-ai-launcher-star--two", "✦");
+    starOne.setAttribute("aria-hidden", "true");
+    starTwo.setAttribute("aria-hidden", "true");
     const label = element("span", "bs-ai-launcher-copy");
-    label.append(element("strong", "bs-ai-launcher-label", "AI小助手"));
-    face.append(emblem, label);
+    label.append(element("strong", "bs-ai-launcher-label", "AI小助手"),
+      element("small", "bs-ai-launcher-caption", "找資料・直達章節"));
+    face.append(emblem, label, starOne, starTwo);
     launcher.append(face);
     const hint = element("button", "bs-ai-guide-hint");
     hint.type = "button";

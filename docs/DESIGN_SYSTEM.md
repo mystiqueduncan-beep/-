@@ -11,7 +11,7 @@
 | 間距與 RWD | 保留區段現行 margin、padding、grid gap，優先以容器而非固定畫布安排。試算容器 `min(1120px, calc(100% - 32px))`、主格 16px、面板 20px 內距及 18px 圓角，≤780px 直排，≤460px 邊緣留 12px、KPI 單欄。研究主要 720px 附近換欄，其他區另有 540/900/1050px 等條件，不用一個斷點取代 | `calculator.html`、`portfolio-polish.css` |
 | 導覽透光 | 主頁 sticky 導覽有效背景與研究緊湊章節入口為 `rgba(253,251,246,.05)`，即約 **95% 透明**、5% 不透明；兩者單一 `blur(12px)`。不要對父元素設整體 `opacity:.05`；文字、圖示及導覽按鈕應保持原有可讀性 | `.keycap-marquee`、`.reader-compact` 以當前 computed style 為準 |
 | 研究 CTA A 款 | 只有首頁、聯絡頁指定的研究專題圓角入口共用奶油／鼠尾草絲緞掃光，保留清楚外框與 focus；不加膠帶、心形等裝飾，不套至所有研究連結 | `research-cta.css/js` 與 `portfolio-polish.css` 的最終 `.portfolio-home-pill` 覆寫 |
-| 浮動工具 | AI 履歷分身使用圓形機器人入口與克制的呼吸微光；奶油至淡綠面 `#f9f8f6 → #d9e1d5`、`#536457` 邊線，並置的試算用同家族語彙；氣泡在入口上方，文字與命中區不被蓋住 | 僅 `.bs-ai-root` 範圍；`ai-assistant.css/js` |
+| 浮動工具 | AI 小助手使用原本的愛心膠囊、星點及外圈微光，桌機顯示「找資料・直達章節」副標；奶油至淡綠面 `#f9f8f6 → #d9e1d5`、`#536457` 邊線，並置的試算用同家族語彙；氣泡在入口上方，文字與命中區不被蓋住 | 僅 `.bs-ai-root` 範圍；`ai-assistant.css/js` |
 | 研究／試算／紙本 | 研究被動卡片保持靜態，整份目錄不把第一項預設染綠。試算使用 `#f7f4ee` 紙底、`#293c35` 墨色，標題三語，定位為網站工具。簡歷螢幕小字需足夠對比；A4 保留兩頁及原本分頁 | `portfolio-polish.css`、`calculator.html`、`resume.html` |
 
 ## 視覺驗收
