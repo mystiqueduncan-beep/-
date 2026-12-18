@@ -42,7 +42,7 @@ def check_pinned_phone_dock(engine, profile):
           const root = document.querySelector('.bs-ai-root');
           const ai = root.querySelector('.bs-ai-launcher').getBoundingClientRect();
           const calc = root.querySelector('.bs-ai-calculator').getBoundingClientRect();
-          return [innerHeight-ai.bottom, innerWidth-ai.right, ai.top-calc.top,
+          return [innerHeight-ai.bottom, innerWidth-ai.right, ai.bottom-calc.bottom,
                   ai.left-calc.right, getComputedStyle(root).translate];
         }""", [origin, step])
         assert 10 <= pos[0] <= 42 and 8 <= pos[1] <= 48, (engine.browser_type.name, step, pos)
@@ -220,7 +220,13 @@ try:
             bounds = check.locator(".bs-ai-dock").bounding_box()
             assert bounds and bounds["x"] >= 0 and bounds["y"] >= 0, (file_name,width,bounds)
             if width <= 600:
-                assert bounds["height"] == 44 and bounds["width"] < width*.86, (file_name,width,bounds)
+                # The approved avatar is round and taller than the unchanged
+                # calculator pill, while the pair keeps the same bottom line.
+                avatar = check.locator(".bs-ai-launcher").bounding_box()
+                calc_box = check.locator(".bs-ai-calculator").bounding_box()
+                assert avatar and calc_box and bounds["height"] == avatar["height"] == avatar["width"] == 60
+                assert calc_box["height"] == 44 and bounds["width"] < width*.86, (file_name,width,bounds)
+                assert abs(avatar["y"]+avatar["height"]-calc_box["y"]-calc_box["height"]) < .5
             check.close()
 
         # Real chat turns: independent phrasing, short questions, contextual
