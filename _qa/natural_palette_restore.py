@@ -90,6 +90,13 @@ def restore_natural_html(name, html):
         assert html.count(project_link) == 1, (name, "Project 02 entry missing or changed")
         assert (Path(__file__).resolve().parents[1] / "calculator.html").is_file(), "Project 02 file missing"
         html = html.replace(project_link, "", 1)
+    if name == "index.html":
+        # Remove only the approved dashboard entry for historical comparisons.
+        dashboard_link = ('\n<a class="home-action-pill home-action-pill--outline" href="dashboard.html">'
+                          '<span>企業財報戰情室</span></a>')
+        assert html.count(dashboard_link) == 1 and html.count('href="dashboard.html"') == 1, (name, "approved dashboard entry")
+        assert (Path(__file__).resolve().parents[1] / "dashboard.html").is_file(), "Dashboard file missing"
+        html = html.replace(dashboard_link, "", 1)
     # Exact cache-key-only release normalization; preserve the immutable
     # historical offsets, hashes, approved content and all subsequent checks.
     widget_pages = {"index.html", "mobile.html", "contact.html", "mobile-contact.html", "trend.html", "mobile-trend.html", "data-visualization.html"}

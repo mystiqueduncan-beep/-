@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#203d33">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2UQpjMjj8qL4Rf3gW1S1Ph4vCRSX83GijmGcLFFDK1c=' https://cdn.jsdelivr.net https://cdn.sheetjs.com; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>企業財報戰情室｜統一超 2912</title>
+<style>
+:root{color-scheme:light;--paper:#f5f3eb;--card:#fffdf7;--ink:#233b32;--dark:#203d33;--muted:#506359;--line:#cbd5c9;--soft:#e8eee4;--accent:#9a5b30;--good:#166449;--bad:#9c3246;--radius:20px 20px 20px 7px}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
+a{color:#255643;text-underline-offset:.18em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid #a55226;outline-offset:3px}
+.shell{width:min(1180px,calc(100% - 44px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0}.top a{font-size:.84rem}.edition,.subtitle{display:block;font-weight:700;letter-spacing:.11em;font-size:.73rem}.edition{color:var(--muted)}.subtitle{color:var(--muted);letter-spacing:.05em}.hero{padding:clamp(24px,6vw,64px);background:var(--dark);color:#fffdf6;border-radius:28px 28px 28px 9px}.hero .edition,.hero .subtitle{color:#d4e4d7}.hero p{max-width:49rem;margin:12px 0 0;color:#e6eee3}.hero h1,h2{font-family:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;margin:0;letter-spacing:.03em}.hero h1{font-size:clamp(1.9rem,5vw,3.65rem);line-height:1.2;margin:.25em 0}.hero-meta{display:flex;flex-wrap:wrap;gap:.55rem .85rem;margin-top:18px}.pill{padding:.22rem .66rem;border:1px solid #a6bcab;border-radius:30px;font-size:.8rem}
+.panel{margin-top:18px;padding:clamp(15px,3vw,26px);background:var(--card);border:1px solid var(--line);border-radius:var(--radius);min-width:0}.panel h2{font-size:1.25rem}.banner{background:var(--soft)}.banner p,.method p{margin:.42rem 0}.micro,.methods,.footnote{font-size:.85rem;color:var(--muted)}.controls,.sources{display:flex;flex-wrap:wrap;align-items:center;gap:8px 15px}.controls{margin:14px 0 4px}.sources{margin:.4rem 0}.sources a{font-weight:700}.btn,.chip{font:inherit;font-weight:700;min-height:44px;padding:.42rem .8rem;border:1px solid #718a78;border-radius:13px 13px 13px 5px;background:var(--card);color:var(--ink);cursor:pointer}.btn:hover,.chip:hover{background:#e2eae0}.btn:disabled{opacity:.67;cursor:default}.primary,.chip[aria-pressed="true"]{background:var(--dark);color:#fffdf6;border-color:var(--dark)}.primary:hover,.chip[aria-pressed="true"]:hover{background:#2e5245}.status{margin:.3rem 0 0}.status[data-error="true"]{color:var(--bad);font-weight:700}
+.slicers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 22px}.slicers fieldset{padding:0;margin:0;border:0;min-width:0}.slicers legend{padding:0;font-weight:800;margin-bottom:6px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{min-width:45px;padding:.28rem .65rem}.summary{margin:0 0 10px}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.kpi{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:13px;min-width:0}.kpi h3{margin:0;font-size:.89rem}.metric{display:block;font-size:clamp(1.15rem,2.15vw,1.78rem);font-weight:850;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.25;margin:.4rem 0}.good{color:var(--good)}.bad{color:var(--bad)}
+.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.chart-grid .panel{padding:16px}.chart-wrap{height:290px;position:relative;min-width:0}.chart-wrap canvas{display:block;max-width:100%}.chart-note{margin:.35rem 0 .45rem}.plain{margin:0}.table-view{overflow:auto;margin:.75rem 0;overscroll-behavior-inline:contain}table{width:100%;min-width:710px;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.89rem}caption{text-align:left;margin:0 0 .38rem;color:var(--muted)}th,td{padding:.53rem .48rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child{text-align:left}thead th{background:var(--dark);color:white}.subtotal{background:var(--soft);font-weight:800}.total{background:#d9e6da;font-weight:850}.footer{padding:22px 0 36px}.footer li+li{margin-top:.3rem}.footer a{overflow-wrap:anywhere}.skip{position:absolute;left:12px;top:-120px;background:white;padding:10px;z-index:2}.skip:focus{top:10px}
+@media(max-width:820px){.chart-grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.shell{width:calc(100% - 24px)}.top{flex-wrap:wrap;gap:3px 10px}.slicers{grid-template-columns:1fr}.chart-wrap{height:248px}.hero .subtitle{letter-spacing:.025em}.btn{white-space:normal}.kpi{padding:10px}}
+@media print{@page{size:A4 landscape;margin:9mm}body{font-size:10pt;background:white;color:#202d28}main.shell,.footer.shell{width:100%}.top,.controls,.slicers,.screen-only,.skip{display:none!important}.hero{padding:12px;border:1px solid #555;background:white;color:#202d28}.hero h1{font-size:23pt}.hero p,.hero .edition,.hero .subtitle{color:#303e35}.panel{padding:10px;margin-top:8px;break-inside:avoid}.chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-wrap{height:165px}.table-view{overflow:visible}table{min-width:0;font-size:8.5pt}th,td{padding:3px 4px}thead th{background:white;color:#202d28;border-bottom:1px solid black}.footer{padding:10px 0 0;break-inside:avoid}.footer a[href^="https:"]::after{content:" (" attr(href) ")";font-size:8pt;font-weight:400;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top shell"><span class="edition" lang="en">RETAIL PORTFOLIO / BUSINESS INTELLIGENCE</span><a href="index.html" target="_blank" rel="noopener noreferrer">作品集首頁 ↗</a></header>
+<main class="shell" id="main">
+ <section class="hero" aria-labelledby="title">
+  <span class="edition">經營管理專題 · 企業財務</span>
+  <h1 id="title">企業財報與營運戰情室</h1>
+  <span class="subtitle"><span lang="en">FINANCIAL &amp; OPERATING DASHBOARD</span> ／ <span lang="ja">財務・経営ダッシュボード</span></span>
+  <p>從季度營收、利潤與獲利率，看同一年度內的營運起伏，也能比較不同年度的相同季度。</p>
+  <div class="hero-meta"><span class="pill" id="hero-dataset">統一超（2912）｜合併財報</span><span class="pill" id="hero-period">2024 Q1－2025 Q4</span><span class="pill">金額：新臺幣仟元</span></div>
+ </section>
+ <section class="panel banner" aria-labelledby="source-heading">
+  <h2 id="source-heading">資料來源與商業應用</h2>
+  <p id="banner-state" aria-live="polite">目前顯示：統一超（2912）公開合併財報，供商業分析與作品集展示。</p>
+  <div id="banner-refs" class="sources" role="group" aria-label="示範財報引用來源"><a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer">公開資訊觀測站</a> <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&amp;STOCK_ID=2912" target="_blank" rel="noopener noreferrer">Goodinfo 財報明細</a> <a href="https://statementdog.com/analysis/2912/income-statement" target="_blank" rel="noopener noreferrer">財報狗</a></div>
+  <p class="micro">資料與介面分離。依範本整理單季 CSV 或 Excel，即可切換為自家公司看板；檔案只在目前分頁處理，不讀取任何帳戶，也不會上傳或儲存。</p>
+  <div class="controls" role="group" aria-label="切換資料來源">
+   <button class="btn" type="button" id="download">下載標準資料範本 (.csv)</button>
+   <button class="btn primary" type="button" id="import">匯入本公司資料 (.csv / .xlsx)</button>
+   <button class="btn" type="button" id="restore" disabled>切回上市櫃示範財報</button>
+   <input type="file" id="file" aria-label="選擇本公司資料檔案" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+  </div>
+  <p class="micro screen-only">限 UTF-8 CSV 或 Excel 的第一個工作表（2 MB 以內）。每列填一個季度，金額用新臺幣仟元；比率由看板重算。</p>
+  <p class="status" id="status" role="status"></p>
+ </section>
+ <section class="panel" aria-labelledby="filter-title">
+  <h2 id="filter-title">季度營運摘要</h2>
+  <span class="subtitle" lang="en">PERFORMANCE SNAPSHOT</span>
+  <div class="slicers panel">
+   <fieldset><legend>年度</legend><div id="years" class="chips"></div></fieldset>
+   <fieldset><legend>季度</legend><div id="quarters" class="chips"></div></fieldset>
+  </div>
+  <p class="summary micro" id="selection" role="status"></p>
+  <div class="kpis">
+   <article class="kpi"><h3>累計營業收入</h3><output class="metric" id="k-revenue">—</output><small class="micro">新臺幣仟元</small></article>
+   <article class="kpi"><h3>累計營業毛利</h3><output class="metric" id="k-gross">—</output><small class="micro">新臺幣仟元</small></article>
+   <article class="kpi"><h3>平均毛利率</h3><output class="metric" id="k-margin">—</output><small class="micro">按營收加權</small></article>
+   <article class="kpi"><h3>累計稅後淨利</h3><output class="metric" id="k-net">—</output><small id="growth" class="micro"></small></article>
+  </div>
+ </section>
+ <div class="chart-grid">
+  <section class="panel" aria-labelledby="chart-income-title">
+   <h2 id="chart-income-title">營業收入 vs. 稅後淨利</h2>
+   <p class="chart-note micro">左軸：營業收入（柱）；右軸：稅後淨利（線）。兩軸尺度不同，勿直接比較高度。</p>
+   <div class="chart-wrap" id="income-wrap" hidden><canvas id="income" role="img" aria-label="營業收入與稅後淨利雙軸圖，數值見季度財務樞紐對照表"></canvas></div>
+  </section>
+  <section class="panel" aria-labelledby="chart-margin-title">
+   <h2 id="chart-margin-title">獲利能力趨勢</h2>
+   <p class="chart-note micro">毛利率與營益率均為百分比。以滑鼠或輕觸查看同季數值。</p>
+   <div class="chart-wrap" id="margin-wrap" hidden><canvas id="margin" role="img" aria-label="毛利率與營益率趨勢圖，數值見季度財務樞紐對照表"></canvas></div>
+  </section>
+ </div>
+ <p class="micro" id="chart-status" role="status">圖表載入中；指標與表格可先使用。</p>
+ <section class="panel" aria-labelledby="table-title">
+  <h2 id="table-title">季度財務樞紐對照表</h2>
+  <span class="subtitle"><span lang="en">QUARTERLY FINANCIAL PIVOT</span> ／ <span lang="ja">四半期財務比較</span></span>
+  <section class="table-view" tabindex="0" aria-label="季度財務表，可左右捲動">
+   <table>
+    <caption>金額：新臺幣仟元。佔比為該季營收占該年篩選後營收小計。</caption>
+    <thead><tr><th scope="col">年度／季度</th><th scope="col">營業收入</th><th scope="col">營業毛利</th><th scope="col">營業利益</th><th scope="col">稅後淨利</th><th scope="col">毛利率</th><th scope="col">營益率</th><th scope="col">營收佔比</th></tr></thead>
+    <tbody id="pivot"></tbody>
+    <tfoot id="overall"></tfoot>
+   </table>
+  </section>
+  <div class="footnote">
+   <p class="plain" id="table-note">統一超（2912）合併財報｜2024 Q1－2025 Q4｜金額：新臺幣仟元。</p>
+   <div class="sources" id="table-refs" role="group" aria-label="表格引用來源"><a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer">公開資訊觀測站</a> <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&amp;STOCK_ID=2912" target="_blank" rel="noopener noreferrer">Goodinfo 財報明細</a> <a href="https://statementdog.com/analysis/2912/income-statement" target="_blank" rel="noopener noreferrer">財報狗</a></div>
+   <p class="plain">毛利率＝毛利 ÷ 營收；營益率＝營業利益 ÷ 營收。小計及 KPI 毛利率以金額加總後重算。未匯入或分母為零時以「—」顯示。</p>
+  </div>
+ </section>
+</main>
+<footer class="footer shell" aria-labelledby="references">
+ <section class="panel method">
+  <h2 id="references">完整參考與引用出處</h2>
+  <p id="footer-note">本頁採統一超（2912）2024、2025 年兩個完整會計年度的合併損益數據。Q1 為原值，Q2 至 Q4 以當期累計減前季累計還原；稅後淨利含非控制權益，非僅列歸屬母公司金額。</p>
+  <div class="sources" id="footer-refs" role="group" aria-label="外部參考來源"><a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer">公開資訊觀測站</a> <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&amp;STOCK_ID=2912" target="_blank" rel="noopener noreferrer">Goodinfo 財報明細</a> <a href="https://statementdog.com/analysis/2912/income-statement" target="_blank" rel="noopener noreferrer">財報狗</a></div>
+  <p id="issuer-refs"><strong>數值主來源：</strong><a href="https://ir.7-11.com.tw/tw/financial.php?year=2024" target="_blank" rel="noopener noreferrer">統一超投資人關係 2024 財務資訊</a>、<a href="https://ir.7-11.com.tw/tw/financial.php?year=2025" target="_blank" rel="noopener noreferrer">統一超投資人關係 2025 財務資訊</a>；Goodinfo 與財報狗供交叉查核。</p>
+  <p class="micro"><strong>免責聲明：</strong>僅供財報閱讀與商業分析展示，非投資建議、查核意見或公司背書。PDF 會包含目前顯示的數據；匯入內部資料後，分享或列印前請確認授權。</p>
+ </section>
+</footer>
+<noscript>請啟用 JavaScript，才能操作篩選、試算及圖表。</noscript>
+<script>
+"use strict";
+const DEMO=Object.freeze([
+ [2024,1,81070782,27480385,3651667,3437516],
+ [2024,2,82841047,28388633,3669324,3950361],
+ [2024,3,87881001,29933887,3695645,3494673],
+ [2024,4,86139567,29624845,2956099,2858889],
+ [2025,1,84641319,28735324,3620167,3402437],
+ [2025,2,87379698,30080768,3874742,3666376],
+ [2025,3,88929011,31132946,3786559,3381092],
+ [2025,4,89784563,30592278,2648556,2884377]
+].map(Object.freeze));
+const HEADER=["年度","季度","營業收入","營業毛利","營業利益","稅後淨利"];
+const CDN=Object.freeze({
+ chart:["https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js","sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC"],
+ xlsx:["https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js","sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT"]
+});
+const MAX_ROWS=240, MAX_FILE=2*1024*1024;
+const $=id=>document.getElementById(id);
+const moneyFmt=new Intl.NumberFormat("zh-TW",{maximumFractionDigits:3});
+const rateFmt=new Intl.NumberFormat("zh-TW",{minimumFractionDigits:2,maximumFractionDigits:2});
+const signedRate=new Intl.NumberFormat("zh-TW",{signDisplay:"exceptZero",minimumFractionDigits:2,maximumFractionDigits:2});
+const amount=n=>n==null?"—":moneyFmt.format(n===0?0:n);
+const percent=n=>n==null?"—":rateFmt.format(n===0?0:n)+"%";
+const ratio=(n,d)=>d===0?null:100*n/d;
+const totals=rows=>rows.length?rows.reduce((a,r)=>a.map((n,i)=>n+r[i+2]),[0,0,0,0]):[null,null,null,null];
+const byYear=rows=>[...new Set(rows.map(r=>r[0]))];
+const addText=(tag,text,classes)=>{const el=document.createElement(tag);el.textContent=text;if(classes)el.className=classes;return el};
+let data=DEMO, imported=false, year=0, quarter=0, uploadVersion=0;
+let incomeChart=null,marginChart=null,xlsxPromise=null;
+function parseCsv(text){
+ const rows=[];let row=[],cell="",quoted=false,closed=false;
+ text=text.replace(/^\uFEFF/,"");
+ const push=()=>{row.push(cell);cell="";closed=false;};
+ const newRow=()=>{push();if(row.some(v=>v.trim()!==""))rows.push(row);row=[];if(rows.length>MAX_ROWS+1)throw new Error("資料超過 240 季。");};
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(quoted){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++;}else{quoted=false;closed=true;}}else cell+=c;continue;}
+  if(c===",")push();
+  else if(c==="\n"||c==="\r"){if(c==="\r"&&text[i+1]==="\n")i++;newRow();}
+  else if(c==='"'&&cell===""&&!closed)quoted=true;
+  else if(closed||c==='"')throw new Error("CSV 引號格式不正確。");
+  else cell+=c;
+ }
+ if(quoted)throw new Error("CSV 有尚未結束的引號。");
+ if(row.length||cell!==""||closed)newRow();
+ return rows;
+}
+function numberCell(value,where){
+ const s=String(value??"").trim();
+ if(!/^[+-]?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,3})?$/.test(s))throw new Error(where+"請填數字（新臺幣仟元，最多 3 位小數）。");
+ const n=Number(s.replaceAll(",",""));
+ if(!Number.isFinite(n)||Math.abs(n)>1e10)throw new Error(where+"金額超出範圍。");
+ return n;
+}
+function normalize(grid){
+ const header=(grid.shift()||[]).map(x=>String(x??"").trim());
+ if(header.length!==HEADER.length||HEADER.some((h,i)=>h!==header[i]))throw new Error("欄位名稱或順序不符，請用下載的標準範本。");
+ if(!grid.length||grid.length>MAX_ROWS)throw new Error("需有 1 至 240 筆單季資料。");
+ const seen=new Set();
+ const rows=grid.map((r,i)=>{
+   if(r.length!==HEADER.length)throw new Error("第 "+(i+2)+" 列不是六個欄位。");
+   const y=String(r[0]??"").trim(),q=String(r[1]??"").trim().toUpperCase();
+   if(!/^(19|20|21)\d{2}$/.test(y)||!/^Q?[1-4]$/.test(q))throw new Error("第 "+(i+2)+" 列請填西元年度及 Q1 至 Q4。");
+   const key=y+"Q"+q.at(-1);
+   if(seen.has(key))throw new Error(key+" 重複，請保留一筆。");
+   seen.add(key);
+   const values=r.slice(2).map((v,j)=>numberCell(v,"第 "+(i+2)+" 列「"+HEADER[j+2]+"」"));
+   if(values[0]<0)throw new Error("第 "+(i+2)+" 列的營業收入不可為負值。");
+   return [Number(y),Number(q.at(-1)),...values];
+ });
+ return rows.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+}
+function loadScript([url,integrity]){
+ return new Promise((resolve,reject)=>{
+   const s=document.createElement("script");s.src=url;s.integrity=integrity;s.crossOrigin="anonymous";s.referrerPolicy="no-referrer";
+   s.addEventListener("load",resolve,{once:true});s.addEventListener("error",reject,{once:true});document.head.append(s);
+ });
+}
+function status(message,error=false){$("status").textContent=message;$("status").dataset.error=String(error);}
+function switches(id,values,active,caption,onChange){
+ const el=$(id);const focused=el.contains(document.activeElement)?document.activeElement.dataset.filter:null;
+ el.replaceChildren(...values.map(value=>{
+   const b=addText("button",caption(value),"chip");b.type="button";b.dataset.filter=String(value);
+   b.setAttribute("aria-pressed",String(active===value));
+   b.addEventListener("click",()=>{onChange(value);render();});return b;
+ }));
+ if(focused!=null)[...el.children].find(b=>b.dataset.filter===focused)?.focus({preventScroll:true});
+}
+function updateMode(){
+ $("banner-state").textContent=imported?"目前顯示：使用者自行匯入之企業內部營運資料（點擊「切回上市櫃示範財報」可還原公開範例）。":"目前顯示：統一超（2912）公開合併財報，供商業分析與作品集展示。";
+ $("hero-dataset").textContent=imported?"自家公司｜分頁暫存":"統一超（2912）｜合併財報";
+ for(const id of ["banner-refs","table-refs"])$(id).hidden=imported;
+ $("footer-note").textContent=imported?"目前數據來自上傳者，未由本頁查核，與下列公開示範來源無關。下列連結專供切回統一超（2912）範例後查核。":"本頁採統一超（2912）2024、2025 年兩個完整會計年度的合併損益數據。Q1 為原值，Q2 至 Q4 以當期累計減前季累計還原；稅後淨利含非控制權益，非僅列歸屬母公司金額。";
+ $("restore").disabled=!imported;
+}
+function addRow(group,label,values,className=""){
+ const tr=addText("tr","",className);
+ const h=addText("th",label);h.scope="row";tr.append(h);
+ for(const v of values)tr.append(addText("td",v));
+ group.append(tr);
+}
+function cells(a,share){
+ const [rev,gross,op,net]=a;
+ return [...a.map(amount),percent(rev==null?null:ratio(gross,rev)),percent(rev==null?null:ratio(op,rev)),percent(share)];
+}
+function growth(rows){
+ const text=$("growth");text.className="micro";
+ if(!rows.length){text.textContent="未選到資料";return;}
+ const currYear=rows.at(-1)[0],sameYear=rows.filter(r=>r[0]===currYear);
+ const old=data.filter(r=>r[0]===currYear-1&&sameYear.some(newRow=>newRow[1]===r[1]));
+ const label=currYear+" 年較上年同期";
+ if(old.length!==sameYear.length){text.textContent=label+"：缺可比資料";return;}
+ const now=totals(sameYear)[3],prior=totals(old)[3],change=now-prior;
+ if(prior<=0){text.textContent=label+"：淨利差 "+amount(change)+" 仟元（上期非正值，不算成長率）";return;}
+ text.textContent=label+" "+signedRate.format(ratio(change,prior))+"%";
+ text.classList.toggle("good",change>0);text.classList.toggle("bad",change<0);
+}
+function chartConfigs(rows){
+ const labels=rows.map(r=>r[0]+" Q"+r[1]);
+ const options={responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:"index",intersect:false},plugins:{legend:{labels:{boxWidth:16}},tooltip:{}}};
+ const a={type:"bar",data:{labels,datasets:[
+  {label:"營業收入",data:rows.map(r=>r[2]),backgroundColor:"#487a69",yAxisID:"revenue-axis",order:1},
+  {type:"line",label:"稅後淨利",data:rows.map(r=>r[5]),borderColor:"#994920",backgroundColor:"#994920",borderWidth:2,yAxisID:"net-axis",order:0}
+ ]},options:{...options,plugins:{...options.plugins,tooltip:{callbacks:{label:ctx=>ctx.dataset.label+"："+amount(ctx.parsed.y)+" 仟元"}}},scales:{
+  "revenue-axis":{type:"linear",position:"left",beginAtZero:true,ticks:{maxTicksLimit:5}},
+  "net-axis":{type:"linear",position:"right",beginAtZero:true,grid:{drawOnChartArea:false},ticks:{maxTicksLimit:5}}
+ }}};
+ const b={type:"line",data:{labels,datasets:[
+  {label:"毛利率",data:rows.map(r=>ratio(r[3],r[2])),borderColor:"#3d7160",backgroundColor:"#3d7160",borderWidth:2},
+  {label:"營益率",data:rows.map(r=>ratio(r[4],r[2])),borderColor:"#994920",backgroundColor:"#994920",borderDash:[6,4],pointStyle:"rectRot",borderWidth:2}
+ ]},options:{...options,scales:{y:{ticks:{callback:v=>v+"%",maxTicksLimit:6}}},plugins:{...options.plugins,tooltip:{callbacks:{label:ctx=>ctx.dataset.label+"："+percent(ctx.parsed.y)}}}}};
+ return [a,b];
+}
+function renderCharts(rows){
+ if(typeof window.Chart!=="function")return;
+ try{
+   $("income-wrap").hidden=!rows.length;$("margin-wrap").hidden=!rows.length;
+   $("chart-status").textContent=rows.length?"":"沒有符合條件的資料可繪圖。";
+   if(!rows.length){incomeChart?.destroy();marginChart?.destroy();incomeChart=marginChart=null;return;}
+   const [a,b]=chartConfigs(rows);
+   if(incomeChart&&marginChart){incomeChart.data=a.data;marginChart.data=b.data;incomeChart.update("none");marginChart.update("none");}
+   else{incomeChart=new Chart($("income"),a);marginChart=new Chart($("margin"),b);}
+ }catch{
+   incomeChart?.destroy();marginChart?.destroy();incomeChart=marginChart=null;
+   $("income-wrap").hidden=true;$("margin-wrap").hidden=true;
+   $("chart-status").textContent="圖表無法繪製；可繼續使用下方完整表格。";
+ }
+}
+function render(){
+ const allYears=byYear(data);
+ switches("years",[0,...allYears],year,v=>v||"全部年度",v=>{year=v;});
+ switches("quarters",[0,1,2,3,4],quarter,v=>v?"Q"+v:"全部季度",v=>{quarter=v;});
+ const rows=data.filter(r=>(!year||r[0]===year)&&(!quarter||r[1]===quarter));
+ const [rev,gross,,net]=totals(rows);
+ const period=r=>r[0]+" Q"+r[1];
+ const coverage=rs=>!rs.length?"無":period(rs[0])+(rs.length>1?"－"+period(rs.at(-1)):"");
+ $("hero-period").textContent=coverage(data);
+ $("selection").textContent="目前篩選："+(year||"全部年度")+" / "+(quarter?"Q"+quarter:"全部季度")+"，共 "+rows.length+" 季。淨利成長率比較最新所選年度與上一年相同季度。";
+ $("k-revenue").textContent=amount(rev);$("k-gross").textContent=amount(gross);
+ $("k-margin").textContent=percent(rev==null?null:ratio(gross,rev));$("k-net").textContent=amount(net);growth(rows);
+ $("table-note").textContent=(imported?"上傳者提供之未查核內部資料":"統一超（2912）合併財報（完整期間 2024 Q1－2025 Q4）")+"｜目前 "+coverage(rows)+"，共 "+rows.length+" 季｜金額：新臺幣仟元。";
+ const body=$("pivot"),foot=$("overall");body.replaceChildren();foot.replaceChildren();
+ for(const y of byYear(rows)){
+   const slice=rows.filter(r=>r[0]===y),sum=totals(slice);
+   for(const r of slice)addRow(body,period(r),cells(r.slice(2),ratio(r[2],sum[0])));
+   addRow(body,y+" 年小計",cells(sum,sum[0]!==0?100:null),"subtotal");
+ }
+ if(rows.length)addRow(foot,"篩選合計",cells(totals(rows),null),"total");
+ else{const tr=document.createElement("tr"),td=addText("td","沒有符合篩選條件的資料。");td.colSpan=8;tr.append(td);body.append(tr);}
+ renderCharts(rows);
+}
+$("download").addEventListener("click",()=>{
+ const url=URL.createObjectURL(new Blob(["\uFEFF"+HEADER.join(",")+"\r\n"],{type:"text/csv;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download="dashboard-template.csv";document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+$("import").addEventListener("click",()=>$("file").click());
+$("restore").addEventListener("click",()=>{
+ uploadVersion++;data=DEMO;imported=false;year=quarter=0;updateMode();render();status("已切回上市櫃示範財報。");$("import").focus();
+});
+$("file").addEventListener("change",async()=>{
+ const file=$("file").files?.[0];$("file").value="";if(!file)return;
+ const version=++uploadVersion;
+ try{
+   if(file.size>MAX_FILE)throw new Error("檔案超過 2 MB。");
+   const ext=file.name.split(".").at(-1).toLowerCase();
+   if(ext!=="csv"&&ext!=="xlsx")throw new Error("請選擇 .csv 或 .xlsx 檔案。");
+   status("正在檢查資料格式。");
+   let grid;
+   if(ext==="csv"){
+     grid=parseCsv(new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer()));
+   }else{
+     try{await (xlsxPromise??=loadScript(CDN.xlsx).catch(error=>{xlsxPromise=null;throw error;}));}
+     catch{throw new Error("Excel 讀取套件目前無法載入，可先存成 UTF-8 CSV 再匯入。");}
+     if(version!==uploadVersion)return;
+     const bytes=await file.arrayBuffer();
+     if(new Uint8Array(bytes,0,Math.min(2,bytes.byteLength)).join(",")!=="80,75")throw new Error("這個檔案不是有效的 .xlsx。");
+     const book=XLSX.read(bytes,{type:"array",sheetRows:MAX_ROWS+2,sheets:0,cellFormula:false});
+     const sheet=book.Sheets[book.SheetNames[0]],ref=sheet?.["!fullref"]||sheet?.["!ref"];
+     if(!ref)throw new Error("Excel 第一個工作表沒有資料。");
+     const rect=XLSX.utils.decode_range(ref);
+     if(rect.e.r>MAX_ROWS||rect.e.c>HEADER.length-1||rect.s.r!==0||rect.s.c!==0)throw new Error("Excel 請從 A1 開始，保留六欄且不超過 240 季。");
+     grid=XLSX.utils.sheet_to_json(sheet,{header:1,raw:true,defval:"",blankrows:false});
+   }
+   const candidate=normalize(grid);
+   if(version!==uploadVersion)return;
+   data=candidate;imported=true;year=quarter=0;updateMode();render();status("已匯入 "+data.length+" 季資料。");
+ }catch(error){if(version===uploadVersion)status("匯入失敗，保留目前資料："+(error instanceof TypeError?"請確認檔案編碼及格式。":error.message),true);}
+});
+updateMode();render();
+loadScript(CDN.chart).then(()=>{if(typeof window.Chart!=="function")throw new Error("Chart.js missing");render();}).catch(()=>{
+ $("chart-status").textContent="圖表服務暫時無法載入，所有數值仍可在表格中查看。";
+});
+</script>
+</body>
+</html>
