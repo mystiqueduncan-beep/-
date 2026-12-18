@@ -244,7 +244,7 @@ try:
                 ("你的教育背景是什麼？", "目前就讀萬能科技大學企業管理系", "contact.html#education"),
                 ("研究資料是哪一年？", "商品結構採 2024 年銷售資料", "trend.html#market"),
                 ("查一下松本清的競爭分析", "獨家品牌與會員經營", "trend.html#competition"),
-                ("有沒有研究報告？", "六項改善提案", "trend.html#market"),
+                ("有沒有研究報告？", "六項門市改善提案", "trend.html#market"),
                 ("自我介紹", "目前就讀萬能科技大學", "index.html#career"),
                 ("能力？", "四項核心管理能力", "index.html#competencies"),
                 ("專業能力？", "四項核心管理能力", "index.html#competencies"),
@@ -281,7 +281,7 @@ try:
                     expect(last.locator("a").first).to_have_attribute("href", href)
                 else:
                     expect(last.locator("a")).to_have_count(0)
-            expect(panel.locator("button")).to_have_count(2)
+            expect(panel.locator("button")).to_have_count(6)
             freeform.close()
 
         # Virtual clock exercises real production intervals without a long sleep.
@@ -440,7 +440,7 @@ try:
         composer.fill("90 天如何執行？")
         composer.press("Enter")
         expect(contextual.locator(".bs-ai-message--bot .bs-ai-message-text")).to_have_count(2)
-        expect(contextual.locator("#bs-ai-panel button")).to_have_count(2)
+        expect(contextual.locator("#bs-ai-panel button")).to_have_count(6)
         contextual.close()
 
         # A fixed random value makes each active-topic exclusion observable.
