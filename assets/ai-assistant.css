@@ -577,3 +577,119 @@
   }
   html.bs-ai-dock-pinned .bs-ai-root .bs-ai-messages { min-height: 0; }
 }
+
+/* The assistant has a round stationary hit target; the calculator retains its pill. */
+@media screen {
+  .bs-ai-root { --bs-ai-launcher-size: 64px; }
+  .bs-ai-root .bs-ai-dock { height: var(--bs-ai-launcher-size); }
+  .bs-ai-root .bs-ai-dock > .bs-ai-calculator { align-self: flex-end; }
+  .bs-ai-root .bs-ai-dock > .bs-ai-launcher,
+  .bs-ai-root .bs-ai-dock > .bs-ai-launcher > .bs-ai-launcher-face {
+    width: var(--bs-ai-launcher-size);
+    height: var(--bs-ai-launcher-size);
+    min-width: var(--bs-ai-launcher-size);
+    min-height: var(--bs-ai-launcher-size);
+    max-height: var(--bs-ai-launcher-size);
+    border-radius: 50%;
+  }
+  .bs-ai-root .bs-ai-dock > .bs-ai-launcher > .bs-ai-launcher-face {
+    padding: 0;
+    background: radial-gradient(circle at 32% 24%, #fffdf7, #eff2e8 50%, #d3dfd0 100%);
+    box-shadow: inset 0 0 12px #fff9, 0 5px 16px #3d513f30;
+  }
+  .bs-ai-root .bs-ai-launcher .bs-ai-launcher-emblem {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+    background: none;
+    box-shadow: none;
+    color: #405b46;
+    animation: none;
+  }
+  .bs-ai-root .bs-ai-launcher .bs-ai-launcher-emblem svg {
+    display: block;
+    width: 31px;
+    height: 31px;
+  }
+  .bs-ai-root .bs-ai-launcher :is(.bs-ai-launcher-copy,.bs-ai-launcher-star) { display: none; }
+  .bs-ai-root .bs-ai-launcher .bs-ai-launcher-face::after {
+    inset: -3px;
+    border-width: 1px;
+    border-color: #7a9982;
+    box-shadow: 0 0 7px #8eae9080;
+  }
+
+  .bs-ai-root .bs-ai-panel { bottom: calc(100% + 12px); overflow-y: auto; }
+  .bs-ai-root .bs-ai-messages { min-height: 0; }
+  html.bs-ai-dock-pinned {
+    --bs-dock-clearance: calc(130px + env(safe-area-inset-bottom, 0px));
+  }
+  html.bs-ai-dock-pinned .bs-ai-root .bs-ai-panel {
+    height: min(560px, calc(var(--bs-dock-visible-height, 100dvh) - var(--bs-dock-bottom) - var(--bs-ai-launcher-size) - 20px));
+  }
+  .bs-ai-root .bs-ai-chips {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 6px;
+    padding: 7px 10px;
+    max-height: min(128px, 37%);
+    background: #f5f7f1;
+  }
+  .bs-ai-root .bs-ai-messages > .bs-ai-chips { max-height: none; overflow: visible; }
+  .bs-ai-root .bs-ai-chip {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    min-height: 36px;
+    padding: 6px 8px;
+    background: #fdfcf9;
+    color: #35483b;
+    font-size: .78rem;
+    line-height: 1.35;
+  }
+  .bs-ai-root .bs-ai-chip:hover { background: #e7eee4; }
+  .bs-ai-root .bs-ai-chip:focus-visible { outline-offset: -3px; }
+  .bs-ai-root .bs-ai-chip-icon {
+    display: grid;
+    flex: 0 0 1.1em;
+    place-items: center;
+    color: #4b694f;
+    line-height: 1;
+  }
+  .bs-ai-root .bs-ai-chip-icon svg { display: block; width: 1em; height: 1em; }
+
+  @media (max-width:600px) {
+    .bs-ai-root { --bs-ai-launcher-size: 60px; }
+    .bs-ai-root .bs-ai-dock { min-height: var(--bs-ai-launcher-size); max-height: none; }
+  }
+  @media (max-height:500px) {
+    .bs-ai-root .bs-ai-header { padding-block: 5px; }
+    .bs-ai-root .bs-ai-form { padding-block: 5px; }
+    .bs-ai-root .bs-ai-disclaimer { padding-bottom: 4px; }
+    .bs-ai-root .bs-ai-chips { padding-block: 4px; }
+    .bs-ai-root .bs-ai-chip { min-height: 32px; padding-block: 4px; }
+  }
+  @media (max-height:320px) {
+    /* There is not room for both the open panel and the dock here. The
+       panel sits over the dock until the close button restores it. */
+    .bs-ai-root--open .bs-ai-dock { visibility: hidden; }
+    .bs-ai-root--open .bs-ai-panel {
+      bottom: 0;
+      height: calc(100dvh - 36px);
+      max-height: none;
+    }
+    html.bs-ai-dock-pinned .bs-ai-root--open .bs-ai-panel {
+      height: calc(var(--bs-dock-visible-height, 100dvh) - var(--bs-dock-bottom) - 8px);
+    }
+    .bs-ai-root .bs-ai-chips { max-height: clamp(34px, calc(100dvh - 202px), 72px); }
+  }
+
+}
+
+/* Response reveal does not alter the text exposed to the live region. */
+@media (prefers-reduced-motion: no-preference) {
+  .bs-ai-root .bs-ai-message--revealed .bs-ai-message-text {
+    animation: bs-ai-response-reveal .28s ease-out both;
+  }
+}
+@keyframes bs-ai-response-reveal {from{opacity:.45}to{opacity:1}}

@@ -29,4 +29,4 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 開啟 <http://127.0.0.1:8000/> 預覽，勿以 `file://` 代替；本機根路徑與正式站的 `/-/` 不同，部署仍須驗專案子路徑。GitHub 網站上的 Markdown 連結用來找原始檔，完整畫面請從正式站或 HTTP 預覽開啟。
 
-本文件取代舊版 README 對雙版本路由、快捷問答等過時做法的說明。舊測試、[稽核報告](_audit/report.md)和 [Git 歷史](https://github.com/mystiqueduncan-beep/-/commits/main/)保留供比對，不作為重建舊設計的指示。
+本文件取代舊版 README 對雙版本路由及舊版問答設計等過時做法的說明。舊測試、[稽核報告](_audit/report.md)和 [Git 歷史](https://github.com/mystiqueduncan-beep/-/commits/main/)保留供比對，不作為重建舊設計的指示。

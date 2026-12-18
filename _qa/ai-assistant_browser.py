@@ -42,7 +42,7 @@ def check_pinned_phone_dock(engine, profile):
           const root = document.querySelector('.bs-ai-root');
           const ai = root.querySelector('.bs-ai-launcher').getBoundingClientRect();
           const calc = root.querySelector('.bs-ai-calculator').getBoundingClientRect();
-          return [innerHeight-ai.bottom, innerWidth-ai.right, ai.top-calc.top,
+          return [innerHeight-ai.bottom, innerWidth-ai.right, ai.bottom-calc.bottom,
                   ai.left-calc.right, getComputedStyle(root).translate];
         }""", [origin, step])
         assert 10 <= pos[0] <= 42 and 8 <= pos[1] <= 48, (engine.browser_type.name, step, pos)
@@ -141,12 +141,11 @@ try:
             if file_name == "index.html":
                 expect(page.locator("a.home-action-pill--project")).to_have_count(0)
             expect(opener.locator(".bs-ai-launcher-label")).to_have_text("AI小助手")
-            expect(opener.locator(".bs-ai-launcher-caption")).to_have_text("找資料・直達章節")
-            expect(opener.locator(".bs-ai-launcher-emblem")).to_have_text("♥")
-            expect(opener.locator(".bs-ai-launcher-star")).to_have_count(2)
+            expect(opener.locator(".bs-ai-launcher-emblem svg")).to_be_visible()
+            expect(opener.locator(".bs-ai-launcher-star")).to_have_count(0)
+            size = opener.locator(".bs-ai-launcher-face").bounding_box()
+            assert abs(size["width"]-size["height"]) <= 1 and size["width"] >= 44
             assert opener.locator(".bs-ai-launcher-face").evaluate("e=>getComputedStyle(e).animationName")=="none"
-            assert opener.locator(".bs-ai-launcher-emblem").evaluate("e=>getComputedStyle(e).animationName")=="bs-ai-heartbeat"
-            assert opener.locator(".bs-ai-launcher-star").first.evaluate("e=>getComputedStyle(e).animationIterationCount")=="infinite"
             assert opener.locator(".bs-ai-launcher-face").evaluate("e=>getComputedStyle(e,'::after').animationName")=="bs-ai-halo"
             expect(page.locator(".bs-ai-guide-hint")).to_have_attribute("aria-hidden", "true")
             opener.click()
@@ -154,22 +153,30 @@ try:
             assert opener.locator(".bs-ai-launcher-emblem").evaluate("e=>getComputedStyle(e).animationName")=="none"
             panel = page.get_by_role("region", name="黃博詩的AI小助手")
             expect(panel).to_be_visible()
-            expect(panel.locator("button")).to_have_count(2)
+            expect(panel.locator("button")).to_have_count(6)
             expect(panel.locator(".bs-ai-disclaimer")).to_have_text("作品集問答｜依本站公開資料回答。")
             expect(page.locator(".bs-ai-guide-hint")).to_have_attribute("aria-hidden", "true")
-            expect(panel.locator(".bs-ai-message--bot .bs-ai-message-text").first).to_have_text("您好，我是 AI 小助手。想了解這份作品集中的工作經歷、管理能力或藥妝產業研究嗎？您可以直接提問，我會整理重點，並帶您找到相關章節。")
+            expect(panel.locator(".bs-ai-message--bot .bs-ai-message-text").first).to_have_text("你好！我是黃博詩的 AI 數位分身，可以為您介紹他的企管專長、門市營運經歷與產業專案。想先了解哪一部分？")
             box = panel.bounding_box()
             assert box is not None
             assert box["x"] >= -1 and box["x"] + box["width"] <= width + 1, (file_name, box)
             assert box["y"] >= -1 and box["y"] + box["height"] <= height + 1, (file_name, box)
             prompt = panel.get_by_role("textbox", name="輸入作品集相關問題")
-            prompt.fill("請自我介紹")
-            prompt.press("Enter")
+            chips = panel.get_by_role("group", name="快速提問")
+            expect(chips.get_by_role("button")).to_have_count(4)
+            chips.get_by_role("button", name="請自我介紹", exact=True).focus()
+            page.keyboard.press("Enter")
             expect(panel.get_by_text("目前就讀萬能科技大學企業管理系", exact=False)).to_be_visible(timeout=3000)
-            prompt.fill("介紹你的產業分析專題")
-            prompt.press("Enter")
+            chips.get_by_role("button", name="介紹你的產業分析專案", exact=True).click()
             expect(panel.get_by_text("改善提案，不代表已實施", exact=False)).to_be_visible(timeout=3000)
             assert panel.get_by_role("link", name="閱讀完整產業研究").get_attribute("href") == "trend.html#market"
+            chips.get_by_role("button", name="你的企管核心專長", exact=True).click()
+            expect(panel.get_by_role("link", name="閱讀核心管理能力")).to_have_attribute("href", "index.html#competencies")
+            chips.get_by_role("button", name="如何聯絡你", exact=True).click()
+            expect(panel.get_by_role("link", name="前往聯絡資訊")).to_have_attribute("href", "contact.html")
+            prompt.fill("介紹企業財報戰情室")
+            prompt.press("Enter")
+            expect(panel.get_by_role("link", name="開啟企業財報戰情室")).to_have_attribute("href", "dashboard.html")
             prompt = panel.get_by_role("textbox", name="輸入作品集相關問題")
             prompt.fill("Levi's 的工作內容")
             prompt.press("Enter")
@@ -213,7 +220,13 @@ try:
             bounds = check.locator(".bs-ai-dock").bounding_box()
             assert bounds and bounds["x"] >= 0 and bounds["y"] >= 0, (file_name,width,bounds)
             if width <= 600:
-                assert bounds["height"] == 44 and bounds["width"] < width*.86, (file_name,width,bounds)
+                # The approved avatar is round and taller than the unchanged
+                # calculator pill, while the pair keeps the same bottom line.
+                avatar = check.locator(".bs-ai-launcher").bounding_box()
+                calc_box = check.locator(".bs-ai-calculator").bounding_box()
+                assert avatar and calc_box and bounds["height"] == avatar["height"] == avatar["width"] == 60
+                assert calc_box["height"] == 44 and bounds["width"] < width*.86, (file_name,width,bounds)
+                assert abs(avatar["y"]+avatar["height"]-calc_box["y"]-calc_box["height"]) < .5
             check.close()
 
         # Real chat turns: independent phrasing, short questions, contextual
@@ -231,7 +244,7 @@ try:
                 ("你的教育背景是什麼？", "目前就讀萬能科技大學企業管理系", "contact.html#education"),
                 ("研究資料是哪一年？", "商品結構採 2024 年銷售資料", "trend.html#market"),
                 ("查一下松本清的競爭分析", "獨家品牌與會員經營", "trend.html#competition"),
-                ("有沒有研究報告？", "六項改善提案", "trend.html#market"),
+                ("有沒有研究報告？", "六項門市改善提案", "trend.html#market"),
                 ("自我介紹", "目前就讀萬能科技大學", "index.html#career"),
                 ("能力？", "四項核心管理能力", "index.html#competencies"),
                 ("專業能力？", "四項核心管理能力", "index.html#competencies"),
@@ -268,7 +281,7 @@ try:
                     expect(last.locator("a").first).to_have_attribute("href", href)
                 else:
                     expect(last.locator("a")).to_have_count(0)
-            expect(panel.locator("button")).to_have_count(2)
+            expect(panel.locator("button")).to_have_count(6)
             freeform.close()
 
         # Virtual clock exercises real production intervals without a long sleep.
@@ -427,7 +440,7 @@ try:
         composer.fill("90 天如何執行？")
         composer.press("Enter")
         expect(contextual.locator(".bs-ai-message--bot .bs-ai-message-text")).to_have_count(2)
-        expect(contextual.locator("#bs-ai-panel button")).to_have_count(2)
+        expect(contextual.locator("#bs-ai-panel button")).to_have_count(6)
         contextual.close()
 
         # A fixed random value makes each active-topic exclusion observable.
