@@ -1,7 +1,10 @@
 """Run BI dashboard with pinned vendor bytes and synthetic local import files."""
+import base64
+import hashlib
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 import zipfile
 from io import BytesIO
@@ -13,6 +16,15 @@ URL = "https://portfolio.test/dashboard.html"
 HTML = (ROOT / "dashboard.html").read_text()
 CHART = "https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
 SHEET = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"
+SHA384 = {
+    CHART: "vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC",
+    SHEET: "EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT",
+}
+MIRROR = {
+    CHART: ["https://fastly.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"],
+    SHEET: ["https://cdn.jsdelivr.net/npm/@e965/xlsx@0.20.3/dist/xlsx.full.min.js",
+            "https://unpkg.com/@e965/xlsx@0.20.3/dist/xlsx.full.min.js"],
+}
 HEADER = "年度,季度,營業收入,營業毛利,營業利益,稅後淨利\r\n"
 NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
@@ -20,11 +32,24 @@ PREL = "http://schemas.openxmlformats.org/package/2006/relationships"
 
 
 def js(url):
-    folder = os.environ.get("BI_CDN_DIR")
+    def checked(blob, source):
+        digest=base64.b64encode(hashlib.sha384(blob).digest()).decode()
+        if digest!=SHA384[url]:
+            raise ValueError(f"Unexpected SRI at {source}")
+        return blob
+
+    folder=os.environ.get("BI_CDN_DIR")
     if folder:
-        return (Path(folder) / url.rsplit("/", 1)[-1]).read_bytes()
-    with urllib.request.urlopen(url, timeout=30) as response:
-        return response.read()
+        return checked((Path(folder)/url.rsplit("/",1)[-1]).read_bytes(),folder)
+    errors=[]
+    for candidate in [url,*MIRROR[url]]:
+        try:
+            req=urllib.request.Request(candidate,headers={"User-Agent":"Mozilla/5.0 (compatible; portfolio dashboard CI)"})
+            with urllib.request.urlopen(req,timeout=20) as response:
+                return checked(response.read(),candidate)
+        except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+            errors.append(f"{candidate}: {exc}")
+    raise RuntimeError("No byte-identical test library was obtainable: "+"; ".join(errors))
 
 
 def spreadsheet():
@@ -54,7 +79,7 @@ def test(browser, profile, vendors, full):
     page.on("request", lambda request: requests.append(request.url))
     page.route("**/*", lambda route: route.abort())
     page.route(URL, lambda route: route.fulfill(content_type="text/html; charset=utf-8", body=HTML))
-    for url, body in vendors.items():
+    for url in vendors:
         page.route(url, lambda route: route.fulfill(content_type="application/javascript", headers={"access-control-allow-origin": "*"}, body=vendors[route.request.url]))
     page.goto(URL, wait_until="domcontentloaded")
     expect(page.locator("#k-revenue")).to_have_text("688,666,988")
