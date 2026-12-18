@@ -6,7 +6,15 @@
 (() => {
   "use strict";
 
-  const routes = { home:"index.html", trend:"trend.html", contact:"contact.html", resume:"resume.html", calculator:"calculator.html" };
+  const routes = { home:"index.html", trend:"trend.html", contact:"contact.html", resume:"resume.html", calculator:"calculator.html", dashboard:"dashboard.html" };
+  const QUICK_QUESTIONS = [
+    ["📌","請自我介紹","introduction"],
+    ["📊","介紹你的產業分析專案","research"],
+    ["💼","你的企管核心專長","skills"],
+    ["📬","如何聯絡你","contact"]
+  ];
+  const WELCOME = "你好！我是黃博詩的 AI 數位分身，可以為您介紹他的企管專長、門市營運經歷與產業專案。想先了解哪一部分？";
+  const robotIcon = '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 4v3m-8 7H3m20 0h-2"/><rect x="5" y="7" width="16" height="14" rx="4"/><path d="M11 17h4"/><circle cx="13" cy="3" r="1" fill="currentColor" stroke="none"/><circle cx="10" cy="12.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="16" cy="12.5" r="1.15" fill="currentColor" stroke="none"/></svg>';
   const reduceMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
@@ -18,7 +26,7 @@
   // dates and proposal; proposals are never presented as achieved results.
   const knowledge = {
     introduction: {
-      answer: "目前就讀萬能科技大學企業管理系。曾在 Tomod’s 任職約 6 年，其中約 3 年擔任店長，職涯目標是區域營運管理。",
+      answer: "黃博詩目前就讀萬能科技大學企業管理系進修部，曾在 Tomod’s 任職約 6 年、其中約 3 年擔任店長。作品集的職涯目標是台灣松本清區域營運經理。",
       links: [["查看工作經歷", "home", "career"], ["了解應徵動機", "home", "motivation"]]
     },
     experience: {
@@ -42,7 +50,7 @@
       links: [["閱讀核心管理能力", "home", "competencies"]]
     },
     research: {
-      answer: "這份研究分析藥妝市場、消費者與門市經營，並提出六項改善提案，不代表已實施。",
+      answer: "「藥妝產業研究 × 區域營運改善提案」以市場數據、通路競爭與消費者行為為基礎，再提出六項門市改善提案，不代表已實施。",
       links: [["閱讀完整產業研究", "trend", "market"], ["查看六項改善方針", "trend", "strategy"]]
     },
     strategy: {
@@ -50,7 +58,7 @@
       links: [["查看六項改善方針", "trend", "strategy"], ["查看 90 天計畫", "trend", "roadmap"]]
     },
     education: {
-      answer: "目前就讀萬能科技大學企業管理系，2026 年 10 月入學，預計 2030 年 6 月畢業。",
+      answer: "目前就讀萬能科技大學企業管理系進修部，2026 年 10 月入學，預計 2030 年 6 月畢業。",
       links: [["查看教育背景", "contact", "education"]]
     },
     motivation: {
@@ -137,6 +145,7 @@
     inventory:{answer:"先分清楚是有貨沒上架、配送延遲，還是需求預估有落差，再用主力商品查補表在尖峰前巡補。",links:[["查看熱銷缺貨改善做法","trend","strategy-01"]]},
     researchYears:{answer:"營業額引用 2026 年 1 至 7 月統計；商品結構採 2024 年銷售資料。兩組資料的期間不同。",links:[["查看統計年份與來源","trend","market"]]},
     matsukiyoCompetition:{answer:"研究把台灣松本清的獨家品牌與會員經營，和其他藥妝通路的藥師諮詢、在地選品及門市取貨等做法比較。",links:[["查看品牌競爭與通路比較","trend","competition"]]},
+    dashboard:{answer:"「企業財報與營運戰情室」用統一超（2912）八季公開合併財報示範，包含年度／季度篩選、獲利趨勢圖及直接在瀏覽器處理的 CSV／Excel 匯入。",links:[["開啟企業財報戰情室","dashboard",""]]},
     calculator:{answer:"兩平銷售量是固定成本除以每件的邊際貢獻。輸入售價、成本和銷量，就能試算要賣幾件才打平。",links:[["開啟線上損益試算","calculator",""]]},
     training:{answer:"帶新人時，先把收銀、補貨、諮詢和退換貨拆成步驟，再針對卡住的地方給回饋。",links:knowledge.skills.links},
     staffing:{answer:"門市排班依平假日客流調整，優先確保尖峰時段的人力。",links:knowledge.skills.links},
@@ -192,6 +201,9 @@
       return {answer:"作品集沒有提供這項資訊。你是想了解工作背景，還是找聯絡方式？",links:[],topics:[]};
     }
 
+    if (/企業財報|財報戰情室|營運戰情室|統一超財報|2912財報|財務看板|bidashboard/.test(value)) {
+      return combine(["dashboard"]);
+    }
     const short = shortSubjects.get(value.replace(/^(?:請問|我想問|我想了解|那麼|那)/,"").replace(/[嗎呢]$/,""));
     const linkedWork = /^(?:那|所以|這份|那份|這段|這個職位)(?:你|他|她|主要|平常|在那裡)*(?:工作內容|職責|做什麼|做了什麼|負責什麼|工作是什麼)(?:呢|嗎)?$/.test(value);
     const allKeys = new Set([...patterns.map(([key])=>key),...Object.keys(aliases)]);
@@ -309,17 +321,31 @@
     panel.hidden = true;
 
     const header = element("div", "bs-ai-header");
-    const headerIcon = element("span", "bs-ai-header-icon", "✦");
+    const headerIcon = element("span", "bs-ai-header-icon");
+    headerIcon.innerHTML = robotIcon;
     headerIcon.setAttribute("aria-hidden", "true");
     const titleBlock = element("div", "bs-ai-title-block");
     titleBlock.append(
       element("strong", "bs-ai-title", "AI小助手"),
-      element("span", "bs-ai-kicker", "PORTFOLIO GUIDE / 作品集導覽")
+      element("span", "bs-ai-kicker", "AI RÉSUMÉ AVATAR / 個人 AI 數位履歷分身")
     );
     const close = element("button", "bs-ai-close", "×");
     close.type = "button";
     close.setAttribute("aria-label", "關閉AI小助手");
     header.append(headerIcon, titleBlock, close);
+
+    const shortcuts = element("div", "bs-ai-chips");
+    shortcuts.setAttribute("role", "group");
+    shortcuts.setAttribute("aria-label", "快速提問");
+    for (const [icon, question, topic] of QUICK_QUESTIONS) {
+      const button = element("button", "bs-ai-chip");
+      button.type = "button";
+      const symbol = element("span", "bs-ai-chip-icon", icon);
+      symbol.setAttribute("aria-hidden", "true");
+      button.append(symbol, element("span", "bs-ai-chip-text", question));
+      button.addEventListener("click", () => submitQuestion(question, topic));
+      shortcuts.append(button);
+    }
 
     const messages = element("div", "bs-ai-messages");
     messages.id = "bs-ai-messages";
@@ -342,7 +368,7 @@
 
     const note = element("p", "bs-ai-disclaimer",
       "作品集問答｜依本站公開資料回答。");
-    panel.append(header, messages, form, note);
+    panel.append(header, shortcuts, messages, form, note);
 
     const launcher = element("button", "bs-ai-launcher");
     launcher.type = "button";
@@ -350,16 +376,12 @@
     launcher.setAttribute("aria-expanded", "false");
     launcher.setAttribute("aria-controls", "bs-ai-panel");
     const face = element("span", "bs-ai-launcher-face");
-    const emblem = element("span", "bs-ai-launcher-emblem", "♥");
+    const emblem = element("span", "bs-ai-launcher-emblem");
+    emblem.innerHTML = robotIcon;
     emblem.setAttribute("aria-hidden", "true");
-    const starOne = element("span", "bs-ai-launcher-star bs-ai-launcher-star--one", "✧");
-    const starTwo = element("span", "bs-ai-launcher-star bs-ai-launcher-star--two", "✦");
-    starOne.setAttribute("aria-hidden", "true");
-    starTwo.setAttribute("aria-hidden", "true");
     const label = element("span", "bs-ai-launcher-copy");
-    label.append(element("strong", "bs-ai-launcher-label", "AI小助手"),
-      element("small", "bs-ai-launcher-caption", "找資料・直達章節"));
-    face.append(emblem, label, starOne, starTwo);
+    label.append(element("strong", "bs-ai-launcher-label", "AI小助手"));
+    face.append(emblem, label);
     launcher.append(face);
     const hint = element("button", "bs-ai-guide-hint");
     hint.type = "button";
@@ -844,9 +866,7 @@
       restartHint();
       if (open) {
         if (!openedOnce) {
-          message("bot",
-            "您好，我是 AI 小助手。想了解這份作品集中的工作經歷、管理能力或藥妝產業研究嗎？您可以直接提問，我會整理重點，並帶您找到相關章節。",
-            []);
+          message("bot", WELCOME, []);
           openedOnce = true;
         }
         if (!matchMedia("(pointer: coarse)").matches) input.focus({ preventScroll: true });
@@ -862,7 +882,7 @@
       send.disabled = value;
     }
 
-    function submitQuestion(rawQuestion) {
+    function submitQuestion(rawQuestion, quickTopic) {
       const question = String(rawQuestion).trim().slice(0, 200);
       if (!question || busy) return;
       message("user", question, []);
@@ -881,10 +901,11 @@
 
       window.setTimeout(() => {
         typing.remove();
-        const response = answerFor(question,conversation);
+        const response = quickTopic ? combine([quickTopic]) : answerFor(question,conversation);
         const topics=response.topics||[];
         if (!response.keepContext) conversation.topics = topics;
-        message("bot", response.answer, response.links);
+        const reply = message("bot", response.answer, response.links);
+        if (!motionPreference.matches) reply.classList.add("bs-ai-message--revealed");
         setBusy(false);
         if (!panel.hidden && document.activeElement===document.body) input.focus({ preventScroll: true });
       }, reduceMotion ? 0 : Math.min(780, 320 + question.length * 17));
