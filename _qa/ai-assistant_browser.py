@@ -141,11 +141,12 @@ try:
             if file_name == "index.html":
                 expect(page.locator("a.home-action-pill--project")).to_have_count(0)
             expect(opener.locator(".bs-ai-launcher-label")).to_have_text("AI小助手")
-            expect(opener.locator(".bs-ai-launcher-emblem svg")).to_be_visible()
-            expect(opener.locator(".bs-ai-launcher-star")).to_have_count(0)
-            size = opener.locator(".bs-ai-launcher-face").bounding_box()
-            assert abs(size["width"]-size["height"]) <= 1 and size["width"] >= 44
+            expect(opener.locator(".bs-ai-launcher-caption")).to_have_text("找資料・直達章節")
+            expect(opener.locator(".bs-ai-launcher-emblem")).to_have_text("♥")
+            expect(opener.locator(".bs-ai-launcher-star")).to_have_count(2)
             assert opener.locator(".bs-ai-launcher-face").evaluate("e=>getComputedStyle(e).animationName")=="none"
+            assert opener.locator(".bs-ai-launcher-emblem").evaluate("e=>getComputedStyle(e).animationName")=="bs-ai-heartbeat"
+            assert opener.locator(".bs-ai-launcher-star").first.evaluate("e=>getComputedStyle(e).animationIterationCount")=="infinite"
             assert opener.locator(".bs-ai-launcher-face").evaluate("e=>getComputedStyle(e,'::after').animationName")=="bs-ai-halo"
             expect(page.locator(".bs-ai-guide-hint")).to_have_attribute("aria-hidden", "true")
             opener.click()
@@ -153,6 +154,7 @@ try:
             assert opener.locator(".bs-ai-launcher-emblem").evaluate("e=>getComputedStyle(e).animationName")=="none"
             panel = page.get_by_role("region", name="黃博詩的AI小助手")
             expect(panel).to_be_visible()
+            expect(panel.locator(".bs-ai-header-icon")).to_have_text("✦")
             expect(panel.locator("button")).to_have_count(6)
             expect(panel.locator(".bs-ai-disclaimer")).to_have_text("作品集問答｜依本站公開資料回答。")
             expect(page.locator(".bs-ai-guide-hint")).to_have_attribute("aria-hidden", "true")
@@ -220,13 +222,11 @@ try:
             bounds = check.locator(".bs-ai-dock").bounding_box()
             assert bounds and bounds["x"] >= 0 and bounds["y"] >= 0, (file_name,width,bounds)
             if width <= 600:
-                # The approved avatar is round and taller than the unchanged
-                # calculator pill, while the pair keeps the same bottom line.
-                avatar = check.locator(".bs-ai-launcher").bounding_box()
+                assistant = check.locator(".bs-ai-launcher").bounding_box()
                 calc_box = check.locator(".bs-ai-calculator").bounding_box()
-                assert avatar and calc_box and bounds["height"] == avatar["height"] == avatar["width"] == 60
-                assert calc_box["height"] == 44 and bounds["width"] < width*.86, (file_name,width,bounds)
-                assert abs(avatar["y"]+avatar["height"]-calc_box["y"]-calc_box["height"]) < .5
+                assert assistant and calc_box and bounds["height"] == assistant["height"] == calc_box["height"] == 44
+                assert assistant["width"] > assistant["height"] and bounds["width"] < width*.86
+                assert abs(assistant["y"]-calc_box["y"]) < .5
             check.close()
 
         # Real chat turns: independent phrasing, short questions, contextual
