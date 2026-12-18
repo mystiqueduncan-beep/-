@@ -100,13 +100,18 @@ def check_delayed_calculator(engine, profile):
       window.Chart=class {
         static defaults={font:{}};
         constructor(canvas, config){ this.data=config.data; this.options=config.options; this.update(); }
-        update(){window.testChartQuantity=this.data.datasets[0].data.at(-2).x;}
+        update(){window.testChartData=this.data.datasets;}
       };
     """)
-    page.wait_for_function("window.testChartQuantity === 2001")
+    page.wait_for_function("""() => {
+        const lines=window.testChartData;
+        return lines[0].data.some(({x,y}) => x===2001 && y===300150) &&
+               lines[1].data.some(({x,y}) => x===2001 && y===240060) &&
+               lines[2].data.some(({x,y}) => Math.abs(x-120000/90)<1e-9 && y===200000);
+    }""")
     page.get_by_role("button", name="還原試算條件").click()
     expect(page.locator("#profit")).to_have_text("+NT$ 60,000")
-    page.wait_for_function("window.testChartQuantity === 2000")
+    page.wait_for_function("window.testChartData[0].data.some(({x,y}) => x===2000 && y===300000)")
     page.close()
 
 
@@ -486,14 +491,18 @@ try:
             for title in titles.all():
                 for language in ("en", "ja"):
                     expect(title.locator(f'.calc-title-meta [lang="{language}"]')).to_be_visible()
-        expect(trial.locator(".hero .calc-title-meta [lang=en]")).to_have_text("ONLINE PROFIT & LOSS CALCULATOR")
-        expect(trial.locator(".hero .calc-title-meta [lang=ja]")).to_have_text("オンライン損益シミュレーション")
+        expect(trial.locator(".hero .calc-title-block .calc-title-meta [lang=en]")).to_have_text("ONLINE PROFIT & LOSS CALCULATOR")
+        expect(trial.locator(".hero .calc-title-block .calc-title-meta [lang=ja]")).to_have_text("オンライン損益シミュレーション")
+        expect(trial.locator(".scenario")).to_have_text("情境｜商圈藥妝門市")
+        expect(trial.locator("#v-number")).to_have_accessible_description(re.compile("包材"))
+        expect(trial.locator("#f-range")).to_have_accessible_description(re.compile("門市租金"))
         expect(trial.locator("#units")).to_have_text("1,334")
         expect(trial.locator("#revenue")).to_have_text("NT$ 200,000")
         expect(trial.locator("#profit")).to_have_text("+NT$ 60,000")
         trial.locator("#q-number").fill("1000")
         expect(trial.locator("#q-range")).to_have_value("1000")
         expect(trial.locator("#profit")).to_have_text("−NT$ 30,000")
+        expect(trial.locator("#advice")).to_contain_text("再賣 334 件")
         trial.locator("#p-number").fill("60")
         expect(trial.locator("#units")).to_have_text("無法達成")
         expect(trial.locator("#chart-status")).to_be_visible()

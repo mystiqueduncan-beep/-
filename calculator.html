@@ -19,6 +19,10 @@ header{padding-block:20px 14px}
 .back{border:1.5px solid #81a083;border-radius:18px 18px 18px 6px;padding:7px 14px;color:#435247}
 .hero{padding:clamp(19px,4vw,38px);border:1px solid #b9cbb7;border-radius:25px 25px 25px 8px;background:linear-gradient(135deg,#f7f8f3,#e4ebe0);margin-bottom:clamp(16px,3vw,28px)}
 .hero p{max-width:42em}
+.scenario{font-weight:800;margin:.2rem 0 0}
+.hero .scenario-meta{margin-bottom:10px}
+.control-note{display:block;margin:-3px 0 8px;font-size:.78rem}
+.profit{color:#176a4b}
 h1,h2{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;color:#354636;letter-spacing:.04em;font-weight:800}
 h1{font-size:clamp(1.9rem,5vw,3.15rem);line-height:1.23;margin:8px 0 10px}
 h2{font-size:1.08rem}
@@ -51,7 +55,7 @@ footer{border-top:1px dashed #aebfa9;margin-top:25px;padding-top:14px}
 <a class="skip" href="#main">跳至主要內容</a>
 <header><span class="eyebrow">個人作品集 ｜ PORTFOLIO</span><a class="back" href="index.html">← 返回作品集首頁</a></header>
 <main id="main">
-<section class="hero"><div class="eyebrow">門市營運工具 ｜ RETAIL TOOLS</div><div class="calc-title-block"><h1>線上損益試算</h1><span class="calc-title-meta"><span lang="en">ONLINE PROFIT &amp; LOSS CALCULATOR</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">オンライン損益シミュレーション</span></span></div><p>輸入售價、成本和每月銷量，看看門市要賣多少才能打平，以及銷量或成本變動時，損益會怎麼變。</p><small>金額以新台幣計。結果依輸入條件試算，不代表實際門市績效。</small></section>
+<section class="hero"><div class="eyebrow">門市營運工具 ｜ RETAIL TOOLS</div><div class="calc-title-block"><h1>線上損益試算</h1><span class="calc-title-meta"><span lang="en">ONLINE PROFIT &amp; LOSS CALCULATOR</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">オンライン損益シミュレーション</span></span></div><p class="scenario">情境｜商圈藥妝門市</p><span class="calc-title-meta scenario-meta"><span lang="en">NEIGHBORHOOD DRUGSTORE</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">商圏のドラッグストア</span></span><p>用損益兩平分析找出門市至少要賣多少才能打平，再透過敏感度分析，看售價、成本或銷量變動時，每月損益會差多少。</p><small>金額以新台幣計。結果依輸入條件試算，不代表實際門市績效。</small></section>
 <div class="layout">
 <section class="panel controls" aria-labelledby="controls-title"><div class="calc-title-block"><h2 id="controls-title">01｜門市條件</h2><span class="calc-title-meta"><span lang="en">STORE INPUTS</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">店舗条件</span></span></div><p class="muted">可拖曳滑桿，也可直接輸入數字。</p><div id="controls"></div><button type="button" id="reset">還原試算條件</button><p class="status" id="input-status" aria-live="polite"></p></section>
 <div class="results">
@@ -60,8 +64,8 @@ footer{border-top:1px dashed #aebfa9;margin-top:25px;padding-top:14px}
 <article class="kpi"><div class="calc-title-block"><h2>損益兩平營業額</h2><span class="calc-title-meta"><span lang="en">BREAK-EVEN REVENUE</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">損益分岐点売上高</span></span></div><output class="metric" id="revenue">—</output><small id="revenue-note">元 / 月（理論值）</small></article>
 <article class="kpi"><div class="calc-title-block"><h2>預估每月損益</h2><span class="calc-title-meta"><span lang="en">ESTIMATED MONTHLY PROFIT &amp; LOSS</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">月間損益（見込み）</span></span></div><output class="metric" id="profit">—</output><small>元 / 月（模型營運損益）</small></article>
 </section>
-<section class="panel" aria-labelledby="chart-title"><div class="calc-title-block"><h2 id="chart-title">02｜營收與成本</h2><span class="calc-title-meta"><span lang="en">REVENUE &amp; COSTS</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">売上高と費用</span></span></div><p class="muted">兩條線相交時，營收正好等於總成本。</p><div class="chart-wrap"><canvas id="chart" role="img" aria-label="營收與總成本折線圖，詳細數值請見下方"></canvas></div><p id="chart-status" class="status" hidden>圖表目前無法載入，數字與試算仍可使用。</p><p id="chart-summary" class="legend-note"></p></section>
-<section class="panel decision" id="decision" aria-labelledby="decision-title"><div class="calc-title-block"><h2 id="decision-title">03｜損益怎麼看</h2><span class="calc-title-meta"><span lang="en">INTERPRETING RESULTS</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">損益結果の見方</span></span></div><small>依你輸入的條件整理重點，不使用外部 AI。</small><p id="advice" aria-live="polite"></p><div class="mini"><div><small>單位邊際貢獻</small><strong id="contribution">—</strong></div><div><small>安全邊際率</small><strong id="margin">—</strong></div><div><small>預估營業額</small><strong id="sales">—</strong></div></div></section>
+<section class="panel" aria-labelledby="chart-title"><div class="calc-title-block"><h2 id="chart-title">02｜營收與成本</h2><span class="calc-title-meta"><span lang="en">REVENUE &amp; COSTS</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">売上高と費用</span></span></div><p class="muted">兩條線相交時，總營收正好等於總成本。滑過圖表或輕觸資料點，可對照同一銷量的兩筆金額。</p><div class="chart-wrap"><canvas id="chart" role="img" aria-label="營收與總成本折線圖，詳細數值請見下方"></canvas></div><p id="chart-status" class="status" hidden>圖表目前無法載入，數字與試算仍可使用。</p><p id="chart-summary" class="legend-note"></p></section>
+<section class="panel decision" id="decision" aria-labelledby="decision-title"><div class="calc-title-block"><h2 id="decision-title">03｜損益怎麼看</h2><span class="calc-title-meta"><span lang="en">INTERPRETING RESULTS</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">損益結果の見方</span></span></div><small>依目前的試算結果自動給出營運建議。</small><p id="advice" aria-live="polite"></p><div class="mini"><div><small>單位邊際貢獻</small><strong id="contribution">—</strong></div><div><small>安全邊際率</small><strong id="margin">—</strong></div><div><small>預估營業額</small><strong id="sales">—</strong></div></div></section>
 <section class="panel"><div class="calc-title-block"><h2>04｜條件變動時的損益</h2><span class="calc-title-meta"><span lang="en">SENSITIVITY ANALYSIS</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">感度分析</span></span></div><p class="muted">一次變動一個條件 10%，比較每月損益的差異。銷量以整件計。</p><div class="sensitivity" id="sensitivity"></div></section>
 <details class="panel formula"><summary>計算公式與假設<span class="calc-title-meta"><span lang="en">FORMULAS &amp; ASSUMPTIONS</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">計算式と前提条件</span></span></summary><p>單位邊際貢獻＝售價－單位變動成本。理論損益兩平量＝固定成本 ÷ 單位邊際貢獻；最低整數銷售量向上取整。理論損益兩平營業額＝理論銷售量 × 售價。月利潤＝銷售量 × 單位邊際貢獻－固定成本。安全邊際率＝（預估銷售量－理論損益兩平量）÷ 預估銷售量 × 100%。當邊際貢獻小於或等於零時，無法靠增加銷量覆蓋固定成本；固定成本為零時則另行判讀。</p><p>假設商品採單一平均售價，成本隨銷量線性變動；未列入成本的稅金與利息不納入。結果僅適用於輸入的情境。</p></details>
 </div></div></main>
@@ -71,8 +75,8 @@ footer{border-top:1px dashed #aebfa9;margin-top:25px;padding-top:14px}
 "use strict";
 const specs=[
 {id:"p",label:"商品平均售價",unit:"元/件",min:0,max:1000,step:1,value:150},
-{id:"v",label:"單位變動成本",unit:"元/件",min:0,max:1000,step:1,value:60},
-{id:"f",label:"每月固定成本",unit:"元/月",min:0,max:1000000,step:1,value:120000},
+{id:"v",label:"單位變動成本",note:"例如：進貨、包材與每件運費分攤。",unit:"元/件",min:0,max:1000,step:1,value:60},
+{id:"f",label:"每月固定成本",note:"例如：門市租金、全職人員薪資與基本水電。",unit:"元/月",min:0,max:1000000,step:1,value:120000},
 {id:"q",label:"預估每月銷量",unit:"件/月",min:0,max:20000,step:1,value:2000}];
 const $=id=>document.getElementById(id);
 const nf=new Intl.NumberFormat("zh-TW",{maximumFractionDigits:2});
@@ -90,7 +94,9 @@ function calculate(p,v,f,q){
 function mount(){
  for(const s of specs){
  const el=document.createElement("div");el.className="control";
- el.innerHTML='<label for="'+s.id+'-number">'+s.label+'</label><div class="value-row"><input type="number" inputmode="numeric" id="'+s.id+'-number" min="'+s.min+'" max="'+s.max+'" step="'+s.step+'" value="'+s.value+'" aria-label="'+s.label+'（'+s.unit+'）"><small>'+s.unit+'</small></div><input type="range" id="'+s.id+'-range" min="'+s.min+'" max="'+s.max+'" step="'+s.step+'" value="'+s.value+'" aria-label="'+s.label+'滑桿"><div class="limits"><span>'+fmt(s.min)+'</span><span>'+fmt(s.max)+'</span></div>';
+ const noteId=s.id+"-note";
+ const described=s.note?' aria-describedby="'+noteId+'"':"";
+ el.innerHTML='<label for="'+s.id+'-number">'+s.label+'</label>'+(s.note?'<small class="control-note" id="'+noteId+'">'+s.note+'</small>':"")+'<div class="value-row"><input type="number" inputmode="numeric" id="'+s.id+'-number" min="'+s.min+'" max="'+s.max+'" step="'+s.step+'" value="'+s.value+'" aria-label="'+s.label+'（'+s.unit+'）"'+described+'><small>'+s.unit+'</small></div><input type="range" id="'+s.id+'-range" min="'+s.min+'" max="'+s.max+'" step="'+s.step+'" value="'+s.value+'" aria-label="'+s.label+'滑桿"'+described+'><div class="limits"><span>'+fmt(s.min)+'</span><span>'+fmt(s.max)+'</span></div>';
  $("controls").append(el);
  const num=$(s.id+"-number"), range=$(s.id+"-range");
  function set(n){state[s.id]=n;range.value=String(n);render()}
@@ -105,12 +111,15 @@ function drawChart(p,v,f,q,a){
  if(!window.Chart)return;
  Chart.defaults.font.family='"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif';
  const max=Math.max(100,Math.ceil(Math.max(q,a.be||0)*1.25));
- const xs=[...new Set([0,q,...(a.be!==null?[a.be]:[]),max])].sort((x,y)=>x-y);
+ // Shared x values give both amounts in the same tooltip.
+ const intersection=a.c===0&&f===0?null:a.be;
+ const samples=Array.from({length:41},(_,i)=>Math.round(max*i/40));
+ const xs=[...new Set([...samples,q,...(intersection===null?[]:[intersection])])].sort((x,y)=>x-y);
  const lines=[
  {label:"總營收",data:xs.map(x=>({x,y:p*x})),borderColor:"#37684f",backgroundColor:"#37684f",borderWidth:2.5,pointRadius:0},
  {label:"總成本",data:xs.map(x=>({x,y:f+v*x})),borderColor:"#a23848",backgroundColor:"#a23848",borderWidth:2.5,pointRadius:0},
- {label:"損益兩平點",data:a.be!==null?[{x:a.be,y:a.be*p}]:[],showLine:false,pointRadius:6,pointHoverRadius:8,backgroundColor:"#b18443",borderColor:"#77531f"}];
- if(!chart){chart=new Chart($("chart"),{type:"line",data:{datasets:lines},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:"nearest",intersect:false,axis:"x"},scales:{x:{type:"linear",min:0,max,title:{display:true,text:"每月銷售量（件）"},ticks:{maxTicksLimit:6,callback:n=>fmt(n)}},y:{beginAtZero:true,title:{display:true,text:"金額（NT$）"},ticks:{maxTicksLimit:6,callback:n=>fmt(n)}}},plugins:{legend:{labels:{boxWidth:12,font:{size:11}}},tooltip:{callbacks:{title:items=>"銷售量 "+fmt(items[0].parsed.x)+" 件",label:item=>item.dataset.label+"："+money(item.parsed.y)}}}}})}
+ {label:"損益兩平點",data:xs.map(x=>({x,y:x===intersection?x*p:null})),showLine:false,pointRadius:6,pointHoverRadius:8,backgroundColor:"#b18443",borderColor:"#77531f"}];
+ if(!chart){chart=new Chart($("chart"),{type:"line",data:{datasets:lines},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:"index",intersect:false,axis:"x"},scales:{x:{type:"linear",min:0,max,title:{display:true,text:"每月銷售量（件）"},ticks:{maxTicksLimit:6,callback:n=>fmt(n)}},y:{beginAtZero:true,title:{display:true,text:"金額（NT$）"},ticks:{maxTicksLimit:6,callback:n=>fmt(n)}}},plugins:{legend:{labels:{boxWidth:12,font:{size:11}}},tooltip:{callbacks:{title:items=>"銷售量 "+fmt(items[0].parsed.x)+" 件",label:item=>item.dataset.label+"："+money(item.parsed.y),footer:items=>{const income=items.find(item=>item.datasetIndex===0),expense=items.find(item=>item.datasetIndex===1);return items.some(item=>item.datasetIndex===2)?"損益兩平":income&&expense?"當月損益："+signed(income.parsed.y-expense.parsed.y):""}}}}}})}
  else{chart.data.datasets=lines;chart.options.scales.x.max=max;chart.update("none")}
 }
 function render(){
@@ -123,9 +132,9 @@ function render(){
  $("contribution").textContent=money(a.c);$("margin").textContent=a.margin===null?"不適用":fmt(a.margin)+"%";$("sales").textContent=money(a.sales);
  $("decision").dataset.state=a.profit<0?"loss":"normal";
  let msg;
- if(a.c<=0)msg=a.c===0&&f===0?"售價等於變動成本且無固定成本，任何銷量都沒有利潤。建議提高商品邊際貢獻。":a.c<0?"每多賣一件就增加 "+money(-a.c)+" 的虧損；應優先改善售價或進貨成本，再考慮擴大銷量。":"單位邊際貢獻為零，無法以增加銷量覆蓋固定成本；建議調整售價或商品組合。";
- else if(a.profit<0)msg="目前未達損益兩平，預估虧損 "+money(-a.profit)+"。至少需再銷售 "+fmt(Math.max(0,a.units-q))+" 件；亦可評估提高毛利率或降低固定成本。";
- else if(a.profit===0)msg="目前剛好損益兩平，尚無獲利緩衝。建議增加高邊際貢獻商品銷量或控制成本。";
+ if(a.c<=0)msg=a.c===0&&f===0?"售價等於變動成本且無固定成本，任何銷量都沒有利潤；建議提高商品邊際貢獻。":a.c<0?"每多賣一件就增加 "+money(-a.c)+" 的虧損；應優先改善售價或進貨成本，再考慮擴大銷量。":"單位邊際貢獻為零，無法以增加銷量覆蓋固定成本；建議調整售價或商品組合。";
+ else if(a.profit<0)msg="目前未達損益兩平，預估虧損 "+money(-a.profit)+"，至少需再賣 "+fmt(Math.max(0,a.units-q))+" 件，或評估提高毛利率、降低固定成本。";
+ else if(a.profit===0)msg="目前剛好損益兩平，沒有獲利緩衝；建議提高高毛利商品占比或控制成本。";
  else if(a.margin>=35)msg="目前安全邊際率為 "+fmt(a.margin)+"%，在本試算情境中具有較高銷量緩衝；建議持續監控成本與商品組合。";
  else msg="目前已獲利，安全邊際率為 "+fmt(a.margin)+"%，仍需留意需求下降與成本上升，建議提高高毛利商品占比。";
  $("advice").textContent=msg;
