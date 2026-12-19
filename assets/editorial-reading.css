@@ -98,3 +98,6 @@ body.layout-preview :is(.lp-project,.lp-section-head) *::after {animation:none!i
 .layout-preview.page-contact .lp-career .career-photo {max-width:min(100%, 620px)}
 @media print {.layout-preview :is(.lp-nav,.lp-index,.lp-legacy) {display:none!important}}
 .layout-preview.page-contact #career .duty-bullet-list > li {color:#403c34}
+@media (prefers-reduced-motion: no-preference) {
+  .layout-preview.page-contact #career .career-photo.is-pending {transform:translate3d(-16px,0,0)}
+}

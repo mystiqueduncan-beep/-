@@ -6,7 +6,11 @@
   };
   function followMovedSection() {
     const destination = moved[location.hash];
-    if (destination) location.replace(new URL(destination, location.href));
+    if (!destination) return;
+    const target = new URL(destination, location.href);
+    target.search = location.search;
+    target.searchParams.delete('view');
+    location.replace(target);
   }
   followMovedSection();
   window.addEventListener('hashchange', followMovedSection);
