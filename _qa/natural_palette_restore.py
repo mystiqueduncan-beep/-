@@ -18,7 +18,14 @@ UNIFIED_NAVIGATION=json.loads(Path(__file__).with_name("unified_navigation_appro
 CONTENT_DEDUP=json.loads(Path(__file__).with_name("content_dedup_approved.json").read_text(encoding="utf-8"))
 TAIWAN_PUBLIC_SOURCES=json.loads(Path(__file__).with_name("taiwan_public_sources_approved.json").read_text(encoding="utf-8"))
 
+PERSONAL_PORTFOLIO=json.loads(Path(__file__).with_name("personal_portfolio_approved.json").read_text(encoding="utf-8"))
+
 def restore_natural_html(name, html):
+    # Normalize only the exact owner-approved portfolio copy and release keys.
+    for change in reversed(PERSONAL_PORTFOLIO.get(name, [])):
+        before, after = change["before"], change["after"]
+        assert html.count(after) == 1 and before not in html, (name, "approved personal portfolio copy")
+        html = html.replace(after, before, 1)
     if name == "contact.html":
         # Reverse only the approved portrait URL in the three exact elements;
         # retain the historical byte offsets and all unrelated content locks.

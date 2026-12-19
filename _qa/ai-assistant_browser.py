@@ -425,7 +425,7 @@ try:
         assert contextual.evaluate("window.__qaHintTrace.shows.length")==1
         expect(hint).to_have_attribute("aria-hidden","true",timeout=12000)
         expect(hint).to_have_class("bs-ai-guide-hint is-visible",timeout=3500)
-        expect(words).to_have_text("想了解應徵動機嗎？",timeout=3500)
+        expect(words).to_have_text("想了解作品集嗎？",timeout=3500)
         assert hint.get_attribute("data-target") == "motivation"
         trace=contextual.evaluate("window.__qaHintTrace")
         assert len(trace["shows"])==2 and len(trace["hides"])==1,trace
