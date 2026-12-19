@@ -185,6 +185,45 @@ def test_view(browser, base, filename, width):
     print(f"{filename}@{width}: diagrams, keyboard, touch, print, reduced-motion and no-JS OK")
 
 
+def test_case_appendix(browser, base, width):
+    page = browser.new_page(viewport={"width": width, "height": 844},
+                            is_mobile=True, has_touch=True)
+    page.route("https://**/*", lambda route: route.abort())
+    page.goto(f"{base}/trend.html#cases", wait_until="load")
+    cards = page.locator("#cases .wide-star-case")
+    expect(cards).to_have_count(3)
+    flow = cards.first.locator(".magazine-training-flow")
+    steps = flow.locator("ol > li")
+    assert steps.all_text_contents() == ["重點觀摩", "步驟演練", "陪同操作"]
+    expect(steps.first).to_have_css("list-style-position", "inside")
+    expect(steps.first).to_have_css("list-style-type", "decimal")
+    expect(flow).to_have_css("animation-name", "none")
+    for card in cards.all():
+        assert card.evaluate("""card=>{
+          const r=card.getBoundingClientRect();
+          const children=[...card.querySelectorAll('.case-header-row,.card-heading,.star-field-box,.magazine-training-flow,.magazine-training-steps li')];
+          return children.length>=7 && children.every(node=>{
+            const box=node.getBoundingClientRect();
+            return box.width>0 && box.left>=r.left+10 && box.right<=r.right-10 &&
+              node.scrollWidth<=node.clientWidth+1;
+          });
+        }"""), (width, "case text or steps touch or extend beyond the card")
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), width
+    page.locator(".bs-ai-dock-ready").wait_for(state="attached")
+    page.evaluate("document.fonts.ready")
+    last = cards.last.locator(".star-field-box").last
+    last.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+    page.wait_for_function("""()=>{
+      const r=[...document.querySelectorAll('#cases .star-field-box')].at(-1).getBoundingClientRect();
+      const dock=document.querySelector('.bs-ai-dock').getBoundingClientRect();
+      return r.top>=0 && r.bottom<dock.top;
+    }""", timeout=3000)
+    page.emulate_media(media="print")
+    assert steps.first.evaluate("e=>getComputedStyle(e).listStylePosition")== "outside"
+    page.close()
+    print(f"case appendix at {width}px: internal markers, no overflow, clear scroll and print fallback")
+
+
 def main():
     server=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT)))
     Thread(target=server.serve_forever,daemon=True).start()
@@ -202,6 +241,8 @@ def main():
                 ("trend.html",640),
             ):
                 test_view(browser,base,filename,width)
+            for width in (320, 390, 430):
+                test_case_appendix(browser, base, width)
             browser.close()
     finally:
         server.shutdown()
