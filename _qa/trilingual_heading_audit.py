@@ -179,23 +179,20 @@ with sync_playwright() as playwright:
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
     page.close()
 
-    # Confirm each headline has a pending/active/done one-shot lifecycle. This
-    # visual typing does not delete text nodes or affect accessible names.
+    # The reading headings show their complete subtitles without a running observer.
     page = browser.new_page(viewport={"width":1440,"height":900}, reduced_motion="no-preference")
     page.route("https://**/*", lambda route: route.abort())
+    page.add_init_script('window.IntersectionObserver=class {observe(){} unobserve(){} disconnect(){}}')
     page.goto(f"http://127.0.0.1:{server.server_port}/trend.html?view=desktop", wait_until="domcontentloaded")
     first = page.locator("#market .tri-type-line")
     first.wait_for()
-    # Center the heading below the sticky navigation, rather than merely
-    # intersecting the viewport where the header can obscure it.
+    for language in ["en","ja"]:
+        label=first.locator(':scope [lang="'+language+'"]').first
+        assert label.inner_text().strip() and label.evaluate('e=>getComputedStyle(e).opacity')=="1"
+    assert page.locator("main .tri-type-pending, main .tri-type-active, main .tri-typed-visual").count()==0
     first.evaluate("(e) => e.scrollIntoView({block:'center',behavior:'instant'})")
-    page.wait_for_function("() => { const e=document.querySelector('#market .tri-type-line'); return e?.classList.contains('tri-type-active') || e?.classList.contains('tri-type-done'); }", timeout=10000)
-    page.wait_for_function("() => document.querySelector('#market .tri-type-line')?.classList.contains('tri-type-done')", timeout=12000)
-    assert first.get_attribute("class").count("tri-type-done") == 1, "typing must finish once"
-    page.evaluate("scrollTo(0,document.body.scrollHeight)")
-    page.evaluate("scrollTo(0,0)")
-    assert first.evaluate("(e) => e.classList.contains('tri-type-done') && !e.classList.contains('tri-type-pending')"), "typing must not replay"
-    print("TYPEWRITER: passed one-time viewport reveal and reduced-motion fallback", flush=True)
+    assert page.locator("main .tri-type-pending, main .tri-type-active, main .tri-typed-visual").count()==0
+    print("READING HEADINGS: complete multilingual text on load, scrolling and reduced-motion fallback", flush=True)
     page.close()
     browser.close()
 server.shutdown()

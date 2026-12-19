@@ -72,11 +72,7 @@ with sync_playwright() as p:
             for i in range(3):
                 card=cards.nth(i)
                 card.scroll_into_view_if_needed()
-                page.wait_for_function(
-                    "(i) => document.querySelectorAll('#experience .exp')[i].classList.contains('exp-story-visible')",
-                    arg=i
-                )
-                page.wait_for_timeout(1500)
+                assert not card.evaluate('e=>e.classList.contains("exp-story-ready")')
                 assert methods.nth(i).is_visible(), (name,i)
                 assert methods.nth(i).evaluate('(el)=>getComputedStyle(el).opacity')=="1", (name,i)
                 assert methods.nth(i).evaluate('(el)=>new DOMMatrix(getComputedStyle(el).transform).m42')==0, (name,i)
@@ -98,7 +94,7 @@ with sync_playwright() as p:
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),name
             # An already-seen card does not restart on scroll or interaction.
             cards.first.scroll_into_view_if_needed()
-            assert cards.first.get_attribute("class").count("exp-story-visible")==1, name
+            assert methods.first.evaluate("e=>getComputedStyle(e).opacity")== "1", name
             page.emulate_media(reduced_motion="reduce")
             assert all(
                 method.evaluate('(el)=>getComputedStyle(el).opacity')=="1"

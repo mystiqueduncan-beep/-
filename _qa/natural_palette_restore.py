@@ -25,6 +25,33 @@ RETIRED_RESUME=json.loads(Path(__file__).with_name("retired_resume_approved.json
 READING_LAYOUT = json.loads(Path(__file__).with_name("editorial_reading_approved.json").read_text(encoding="utf-8"))
 
 def restore_natural_html(name, html):
+    # Representation only: exact original source text/sequence still audited below.
+    if name in {"index.html", "trend.html"}:
+        page = "home" if name == "index.html" else "trend"
+        for before, after in (
+            (f'page-{page} page-desktop layout-preview"', f'page-{page} page-desktop layout-preview quiet-reading"'),
+            ('assets/page-transitions.js?v=20261219-reading"', 'assets/page-transitions.js?v=20261219-quiet-reading"'),
+            ('assets/mk-inspired.js' + ('' if page == "home" else '?v=20261219-reading') + '"',
+             'assets/mk-inspired.js?v=20261219-quiet-reading"'),
+            ('</head>', '<link rel="stylesheet" href="assets/quiet-reading.css">\n</head>'),
+        ):
+            assert html.count(after) == 1, (name, "quiet-reading assets")
+            html = html.replace(after, before, 1)
+        if page == "trend":
+            asset = 'assets/regional-analysis.js?v=20261219-quiet-reading"'
+            assert html.count(asset) == 1, (name, "quiet-reading chart asset")
+            html = html.replace(asset, 'assets/regional-analysis.js?v=20261203-short-research"', 1)
+            moves = json.loads(Path(__file__).with_name("quiet_reading_approved.json").read_text())
+            for section, lead, old, anchor, previous in moves:
+                assert html.count(lead) == 1 and html.count(anchor) == 1, (name, section, "approved lead")
+                html = html.replace(lead, "", 1).replace(anchor, previous, 1)
+            for i, title in enumerate(("既有作品集｜工作經歷與通路研究", "管理提案｜適用範圍與權責", "資料解讀與適用限制"), 1):
+                tag = f"{i:02d}　{title}"
+                pattern = (r'<div class="lp-source-note"><h3>' + re.escape(tag)
+                           + r'</h3>((?:(?!</div>).)*)</div>')
+                details = "<details open>" if i == 1 else "<details>"
+                html, count = re.subn(pattern, lambda m: details + f"<summary>{tag}</summary>" + m[1] + "</details>", html, flags=re.S)
+                assert count == 1, (name, "approved static source note", tag)
     # Reverse the approved reading-layout edits only, preserving earlier locks.
     for before, after in reversed(READING_LAYOUT.get(name, [])):
         assert html.count(after) == 1, (name, "approved reading layout fragment missing", after[:65])

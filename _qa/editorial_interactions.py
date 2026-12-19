@@ -32,7 +32,7 @@ with sync_playwright() as p:
    expect(page.locator("#research .lp-project")).to_have_count(3)
    rows.append({'page':name,'stationaryDesktopNav':'pass'})
   page.close()
- # Same-tab cross-document navigation uses the existing transition mechanism.
+ # Reading pages navigate normally in the same tab; browser history remains intact.
  page=browser.new_page();page.route('https://**/*',lambda r:r.abort());page.goto(f'http://127.0.0.1:{server.server_port}/index.html?view=desktop')
  assert page.locator('a[href="contact.html"]').first.get_attribute('target') in (None,'_self')
  page.locator('a[href="contact.html"]').first.click();page.wait_for_url('**/contact.html*');page.wait_for_timeout(800)
@@ -59,10 +59,9 @@ with sync_playwright() as p:
    assert detail.inner_text().strip(),name
    assert detail.evaluate('(e)=>!e.closest("[inert],[aria-hidden=true]")'),name
   else:
-   # Homepage competency/case toggles are intentionally preserved.
-   expect(toggle).to_have_attribute('aria-expanded','false')
-   toggle.click()
-   expect(toggle).to_have_attribute('aria-expanded','true')
+   expect(toggle).to_have_count(0)
+   lists=page.locator('#competencies .task-bullet-list')
+   assert lists.count()>0 and all(el.is_visible() and el.inner_text().strip() for el in lists.all())
   page.evaluate("location.hash = '%ZZ'")
   page.wait_for_timeout(80)
   page.evaluate("location.hash = " + ("'#market'" if name=='trend' else "'#competencies'"))
@@ -72,4 +71,4 @@ with sync_playwright() as p:
   rows.append({'page':name,'malformedHash':'pass'})
   page.close()
  browser.close()
-server.shutdown();print(json.dumps(rows,ensure_ascii=False,indent=2));print('Same-tab transition and history passed.')
+server.shutdown();print(json.dumps(rows,ensure_ascii=False,indent=2));print('Same-tab navigation and history passed.')

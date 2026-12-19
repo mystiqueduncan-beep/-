@@ -25,7 +25,7 @@ def assert_ready(page):
         "#market .mag-strategy-flow > .compare-row": 4,
         "#competition .mag-swot .feature-card": 4,
         "#consumer .mag-customer-journey > .compare-row": 5,
-        "#location .mag-trade-selector > .mag-trade-choice": 4,
+        "#location .editorial-trade-diagram > .compare-row": 4,
         "#digital a[href^='#strategy-']": 3,
         "#people .mag-people-methods > .feature-card": 3,
         "#strategy .mag-strategy-board > .strategy": 6,
@@ -102,11 +102,12 @@ def test_view(browser, base, filename, width):
     if not mobile:
         chart.hover()
         assert not page.locator("#market .viz-key.is-selected, #market .viz-key.is-hovered").count()
+    expect(chart.locator("b")).to_have_css("opacity", "1")
     chart.focus()
     expect(chart).to_have_attribute("aria-pressed", "false")
     chart.press("Space")
     expect(chart).to_have_attribute("aria-pressed", "true")
-    chart.click()
+    (chart.tap if mobile else chart.click)()
     expect(chart).to_have_attribute("aria-pressed", "false")
 
     page.locator('#strategy [data-filter="hq"]').click()
@@ -123,7 +124,7 @@ def test_view(browser, base, filename, width):
         expect(page.locator(target)).to_be_visible()
     formula=page.locator("#metrics .formula-details")
     expect(formula).not_to_have_attribute("open", "")
-    formula.locator("summary").click()
+    formula.locator("summary").press("Enter")
     expect(formula.locator("tbody tr")).to_have_count(6)
     expect(formula.locator("tbody tr").last).to_be_visible()
 
@@ -141,31 +142,20 @@ def test_view(browser, base, filename, width):
     elif width>1050:
         assert len(columns.split())==5,(filename,"journey desktop",columns)
 
-    store=page.locator("#location .mag-trade-selector > .mag-trade-choice")
-    help_text=page.locator("#location .mag-trade-selector > .viz-caption > .mag-trade-help")
-    assert help_text.count()==1 and help_text.is_visible()
-    assert help_text.inner_text()=="點選卡片查看或收合營運方向，也可使用方向鍵切換。"
-    assert store.locator(":scope > .mag-trade-hint").count()==0
-    assert store.first.get_attribute("aria-expanded")=="true"
-    assert store.nth(1).get_attribute("aria-expanded")=="false"
+    store=page.locator("#location .editorial-trade-diagram > .compare-row")
+    expect(store).to_have_count(4)
+    assert page.locator("#location .mag-trade-help,[aria-controls^=mag-trade-response]").count()==0
     for card in store.all():
-        assert card.get_attribute("aria-describedby")==help_text.get_attribute("id")
-    store.nth(1).click()
-    assert store.nth(1).get_attribute("aria-expanded")=="true"
-    assert store.first.get_attribute("aria-expanded")=="false"
-    assert store.nth(1).locator("strong").is_visible()
-    assert not store.first.locator("strong").is_visible()
-    store.nth(1).click()
-    assert store.nth(1).get_attribute("aria-expanded")=="false"
-    assert not store.nth(1).locator("strong").is_visible()
-    store.nth(1).focus()
-    store.nth(1).press("ArrowRight")
-    assert store.nth(2).get_attribute("aria-expanded")=="true"
-    assert store.nth(2).evaluate("(el) => document.activeElement===el")
-    assert store.nth(2).locator("strong").is_visible()
-    assert store.nth(2).get_attribute("aria-controls") == store.nth(2).locator("strong").get_attribute("id")
-    store.nth(2).press("Enter")
-    assert store.nth(2).get_attribute("aria-expanded")=="false"
+        assert card.get_attribute("aria-expanded") is None
+        assert card.get_attribute("tabindex") is None
+        assert card.locator("strong").is_visible() and card.locator("strong").inner_text().strip()
+    notes=page.locator("#sources .lp-source-note")
+    expect(notes).to_have_count(3)
+    for note in notes.all():
+        assert note.locator("p").first.is_visible()
+    for key in ("competition","consumer","location","digital","people","experience"):
+        expect(page.locator(f"#{key} .section-editorial-header + .lp-reading-lead")).to_have_count(1)
+    assert page.locator("main details").count()==1
 
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), (filename,width,"horizontal overflow")
     page.emulate_media(media="print")
@@ -173,7 +163,6 @@ def test_view(browser, base, filename, width):
         assert response.is_visible(), (filename, "printed Five Forces response hidden")
     for card in store.all():
         assert card.locator("strong").is_visible(),(filename,"print hides original response")
-    assert not help_text.is_visible(),(filename,"print displays interaction guidance")
     page.emulate_media(media="screen",reduced_motion="reduce")
     animation=page.locator("#market .mag-strategy-flow > .compare-row").first.evaluate(
         "(el) => getComputedStyle(el).animationName")
@@ -189,6 +178,7 @@ def test_view(browser, base, filename, width):
     ), (filename, "no-JS Five Forces response hidden")
     assert static.locator("#market .viz-comparison .compare-row:visible").count()==4
     assert static.locator("#location .viz-comparison .compare-row:visible").count()==4
+    assert static.locator("#sources .lp-source-note:visible").count()==3
     for result in static.locator("#location .viz-comparison .compare-row > strong").all():
         assert result.is_visible(),(filename,"no-JS source hidden")
     context.close()

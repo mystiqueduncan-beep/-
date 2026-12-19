@@ -83,8 +83,11 @@ def verify():
             if hashlib.sha256(content).digest() != hashlib.sha256(expected_file(page)).digest():
                 raise RuntimeError(f"{page}: published chart/home content differs from expected revision")
         print(f"OK {page}: HTTP 200, HTML and favicon reference verified", flush=True)
+    quiet_assets = ("assets/quiet-reading.css",) if not BASE_SHA or subprocess.run(
+        ["git", "cat-file", "-e", f"{BASE_SHA}:assets/quiet-reading.css"], cwd=ROOT, capture_output=True
+    ).returncode == 0 else ()
     reading_assets = ("assets/editorial-reading.css", "assets/editorial-legacy-links.js") if not BASE_SHA else ()
-    for path in ASSETS + reading_assets:
+    for path in ASSETS + reading_assets + quiet_assets:
         if BASE_SHA and path == "assets/legacy-mobile-redirect.js":
             continue
         actual = remote_file(path)
