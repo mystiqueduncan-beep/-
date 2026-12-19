@@ -53,9 +53,9 @@ MOBILE = [
 ]
 NAME = [("HUANG BO-SHIH", "HUANG BO-SHIH", "コウ・ハクシ")]
 EXPECT = {
-    "index": HOME + NAME,
-    "trend": RESEARCH + [("藥妝產業趨勢研究", "DRUGSTORE INDUSTRY TRENDS & REGIONAL OPERATIONS PROPOSAL", "ドラッグストア業界の動向調査とエリア運営改善提案")],
-    "contact": [("教育背景", "EDUCATION", "学歴")] + NAME,
+    "index": [],
+    "trend": RESEARCH + [HOME[2], HOME[4]],
+    "contact": [("教育背景", "EDUCATION", "学歴")],
 }
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=os.environ.get("CHROME_PATH"), args=["--no-sandbox"])
@@ -66,6 +66,14 @@ with sync_playwright() as playwright:
         page.route("https://**/*", lambda route: route.abort())
         url = f'http://127.0.0.1:{server.server_port}/{name}.html?view={"mobile" if name.startswith("mobile") else "desktop"}'
         page.goto(url, wait_until="domcontentloaded")
+        captions=page.locator(".lp-hero .lp-meta, .lp-section-head .lp-meta")
+        assert captions.count()>0
+        assert captions.evaluate_all("""es=>es.every(e=>!!e.querySelector('[lang=en]')&&!!e.querySelector('[lang=ja]')&&e.getBoundingClientRect().right<=innerWidth+1)""")
+        if name=="index":
+            assert page.locator(".lp-hero h1").inner_text()=="個人作品集"
+            assert page.locator("main .lp-section-head h2").all_text_contents()==["精選作品","核心管理能力"]
+            context.close()
+            continue
         page.wait_for_function("() => document.querySelectorAll('.tri-type-line').length > 0")
         actual = page.locator(".tri-type-line").evaluate_all(
             """(lines) => lines.map(row => {
@@ -161,42 +169,28 @@ with sync_playwright() as playwright:
         print(json.dumps({"page":name,"width":width,"headlines":len(actual),"overflow_px":overflow,"reduced_motion":"pass"}, ensure_ascii=False),flush=True)
         context.close()
 
-    # Explicitly compare the five major desktop home chapters with the
-    # research page's shared editorial component; never let the Japanese
-    # caption float to the far right or into a second line.
-    page = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+    # The concise static titles on all three pages share the same structure.
+    page = browser.new_page(viewport={"width":390,"height":844}, reduced_motion="reduce")
     page.route("https://**/*", lambda route: route.abort())
-    page.goto(f"http://127.0.0.1:{server.server_port}/index.html?view=desktop", wait_until="domcontentloaded")
-    page.wait_for_function("() => document.querySelectorAll('.tri-editorial-header .tri-editorial-line').length === 6")
-    for section_id in ("motivation", "competencies", "cases", "career", "proposal"):
-        section = page.locator(f"#{section_id} .tri-editorial-line")
-        if section.count() != 1:
-            raise AssertionError(f"home section {section_id}: missing shared editorial title")
-        info = section.evaluate("""row => {
-            const caption = row.querySelector('.tri-subtitle-line');
-            const a = caption?.querySelector('.trilingual-en')?.getBoundingClientRect();
-            const b = caption?.querySelector('.trilingual-ja')?.getBoundingClientRect();
-            const c = caption?.getBoundingClientRect();
-            return { captionLeft: c?.left, enLeft: a?.left, jaLeft: b?.left,
-                     oneRow: !!a && !!b && Math.abs(a.top-b.top)<2,
-                     sameContainer: !!caption && caption.contains(row.querySelector('.trilingual-en')) && caption.contains(row.querySelector('.trilingual-ja')) };
-        }""")
-        assert info["sameContainer"] and info["oneRow"], (section_id, info)
-        assert info["enLeft"] >= info["captionLeft"] and info["jaLeft"] > info["enLeft"], (section_id, info)
+    for file in ("index.html","trend.html","contact.html"):
+        page.goto(f"http://127.0.0.1:{server.server_port}/{file}")
+        assert page.locator(".lp-hero .lp-meta [lang=en]").count()==1
+        assert page.locator(".lp-hero .lp-meta [lang=ja]").count()==1
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
     page.close()
 
     # Confirm each headline has a pending/active/done one-shot lifecycle. This
     # visual typing does not delete text nodes or affect accessible names.
     page = browser.new_page(viewport={"width":1440,"height":900}, reduced_motion="no-preference")
     page.route("https://**/*", lambda route: route.abort())
-    page.goto(f"http://127.0.0.1:{server.server_port}/index.html?view=desktop", wait_until="domcontentloaded")
-    first = page.locator("#motivation .tri-type-line")
+    page.goto(f"http://127.0.0.1:{server.server_port}/trend.html?view=desktop", wait_until="domcontentloaded")
+    first = page.locator("#market .tri-type-line")
     first.wait_for()
     # Center the heading below the sticky navigation, rather than merely
     # intersecting the viewport where the header can obscure it.
     first.evaluate("(e) => e.scrollIntoView({block:'center',behavior:'instant'})")
-    page.wait_for_function("() => { const e=document.querySelector('#motivation .tri-type-line'); return e?.classList.contains('tri-type-active') || e?.classList.contains('tri-type-done'); }", timeout=10000)
-    page.wait_for_function("() => document.querySelector('#motivation .tri-type-line')?.classList.contains('tri-type-done')", timeout=12000)
+    page.wait_for_function("() => { const e=document.querySelector('#market .tri-type-line'); return e?.classList.contains('tri-type-active') || e?.classList.contains('tri-type-done'); }", timeout=10000)
+    page.wait_for_function("() => document.querySelector('#market .tri-type-line')?.classList.contains('tri-type-done')", timeout=12000)
     assert first.get_attribute("class").count("tri-type-done") == 1, "typing must finish once"
     page.evaluate("scrollTo(0,document.body.scrollHeight)")
     page.evaluate("scrollTo(0,0)")

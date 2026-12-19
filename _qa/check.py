@@ -430,15 +430,23 @@ for rel,old in base.items():
   if not any(a.get('name')=='robots' and a.get('content')=='noindex,follow' for t,a in p.tags):errors.append(rel+': indexing privacy')
   for literal in (['萬能科技大學','企業管理系','2026.10','2030.06'] if rel in ('contact.html','mobile-contact.html') else []):
    if literal not in compact(''.join(p.text)):errors.append(rel+': education '+literal)
-# The contact button must be absent from the homepage marquee only.
+# Unified navigation and destination paths are static, including without JS.
 home=(ROOT/'index.html').read_text(encoding='utf-8')
-if 'class="keycap-marquee"' not in home:errors.append('index.html: missing homepage marquee')
-else:
- marquee=home.split('class="keycap-marquee"',1)[1].split('</nav>',1)[0]
- if 'href="contact.html"' in marquee:
-  errors.append('index.html: contact shortcut still in marquee')
-if 'href="contact.html"' not in home:
- errors.append('index.html: missing separate contact link')
+wanted_nav=[('index.html','首頁'),('trend.html#top','專題研究'),('contact.html','關於我')]
+for name in ('index.html','trend.html','contact.html'):
+ layout=(ROOT/name).read_text(encoding='utf-8')
+ nav=re.search(r'<nav aria-label="網站導覽" class="lp-nav">(.*?)</nav>',layout)
+ if not nav or re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>',nav.group(1))!=wanted_nav:
+  errors.append(name+': inconsistent common navigation')
+ if 'data-keycap-marquee' in layout:
+  errors.append(name+': obsolete duplicated chapter strip')
+contact_source=(ROOT/'contact.html').read_text(encoding='utf-8')
+if not re.search(r'<section id="career"|<section id="career" ', contact_source) or 'href="contact.html#career"' not in home:
+ errors.append('career content or former home fallback missing')
+if re.search(r'<section id="career" ',home):
+ errors.append('career section still duplicated on home')
+for marker in ('href="calculator.html"','href="dashboard.html"','id="competencies"'):
+ if marker not in home:errors.append('index.html: missing '+marker)
 # Verify all visible version-switch and contact-link labels are consistent.
 for rel in ('index.html','contact.html','trend.html'):
  html=(ROOT/rel).read_text(encoding='utf-8')
@@ -447,7 +455,7 @@ for rel in ('index.html','contact.html','trend.html'):
  contact_refs=re.findall(r'<a\b[^>]*href="(?:mobile-)?contact\.html"[^>]*>(.*?)</a>',html,re.S)
  for body in contact_refs:
   label=re.sub(r'<[^>]*>','',body).strip()
-  if label!='個人聯絡資訊':
+  if label!='關於我':
    errors.append(rel+': inconsistent contact link '+label)
  if rel in ('index.html','mobile.html'):
   if re.search(r'<section\b[^>]*id="education"',html):
@@ -467,7 +475,9 @@ for rel in ('trend.html',):
  ids={a.get('id') for t,a in p.tags}
  expected_sections={'market','competition','consumer','location','digital','people','experience','strategy','roadmap','metrics','sources'}
  if not expected_sections.issubset(ids):errors.append(rel+': missing approved regional analysis sections')
- if len(re.findall(r'<section\b[^>]*id=',html))!=11:errors.append(rel+': expected eleven analysis sections')
+ actual_sections={a.get('id') for t,a in p.tags if t=='section'}
+ if actual_sections != expected_sections | {'cases','proposal'}:
+  errors.append(rel+': expected eleven analysis sections and two moved appendices')
  for href in (
   'https://www.moea.gov.tw/Mns/populace/news/EpaperDetail.aspx?volume=20260907',
   'https://www.moea.gov.tw/MNS/populace/news/wHandNews_File.ashx?file_id=125007#page=3',
@@ -483,37 +493,9 @@ for rel in ('trend.html',):
   errors.append(rel+': expected three 90-day phases')
  if len(re.findall(r'class="metric-tile"',html))!=6:
   errors.append(rel+': expected six noninvented KPI tiles')
- # Research sources and section IDs are immutable; navigation differs by
- # device only. Mobile relies on the existing fixed bottom page switcher.
- nav=re.search(r'<nav aria-label="專題導覽" class="trend-subnav-strip trend-bilingual-nav">.*?</nav>',html,re.S)
- if rel=='mobile-trend.html':
-  if nav or 'data-keycap-marquee' in html or 'src="assets/trend-marquee.js' in html:
-   errors.append(rel+': removed upper chapter navigation unexpectedly present')
-  bottom=re.search(r'<nav class="mobile-bottom-bar" aria-label="手機底部導覽">.*?</nav>',html,re.S)
-  if not bottom:
-   errors.append(rel+': mobile research footer navigation missing')
-  else:
-   for dest in ('mobile.html','mobile-trend.html','mobile-contact.html'):
-    if bottom.group(0).count('href="'+dest+'"')!=1:
-     errors.append(rel+': mobile footer link missing or duplicated '+dest)
- else:
-  if not nav or html.count('data-keycap-marquee')!=1:
-   errors.append(rel+': desktop research chapter navigation missing or duplicated')
-  else:
-   links=re.findall(r'<a href="#([^"]+)" class="nav-btn-mk"><span class="bilingual-nav-cn">([^<]+)</span><span class="bilingual-nav-jp" lang="ja">([^<]+)</span></a>',nav.group(0))
-   expected=[('market','市場判讀','市場動向と運営判断'),
-             ('competition','品牌競爭','ブランド競争'),
-             ('consumer','消費心理','消費者心理'),
-             ('location','商圈研究','商圏分析'),
-             ('digital','數位轉型','デジタル化'),
-             ('people','人才管理','人材育成'),
-             ('experience','經驗連結','現場経験と複数店舗の管理'),
-             ('strategy','改善方針','六つの店舗運営改善方針'),
-             ('roadmap','90天計畫','90日間のエリア運営推進計画'),
-             ('metrics','成效追蹤','運営成果とコスト評価'),
-             ('sources','研究來源','情報源と研究の限界')]
-   if links!=expected or 'bilingual-current' in nav.group(0):
-    errors.append(rel+': research bilingual chapter labels or anchors changed')
+ toc=re.search(r'<nav class="lp-index" aria-label="本頁目錄">(.*?)</nav>',html)
+ if not toc or re.findall(r'href="#([^"]+)"',toc.group(1))!=['overview-market','overview-plan','sources']:
+  errors.append('trend.html: primary chapter outline missing or out of order')
 # Retain previously approved portrait derivatives as provenance backups.
 portrait_path=ROOT/'contact-portrait-20261109.jpg'
 portrait_sha256='07b12e127431934991eb06749525344e02389b28919bd0465879848897f0ffef'
@@ -535,8 +517,8 @@ else:
   errors.append('profile photo: WebP does not match the approved crop and tone')
 for rel in ('contact.html',):
  html=(ROOT/rel).read_text(encoding='utf-8')
- if len(re.findall(r'<img\b',html))!=1:
-  errors.append(rel+': expected exactly one personal portrait image')
+ if len(re.findall(r'<img\b',html))!=4 or html.count('data-career-reveal')!=3:
+  errors.append(rel+': expected one portrait plus three work photos')
  if len(re.findall(r'<img\b[^>]*src="'+re.escape(avatar_url)+r'"',html))!=1:
   errors.append(rel+': approved portrait missing')
  if 'contact-portrait-fade.css' not in html:

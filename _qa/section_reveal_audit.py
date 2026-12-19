@@ -1,4 +1,4 @@
-﻿"""Real-browser regression for one-time reveals on all six portfolio pages."""
+"""Real-browser regression for one-time reveals on all six portfolio pages."""
 import functools
 import http.server
 import json
@@ -61,7 +61,7 @@ with sync_playwright() as p:
         # Previously flattened transparent containers now have a painted paper
         # surface. Gradients report transparent backgroundColor; inspect both.
         surfaces = {
-            'index': ['main.mag-main > #competencies','#competencies .editorial-card'],
+            'index': ['#competencies .editorial-card'],
             'mobile': ['main.mobile-content > #competencies','#competencies .adv-dim-card'],
             'trend': ['.trend-main > #competition','#competition > .cards-2x2-grid > .feature-card'],
             'mobile-trend': ['.trend-main > #competition','#competition > .cards-2x2-grid > .feature-card'],
@@ -91,36 +91,12 @@ with sync_playwright() as p:
         assert numbered_heading_tokens.evaluate_all(
             '''els=>els.every(e=>getComputedStyle(e).display==='none')'''), ('numbered heading badge visible',name)
         if name in ('trend','mobile-trend'):
-            assert page.locator('.trend-hero .research-edition').inner_text().strip()=='RESEARCH EDITION',name
-        if name in ('trend','mobile-trend'):
-            # Six unnumbered research sections: the hero and five quiet
-            # bilingual divider labels keep their semantic contents.
-            parts = page.locator('.trend-main .research-part')
-            expect(parts).to_have_count(5)
-            labels = parts.locator('.research-part-label').all_text_contents()
-            assert labels == [
-                'EXECUTIVE SUMMARY',
-                'INDUSTRY TRENDS',
-                'MARKET ANALYSIS',
-                'REGIONAL STRATEGY',
-                'EVIDENCE & LIMITS'
-            ], (name, labels)
-            assert page.locator('.trend-main .research-part .research-part-no').evaluate_all(
-                '''els=>els.every(e=>getComputedStyle(e).display==='none')'''), name
-            assert page.locator('.trend-main .research-part:not(.research-part--inside) .research-part-title').evaluate_all(
-                '''els=>els.every(e=>getComputedStyle(e).display==='none')'''), name
-            part_three = page.locator('.trend-main .research-part--inside .research-part-title')
-            expect(part_three).to_have_count(1)
-            expect(part_three).to_be_visible()
-            assert part_three.inner_text() == '產業趨勢', name
-            headings = page.locator('.trend-main .section-editorial-header h2.sec-title-main')
+            assert page.locator('.lp-hero h1').inner_text()=='藥妝產業趨勢研究'
+            expect(page.locator('.trend-main .research-part')).to_have_count(0)
+            assert page.locator('.trend-main .lp-section-head h2').all_text_contents()==['市場觀察','營運提案','資料與限制']
+            headings = page.locator('.trend-main > section[id] .section-editorial-header h2.sec-title-main')
             expect(headings).to_have_count(11)
             assert headings.locator('.tri-heading-primary').count() == 0
-            assert page.locator('.trend-main .section-editorial-header .sec-number').evaluate_all(
-                '''els=>els.every(e=>getComputedStyle(e).display==='none')'''), name
-            assert page.locator('.trend-main .section-editorial-header .tri-subtitle-line').count() == 11, name
-            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), name
-            print('RESEARCH_HEADING_HIERARCHY_PASS',name,labels,flush=True)
             # The editorial research is a continuous, scrollable article.
             # No auto-generated disclosure controls or inert panels in cards.
             research_groups = {
@@ -202,41 +178,31 @@ with sync_playwright() as p:
             for contact_id in ('phoneText', 'emailText', 'lineIdText'):
                 expect(methods.locator(f'#{contact_id}')).to_have_count(1)
             expect(page.locator('.method-card--print, a[href="resume.html"], a[href="resume.pdf"]')).to_have_count(0)
-        if name in ('index','mobile'):
+        if name == 'trend':
             training = page.locator('#cases .magazine-training-flow')
             expect(training).to_have_count(1)
-            assert training.locator('ol > li').all_text_contents()==['重點觀摩','步驟演練','陪同操作'],name
+            assert training.locator('ol > li').all_text_contents()==['重點觀摩','步驟演練','陪同操作']
             other_flows=page.locator('#cases .editorial-case-flow')
             expect(other_flows).to_have_count(2)
-            for i,flow in enumerate(other_flows.all()):
+            for flow in other_flows.all():
                 expect(flow.locator('ol > li')).to_have_count(3)
-                assert flow.locator('ol > li').evaluate_all('els=>els.every(e=>e.textContent.trim().length>=6)'),(name,i)
-            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),name
-            print('EDITORIAL_CASE_FLOWS_PASS',name,flush=True)
-            selector = '.hero-cta-group > .mk-pop-item' if name == 'index' else '.mobile-hero-actions > .mk-pop-item'
-            assert page.locator(selector).count() == 0, (name,'hero action unexpectedly animated')
-            actions = page.locator('.hero-cta-group > .mag-btn' if name == 'index' else '.mobile-hero-actions > a, .mobile-hero-actions > button')
-            assert actions.count() >= 2, (name,'missing original hero buttons')
-            assert actions.evaluate_all('''els=>els.every(el=>getComputedStyle(el).opacity==='1')'''),(name,'hidden hero button')
-            cards = page.locator('#career .career-entry-card, #career .timeline-job-card')
+                assert flow.locator('ol > li').evaluate_all('els=>els.every(e=>e.textContent.trim().length>=6)')
+        if name == 'contact':
+            cards = page.locator('#career .career-entry-card')
             expect(cards).to_have_count(3)
             expect(page.locator('#career .portfolio-disclosure-toggle, #career .portfolio-disclosure-panel')).to_have_count(0)
             duties = page.locator('#career .duty-bullet-list > li, #career .duty-list > li')
             assert duties.count() > 3
-            assert duties.evaluate_all('(rows)=>rows.every(r=>getComputedStyle(r).color==="rgb(64, 60, 52)")'), ('career copy',name)
-            plain = browser.new_page(java_script_enabled=False, viewport={'width':390 if mobile else 1440,'height':844})
+            assert duties.evaluate_all('(rows)=>rows.every(r=>getComputedStyle(r).color==="rgb(64, 60, 52)")')
+            plain = browser.new_page(java_script_enabled=False, viewport={'width':1440,'height':844})
             plain.route('https://**/*', lambda route: route.abort())
             plain.goto(url)
-            assert duties.all_text_contents()==plain.locator('#career .duty-bullet-list > li, #career .duty-list > li').all_text_contents(), ('career facts unchanged',name)
+            assert duties.all_text_contents()==plain.locator('#career .duty-bullet-list > li, #career .duty-list > li').all_text_contents()
             plain.close()
-        if name == 'mobile':
-            assert page.locator('.timeline-job-card.mk-motion-item').count() == 3
-            assert page.locator('.mobile-case-box.mk-motion-item').count() == 3
         if name == 'index':
-            # Chart values have one owner: the research page.
             expect(page.locator("#research .portfolio-chart, #research .data-bars-container")).to_have_count(0)
-            expect(page.locator('#research a[href="trend.html#market"]')).to_have_count(1)
-            expect(page.locator('#research a[href="trend.html#consumer"]')).to_have_count(1)
+            expect(page.locator('#research a[href="trend.html#top"]')).to_have_count(1)
+            expect(page.locator('#research .lp-project')).to_have_count(3)
         inline_chart_specs = {
             'trend': [('.inline-research-viz--mix', [47.7, 21.4, 13.7, 7.3, 7.0, 2.9]),
                       ('.inline-research-viz--channels', [45.2, 42.5, 28.7, 24.4])],
@@ -303,7 +269,7 @@ with sync_playwright() as p:
                 return s.opacity==='1' && s.transform==='none' &&
                     (s.transitionDuration==='0s' || s.transitionDuration==='0s, 0s');
             }'''),(name,'outer chapter is not static',chapter.get_attribute('id'))
-        headings=page.locator('main .section-editorial-header,main .mobile-card-title,main .research-part')
+        headings=page.locator('main .section-editorial-header,main .mobile-card-title,main .lp-section-head')
         assert headings.evaluate_all('''els=>els.every(e=>{
             const s=getComputedStyle(e);
             return s.opacity==='1' && s.transform==='none';
@@ -311,7 +277,7 @@ with sync_playwright() as p:
         magazine_panels=page.locator('main .magazine-slide-card')
         assert magazine_panels.count() >= 1,name
         card_count=magazine_panels.count()
-        minimum_cards = 12 if name in ('index','mobile') else 22 if 'trend' in name else 1
+        minimum_cards = 4 if name=='index' else 12 if name=='mobile' else 22 if 'trend' in name else 1
         assert card_count >= minimum_cards,(name,'inconsistent motion coverage',card_count)
         # Interior cards alone share one timing vocabulary. The charts keep
         # their own numeric reveal while the chapters remain still.
@@ -338,7 +304,7 @@ with sync_playwright() as p:
         focus.evaluate('(e)=>e.focus({preventScroll:true})')
         assert focus.evaluate('(e)=>!e.closest(".mk-motion-pending,.mk-pop-pending,.magazine-slide-pending")')
         # Direct and changed hashes expose descendant targets and their ancestors.
-        anchor = 'emailText' if 'contact' in name else ('career' if name in ('index', 'mobile') else 'market')
+        anchor = 'emailText' if 'contact' in name else ('competencies' if name=='index' else 'career' if name=='mobile' else 'market')
         page.goto(url + '#' + anchor)
         assert page.locator('#' + anchor).evaluate('(e)=>!e.closest(".mk-motion-pending,.mk-pop-pending,.magazine-slide-pending")')
         page.goto(url + '#%E0%A4%A')

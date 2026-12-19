@@ -15,7 +15,7 @@ threading.Thread(target=server.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{server.server_port}"
 aliases = (
     ("mobile.html", "index.html", "profile", "top"),
-    ("mobile/index.html", "index.html", "career", "career"),
+    ("mobile/index.html", "contact.html", "career", "career"),
     ("mobile-trend.html", "trend.html", "market", "market"),
     ("mobile/trend.html", "trend.html", "roadmap", "roadmap"),
     ("mobile-contact.html", "contact.html", "top", ""),

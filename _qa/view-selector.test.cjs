@@ -26,9 +26,9 @@ test('research owns the charts; previews link to the corresponding sections', ()
   const home=read('index.html'), research=read('trend.html'), index=read('data-visualization.html');
   const homeSummary=home.split('<section id="research"')[1].split('</section>')[0];
   assert.doesNotMatch(homeSummary, /data-bars-container|class="portfolio-chart"/);
-  assert.match(homeSummary, /href="trend\.html#market"/);
-  assert.match(homeSummary, /href="trend\.html#consumer"/);
-  assert.match(home, /href="trend\.html#roadmap"/);
+  assert.match(homeSummary, /href="trend\.html#top"/);
+  assert.match(home, /href="trend\.html#proposal"/);
+  assert.match(research, /id="roadmap"/);
   assert.equal((research.match(/class="inline-research-viz inline-research-viz--mix"/g)||[]).length,1);
   assert.equal((research.match(/class="inline-research-viz inline-research-viz--channels"/g)||[]).length,1);
   for(const fragment of ['market','product-mix-chart','consumer']){
@@ -37,14 +37,14 @@ test('research owns the charts; previews link to the corresponding sections', ()
   }
   assert.doesNotMatch(index,/class="(?:market-cards|mix-card|channel-card)"/);
   const experience=research.split('<section id="experience">')[1].split('</section>')[0];
-  assert.match(experience,/href="index\.html#career"/);
+  assert.match(experience,/href="contact\.html#career"/);
   assert.doesNotMatch(experience,/6 年／店長 3 年/);
   const contact=read('contact.html');
-  for (const href of ['index.html','trend.html']) {
+  for (const href of ['index.html','trend.html#top']) {
     const links=(contact.match(new RegExp('<a[^>]+href="'+href+'"','g'))||[]);
-    assert.equal(links.length,1,href);
+    assert.equal(links.length,href==='index.html'?2:1,href);
   }
-  assert.match(contact,/href="index\.html#career"/);
+  assert.match(contact,/href="#career"/);
   assert.doesNotMatch(contact,/href="resume\.(?:html|pdf)"/);
   const legacyResume = read("resume.html");
   assert.match(legacyResume,/data-destination="contact\.html"/);

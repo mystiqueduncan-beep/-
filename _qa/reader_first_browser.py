@@ -39,7 +39,8 @@ try:
             assert all(color == palette[0] for color in palette), (width, palette)
             assert guide.locator("a.reader-index-link").evaluate_all("es=>es.map(e=>e.hash)") == ["#"+id for id in chapters]
             expect(guide.locator("select,button")).to_have_count(0)
-            expect(page.locator("nav.trend-bilingual-nav:visible")).to_have_count(0)
+            expect(page.locator("nav.trend-bilingual-nav")).to_have_count(0)
+            expect(page.locator("nav.lp-index > a")).to_have_count(3)
             compact=page.locator(".reader-compact")
             expect(compact).to_be_hidden()
             expect(page.locator("main.trend-main > section[id]")).to_have_count(11)
@@ -125,17 +126,10 @@ try:
             assert page.locator("#career").count()==1
             assert page.locator("#research").count()==1
             assert page.locator("main .reader-guide").count()==0
-            if view=="desktop":
-                keys=page.locator("nav.home-keycap-strip .keycap-marquee__group a.nav-btn-mk")
-                expect(keys).to_have_count(6)
-                shell=page.locator("nav.home-keycap-strip [data-keycap-marquee]")
-                expect(shell).to_have_css("background-color","rgba(253, 251, 246, 0.05)")
-                expect(shell).to_have_css("backdrop-filter","blur(12px)")
-                assert keys.evaluate_all("es=>es.every(e=>{const s=getComputedStyle(e);return s.opacity==='1' && s.backdropFilter==='none' && s.backgroundColor.startsWith('rgb(')})")
-                page.locator("#cases").scroll_into_view_if_needed()
-                expect(shell).to_have_css("background-color","rgba(253, 251, 246, 0.05)")
-                expect(shell).to_have_css("backdrop-filter","blur(12px)")
-                assert keys.evaluate_all("es=>es.every(e=>{const s=getComputedStyle(e);return s.opacity==='1' && s.backdropFilter==='none' && s.backgroundColor.startsWith('rgb(')})")
+            expect(page.locator("nav.lp-nav > a")).to_have_count(3)
+            expect(page.locator("nav.home-keycap-strip")).to_have_count(0)
+            expect(page.locator("#research .lp-project")).to_have_count(3)
+            assert page.locator("#career").get_attribute("href")=="contact.html#career"
             assert page.locator('a[href*="trend.html"]').count()>=1
             page.close()
         browser.close()
