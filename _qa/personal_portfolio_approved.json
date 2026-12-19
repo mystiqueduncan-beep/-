@@ -102,7 +102,7 @@
     },
     {
       "before": "        <h1 class=\"name-heading\">黃博詩</h1>\n        <div class=\"name-english\">DISTRICT OPERATIONS MANAGER APPLICANT</div>\n        <div class=\"position-pill\">應徵目標：台灣松本清</div>\n        <p class=\"lead\">具備 <strong>Tomod's 6 年日系藥妝經驗（含店長 3 年）</strong>，另有<strong>動物醫院任職 4 年期間兼任新人帶訓</strong>及<strong>連鎖零售經驗</strong>。以門市營運、人員培育與團隊協調為核心，朝區域營運管理發展。</p>\n        <div class=\"method\"><div class=\"method-label\">01 / 行動電話（MOBILE）</div><div class=\"method-value\">0989-591-825</div></div>\n",
-      "after": "        <h1 class=\"name-heading\">黃博詩</h1>\n        <div class=\"name-english\">STORE OPERATIONS & MANAGEMENT</div>\n        <div class=\"position-pill\">門市營運・人員培育</div>\n        <p class=\"lead\">具備 <strong>Tomod's 6 年日系藥妝經驗（含店長 3 年）</strong>，另有<strong>動物醫院任職 4 年期間兼任新人帶訓</strong>及<strong>連鎖零售經驗</strong>。以門市營運、人員培育與團隊協調為核心。</p>\n        <div class=\"method\"><div class=\"method-label\">01 / 行動電話（MOBILE）</div><div class=\"method-value\">0989-591-825</div></div>\n"
+      "after": "        <h1 class=\"name-heading\">黃博詩</h1>\n        <div class=\"name-english\">STORE OPERATIONS &amp; MANAGEMENT</div>\n        <div class=\"position-pill\">門市營運・人員培育</div>\n        <p class=\"lead\">具備 <strong>Tomod's 6 年日系藥妝經驗（含店長 3 年）</strong>，另有<strong>動物醫院任職 4 年期間兼任新人帶訓</strong>及<strong>連鎖零售經驗</strong>。以門市營運、人員培育與團隊協調為核心。</p>\n        <div class=\"method\"><div class=\"method-label\">01 / 行動電話（MOBILE）</div><div class=\"method-value\">0989-591-825</div></div>\n"
     },
     {
       "before": "  <div class=\"barcode-stripe\"></div>\n  <div class=\"dossier-header\"><div class=\"left\">PERSONAL RÉSUMÉ ✦ 個人簡歷</div><div class=\"right\">HUANG BO-SHIH　/　DISTRICT OPERATIONS MANAGER</div></div>\n  <div class=\"dossier-body\">\n",
