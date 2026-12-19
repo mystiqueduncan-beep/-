@@ -49,22 +49,25 @@
   }
 
   function initDisclosures() {
-    // Introductory summaries and credentials remain visible; only details are collapsed.
-    $$("#competencies .editorial-card").forEach(card =>
-      disclosure(card, [$(".task-bullet-list", card)], $(".card-body-text", card),
-        $(".card-heading", card)?.textContent.trim() || "核心管理能力"));
-    $$("#competencies .adv-dim-card").forEach(card =>
-      disclosure(card, [$(".adv-task-list", card)], $(".adv-dim-desc", card),
-        $(".adv-dim-title", card)?.textContent.trim() || "核心管理能力"));
+    const quietReading = document.body?.classList.contains("quiet-reading");
+    if (!quietReading) {
+      // Introductory summaries and credentials remain visible; only details are collapsed.
+      $$("#competencies .editorial-card").forEach(card =>
+        disclosure(card, [$(".task-bullet-list", card)], $(".card-body-text", card),
+          $(".card-heading", card)?.textContent.trim() || "核心管理能力"));
+      $$("#competencies .adv-dim-card").forEach(card =>
+        disclosure(card, [$(".adv-task-list", card)], $(".adv-dim-desc", card),
+          $(".adv-dim-title", card)?.textContent.trim() || "核心管理能力"));
 
-    $$("#cases .wide-star-case").forEach(card =>
-      disclosure(card, [$(".star-fields-grid", card)], $(".card-heading", card),
-        $(".card-heading", card)?.textContent.trim() || "營運改善構想"));
-    $$("#cases .mobile-case-box").forEach(card => {
-      const heading = $(".mobile-case-title", card);
-      if (heading) disclosure(card, [...card.children].slice([...card.children].indexOf(heading) + 1),
-        heading, heading.textContent.trim());
-    });
+      $$("#cases .wide-star-case").forEach(card =>
+        disclosure(card, [$(".star-fields-grid", card)], $(".card-heading", card),
+          $(".card-heading", card)?.textContent.trim() || "營運改善構想"));
+      $$("#cases .mobile-case-box").forEach(card => {
+        const heading = $(".mobile-case-title", card);
+        if (heading) disclosure(card, [...card.children].slice([...card.children].indexOf(heading) + 1),
+          heading, heading.textContent.trim());
+      });
+    }
 
     // Career details stay in the original reading order and document flow.
     // Keep the existing photo/text layout, but never collapse work experience.
@@ -81,6 +84,8 @@
       copy.append(list);
     });
 
+    if (quietReading) return;
+
     $$("#proposal .stage-card").forEach(card => {
       const title = $(".stage-title", card);
       disclosure(card, [$(".stage-content", card), $(".stage-meta-box", card)],
@@ -95,7 +100,7 @@
     // Research is read by ordinary page scrolling, not card accordions.
     // All original strategy, consumer, location, digital, people and brand
     // details remain in the original DOM/reading order, always visible.
-    // Homepage disclosures above are intentionally unchanged.
+    // Legacy disclosures are not installed on the continuous reading pages.
 
     // Deep links and print should never leave a requested detail inaccessible.
     const openHash = () => {
@@ -192,6 +197,7 @@
    Contact/hero buttons keep their one-time pop. Reduced-motion/print/no-JS are safe. */
 (() => {
   "use strict";
+  if (document.body?.classList.contains("quiet-reading")) return;
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
   if (!("IntersectionObserver" in window) || (reduced && reduced.matches)) return;
 
@@ -561,7 +567,7 @@
       if(index<0||index>=sections.length)return;
       const hash="#"+entries[index][0];
       if(location.hash!==hash)location.hash=hash;
-      else sections[index].scrollIntoView({behavior:reduced.matches?"instant":"smooth",block:"start"});
+      else sections[index].scrollIntoView({behavior:reduced.matches||document.body.classList.contains("quiet-reading")?"instant":"smooth",block:"start"});
       schedule();
     }
     prev.addEventListener("click",()=>{closeMenu();goTo(current-1);});

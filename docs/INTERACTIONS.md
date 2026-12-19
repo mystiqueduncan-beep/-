@@ -3,9 +3,9 @@
 | 功能 | 觸發與結果 | 主要實作／回歸 |
 | --- | --- | --- |
 | 首頁章節列 | 追蹤 hash／捲動，對應項目有 `aria-current`。窄版僅使用者觸控或鍵盤橫滑；不自動跑馬、不複製導航項目、不以 JS 自動捲到選中項 | `trend-marquee.js/css`，`_qa/marquee_banner_audit.py` |
-| 章節及聯絡進場 | 既有 reveal 在進入畫面時播放一次；切回同頁或移開不重播。聯絡照在其進入畫面後揭示；CTA 絲緞掃光與其他揭示不互相覆蓋。保留無 JS、減少動態和列印備援 | `mk-inspired.js`、`page-transitions.js`、`contact-portrait-reveal.js`、`research-cta.js/css`；`_qa/section_reveal_audit.py`、`_qa/research_cta_audit.py` |
+| 正文與聯絡進場 | 首頁與研究正文（包括標題、卡片、管理觀點和附錄）一律直接可讀，不淡入、打字或浮起；關於我保留原照和聯絡元件的單次進場、減少動態及列印備援 | `quiet-reading.css`、`mk-inspired.js`、`page-transitions.js`、`contact-portrait-reveal.js`；`_qa/section_reveal_audit.py` |
 | 研究目錄 | 正文 11 章原本就可讀。完整目錄的每個章節色彩一致；只有緊湊浮動索引追蹤閱讀章節。點章節可走既有 hash。「單章閱讀」需使用者主動開啟，退出還原正文，列印顯示所有章；不用彈窗替代正文 | `mk-inspired.js/css`、`portfolio-polish.css`；`_qa/reader_first_browser.py` |
-| 研究卡片／圖表／計畫 | 摘要、五力卡片及其他單純閱讀區塊不因 hover 浮起、也不裝成展開按鈕。真正可操作的方針篩選、詳情、圖例、計畫階段才提供 click／鍵盤狀態。保留來源連結與無 JS 原始內容 | `regional-analysis.js`、`research-editorial.css`、`portfolio-polish.css`；`_qa/research_visual_system.py`、`_qa/roadmap_interactions.py` |
+| 研究卡片／圖表／計畫 | 商圈四種店型、來源限制、附錄與研究結論直接顯示；只有指標計算方式等補充使用收合。保留分工篩選、階段切換及圖例點選。圖表的圖形在首次進入視窗時播放，數值與來源直接可讀；減少動態時顯示完成狀態 | `regional-analysis.js`、`quiet-reading.css`、`research-editorial.css`；`_qa/research_visual_system.py`、`_qa/roadmap_interactions.py` |
 | 聯絡、試算 | 剪貼簿失敗有文字備援；舊簡歷網址指往聯絡頁。試算數值欄與滑桿同步，輸出／圖更新，重設回預設；不可用的損益兩平值顯示說明而非 NaN 或 0 假值 | `contact.js`、`calculator.html` |
 | AI 小助手與試算 dock | 兩按鈕共用位移時鐘，試算在左、AI 小助手在右、導覽提醒氣泡在上。固定命中區與預留氣泡尺寸，等待首輪佈局穩定才顯示，不因逐字顯示整組跳位。桌機保留既有控件避讓；粗指標且寬 ≤960px 或寬 ≤760px、高 ≤500px 的視窗固定右下角，不因捲動和章節而改位。頁尾留可捲空間讓按鈕下方的連結能移出遮擋；開啟對話時以 visual viewport 和 safe-area 因應軟鍵盤。動畫週期 2.7 秒、垂直振幅最大 6px，開啟對話、頁面隱藏、hover、鍵盤焦點或減少動態時停止推進 | `ai-assistant.js/css` 的 `mount`、`animateMotion`、`placeDock`；`_qa/ai-assistant_browser.py`、`_qa/unified_public_browser.py` |
 

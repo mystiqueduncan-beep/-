@@ -5,6 +5,9 @@
 (() => {
   "use strict";
 
+  // The reading pages use normal links and never fade whole documents.
+  if (document.body?.classList.contains("quiet-reading")) return;
+
   // Check reduced motion preference
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
   if (reducedMotion && reducedMotion.matches) {
@@ -573,7 +576,7 @@
     window.requestAnimationFrame(refreshScrollableCaptions);
     window.addEventListener("resize", refreshScrollableCaptions, { passive: true });
     document.fonts?.ready?.then(refreshScrollableCaptions);
-    animateOnce();
+    if (!document.body.classList.contains("quiet-reading")) animateOnce();
   }
 
   if (document.readyState === "loading") {
@@ -617,7 +620,7 @@
       }
     }
 
-    if (!("IntersectionObserver" in window) || reduce?.matches) return;
+    if (document.body.classList.contains("quiet-reading") || !("IntersectionObserver" in window) || reduce?.matches) return;
     // Reading chapters and their headings are static. Animate only smaller,
     // self-contained information cards; numerical chart fills keep their own
     // independent progress animation. Do not animate full-width sections.
@@ -931,6 +934,7 @@
   }
 
   function onceMotion() {
+    if (document.body?.classList.contains("quiet-reading")) return;
     const all=[...document.querySelectorAll(
       ".editorial-case-flow .editorial-diagram-step, " +
       ".editorial-trade-diagram .editorial-diagram-step, " +
@@ -999,6 +1003,7 @@
   ].join(",");
   const reduce=window.matchMedia?.("(prefers-reduced-motion: reduce)");
   function init() {
+    if (document.body?.classList.contains("quiet-reading")) return;
     const buttons=[...document.querySelectorAll(selector)]
       .filter(e=>!e.closest("#bs-ai-root,[hidden],[aria-hidden='true']") && !e.matches(":disabled,[aria-disabled='true']"));
     if(!buttons.length) return;
@@ -1074,8 +1079,9 @@
       return rows.length === count && rows.every(el => el.children.length === 3)
         ? { host, rows } : null;
     };
+    const quietReading = document.body.classList.contains("quiet-reading");
     const reveal = (host, nodes) => {
-      if (!host || !nodes.length || reduced.matches || !("IntersectionObserver" in window)) return;
+      if (quietReading || !host || !nodes.length || reduced.matches || !("IntersectionObserver" in window)) return;
       const rect = host.getBoundingClientRect();
       if (rect.top < innerHeight * .88 && rect.bottom > 0) return;
       let observer;
@@ -1140,7 +1146,7 @@
     // observations are always shown; only the management-response field
     // is expanded for the selected type, without a duplicate detail panel.
     const trade = compare("location", "四種店型假設", 4);
-    if (trade) {
+    if (trade && !quietReading) {
       trade.host.classList.add("mag-trade-selector");
       const rows=trade.rows;
       const help=document.createElement("span");
@@ -1274,7 +1280,7 @@
       // No synthetic button, aria-expanded, or repeated toggles.
       card.querySelector(":scope > .exp-connector").setAttribute("aria-hidden","true");
     });
-    revealOnce(cards,"exp-story-ready","exp-story-visible");
+    if (!document.body.classList.contains("quiet-reading")) revealOnce(cards,"exp-story-ready","exp-story-visible");
   }
 
   function measuresReveal() {
@@ -1286,7 +1292,7 @@
       !row.querySelector(":scope > .editorial-measure-map__measures")))return;
     // Preserve original six action-and-indicator rows and ownership filters.
     // The arrow moves first, the indicator text follows; each stays visible.
-    revealOnce(rows,"measure-story-ready","measure-story-visible");
+    if (!document.body.classList.contains("quiet-reading")) revealOnce(rows,"measure-story-ready","measure-story-visible");
   }
 
   function init() {

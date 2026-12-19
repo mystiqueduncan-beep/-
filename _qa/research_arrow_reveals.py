@@ -1,4 +1,4 @@
-"""One-time arrow -> content regression. Source text stays intact in all modes."""
+"""Static arrow and immediately readable content regression with preserved ownership filtering."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
@@ -35,8 +35,9 @@ def run(browser,base,name,width):
     for i in range(3):
         card=cards.nth(i)
         assert exp_text[i] in card.text_content()
+        assert not card.evaluate('e=>e.classList.contains("exp-story-ready")')
+        expect(card.locator(":scope > .exp-application")).to_have_css("opacity","1")
         card.scroll_into_view_if_needed()
-        expect(card).to_have_class(__import__('re').compile("exp-story-visible"))
         expect(card.locator(":scope > .exp-application")).to_be_visible()
         assert card.locator(":scope > .exp-connector").get_attribute("aria-hidden")=="true"
     # Stable layout: measure action title remains stationary before and after
@@ -46,22 +47,22 @@ def run(browser,base,name,width):
         title=row.locator(":scope > .editorial-measure-map__action")
         assert title.locator("strong").count()==1
         assert row.locator(":scope > .editorial-measure-map__measures > strong").count()==1
+        assert not row.evaluate('e=>e.classList.contains("measure-story-ready")')
+        expect(row.locator(":scope > .editorial-measure-map__measures")).to_have_css("opacity","1")
         row.scroll_into_view_if_needed()
-        expect(row).to_have_class(__import__('re').compile("measure-story-visible"))
         expect(row.locator(":scope > .editorial-measure-map__measures")).to_be_visible()
         assert not row.locator(":scope > .editorial-measure-map__measures").evaluate(
             "el => el.inert || el.getAttribute('aria-hidden')==='true'")
     # All six source-defined arrow/indicator pairs stay visible.
     # Final sixth-row delay plus animation duration must be fully complete.
-    page.wait_for_timeout(1900)
     for i in range(6):
         row=rows.nth(i)
         measure=row.locator(":scope > .editorial-measure-map__measures")
         assert measure.evaluate("(el)=>getComputedStyle(el).opacity")=="1",(name,width,i)
         assert measure.evaluate("(el)=>Math.abs(new DOMMatrix(getComputedStyle(el).transform).m41) < .5"),(name,width,i)
     cards.first.scroll_into_view_if_needed()
-    assert cards.first.get_attribute("class").count("exp-story-visible")==1
-    assert rows.first.get_attribute("class").count("measure-story-visible")==1
+    expect(cards.first.locator(".exp-application")).to_have_css("opacity","1")
+    expect(rows.first.locator(".editorial-measure-map__measures")).to_have_css("opacity","1")
 
     # Original ownership filtering remains wired.
     page.locator('#strategy [data-filter="hq"]').click()
@@ -91,7 +92,7 @@ def run(browser,base,name,width):
     assert static.locator("#roadmap .deliver:visible").count()==3
     assert all("分工：" in row.inner_text() for row in static.locator("#roadmap .deliver").all())
     context.close()
-    print(f"{name}@{width}: one-time downward / rightward reveals, fixed labels, keyboard-free, print, reduced motion, no JS: PASS")
+    print(f"{name}@{width}: static arrows and visible methods, fixed labels, keyboard-free, print, reduced motion, no JS: PASS")
 
 def main():
     server=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(ROOT)))

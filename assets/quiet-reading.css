@@ -1,0 +1,37 @@
+/* Only loaded by the two continuous reading pages; other pages keep their motion. */
+@view-transition { navigation: none; }
+html:has(body.quiet-reading) { scroll-behavior: auto; }
+
+@media screen {
+  body.quiet-reading .lp-project,
+  body.quiet-reading #competencies :is(.editorial-card,.adv-dim-card),
+  body.quiet-reading .lp-project a,
+  body.quiet-reading :is(.lp-nav,.lp-index) a {
+    transform: none !important;
+    transition-property: color, background-color, border-color, text-decoration-color !important;
+  }
+  body.quiet-reading #competencies :is(.editorial-card,.adv-dim-card):hover { transform: none !important; }
+  body.quiet-reading #roadmap [data-phase-card],
+  body.quiet-reading #market .stats .stat strong { animation: none !important; }
+}
+body.quiet-reading #sources .lp-source-note {
+  margin-block: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--lp-border);
+  border-radius: 8px;
+  background: var(--lp-paper);
+}
+body.quiet-reading #sources .lp-source-note > h3 { margin: 0 0 .45em; font-size: 1rem; }
+body.quiet-reading #sources .lp-source-note > p:last-child { margin-bottom: 0; }
+
+/* The marks grow once, while labels remain readable throughout. */
+body.quiet-reading .inline-research-viz :is(.viz-ring-value,.viz-channel-value) {
+  opacity: 1 !important;
+  animation: none !important;
+}
+body.quiet-reading .lp-reading-lead { margin-block: 0 16px; }
+@media (hover:hover) {
+  body.quiet-reading .inline-research-viz.chart-interactive :is(.viz-key,.viz-channel-button):hover {
+    background-color: var(--lp-sage);
+  }
+}

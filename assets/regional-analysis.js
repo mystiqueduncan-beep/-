@@ -73,6 +73,7 @@
    roadmap.classList.add("roadmap-ready");
   }
  }
+ if(document.body.classList.contains("quiet-reading"))return;
  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)");
  if(!("IntersectionObserver" in window)||(reduced&&reduced.matches))return;
  // All subordinate infographic cards use the shared observer. Never
@@ -106,6 +107,7 @@
    without JS, IntersectionObserver, or under reduced-motion/print. */
 (() => {
   "use strict";
+  if (document.body.classList.contains("quiet-reading")) return;
   const methods = [...document.querySelectorAll("#experience .exp .exp-application")];
   if (!methods.length || !("IntersectionObserver" in window)) return;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -142,6 +144,7 @@
 (() => {
   "use strict";
   if (!document.body.classList.contains("page-trend") ||
+      document.body.classList.contains("quiet-reading") ||
       !("IntersectionObserver" in window) || !window.matchMedia) return;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (reduced.matches) return;

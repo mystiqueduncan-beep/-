@@ -42,13 +42,14 @@ with sync_playwright() as p:
         if hero.count():
             opacity=hero.first.evaluate('(e)=>+getComputedStyle(e).opacity')
             assert opacity<.1,(name,'cover entrance blocked',opacity,hero.first.get_attribute('class'))
+        held_readable=all(float(unit['opacity'])>.99 for unit in readable)
         assert held.evaluate('document.documentElement.scrollWidth<=innerWidth'), name
         held.close()
 
         page.goto(url)
         page.wait_for_timeout(550)
         items = page.locator('.mk-motion-item,.mk-pop-item')
-        assert items.count() > 0, name
+        assert (items.count() > 0) == (name == "contact"), name
         # Only viewport-visible content must be immediately readable.
         # Below-fold content can animate once when reached.
         visible = page.locator('main section, main .editorial-card, main .feature-card').evaluate_all(
@@ -57,7 +58,7 @@ with sync_playwright() as p:
                e.getBoundingClientRect().bottom>0)
                .every(e=>+getComputedStyle(e).opacity>.99)''')
         assert visible, ('onscreen narrative visible', name)
-        assert page.locator('html').evaluate('(e)=>e.classList.contains("magazine-motion-ready")'),name
+        assert page.locator('html').evaluate('(e)=>e.classList.contains("magazine-motion-ready")') == (name == "contact"),name
         # Previously flattened transparent containers now have a painted paper
         # surface. Gradients report transparent backgroundColor; inspect both.
         surfaces = {
@@ -147,7 +148,7 @@ with sync_playwright() as p:
                 mapped_text=mapped.text_content()
                 expect(mapped.locator('.measure-reveal-trigger')).to_have_count(0)
                 mapped.scroll_into_view_if_needed()
-                expect(mapped).to_have_class(__import__('re').compile(r'measure-story-visible'))
+                assert not mapped.evaluate('e=>e.closest(".measure-story-ready")'), (name,i)
                 expect(mapped.locator('.editorial-measure-map__measures')).to_be_visible()
                 assert '追蹤：' in raw,(name,i)
                 assert any(token in raw for token in ('保護條件：','啟動條件：')),(name,i)
@@ -165,12 +166,8 @@ with sync_playwright() as p:
             experience=page.locator('#experience .experience > .exp.feature-card')
             expect(experience).to_have_count(3)
             for card in experience.all():
-                expect(card).to_have_class(re.compile(r'.*magazine-slide.*'))
-                card.evaluate('(e)=>e.scrollIntoView({block:"center",behavior:"instant"})')
-                expect(card).to_have_class(re.compile(r'.*magazine-slide-in.*'),timeout=4000)
-            page.evaluate('scrollTo({top:0,behavior:"instant"})')
-            for card in experience.all():
-                expect(card).to_have_class(re.compile(r'.*magazine-slide-in.*'))
+                expect(card.locator('.exp-application')).to_have_css('opacity','1')
+                assert not card.evaluate('e=>e.matches(".magazine-slide,.exp-story-ready")')
             print('RESEARCH_SCROLL_CARDS_PASS',name,research_groups,flush=True)
         if 'contact' in name:
             methods = page.locator('.contact-methods-stack > .method-card.mk-pop-item')
@@ -275,26 +272,29 @@ with sync_playwright() as p:
             return s.opacity==='1' && s.transform==='none';
         })'''),(name,'animated heading')
         magazine_panels=page.locator('main .magazine-slide-card')
-        assert magazine_panels.count() >= 1,name
         card_count=magazine_panels.count()
-        minimum_cards = 4 if name=='index' else 12 if name=='mobile' else 22 if 'trend' in name else 1
-        assert card_count >= minimum_cards,(name,'inconsistent motion coverage',card_count)
-        # Interior cards alone share one timing vocabulary. The charts keep
-        # their own numeric reveal while the chapters remain still.
-        for panel in magazine_panels.all():
-            panel.evaluate('(e)=>e.scrollIntoView({block:"center",behavior:"instant"})')
-            expect(panel).to_have_class(re.compile(r'.*magazine-slide-in.*'),timeout=3500)
-        animation=magazine_panels.first.evaluate('''e=>{
-            const style=getComputedStyle(e);
-            return {property:style.transitionProperty,duration:style.transitionDuration,
-                    delay:style.transitionDelay};
-        }''')
-        assert animation['property']=='opacity, transform',(name,animation)
-        assert animation['duration']=='0.56s, 0.62s',(name,animation)
-        assert animation['delay']=='0s, 0s',(name,animation)
-        page.evaluate('scrollTo({top:0,behavior:"instant"})')
-        for panel in magazine_panels.all():
-            expect(panel).to_have_class(re.compile(r'.*magazine-slide-in.*'))
+        if name == "contact":
+            assert card_count >= 1
+            # Interior cards alone share one timing vocabulary. The charts keep
+            # their own numeric reveal while the chapters remain still.
+            for panel in magazine_panels.all():
+                panel.evaluate('(e)=>e.scrollIntoView({block:"center",behavior:"instant"})')
+                expect(panel).to_have_class(re.compile(r'.*magazine-slide-in.*'),timeout=3500)
+            animation=magazine_panels.first.evaluate('''e=>{
+                const style=getComputedStyle(e);
+                return {property:style.transitionProperty,duration:style.transitionDuration,
+                        delay:style.transitionDelay};
+            }''')
+            assert animation['property']=='opacity, transform',(name,animation)
+            assert animation['duration']=='0.56s, 0.62s',(name,animation)
+            assert animation['delay']=='0s, 0s',(name,animation)
+            page.evaluate('scrollTo({top:0,behavior:"instant"})')
+            for panel in magazine_panels.all():
+                expect(panel).to_have_class(re.compile(r'.*magazine-slide-in.*'))
+        else:
+            expect(magazine_panels).to_have_count(0)
+            assert held_readable, (name, "offscreen reading copy relies on motion")
+            expect(page.locator('main .mk-motion-pending, main .mag-reveal-pending, main .tri-type-pending')).to_have_count(0)
         rows.append({'page':name,'magazinePanelsRevealed':magazine_panels.count(),
                      'unifiedMotionCards':card_count,'preservedChartChecks':True,
                      'contactActions':page.locator('.mk-pop-item').count()})
