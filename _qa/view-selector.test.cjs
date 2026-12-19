@@ -45,5 +45,7 @@ test('research owns the charts; previews link to the corresponding sections', ()
     assert.equal(links.length,1,href);
   }
   assert.match(contact,/href="index\.html#career"/);
-  assert.match(contact,/href="resume\.html"/);
+  assert.doesNotMatch(contact,/href="resume\.(?:html|pdf)"/);
+  const legacyResume = read("resume.html");
+  assert.match(legacyResume,/data-destination="contact\.html"/);
 });

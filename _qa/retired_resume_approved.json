@@ -1,0 +1,6 @@
+{
+  "intro_before": "這裡整理聯絡方式、學歷與可列印的個人簡歷。",
+  "intro_after": "這裡整理聯絡方式與學歷。",
+  "card": "\n                            <!-- Whole-card personal resume action; same-tab A4 print page. -->\n              <a href=\"resume.html\" class=\"method-card method-card--print personal-resume-link\" aria-label=\"個人簡歷（開啟 A4 列印版）\">\n                <span class=\"personal-resume-link__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 8V3h10v5M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M7 15h10v6H7zM18 12h1\"/></svg></span>\n                <span class=\"personal-resume-link__title\">個人簡歷</span>\n                <span class=\"personal-resume-link__arrow\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M8 7h9v9\"/></svg></span>\n                <span class=\"research-meteor\" aria-hidden=\"true\"></span>\n              </a>\n\n",
+  "phone_marker": "              <!-- Method 1: Phone -->"
+}

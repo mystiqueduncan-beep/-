@@ -239,6 +239,7 @@ try:
             panel = freeform.locator("#bs-ai-panel")
             prompt = panel.get_by_role("textbox", name="輸入作品集相關問題")
             turns = [
+                ("下載履歷", "不再提供獨立簡歷", "index.html#career"),
                 ("能力？", "四項核心管理能力", "index.html#competencies"),
                 ("缺貨怎麼處理？", "配送延遲", "trend.html#strategy-01"),
                 ("你的教育背景是什麼？", "目前就讀萬能科技大學企業管理系", "contact.html#education"),

@@ -115,57 +115,16 @@ with sync_playwright() as p:
     '(e)=>getComputedStyle(e).gridTemplateColumns.trim().split(/\s+/).length')
    assert columns==1,('tablet contact columns',columns)
   page.close()
- # Print-card relocation and deleted download must work on desktop, tablet,
- # and mobile widths. The card is a website action, not printed resume content.
- for name in ('contact.html',):
-  for width in (390,820,1440):
-   page=browser.new_page(viewport={'width':width,'height':844})
-   page.goto(base+name+'?view='+('mobile' if name.startswith('mobile') else 'desktop'))
-   cards=page.locator('.method-card')
-   print_card=page.locator('.method-card--print')
-   expect(print_card).to_have_count(1)
-   assert cards.first.evaluate('(e)=>e.classList.contains("method-card--print")'),(
-    'print card must precede phone',name,width)
-   print_link=page.locator('a.personal-resume-link[href="resume.html"]')
-   expect(print_link).to_have_count(1)
-   assert print_link.inner_text().strip()=='個人簡歷',(name,width)
-   assert print_card.locator('a,button').count()==0,('no nested buttons',name,width)
-   assert print_link.evaluate('(e)=>getComputedStyle(e).display')=='flex',(
-    'entire resume card must be one click target',name,width)
-   assert print_link.evaluate('(e)=>e.classList.contains("site-button-motion")'),(
-    'shared site-wide button rhythm',name,width)
-   assert print_link.locator('.research-meteor').count()==1,('shimmer overlay',name,width)
-   print_link.scroll_into_view_if_needed()
-   expect(print_link).to_have_class(__import__('re').compile('.*site-button-active.*'),timeout=5000)
-   motion=print_link.evaluate('''e=>({
-      names:getComputedStyle(e).animationName,
-      durations:getComputedStyle(e).animationDuration,
-      shine:getComputedStyle(e.querySelector(".research-meteor"),"::before").animationName,
-      cycles:getComputedStyle(e.querySelector(".research-meteor"),"::before").animationIterationCount
-    })''')
-   assert 'site-button-pop-once' in motion['names'],(name,width,motion)
-   assert 'site-button-blush-pulse' in motion['names'],(name,width,motion)
-   assert '6.4s' in motion['durations'],(name,width,motion)
-   assert motion['shine']=='site-project-light-sweep' and motion['cycles']=='infinite',(name,width,motion)
-   assert print_link.get_attribute('target') in (None,'_self'),(name,width)
-   assert print_card.evaluate('(e)=>getComputedStyle(e).borderTopStyle')=='dashed',(
-    'earth-tone dashed print card border',name,width)
-   assert print_card.evaluate('(e)=>getComputedStyle(e).borderTopColor')=='rgb(185, 165, 140)',(
-    'print border should use approved earth tone',name,width)
-   assert page.locator('a[href="resume.pdf"], a[download]').count()==0,(name,width)
-   assert page.locator('#phoneText').count()==1 and page.locator('#emailText').count()==1
-   print_link.scroll_into_view_if_needed()
-   assert print_link.is_visible(),('print action must be visible',name,width)
-   page.emulate_media(reduced_motion='reduce')
-   assert print_link.evaluate('(e)=>getComputedStyle(e).animationName')=='none',(
-    'reduced motion: stop glow',name,width)
-   assert print_link.locator('.research-meteor').evaluate('(e)=>getComputedStyle(e,"::before").animationName')=='none',(
-    'reduced motion: stop shimmer',name,width)
-   page.emulate_media(media='print')
-   assert not print_card.is_visible(),('do not print action card',name,width)
-   page.close()
- assert (Path(args.root)/'resume.pdf').is_file(), 'download button points to a missing PDF'
- print('Contact print card intact; downloadable PDF is available only on resume page.')
+ # Scope: retired résumé actions no longer precede the three contact methods.
+ for width in (390, 820, 1440):
+  page = browser.new_page(viewport={'width': width, 'height': 844}, reduced_motion='reduce')
+  page.goto(base + 'contact.html', wait_until='domcontentloaded')
+  methods = page.locator('.contact-methods-stack > .method-card')
+  expect(methods).to_have_count(3)
+  for index, contact_id in enumerate(('phoneText', 'emailText', 'lineIdText')):
+   expect(methods.nth(index).locator(f'#{contact_id}')).to_be_visible()
+  expect(page.locator('.method-card--print, a[href="resume.html"], a[href="resume.pdf"]')).to_have_count(0)
+  page.close()
 
  # Restore only the three work-history photos, not the hero portrait.
  for name in ('index.html',):
@@ -232,70 +191,19 @@ with sync_playwright() as p:
   assert photo.evaluate('(e)=>getComputedStyle(e).animationName')=='none'
   assert photo.evaluate('(e)=>getComputedStyle(e).opacity')=='1'
   page.close()
- # The separate printable A4 résumé keeps its two-page structure,
- # while decorative/editorial notes from the supplied screenshots are removed.
+ # Check the legacy route on narrow and desktop layouts, with and without JS.
  for width in (320, 390, 530, 768, 1024, 1440):
-  page=browser.new_page(viewport={'width':width,'height':900})
-  page.goto(base+'resume.html',wait_until='domcontentloaded')
-  assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), ('resume preview overflow',width)
-  assert page.locator('.paper').evaluate_all('''els=>els.every(e=>{
-     const r=e.getBoundingClientRect(); return r.width>0 && r.left>=-1 && r.right<=innerWidth+1;
-  })'''), ('A4 preview stays within the screen',width)
-  headings=page.locator('.dossier-header .left').all_inner_texts()
-  assert headings==['PERSONAL RÉSUMÉ ✦ 個人簡歷']*2,('bilingual resume headings',width,headings)
-  assert page.locator('.paper').count()==2,('resume pages',width)
-  assert page.locator('.summary-note').count()==0,('obsolete portfolio note',width)
-  assert page.locator('.screen-control strong, .screen-control small').count()==0,('obsolete screen description',width)
-  assert page.locator('.screen-control button.btn-print').count()==1,('print-only button',width)
-  assert page.locator('.screen-control a.btn-download[href="resume.pdf"][download]').count()==1,('real PDF download action',width)
-  assert page.locator('.screen-control a[href$="/contact.html"]').count()==1,('retain return link',width)
-  assert page.locator('.screen-control__actions').count()==1,('one coordinated action row',width)
-  if args.axe and width in (390,1440):
-   page.add_script_tag(path=args.axe)
-   contrast=page.evaluate("""async()=>{const {violations}=await axe.run(document,{
-     runOnly:['color-contrast']
-   });return violations.flatMap(rule=>rule.nodes.map(node=>({target:node.target,
-     summary:node.failureSummary})));}""")
-   assert not contrast,('resume screen text contrast',width,contrast)
-  # Printing opens only the print dialog; it must never start a file download.
-  page.evaluate('() => { window.__printCalls=0;window.print=()=>window.__printCalls++; }')
-  page.locator('.btn-print').click()
-  assert page.evaluate('window.__printCalls')==1 and page.url.endswith('/resume.html'),('print-only interaction',width)
-  if width==1024:
-   with page.expect_download() as download_info:
-    page.locator('a.btn-download').click()
-   download=download_info.value
-   assert download.suggested_filename=='黃博詩_個人簡歷.pdf',download.suggested_filename
-   pdf_path=out/'resume-download-test.pdf'
-   download.save_as(str(pdf_path))
-   payload=pdf_path.read_bytes()
-   assert payload.startswith(b'%PDF-') and len(payload)>20_000,('download payload must be a real PDF',len(payload))
-   assert page.url.endswith('/resume.html'),('download navigated away from resume',page.url)
-  if width==1024:
-   page.emulate_media(media='print')
-   assert page.locator('.screen-control').evaluate('(e)=>getComputedStyle(e).display')=='none'
-   assert page.locator('.paper').count()==2
-   # The print layout is intentionally content-height driven; fixed A4-height
-   # containers previously hid overflow. Actual 2-page A4 pagination is
-   # validated independently by the PDF preflight workflow.
-   for section in page.locator('.paper').all():
-    geometry=section.evaluate("""e => {
-      const dossier=e.querySelector('.dossier');
-      const paper=getComputedStyle(e);
-      const inner=getComputedStyle(dossier);
-      return {height:e.getBoundingClientRect().height,
-              paperOverflow:paper.overflow,
-              dossierOverflow:inner.overflow,
-              paperScroll:e.scrollHeight,
-              paperClient:e.clientHeight};
-    }""")
-    assert geometry['height']>100,('print section missing content',geometry)
-    assert geometry['paperOverflow']=='visible' and geometry['dossierOverflow']=='visible',('print overflow clipped',geometry)
-    assert geometry['paperScroll']<=geometry['paperClient']+2,('print section overflows its bounds',geometry)
-   pdf=page.pdf(print_background=True,prefer_css_page_size=True)
-   assert pdf.startswith(b'%PDF-') and len(pdf)>18000,('A4 PDF output',len(pdf))
-  page.close()
- print('Standalone resume: bilingual title, no template notes, A4 print preserved.')
+  for javascript in (True, False):
+   page = browser.new_page(viewport={'width': width, 'height': 900},
+                           java_script_enabled=javascript, reduced_motion='reduce')
+   page.goto(base+'resume.html', wait_until='commit')
+   expect(page).to_have_url(base+'contact.html')
+   expect(page.locator('a[href="resume.html"], a[href="resume.pdf"]')).to_have_count(0)
+   assert page.request.get(base+'resume.pdf').status == 404, ('retired PDF is reachable', width)
+   if javascript:
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), ('legacy résumé redirect overflow', width)
+   page.close()
+ print('Retired résumé: contact redirect, without JavaScript fallback, and missing PDF verified.')
  browser.close()
 server.shutdown();(out/'browser.json').write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding='utf-8')
 failed=[r for r in results if r['overflow'] or r['brokenImages'] or r['errors'] or r.get('axe',{}).get('violations')]

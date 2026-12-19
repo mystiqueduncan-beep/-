@@ -20,7 +20,20 @@ TAIWAN_PUBLIC_SOURCES=json.loads(Path(__file__).with_name("taiwan_public_sources
 
 PERSONAL_PORTFOLIO=json.loads(Path(__file__).with_name("personal_portfolio_approved.json").read_text(encoding="utf-8"))
 
+RETIRED_RESUME=json.loads(Path(__file__).with_name("retired_resume_approved.json").read_text(encoding="utf-8"))
+
 def restore_natural_html(name, html):
+    if name in {"index.html", "trend.html", "contact.html", "data-visualization.html"}:
+        current = 'assets/ai-assistant.js?v=20261219-retire-resume"'
+        previous = 'assets/ai-assistant.js?v=20261219-personal-portfolio"'
+        assert html.count(current) == 1 and previous not in html
+        html = html.replace(current, previous, 1)
+    if name == "contact.html":
+        p = RETIRED_RESUME
+        assert html.count(p["intro_after"]) == 1 and p["intro_before"] not in html
+        assert html.count(p["phone_marker"]) == 1 and p["card"] not in html
+        html = html.replace(p["intro_after"], p["intro_before"], 1)
+        html = html.replace(p["phone_marker"], p["card"] + p["phone_marker"], 1)
     # Normalize only the exact owner-approved portfolio copy and release keys.
     for change in reversed(PERSONAL_PORTFOLIO.get(name, [])):
         before, after = change["before"], change["after"]

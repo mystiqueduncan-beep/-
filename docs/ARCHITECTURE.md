@@ -7,11 +7,11 @@
 | 位置 | 內容、執行入口與注意事項 |
 | --- | --- |
 | `index.html` | 封面、應徵動機、管理能力、職涯故事與站內導覽；部分基本 CSS 和內容在頁內。跨頁引用含 `#career`、`#competencies`、`#motivation`、`#proposal`。 |
-| `contact.html` | 個人與聯絡、`#education`、簡歷入口、照片；`contact.js` 提供剪貼簿與失敗訊息，`contact-portrait-*` 管理照片揭示。 |
+| `contact.html` | 個人與聯絡、`#education`、照片；`contact.js` 提供剪貼簿與失敗訊息，`contact-portrait-*` 管理照片揭示。 |
 | `trend.html` | 正式研究正文、原生 HTML/SVG 圖表與註腳、解讀限制、各段來源；`mk-inspired.js` 增強編排和章節導覽，`regional-analysis.js` 增強研究互動。 |
 | `data-visualization.html` | 三個圖表解讀入口；資料由研究頁維護。使用 `assets/data-visualization.css`。 |
 | `calculator.html` | 原生輸入、行內 CSS 與公式 JS；載入固定版本 Chart.js CDN 做畫圖，公式與文字結果不依賴 CDN。沒有後端、送出操作或登入。 |
-| `resume.html`、`resume.pdf` | A4 雙頁履歷；HTML 內含螢幕與列印樣式；PDF 由 `_qa/export_resume_pdf.py` 生成。列印按鈕和真 PDF 下載分開。 |
+| `resume.html` | 舊簡歷相容網址，導向聯絡頁；不再發布獨立簡歷或 PDF。 |
 | `mobile.html`、`mobile-contact.html`、`mobile-trend.html`、`mobile/{index,contact,trend}.html` | 相容轉址，保留 `noindex,follow`、canonical、可點連結和 meta refresh；`legacy-mobile-redirect.js` 保留雜湊與其他查詢值，移除舊 `view`，首頁 `#profile` 轉 `#top`、聯絡頁舊 `#top` 清除。 |
 | `assets/site.css`、`desktop-compact.css`、`accessibility-overrides.css` | 共用響應式、鍵盤與換行基礎；實際載入以各 HTML 的 link 順序為準。class 名中的 `desktop` / `mobile` 可能只是同頁樣式或窄版元件。 |
 | `assets/{retro-editorial,pastel-details,portfolio-polish,mk-inspired}.css` | 共用日雜視覺的多層覆寫；`research-editorial.css`、`research-marquee-pastel.css` 管研究專屬樣式。不要全站重排載入順序。 |

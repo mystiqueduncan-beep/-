@@ -41,13 +41,13 @@ Linux 缺系統庫按 workflow 用 `python -m playwright install --with-deps chr
 | 研究 | 11 章及來源不遺失，完整目錄顏色一致、緊湊索引才追蹤；五力不需點擊，原有可展開項保留。驗採用的官方原表、圖例數值與統計期間。 |
 | 試算 | 預設 150、60、120000、2000 → 1,334 件、理論損益兩平營收 NT$200,000、預估獲利 NT$60,000、安全邊際 33.33%；另驗售價≤變動成本、銷量 0、重設、刻意延遲 CDN 時欄位和文字結果須先可操作，圖表稍後採用最新輸入；阻斷 CDN 時保留文字結果及備援。 |
 | 企業財報戰情室 | `python _qa/dashboard_browser.py`：驗證統一超八季合計、同季年比、雙軸圖、CSV 範本、CSV／XLSX 匯入、失敗保留與還原、列印來源，以及 CDN 阻斷時的文字備援。 |
-| 無障礙 | 手動查焦點順序、skip link、ARIA/可存取名稱、讀屏、觸控、放大、對比與減少動態；axe 或 Lighthouse 不等於完整 WCAG 認證。現有簡歷螢幕對比回歸在 390 和 1440px。 |
+| 無障礙 | 手動查焦點順序、skip link、ARIA/可存取名稱、讀屏、觸控、放大、對比與減少動態；axe 或 Lighthouse 不等於完整 WCAG 認證。 |
 | 效能 | 用 workflow 同版本跑 `_qa/release_audit.py --out /tmp/portfolio-release-audit`（腳本使用 Lighthouse 12.8.2、每裝置三次並留 JSON）；比較同網路／瀏覽器條件下的基準、截圖、載入、位移及第三方資源。基準步驟允許失敗以收集候選證據，不能把基準失敗說成比較通過。 |
 
-## 紙本
+## 舊簡歷網址
 
-列印預覽選 A4、100%，檢查兩頁、頁界、文字、照片與下載是否分開；必要時用 PDF 閱讀器核對兩頁的紙張尺寸。純文件改動看 PDF 與 HTML 原始檔未變，仍點列印與下載煙霧測試；不需要提交 PDF 重產結果。履歷改動照 [A4 PR workflow](../.github/workflows/resume-pr-validation.yml) 安裝 Noto Sans/Serif TC、Playwright、pypdf、PyMuPDF，在工作分支執行 `python3 _qa/export_resume_pdf.py` 及 `python3 _qa/resume_print_preflight.py`，檢視處理後兩張頁圖與文字完整性。
+原獨立簡歷與 PDF 已退役。測試有／無 JavaScript 時 `resume.html` 都導向聯絡頁，聯絡頁無簡歷入口，`resume.pdf` 回傳 HTTP 404。其他頁面列印回歸仍保留。
 
 ## 通過才合併
 
-在 PR 檢查當前 head 的 `source-integrity`、`browser-accessibility`、`release-audit`、`published-site`，及本次觸發的 A4 等額外檢查。PR 的 `published-site` 驗的是**已發布的 base**，不是尚未上線的 PR；候選版由 CI 本機 HTTP 測試。合併後還需驗 Actions 與 Pages。失敗先讀 log，判斷是候選版回歸、基準/外部網路失敗、環境限制或仍在等發布；保留證據，修正並重跑。不得用降低標準、手動跳過或舊綠燈結案。
+在 PR 檢查當前 head 的 `source-integrity`、`browser-accessibility`、`release-audit`、`published-site`，及本次觸發的舊簡歷轉址等額外檢查。PR 的 `published-site` 驗的是**已發布的 base**，不是尚未上線的 PR；候選版由 CI 本機 HTTP 測試。合併後還需驗 Actions 與 Pages。失敗先讀 log，判斷是候選版回歸、基準/外部網路失敗、環境限制或仍在等發布；保留證據，修正並重跑。不得用降低標準、手動跳過或舊綠燈結案。
