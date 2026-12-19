@@ -192,22 +192,37 @@ def test_case_appendix(browser, base, width):
     page.goto(f"{base}/trend.html#cases", wait_until="load")
     cards = page.locator("#cases .wide-star-case")
     expect(cards).to_have_count(3)
-    flow = cards.first.locator(".magazine-training-flow")
-    steps = flow.locator("ol > li")
-    assert steps.all_text_contents() == ["重點觀摩", "步驟演練", "陪同操作"]
-    expect(steps.first).to_have_css("list-style-position", "inside")
-    expect(steps.first).to_have_css("list-style-type", "decimal")
-    expect(flow).to_have_css("animation-name", "none")
-    for card in cards.all():
+    flows = cards.locator(":scope > :is(.magazine-training-flow,.editorial-case-flow)")
+    expect(flows).to_have_count(3)
+    original_steps = [
+        ["重點觀摩", "步驟演練", "陪同操作"],
+        ["觀察尖峰排隊與排面空缺", "調整交班時段與提前查補", "機動開台，納入巡店檢核"],
+        ["整理總部檔期與陳列指引", "轉成每週行動清單", "門市例會雙向確認與回饋"],
+    ]
+    for i, card in enumerate(cards.all()):
+        flow = card.locator(":scope > :is(.magazine-training-flow,.editorial-case-flow)")
+        expect(flow).to_have_count(1)
+        steps = flow.locator("ol > li")
+        assert steps.all_text_contents() == original_steps[i]
+        expect(flow).to_have_css("animation-name", "none")
+        for step in steps.all():
+            expect(step).to_have_css("list-style-position", "inside", timeout=1500)
+            expect(step).to_have_css("list-style-type", "decimal")
         assert card.evaluate("""card=>{
           const r=card.getBoundingClientRect();
-          const children=[...card.querySelectorAll('.case-header-row,.card-heading,.star-field-box,.magazine-training-flow,.magazine-training-steps li')];
-          return children.length>=7 && children.every(node=>{
+          const figure=card.querySelector('figure');
+          const f=figure.getBoundingClientRect();
+          const children=[...card.querySelectorAll('.case-header-row,.card-heading,.star-field-box,figure,figure li')];
+          const steps=[...figure.querySelectorAll('li')];
+          return steps.length===3 && steps.every(li=>{
+            const box=li.getBoundingClientRect();
+            return box.left>=f.left+10 && box.right<=f.right-10;
+          }) && children.length>=10 && children.every(node=>{
             const box=node.getBoundingClientRect();
             return box.width>0 && box.left>=r.left+10 && box.right<=r.right-10 &&
               node.scrollWidth<=node.clientWidth+1;
           });
-        }"""), (width, "case text or steps touch or extend beyond the card")
+        }"""), (width, i+1, "case text or steps touch or extend beyond the card")
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), width
     page.locator(".bs-ai-dock-ready").wait_for(state="attached")
     page.evaluate("document.fonts.ready")
@@ -219,9 +234,10 @@ def test_case_appendix(browser, base, width):
       return r.top>=0 && r.bottom<dock.top;
     }""", timeout=3000)
     page.emulate_media(media="print")
-    assert steps.first.evaluate("e=>getComputedStyle(e).listStylePosition")== "outside"
+    for marker in flows.locator("li").all():
+        assert marker.evaluate("e=>getComputedStyle(e).listStylePosition")=="outside"
     page.close()
-    print(f"case appendix at {width}px: internal markers, no overflow, clear scroll and print fallback")
+    print(f"all three case cards at {width}px: internal markers, no overflow, clear scroll and print fallback")
 
 
 def main():

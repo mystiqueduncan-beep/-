@@ -29,7 +29,7 @@ def restore_natural_html(name, html):
     if name in {"index.html", "trend.html"}:
         page = "home" if name == "index.html" else "trend"
         if page == "trend":
-            versioned = 'href="assets/quiet-reading.css?v=20261220-appendix"'
+            versioned = 'href="assets/quiet-reading.css?v=20261220-appendix-all-cases"'
             assert html.count(versioned) == 1, (name, "appendix stylesheet version")
             html = html.replace(versioned, 'href="assets/quiet-reading.css"', 1)
         for before, after in (

@@ -57,21 +57,21 @@ body.quiet-reading .lp-reading-lead { margin-block: 0 16px; }
     gap: 4px 10px;
     margin: 0 0 10px;
   }
-  body.page-trend.quiet-reading #cases .magazine-training-flow {
+  body.page-trend.quiet-reading #cases :is(.magazine-training-flow,.editorial-case-flow) {
     margin: 12px 0;
     padding: 10px 12px;
     border: 1px solid var(--lp-border);
     border-radius: 8px;
     background: var(--lp-sage);
   }
-  body.page-trend.quiet-reading #cases .magazine-training-flow > figcaption {
+  body.page-trend.quiet-reading #cases :is(.magazine-training-flow,.editorial-case-flow) > figcaption {
     margin-bottom: 5px;
     font-size: .87rem;
     line-height: 1.5;
     font-weight: 650;
     color: var(--lp-ink);
   }
-  body.page-trend.quiet-reading #cases .magazine-training-steps {
+  body.page-trend.quiet-reading #cases :is(.magazine-training-steps,.editorial-case-flow__steps) {
     margin: 0;
     padding: 0;
     list-style: decimal inside;
