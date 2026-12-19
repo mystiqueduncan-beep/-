@@ -35,3 +35,61 @@ body.quiet-reading .lp-reading-lead { margin-block: 0 16px; }
     background-color: var(--lp-sage);
   }
 }
+
+/* The cases appendix moved from Home; its old Home-only card rules no longer apply. */
+@media screen and (max-width: 670px) {
+  body.page-trend.quiet-reading .lp-appendix #cases {
+    padding-inline: clamp(10px, 3.5vw, 18px) !important;
+  }
+  body.page-trend.quiet-reading #cases .wide-star-case {
+    display: block;
+    min-inline-size: 0;
+    padding: 14px clamp(12px, 3.5vw, 16px) !important;
+    border: 1px solid var(--lp-border) !important;
+    border-radius: 12px !important;
+    background: var(--lp-paper) !important;
+    overflow-wrap: anywhere;
+  }
+  body.page-trend.quiet-reading #cases .case-header-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin: 0 0 10px;
+  }
+  body.page-trend.quiet-reading #cases .magazine-training-flow {
+    margin: 12px 0;
+    padding: 10px 12px;
+    border: 1px solid var(--lp-border);
+    border-radius: 8px;
+    background: var(--lp-sage);
+  }
+  body.page-trend.quiet-reading #cases .magazine-training-flow > figcaption {
+    margin-bottom: 5px;
+    font-size: .87rem;
+    line-height: 1.5;
+    font-weight: 650;
+    color: var(--lp-ink);
+  }
+  body.page-trend.quiet-reading #cases .magazine-training-steps {
+    margin: 0;
+    padding: 0;
+    list-style: decimal inside;
+  }
+  body.page-trend.quiet-reading #cases .star-fields-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+  }
+  body.page-trend.quiet-reading #cases .star-field-box {
+    margin: 0;
+    padding: 10px 0 !important;
+    border-block-start: 1px solid var(--lp-border) !important;
+  }
+  body.page-trend.quiet-reading #cases .star-field-box:last-child {
+    padding-block-end: 0 !important;
+  }
+  body.page-trend.quiet-reading #cases .star-field-box .card-body-text {
+    margin: 4px 0 0;
+  }
+}

@@ -28,6 +28,10 @@ def restore_natural_html(name, html):
     # Representation only: exact original source text/sequence still audited below.
     if name in {"index.html", "trend.html"}:
         page = "home" if name == "index.html" else "trend"
+        if page == "trend":
+            versioned = 'href="assets/quiet-reading.css?v=20261220-appendix"'
+            assert html.count(versioned) == 1, (name, "appendix stylesheet version")
+            html = html.replace(versioned, 'href="assets/quiet-reading.css"', 1)
         for before, after in (
             (f'page-{page} page-desktop layout-preview"', f'page-{page} page-desktop layout-preview quiet-reading"'),
             ('assets/page-transitions.js?v=20261219-reading"', 'assets/page-transitions.js?v=20261219-quiet-reading"'),
