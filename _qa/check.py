@@ -216,16 +216,17 @@ def expected_text(rel,text):
 base=json.loads((ROOT/'_audit/baseline-text.json').read_text(encoding='utf-8'))
 approved_report=json.loads((ROOT/'_audit/regional-analysis-approved-sha1.json').read_text(encoding='utf-8'))['pages']
 errors=[];links=0;results=[]
-if not (ROOT/'resume.pdf').is_file():errors.append('Download PDF linked but missing')
-if not (ROOT/'_qa/export_resume_pdf.py').is_file():errors.append('PDF export script missing')
-if not (ROOT/'.github/workflows/resume-pdf.yml').is_file():errors.append('PDF synchronization workflow missing')
+# The old standalone résumé was retired with owner approval.
+if (ROOT/'resume.pdf').exists():errors.append('Retired résumé PDF must not be published')
+if (ROOT/'.github/workflows/resume-pdf.yml').exists():errors.append('Retired PDF generator workflow reappeared')
 if (ROOT/'.github/workflows/print-pdf-sync.yml').exists():errors.append('Obsolete full-portfolio PDF workflow reappeared')
 resume_html=(ROOT/'resume.html').read_text(encoding='utf-8')
-if resume_html.count('<meta name="robots" content="noindex,follow">')!=1:errors.append('Resume indexing privacy')
-if resume_html.count('onclick="window.print()"')!=1:errors.append('Separate print-only button missing')
-if resume_html.count('href="resume.pdf"')!=1 or resume_html.count('download="黃博詩_個人簡歷.pdf"')!=1:
- errors.append('Dedicated downloadable PDF action missing')
-if '列印／另存 PDF' in resume_html:errors.append('Combined print/save action still present')
+if resume_html.count('<meta name="robots" content="noindex,follow">')!=1:errors.append('Legacy résumé indexing privacy')
+if resume_html!=(ROOT/'mobile-contact.html').read_text(encoding='utf-8').replace('作品集已整合為同一個版本','前往個人及聯絡資訊').replace('前往作品集</a>','前往聯絡頁</a>'):
+ errors.append('Legacy résumé must be a contact-only redirect')
+contact_live=(ROOT/'contact.html').read_text(encoding='utf-8')
+if any(term in contact_live for term in ('href="resume.html"','href="resume.pdf"','personal-resume-link','可列印的個人簡歷')):
+ errors.append('Retired résumé entry still linked from contact')
 for rel,old in base.items():
  if rel in RETIRED:continue
  f=ROOT/rel;p=Page(strip_approved_japanese_ui(rel, restore_natural_html(rel, f.read_text(encoding='utf-8'))));ids=[a['id'] for t,a in p.tags if 'id' in a]

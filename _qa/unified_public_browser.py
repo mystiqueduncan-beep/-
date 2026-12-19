@@ -20,6 +20,7 @@ aliases = (
     ("mobile/trend.html", "trend.html", "roadmap", "roadmap"),
     ("mobile-contact.html", "contact.html", "top", ""),
     ("mobile/contact.html", "contact.html", "education", "education"),
+    ("resume.html", "contact.html", "education", "education"),
 )
 try:
     with sync_playwright() as pw:
@@ -50,6 +51,10 @@ try:
             no_js.route("https://**/*", lambda r:r.abort())
             no_js.goto(f"{base}/mobile/trend.html", wait_until="domcontentloaded")
             expect(no_js).to_have_url(f"{base}/trend.html")
+            no_js.goto(f"{base}/resume.html", wait_until="domcontentloaded")
+            expect(no_js).to_have_url(f"{base}/contact.html")
+            expect(no_js.locator("a[href$='resume.html'], a[href$='resume.pdf']")).to_have_count(0)
+            assert no_js.request.get(f"{base}/resume.pdf").status == 404
             no_js.close()
             browser.close()
 finally:

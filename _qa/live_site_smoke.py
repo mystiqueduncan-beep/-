@@ -1,4 +1,4 @@
-"""Verify that GitHub Pages serves the resume and the exact checked-in site assets.
+"""Verify that GitHub Pages serves the canonical site and the exact checked-in assets.
 
 On pull requests compare to the current main (PR base), not the unpublished PR.
 On pushes to main compare with the new commit, retrying during Pages deployment.
@@ -59,6 +59,14 @@ def remote_file(path):
         return response.read()
 
 def verify():
+    if not BASE_SHA and not (ROOT / "resume.pdf").exists():
+        try:
+            remote_file("resume.pdf")
+        except HTTPError as exc:
+            if exc.code != 404:
+                raise
+        else:
+            raise RuntimeError("Retired résumé PDF is still publicly served")
     for page in PAGES:
         content = remote_file(page)
         if b"<html" not in content.lower() or b"</html>" not in content.lower():
@@ -71,7 +79,7 @@ def verify():
                 raise RuntimeError(f"{page}: does not declare the new 16/32 flower ICO")
             if b'favicon-floral-20261114.svg' in content:
                 raise RuntimeError(f"{page}: still points at the older SVG icon URL")
-        if page in ("index.html", "mobile.html", "trend.html", "mobile-trend.html", "contact.html", "mobile-contact.html") or (not BASE_SHA and page.startswith("mobile/")):
+        if page in ("index.html", "mobile.html", "trend.html", "mobile-trend.html", "contact.html", "mobile-contact.html") or (not BASE_SHA and (page.startswith("mobile/") or page == "resume.html")):
             if hashlib.sha256(content).digest() != hashlib.sha256(expected_file(page)).digest():
                 raise RuntimeError(f"{page}: published chart/home content differs from expected revision")
         print(f"OK {page}: HTTP 200, HTML and favicon reference verified", flush=True)

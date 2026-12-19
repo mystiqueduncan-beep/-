@@ -6,7 +6,7 @@
 (() => {
   "use strict";
 
-  const routes = { home:"index.html", trend:"trend.html", contact:"contact.html", resume:"resume.html", calculator:"calculator.html", dashboard:"dashboard.html" };
+  const routes = { home:"index.html", trend:"trend.html", contact:"contact.html", calculator:"calculator.html", dashboard:"dashboard.html" };
   const QUICK_QUESTIONS = [
     ["📌","請自我介紹","introduction"],
     ["📊","介紹你的產業分析專案","research"],
@@ -65,8 +65,8 @@
       links: [["閱讀作品集介紹", "home", "motivation"], ["查看門市營運改善提案", "home", "proposal"]]
     },
     resume: {
-      answer: "個人聯絡資訊頁可開啟 A4 簡歷，並列印或下載 PDF。",
-      links: [["前往個人聯絡資訊", "contact", ""]]
+      answer: "網站不再提供獨立簡歷或 PDF；工作經歷仍可在作品集首頁查看。",
+      links: [["查看工作經歷", "home", "career"]]
     },
     contact: {
       answer: "可透過電話、Email 或 LINE 聯絡，聯絡頁可以直接開啟或複製資訊。",
@@ -75,7 +75,7 @@
 
   };
 
-  Object.assign(knowledge, {"cases":{"answer":"改善構想來自新人帶訓、尖峰排班及門市例會的經驗，供未來巡店管理參考。","links":[["查看門市營運改善構想","home","cases"]]},"proposal":{"answer":"門市營運改善提案分成了解店況、確認重點、試行檢討三階段，不是既有實績。","links":[["查看門市營運改善提案","home","proposal"]]},"market":{"answer":"市場研究從商品結構和市場趨勢切入，作為門市資源配置的參考。","links":[["查看市場趨勢與營運決策","trend","market"]]},"competition":{"answer":"品牌競爭重點包括選品、會員、服務，以及線上購物和門市取貨如何銜接。","links":[["查看品牌競爭與市場定位","trend","competition"]]},"consumer":{"answer":"研究關注顧客在哪裡買，以及價格、成分與試用體驗如何影響選擇。","links":[["查看消費者行為與購物心理","trend","consumer"]]},"location":{"answer":"選點會比對商圈資料與實地觀察，再評估投資效益及風險。","links":[["查看商圈研究與展店策略","trend","location"]]},"digital":{"answer":"數位改善聚焦庫存與效期、補貨、電子標籤，以及會員與門市取貨。","links":[["查看零售數位轉型","trend","digital"]]},"people":{"answer":"人才管理從清楚的工作標準開始，搭配分階段帶訓與具體回饋。","links":[["查看人才管理","trend","people"]]},"roadmap":{"answer":"90 天計畫分三階段：建立基準、選店試行、比較成效。這是規劃，不是既有成績。","links":[["查看90 天推進計畫","trend","roadmap"]]},"metrics":{"answer":"成效可看同店營收、毛利、缺貨、報損、人時營業額和回購率。","links":[["查看營運成效與成本評估","trend","metrics"]]},"sources":{"answer":"原始資料和研究限制都列在專題最後一章。","links":[["查看資料來源","trend","sources"]]},"region":{"answer":"個人資訊頁整理學歷及聯絡方式，可開啟或下載個人簡歷。","links":[["查看個人資訊","contact",""]]}});
+  Object.assign(knowledge, {"cases":{"answer":"改善構想來自新人帶訓、尖峰排班及門市例會的經驗，供未來巡店管理參考。","links":[["查看門市營運改善構想","home","cases"]]},"proposal":{"answer":"門市營運改善提案分成了解店況、確認重點、試行檢討三階段，不是既有實績。","links":[["查看門市營運改善提案","home","proposal"]]},"market":{"answer":"市場研究從商品結構和市場趨勢切入，作為門市資源配置的參考。","links":[["查看市場趨勢與營運決策","trend","market"]]},"competition":{"answer":"品牌競爭重點包括選品、會員、服務，以及線上購物和門市取貨如何銜接。","links":[["查看品牌競爭與市場定位","trend","competition"]]},"consumer":{"answer":"研究關注顧客在哪裡買，以及價格、成分與試用體驗如何影響選擇。","links":[["查看消費者行為與購物心理","trend","consumer"]]},"location":{"answer":"選點會比對商圈資料與實地觀察，再評估投資效益及風險。","links":[["查看商圈研究與展店策略","trend","location"]]},"digital":{"answer":"數位改善聚焦庫存與效期、補貨、電子標籤，以及會員與門市取貨。","links":[["查看零售數位轉型","trend","digital"]]},"people":{"answer":"人才管理從清楚的工作標準開始，搭配分階段帶訓與具體回饋。","links":[["查看人才管理","trend","people"]]},"roadmap":{"answer":"90 天計畫分三階段：建立基準、選店試行、比較成效。這是規劃，不是既有成績。","links":[["查看90 天推進計畫","trend","roadmap"]]},"metrics":{"answer":"成效可看同店營收、毛利、缺貨、報損、人時營業額和回購率。","links":[["查看營運成效與成本評估","trend","metrics"]]},"sources":{"answer":"原始資料和研究限制都列在專題最後一章。","links":[["查看資料來源","trend","sources"]]},"region":{"answer":"個人資訊頁整理學歷及聯絡方式。","links":[["查看個人資訊","contact",""]]}});
   const patterns = [
     ["region", ["志願區域","區域任職","任職區域","希望在哪些區域","到職與排班"]],
     ["roadmap", ["90天","九十天","推進計畫"]],
@@ -294,7 +294,7 @@
   const sectionDefs = {
     home:[["#profile,.mag-hero-grid","profile","introduction","想先認識我嗎？"],["#motivation","motivation","motivation","想了解作品集嗎？"],["#competencies","competencies","skills","想了解管理能力嗎？"],["#cases","cases","cases","想了解改善構想嗎？"],["#career","career","experience","想了解工作經歷嗎？"],["#proposal","proposal","proposal","想了解工作構想嗎？"],["#research","research","research","想看看產業研究嗎？"]],
     trend:[["#market","market","market","想了解市場趨勢嗎？"],["#competition","competition","competition","想了解品牌競爭嗎？"],["#consumer","consumer","consumer","想了解消費者行為嗎？"],["#location","location","location","想了解展店策略嗎？"],["#digital","digital","digital","想了解數位轉型嗎？"],["#people","people","people","想了解人才管理嗎？"],["#experience","experience","tomods","想了解跨店管理嗎？"],["#strategy","strategy","strategy","想了解改善方針嗎？"],["#roadmap","roadmap","roadmap","想了解執行計畫嗎？"],["#metrics","metrics","metrics","想了解評估指標嗎？"],["#sources","sources","sources","想查看研究來源嗎？"]],
-    contact:[[".candidate-specs-box","profile","region","想看個人資訊嗎？"],["#education","education","education","想了解教育背景嗎？"],[".personal-resume-link","resume","region","想看個人資訊嗎？"],["#phoneText,#emailText,#lineIdText","contact","contact","想找聯絡方式嗎？"]]
+    contact:[[".candidate-specs-box","profile","region","想看個人資訊嗎？"],["#education","education","education","想了解教育背景嗎？"],["#phoneText,#emailText,#lineIdText","contact","contact","想找聯絡方式嗎？"]]
   };
   const highlightKey = "bs-reading-target";
   function revealTarget(section, scroll) {
@@ -653,7 +653,7 @@
       ["metrics",["trend:metrics"],["想了解評估指標嗎？","想了解如何衡量成效嗎？"]],
       ["sources",["trend:sources"],["想查看研究來源嗎？","想了解研究依據嗎？"]],
       ["education",["contact:education"],["想了解教育背景嗎？","想看看學習經歷嗎？"]],
-      ["region",["contact:profile","contact:resume"],["想看個人資訊嗎？","想看看個人簡歷嗎？"]],
+      ["region",["contact:profile"],["想看個人資訊嗎？"]],
       ["contact",["contact:contact"],["想了解聯絡方式嗎？","想看看聯絡管道嗎？"]],
       ["data",["trend:market","trend:consumer","trend:metrics","data:*"],["想看看數據分析嗎？","想了解數據重點嗎？"]]
     ];
