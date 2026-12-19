@@ -22,11 +22,11 @@ server = http.server.ThreadingHTTPServer(
 threading.Thread(target=server.serve_forever, daemon=True).start()
 
 HOME = [
-    ("應徵動機", "APPLICATION MOTIVATION", "応募動機"),
+    ("作品集介紹", "ABOUT THIS PORTFOLIO", "ポートフォリオ紹介"),
     ("核心管理能力", "CORE OPERATIONAL COMPETENCIES", "主なマネジメント能力"),
     ("門市營運改善構想", "STORE OPERATIONS IMPROVEMENT", "店舗運営の改善提案"),
     ("工作經歷", "WORK EXPERIENCE", "職務経歴"),
-    ("到任後工作構想", "POST-HIRE OPERATIONS PLAN", "入社後の業務構想"),
+    ("門市營運改善提案", "STORE OPERATIONS PROPOSAL", "店舗運営改善の提案"),
     ("實體通路趨勢研究摘要", "RETAIL RESEARCH", "実店舗の市場動向リサーチ"),
 ]
 RESEARCH = [

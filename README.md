@@ -1,12 +1,12 @@
-# 黃博詩個人應徵作品集
+# 黃博詩個人作品集
 
 [開啟正式網站](https://mystiqueduncan-beep.github.io/-/) · [GitHub Actions](https://github.com/mystiqueduncan-beep/-/actions)
 
-以台灣松本清區域營運經理為應徵目標的日系雜誌風作品集。採靜態 HTML、CSS、JavaScript，透過 GitHub Pages 發布；前台沒有伺服器程式、資料庫、生成式 AI 服務或必要的 Node 建置。桌機、平板及手機使用同一份頁面，六個舊手機網址只為保留相容。
+以門市營運、產業研究與財務分析為主題的日系雜誌風個人作品集。採靜態 HTML、CSS、JavaScript，透過 GitHub Pages 發布；前台沒有伺服器程式、資料庫、生成式 AI 服務或必要的 Node 建置。桌機、平板及手機使用同一份頁面，六個舊手機網址只為保留相容。
 
 | 頁面 | 用途 |
 | --- | --- |
-| [首頁](index.html) | 應徵動機、核心能力、工作經歷及相關入口 |
+| [首頁](index.html) | 作品集介紹、核心能力、工作經歷及相關入口 |
 | [個人與聯絡](contact.html) | 個人資料、教育背景、聯絡與簡歷入口 |
 | [藥妝產業研究](trend.html) | 市場、品牌、消費、區域營運提案、圖表與來源 |
 | [圖表索引](data-visualization.html) | 三類資料的閱讀提示，連回原圖表，非第二份資料 |
