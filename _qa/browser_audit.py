@@ -33,33 +33,16 @@ with sync_playwright() as p:
    row=page.evaluate('''()=>({overflow:document.documentElement.scrollWidth>innerWidth,externalImagesNotChecked:[...document.images].filter(i=>new URL(i.src).origin!==location.origin).map(i=>i.src),brokenImages:[...document.images].filter(i=>new URL(i.src).origin===location.origin&&(!i.complete||!i.naturalWidth)).map(i=>i.currentSrc)})''')
    row.update(file=name,width=width,errors=errors)
    if name in ('index.html','trend.html','mobile.html','mobile-trend.html') and width in (390,1440):
+    nav=page.locator("nav.lp-nav")
+    expect(nav.locator("a")).to_have_count(3)
+    expect(nav.locator('a[aria-current="page"]')).to_have_count(1)
+    assert nav.locator("a").all_text_contents()==["首頁","專題研究","關於我"]
+    expect(page.locator("[data-keycap-marquee]")).to_have_count(0)
     if name=="trend.html":
-     expect(page.locator("nav.trend-bilingual-nav")).to_be_hidden()
+     expect(page.locator("nav.lp-index a")).to_have_count(3)
      expect(page.locator(".reader-index-link")).to_have_count(11)
      assert page.locator(".reader-compact").count()==1
-     row["magazine_navigation"]="passed"
-    else:
-     nav=page.locator('[data-keycap-marquee]')
-     expect(nav).to_have_count(1)
-     keys=nav.locator('.keycap-marquee__group a')
-     expect(keys).to_have_count(11 if 'trend' in name else 6)
-     assert nav.evaluate("e=>e.classList.contains('is-static-nav')"),name
-     assert not nav.evaluate("e=>e.classList.contains('is-enhanced')"),name
-     viewport=nav.locator('.keycap-marquee__viewport')
-     belt=nav.locator('.keycap-marquee__belt')
-     assert belt.evaluate('e=>getComputedStyle(e).animationName')=='none',name
-     initial=viewport.evaluate('e=>e.scrollLeft')
-     page.wait_for_timeout(230)
-     assert abs(viewport.evaluate('e=>e.scrollLeft')-initial)<=1,(name,'no autoplay')
-     assert belt.evaluate('e=>getComputedStyle(e,"::before").display')=='none',name
-     assert belt.evaluate('e=>getComputedStyle(e,"::after").display')=='none',name
-     assert keys.evaluate_all('''es=>es.every(e=>getComputedStyle(e).visibility==='visible' &&
-                         getComputedStyle(e).display!=='none')'''),name
-     if width<=720:
-      assert viewport.evaluate('e=>getComputedStyle(e).overflowX')=='auto',name
-     else:
-      assert keys.evaluate_all('''es=>es.every(e=>e.getBoundingClientRect().right<=innerWidth+2)'''),name
-     row['desktop_static_navigation']='passed'
+    row["shared_navigation"]="passed"
     assert not page.evaluate('document.documentElement.scrollWidth>innerWidth+1'),name
 
    if width in (390,1440):
@@ -96,14 +79,14 @@ with sync_playwright() as p:
   expect(page.locator('nav.view-mode-switch, nav.mobile-bottom-bar')).to_have_count(0)
   destination='contact.html'
   for link in page.locator('a[href="'+destination+'"]').all():
-   assert link.text_content().strip()=='個人聯絡資訊',(name,link.text_content())
+   assert link.text_content().strip()=='關於我',(name,link.text_content())
   if name in ('index.html','mobile.html'):
    assert page.locator('#education').count()==0,name
-   assert page.locator('#career .career-photo img').count()==3,name
+   assert page.locator('#career .career-photo img').count()==0,name
    # User-approved removal of redundant cover introduction on both editions.
    assert page.locator('.mobile-profile-intro, .hero-professional-intro, .cover-introduction').count()==0,name
    assert page.locator('h1').count()==1,name
-   assert page.locator('.portfolio-target-role').count()==1,name
+   assert page.locator('.lp-project').count()==3,name
    assert page.locator('#career').count()==1,name
   if name in ('contact.html','mobile-contact.html'):
    education=page.locator('#education')
@@ -126,12 +109,12 @@ with sync_playwright() as p:
   expect(page.locator('.method-card--print, a[href="resume.html"], a[href="resume.pdf"]')).to_have_count(0)
   page.close()
 
- # Restore only the three work-history photos, not the hero portrait.
- for name in ('index.html',):
+ # Three work-history photos now accompany, but do not replace, the portrait.
+ for name in ('contact.html',):
   page=browser.new_page(viewport={'width':390 if name.startswith('mobile') else 1440,'height':844})
   page.goto(base+name+'?view='+('mobile' if name.startswith('mobile') else 'desktop'))
   expect(page.locator('.career-photo img')).to_have_count(3)
-  assert page.locator('img').count()==3,name
+  assert page.locator('img').count()==4,name
   # Verify the approved 0.8s one-time left entrance and accessibility fallback.
   page.emulate_media(reduced_motion='no-preference')
   states=page.locator('.career-photo').evaluate_all(

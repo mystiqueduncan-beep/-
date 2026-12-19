@@ -594,7 +594,7 @@
 
     // An illustrated restatement of the original case, not an invented result.
     let flow = null;
-    if (document.body.classList.contains("page-home")) {
+    if (document.querySelector("#cases .wide-star-case, #cases .mobile-case-box")) {
       const heading = document.querySelector(
         ".page-desktop #cases .wide-star-case .card-heading," +
         ".page-mobile #cases .mobile-case-box .mobile-case-title"
@@ -968,7 +968,7 @@
   }
 
   function init() {
-    if(document.body?.classList.contains("page-home")) caseIllustrations();
+    caseIllustrations();
     if(document.body?.classList.contains("page-trend")){
       locationCards();competitiveFiveForces();measuresDiagram();
     }

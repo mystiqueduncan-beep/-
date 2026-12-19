@@ -175,7 +175,7 @@ try:
             chips.get_by_role("button", name="你的企管核心專長", exact=True).click()
             expect(panel.get_by_role("link", name="閱讀核心管理能力")).to_have_attribute("href", "index.html#competencies")
             chips.get_by_role("button", name="如何聯絡你", exact=True).click()
-            expect(panel.get_by_role("link", name="前往聯絡資訊")).to_have_attribute("href", "contact.html")
+            expect(panel.get_by_role("link", name="前往關於我")).to_have_attribute("href", "contact.html")
             prompt.fill("介紹企業財報戰情室")
             prompt.press("Enter")
             expect(panel.get_by_role("link", name="開啟企業財報戰情室")).to_have_attribute("href", "dashboard.html")
@@ -195,9 +195,9 @@ try:
         # view or moving the pointer. Hit testing proves the page, not a dock
         # tool, actually receives pointer input where overlap used to occur.
         for file_name, width, height, selector, footer in (
-            ("index.html", 320, 568, 'a.home-project-action', False),
-            ("index.html", 320, 568, '.home-quick-actions a[href="contact.html"]', False),
-            ("trend.html", 390, 844, '.report-lead-quote a[href="#roadmap"]', False),
+            ("index.html", 320, 568, '#research a[href="trend.html#top"]', False),
+            ("index.html", 320, 568, '.lp-nav a[href="contact.html"]', False),
+            ("trend.html", 390, 844, '.lp-index a[href="#overview-plan"]', False),
             ("index.html", 390, 844, 'a[href="#top"]', True),
             ("data-visualization.html", 390, 844, 'a[href$="#product-mix-chart"]', False),
             ("contact.html", 1440, 900, "#copyPhoneBtn", False),
@@ -239,29 +239,29 @@ try:
             panel = freeform.locator("#bs-ai-panel")
             prompt = panel.get_by_role("textbox", name="輸入作品集相關問題")
             turns = [
-                ("下載履歷", "不再提供獨立簡歷", "index.html#career"),
+                ("下載履歷", "不再提供獨立簡歷", "contact.html#career"),
                 ("能力？", "四項核心管理能力", "index.html#competencies"),
                 ("缺貨怎麼處理？", "配送延遲", "trend.html#strategy-01"),
                 ("你的教育背景是什麼？", "目前就讀萬能科技大學企業管理系", "contact.html#education"),
                 ("研究資料是哪一年？", "商品結構採 2024 年銷售資料", "trend.html#market"),
                 ("查一下松本清的競爭分析", "獨家品牌與會員經營", "trend.html#competition"),
                 ("有沒有研究報告？", "六項門市改善提案", "trend.html#market"),
-                ("自我介紹", "目前就讀萬能科技大學", "index.html#career"),
+                ("自我介紹", "目前就讀萬能科技大學", "contact.html#career"),
                 ("能力？", "四項核心管理能力", "index.html#competencies"),
                 ("專業能力？", "四項核心管理能力", "index.html#competencies"),
                 ("你有什麼本事", "四項核心管理能力", "index.html#competencies"),
                 ("可以再多說一點嗎？", "以人力調度為例", "index.html#competencies"),
                 ("那如果顧客一直抱怨，你怎麼處理？", "會先聽完整", "index.html#competencies"),
-                ("以前在哪上班？", "築心動物醫院 4 年", "index.html#career"),
-                ("那 Tomod’s 呢？", "從門市正職走向門市店長", "index.html#career"),
-                ("那當店長多久？", "約 3 年擔任門市店長", "index.html#career"),
-                ("那 Levi’s 的工作內容？", "在 Levi's 任職約 2 年", "index.html#career"),
-                ("那在那裡做了多久？", "在 Levi’s 約 2 年", "index.html#career"),
+                ("以前在哪上班？", "築心動物醫院 4 年", "contact.html#career"),
+                ("那 Tomod’s 呢？", "從門市正職走向門市店長", "contact.html#career"),
+                ("那當店長多久？", "約 3 年擔任門市店長", "contact.html#career"),
+                ("那 Levi’s 的工作內容？", "在 Levi's 任職約 2 年", "contact.html#career"),
+                ("那在那裡做了多久？", "在 Levi’s 約 2 年", "contact.html#career"),
                 ("那畢業了嗎？", "預計 2030 年 6 月畢業", "contact.html#education"),
                 ("那當店長多久？", "你想知道哪一段做了多久", None),
                 ("能說說前三個月會做什麼嗎？", "90 天計畫分三階段", "trend.html#roadmap"),
                 ("第二階段呢？", "第二階段選店試行", "trend.html#roadmap"),
-                ("工作？", "築心動物醫院 4 年", "index.html#career"),
+                ("工作？", "築心動物醫院 4 年", "contact.html#career"),
                 ("請問怎麼寄信給你？", "複製信箱地址", "contact.html"),
                 ("賣多少才會打平？", "固定成本除以每件的邊際貢獻", "calculator.html"),
                 ("管理？", "還是作品集提出的跨店管理構想", None),
@@ -447,7 +447,7 @@ try:
         # A fixed random value makes each active-topic exclusion observable.
         # Seed tab history so each visible topic would be picked first unless excluded.
         for path, selector, forbidden, expected in (
-            ("index.html", "#career", "experience", "proposal"),
+            ("contact.html", "#career", "experience", "proposal"),
             ("trend.html", "#market", "market", "competition"),
             ("contact.html", "#education", "education", "region"),
         ):
@@ -487,8 +487,8 @@ try:
         assert box["y"] + box["height"] <= 569, box
         narrow.get_by_role("textbox", name="輸入作品集相關問題").fill("如何聯絡")
         narrow.get_by_role("textbox", name="輸入作品集相關問題").press("Enter")
-        expect(narrow.get_by_role("link", name="前往聯絡資訊")).to_be_visible(timeout=1500)
-        assert narrow.get_by_role("link", name="前往聯絡資訊").get_attribute("href") == "contact.html"
+        expect(narrow.get_by_role("link", name="前往關於我")).to_be_visible(timeout=1500)
+        assert narrow.get_by_role("link", name="前往關於我").get_attribute("href") == "contact.html"
         narrow.close()
         # The new entry reaches the real calculator. Test the network-free
         # fallback, defaults, numeric/range sync, losses, zero contribution and reset.

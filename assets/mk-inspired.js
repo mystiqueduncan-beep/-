@@ -485,7 +485,9 @@
     });
     menu.append(tabs,menuGrid);
     compact.append(prev,status,next,indexLink,track,menu);
-    main.insertBefore(guide,sections[0]);
+    const outline = document.querySelector(".lp-index");
+    if (outline) main.append(guide);
+    else main.insertBefore(guide, sections[0]);
     main.insertBefore(compact,sections[0]);
     document.body.classList.add("reader-index-ready");
     let current=-1,scheduled=false;
@@ -546,7 +548,7 @@
     function update(){
       scheduled=false;
       const y=Math.max(0,window.scrollY);
-      compact.hidden=guide.getBoundingClientRect().bottom>80;
+      compact.hidden=(outline || guide).getBoundingClientRect().bottom>80;
       if(compact.hidden)closeMenu();
       let index=0;
       const line=Math.max(90,Math.min(innerHeight*.23,160));

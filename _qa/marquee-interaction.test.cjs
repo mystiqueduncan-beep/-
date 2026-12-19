@@ -91,15 +91,16 @@ test("one stationary shortcut per chapter and no repeating animation loop",()=>{
   assert.doesNotMatch(src,/function autoScroll|function tick|setPointerCapture|--keycap-start/);
   assert.match(src,/aria-current/);
   assert.match(src,/is-static-nav/);
-  for(const [page,count] of [["index.html",6],["trend.html",11]]){
+  for(const page of ["index.html","trend.html","contact.html"]){
     const html=fs.readFileSync(path.join(root,page),"utf8");
-    const nav=html.match(/<[^>]+data-keycap-marquee[\s\S]*?<\/nav>/i);
-    assert.ok(nav, page+" navigation missing");
-    const targets=[...nav[0].matchAll(/<a href="#([^"]+)" class="nav-btn-mk"/g)].map(x=>x[1]);
-    assert.equal(targets.length,count,page);
-    assert.equal(new Set(targets).size,count,page+" duplicates");
-    targets.forEach(id=>assert.ok(html.includes('id="'+id+'"'),page+" missing target "+id));
+    assert.doesNotMatch(html,/data-keycap-marquee/);
+    const nav=html.match(/<nav aria-label="網站導覽" class="lp-nav">(.*?)<\/nav>/);
+    assert.ok(nav,page);
+    assert.deepEqual([...nav[1].matchAll(/href="([^"]+)"/g)].map(x=>x[1]),["index.html","trend.html#top","contact.html"]);
   }
+  const report=fs.readFileSync(path.join(root,"trend.html"),"utf8");
+  const outline=report.match(/<nav class="lp-index"[^>]*>(.*?)<\/nav>/)[1];
+  assert.deepEqual([...outline.matchAll(/href="#([^"]+)"/g)].map(x=>x[1]),["overview-market","overview-plan","sources"]);
 });
 test("chapter navigation remains responsive to narrow viewports",()=>{
   assert.match(css,/Calm static section navigation \/ 2026-11-20/);

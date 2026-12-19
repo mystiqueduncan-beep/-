@@ -145,6 +145,16 @@ try:
       print(json.dumps({k:item[k] for k in ("page","width","status")},ensure_ascii=False),flush=True)
       page.close()
       continue
+     if name == 'index.html' and not args.baseline:
+      nav=page.locator("nav.lp-nav")
+      expect(nav.locator("a")).to_have_count(3)
+      verify(nav.locator('[aria-current="page"]').get_attribute('href')=="index.html","homepage current navigation",name)
+      verify(page.locator("[data-keycap-marquee]").count()==0,"no redundant marquee",name)
+      verify(page.evaluate("document.documentElement.scrollWidth-innerWidth<=1"),"page overflow",name)
+      verify(not errors,"no home page script exception",errors)
+      page.screenshot(path=str(out/f"{Path(name).stem}-{width}.png"))
+      item["status"]="passed";rows.append(item);print(json.dumps(item,ensure_ascii=False),flush=True)
+      page.close();continue
      page.wait_for_function("""() => document.querySelector('[data-keycap-marquee]')
         ?.classList.contains('is-static-nav')""")
      nav=page.locator("[data-keycap-marquee]")

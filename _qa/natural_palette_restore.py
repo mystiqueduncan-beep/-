@@ -22,7 +22,13 @@ PERSONAL_PORTFOLIO=json.loads(Path(__file__).with_name("personal_portfolio_appro
 
 RETIRED_RESUME=json.loads(Path(__file__).with_name("retired_resume_approved.json").read_text(encoding="utf-8"))
 
+READING_LAYOUT = json.loads(Path(__file__).with_name("editorial_reading_approved.json").read_text(encoding="utf-8"))
+
 def restore_natural_html(name, html):
+    # Reverse the approved reading-layout edits only, preserving earlier locks.
+    for before, after in reversed(READING_LAYOUT.get(name, [])):
+        assert html.count(after) == 1, (name, "approved reading layout fragment missing", after[:65])
+        html = html.replace(after, before, 1)
     if name in {"index.html", "trend.html", "contact.html", "data-visualization.html"}:
         current = 'assets/ai-assistant.js?v=20261219-retire-resume"'
         previous = 'assets/ai-assistant.js?v=20261219-personal-portfolio"'

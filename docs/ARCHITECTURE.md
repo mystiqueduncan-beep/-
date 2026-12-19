@@ -6,8 +6,8 @@
 
 | 位置 | 內容、執行入口與注意事項 |
 | --- | --- |
-| `index.html` | 封面、應徵動機、管理能力、職涯故事與站內導覽；部分基本 CSS 和內容在頁內。跨頁引用含 `#career`、`#competencies`、`#motivation`、`#proposal`。 |
-| `contact.html` | 個人與聯絡、`#education`、照片；`contact.js` 提供剪貼簿與失敗訊息，`contact-portrait-*` 管理照片揭示。 |
+| `index.html` | 封面、作品集簡介、管理能力、職涯故事與站內導覽；部分基本 CSS 和內容在頁內。跨頁引用含 `#career`、`#competencies`、`#motivation`、`#proposal`。 |
+| `contact.html` | 關於我：`#career`、`#education`、`#contact-methods` 與原有照片；`contact.js` 提供剪貼簿與失敗訊息，`contact-portrait-*` 管理照片揭示。 |
 | `trend.html` | 正式研究正文、原生 HTML/SVG 圖表與註腳、解讀限制、各段來源；`mk-inspired.js` 增強編排和章節導覽，`regional-analysis.js` 增強研究互動。 |
 | `data-visualization.html` | 三個圖表解讀入口；資料由研究頁維護。使用 `assets/data-visualization.css`。 |
 | `calculator.html` | 原生輸入、行內 CSS 與公式 JS；載入固定版本 Chart.js CDN 做畫圖，公式與文字結果不依賴 CDN。沒有後端、送出操作或登入。 |
@@ -32,6 +32,8 @@
 
 ## 研究章節契約與載入
 
-`trend.html` 的正文順序：`market`、`competition`、`consumer`、`location`、`digital`、`people`、`experience`、`strategy`、`roadmap`、`metrics`、`sources`。`mk-inspired.js` 的三組讀者目錄按這組 ID 檢查，變更數量或順序可能令增強功能停止掛載。保留 `#product-mix-chart`、改善方針連結與無 JS 原章節導航。
+`trend.html` 的正文順序：`market`、`competition`、`consumer`、`location`、`digital`、`people`、`experience`、`strategy`、`roadmap`、`metrics`、`sources`。`mk-inspired.js` 的三組讀者目錄按這組 ID 檢查，變更數量或順序可能令增強功能停止掛載。保留 `#product-mix-chart`、改善方針連結與無 JS 三組入口。研究保留十一章；首頁移來的 `#cases` 與 `#proposal` 為附錄，不計入章節進度。
 
 頁內先提供可讀語意 HTML，再由 JS 補上操作；既有圖片使用適合的 WebP／延遲載入與尺寸設定，外部 Google Fonts 保有字型備援，延後載入的 JS 及資產版號應保留。效能修改優先減少冗餘載入、位移和重複計算，不在整頁範圍新增 JS 框架或不必要的遮罩。
+
+三個主要頁共用 `assets/editorial-reading.css`；保留原網址 `contact.html`。首頁原 `#career`、`#cases`、`#proposal` 由 `editorial-legacy-links.js` 導到新位置，停用 JS 仍可使用原錨點處的連結。

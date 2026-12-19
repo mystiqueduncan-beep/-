@@ -39,7 +39,7 @@ with sync_playwright() as p:
             assert not any("查看數據視覺化示範" in text for text in page.locator("a").all_text_contents()), (name, "no separate chart demo link")
         else:
             assert page.locator("#research .portfolio-chart, #research .data-bars-container").count() == 0
-            assert page.locator('#research a[href="trend.html#market"]').count() == 1
+            assert page.locator('#research a[href="trend.html#top"]').count() == 1
         assert page.locator(".portfolio-chart-replay").count() == 0, (name, "replay button was removed")
         if mobile:
             assert page.locator("[data-keycap-marquee]").count()==0,name
@@ -52,28 +52,17 @@ with sync_playwright() as p:
         elif name=="trend":
             guide=page.locator(".reader-guide")
             assert guide.locator(".reader-index-link").count()==11
-            assert not page.locator("nav.trend-bilingual-nav").is_visible()
+            assert page.locator("nav.trend-bilingual-nav").count()==0
             section=page.locator("#"+target)
             section.evaluate('(el)=>{el.scrollIntoView({block:"start",behavior:"instant"});dispatchEvent(new Event("scroll"));}')
             page.wait_for_function('() => document.querySelector(".reader-quick-link[aria-current=location]")?.hash==="#experience"')
             assert page.locator(".reader-compact").is_visible()
         else:
-            nav=page.locator("[data-keycap-marquee]")
-            assert nav.count()==1,name
-            assert nav.evaluate("e=>e.classList.contains('is-static-nav')"),name
-            assert not nav.evaluate("e=>e.classList.contains('is-enhanced')"),name
-            belt=nav.locator(".keycap-marquee__belt")
-            for pseudo in ("::before","::after"):
-                assert belt.evaluate("(el,p)=>getComputedStyle(el,p).display",pseudo)=="none",name
-            section=page.locator("#"+target)
-            section.evaluate('(el)=>{el.scrollIntoView({block:"start",behavior:"instant"});dispatchEvent(new Event("scroll"));}')
-            page.wait_for_timeout(220)
-            active=nav.locator('.keycap-marquee__group a[aria-current="location"]')
-            assert active.count()==1 and active.get_attribute("href")=="#"+target,name
-            selected_bg=active.evaluate("(el)=>getComputedStyle(el).backgroundColor")
-            assert selected_bg=="rgb(217, 225, 213)",name
-            print("desktop current chapter:",name,target)
-
+            nav=page.locator("nav.lp-nav")
+            assert nav.locator("a").all_text_contents()==["首頁","專題研究","關於我"],name
+            assert nav.locator('[aria-current="page"]').get_attribute("href")=="index.html"
+            assert page.locator("#"+target+" .lp-section-head").is_visible()
+            assert page.locator("[data-keycap-marquee]").count()==0
         if "trend" in name:
             methods = page.locator("#experience .exp .exp-application")
             arrows = page.locator("#experience .exp .exp-connector")
