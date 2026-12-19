@@ -197,7 +197,7 @@
     gap:7px!important;padding:0!important;
   }
   body.page-home.page-desktop .portfolio-target-role::before {
-    content:"APPLICANT / CAREER PROFILE";
+    content:"PORTFOLIO / WORKS";
     color:#57745a;font:700 .68rem/1.5 var(--font-mono,monospace);
     letter-spacing:.12em;
   }

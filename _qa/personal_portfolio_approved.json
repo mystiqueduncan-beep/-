@@ -21,8 +21,12 @@
       "after": "  <script src=\"assets/mk-inspired.js\" defer></script>\n  <script src=\"assets/page-transitions.js?v=20261219-personal-portfolio\" defer></script>\n  <link rel=\"stylesheet\" href=\"assets/career-images.css\">\n"
     },
     {
+      "before": "  <link rel=\"stylesheet\" href=\"assets/bilingual-pastel-chapters.css\">\n<link rel=\"stylesheet\" href=\"assets/portfolio-polish.css?v=20261203-unified-research-pill\">\n</head>\n",
+      "after": "  <link rel=\"stylesheet\" href=\"assets/bilingual-pastel-chapters.css\">\n<link rel=\"stylesheet\" href=\"assets/portfolio-polish.css?v=20261219-personal-portfolio\">\n</head>\n"
+    },
+    {
       "before": "<div class=\"hero-photo-row\">\n<div class=\"hero-dossier-mini\"><div class=\"portfolio-target-role\" role=\"group\" aria-label=\"應徵目標\"><strong>松本清區域營運經理</strong><span lang=\"ja\">マツモトキヨシ エリアマネージャー</span><span lang=\"en\">Matsukiyo Area Manager</span><span>志願區域｜桃竹苗、大台北</span></div></div>\n</div>\n",
-      "after": "<div class=\"hero-photo-row\">\n<div class=\"hero-dossier-mini\"><div class=\"portfolio-target-role\" role=\"group\" aria-label=\"作品集主題\"><strong>門市營運・產業研究・財務分析</strong><span lang=\"ja\">店舗運営・業界研究・財務分析</span><span lang=\"en\">Store Operations · Industry Research · Financial Analysis</span></div></div>\n</div>\n"
+      "after": "<div class=\"hero-photo-row\">\n<div class=\"hero-dossier-mini\"><div class=\"portfolio-target-role\" role=\"group\" aria-label=\"作品集主題\"><strong>門市營運・產業研究・財務分析</strong><span lang=\"ja\">店舗運営・業界研究・財務分析</span><span lang=\"en\">Retail · Research · Finance</span></div></div>\n</div>\n"
     },
     {
       "before": "            <ul class=\"keycap-marquee__group\">\n<li><a href=\"#motivation\" class=\"nav-btn-mk\"><span class=\"bilingual-nav-cn\">應徵動機</span><span class=\"bilingual-nav-jp\" lang=\"ja\">応募動機</span></a></li>\n<li><a href=\"#competencies\" class=\"nav-btn-mk\"><span class=\"bilingual-nav-cn\">核心管理能力</span><span class=\"bilingual-nav-jp\" lang=\"ja\">主なマネジメント能力</span></a></li>\n",
