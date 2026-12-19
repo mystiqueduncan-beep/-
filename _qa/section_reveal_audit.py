@@ -197,8 +197,11 @@ with sync_playwright() as p:
                 expect(card).to_have_class(re.compile(r'.*magazine-slide-in.*'))
             print('RESEARCH_SCROLL_CARDS_PASS',name,research_groups,flush=True)
         if 'contact' in name:
-            assert page.locator('.mk-pop-item').count() == 4, name
-            assert page.locator('.method-card--print.mk-pop-item').count() == 1, name
+            methods = page.locator('.contact-methods-stack > .method-card.mk-pop-item')
+            expect(methods).to_have_count(3)
+            for contact_id in ('phoneText', 'emailText', 'lineIdText'):
+                expect(methods.locator(f'#{contact_id}')).to_have_count(1)
+            expect(page.locator('.method-card--print, a[href="resume.html"], a[href="resume.pdf"]')).to_have_count(0)
         if name in ('index','mobile'):
             training = page.locator('#cases .magazine-training-flow')
             expect(training).to_have_count(1)
