@@ -22,7 +22,7 @@ with sync_playwright() as browserapi:
   guide=page.locator(".reader-guide")
   compact=page.locator(".reader-compact")
   expect(guide.locator(".reader-index-group")).to_have_count(3)
-  expect(guide.locator(".reader-index-link")).to_have_count(11)
+  expect(guide.locator(".reader-index-link")).to_have_count(12)
   expect(page.locator("nav.trend-bilingual-nav:visible")).to_have_count(0)
   for w in ((390,320,640) if mobile else (1280,1440,1920)):
    page.set_viewport_size({"width":w,"height":860})

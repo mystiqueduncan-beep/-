@@ -33,6 +33,11 @@ def restore_natural_html(name, html):
         for before, after in works:
             assert html.count(after) == 1 and before not in html, (name, "approved work link")
             html = html.replace(after, before, 1)
+    if name == "trend.html":
+        accepted = json.loads(Path(__file__).with_name("research_dedup_approved.json").read_text(encoding="utf-8"))
+        for before, after in reversed(accepted):
+            assert html.count(after) == 1, (name, "approved research deduplication")
+            html = html.replace(after, before, 1)
     # Representation only: exact original source text/sequence still audited below.
     if name in {"index.html", "trend.html"}:
         page = "home" if name == "index.html" else "trend"

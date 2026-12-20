@@ -95,7 +95,7 @@ try:
      if "trend" in name and not args.baseline:
       guide=page.locator(".reader-guide")
       compact=page.locator(".reader-compact")
-      verify(guide.locator(".reader-index-link").count()==11,"11 magazine chapter links",name)
+      verify(guide.locator(".reader-index-link").count()==12,"12 research and appendix links",name)
       verify(page.locator("nav.trend-bilingual-nav:visible").count()==0,"no duplicate desktop strip",name)
       verify(page.evaluate("document.documentElement.scrollWidth-innerWidth<=1"),"page overflow",name)
       guide.scroll_into_view_if_needed()

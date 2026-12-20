@@ -380,14 +380,14 @@
   function initReader() {
     const main = document.querySelector("main.trend-main");
     if (!main || main.querySelector(".reader-guide")) return;
-    const sections = [...main.querySelectorAll(":scope > section[id]")];
+    const sections = [...main.querySelectorAll(":scope > section[id], :scope > .lp-appendix > #cases")];
     const groups = [
       ["市場與消費","MARKET & PEOPLE",[
         ["market","市場判讀"],["competition","品牌競爭"],["consumer","消費心理"],["location","商圈研究"]]],
       ["管理與改善","ACTION & PRACTICE",[
         ["digital","數位轉型"],["people","人才管理"],["experience","經驗連結"],["strategy","改善方針"],["roadmap","90天計畫"]]],
-      ["成效與來源","EVIDENCE & LIMITS",[
-        ["metrics","成效追蹤"],["sources","研究來源"]]]
+      ["成效與資料","EVIDENCE & PRACTICE",[
+        ["metrics","成效追蹤"],["cases","門市案例"],["sources","資料與限制"]]]
     ];
     const entries=groups.flatMap(group=>group[2]);
     if(sections.length!==entries.length || sections.some((s,i)=>s.id!==entries[i][0])) return;

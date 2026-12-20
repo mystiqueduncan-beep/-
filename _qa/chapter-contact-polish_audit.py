@@ -51,7 +51,7 @@ with sync_playwright() as p:
             print("mobile bottom tabs:",name,"upper chapter strip removed")
         elif name=="trend":
             guide=page.locator(".reader-guide")
-            assert guide.locator(".reader-index-link").count()==11
+            assert guide.locator(".reader-index-link").count()==12
             assert page.locator("nav.trend-bilingual-nav").count()==0
             section=page.locator("#"+target)
             section.evaluate('(el)=>{el.scrollIntoView({block:"start",behavior:"instant"});dispatchEvent(new Event("scroll"));}')
