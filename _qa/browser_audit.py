@@ -39,9 +39,8 @@ with sync_playwright() as p:
     assert nav.locator("a").all_text_contents()==["首頁","專題研究","關於我"]
     expect(page.locator("[data-keycap-marquee]")).to_have_count(0)
     if name=="trend.html":
-     expect(page.locator("nav.lp-index a")).to_have_count(3)
-     expect(page.locator(".reader-index-link")).to_have_count(12)
-     assert page.locator(".reader-compact").count()==1
+     expect(page.locator("nav.lp-index a")).to_have_count(5)
+     assert page.locator("main > section").count()==5
     row["shared_navigation"]="passed"
     assert not page.evaluate('document.documentElement.scrollWidth>innerWidth+1'),name
 

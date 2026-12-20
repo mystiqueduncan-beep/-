@@ -1,0 +1,85 @@
+"""Published industry edition: interactive charts, compatibility and shared tools."""
+import functools
+import http.server
+import os
+from pathlib import Path
+import threading
+from playwright.sync_api import sync_playwright, expect
+
+ROOT=Path(__file__).resolve().parents[1]
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*_): pass
+    def translate_path(self,path): return super().translate_path(path.removeprefix('/-'))
+server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Handler,directory=str(ROOT)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f"http://127.0.0.1:{server.server_port}/-/"
+sections=["market","consumer","competition","conclusion","sources"]
+try:
+    with sync_playwright() as p:
+        for engine in os.environ.get('INDUSTRY_BROWSERS','chromium,webkit').split(','):
+            browser=getattr(p,engine).launch(**({'executable_path':os.environ['CHROME_PATH']} if engine=='chromium' and 'CHROME_PATH' in os.environ else {}))
+            for width,height in [(1440,900),(390,844),(320,650),(844,390)]:
+                context=browser.new_context(viewport={"width":width,"height":height},has_touch=width<900)
+                page=context.new_page()
+                page.route("https://**/*",lambda r:r.abort())
+                errors=[]
+                page.on("pageerror",lambda e:errors.append(str(e)))
+                page.goto(base+"index.html")
+                page.locator('#research a[href="trend.html#top"]').click()
+                expect(page).to_have_url(base+"trend.html#top")
+                assert page.locator('main > section').evaluate_all("(list)=>list.map(x=>x.id)")==sections
+                assert page.locator('.lp-index a').evaluate_all("(list)=>list.map(x=>x.hash.slice(1))")==sections
+                assert page.locator('main figure').count()==7
+                assert page.locator('tbody tr').count()==4
+                assert page.locator('[data-phase-card], [data-owner], .metric-tile').count()==0
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),(engine,width,'overflow')
+                page.locator('.lp-index a[href="#consumer"]').click()
+                expect(page).to_have_url(base+"trend.html#consumer")
+                for css, count in [(".viz-key",6),(".viz-channel-button",4)]:
+                    collection=page.locator(css)
+                    assert collection.count()==count
+                    choice=collection.first
+                    if width<900: choice.tap()
+                    else: choice.press('Enter')
+                    expect(choice).to_have_attribute('aria-pressed','true')
+                    choice.press('Space')
+                    expect(choice).to_have_attribute('aria-pressed','false')
+                page.locator('.folio .ledger').scroll_into_view_if_needed()
+                expect(page.locator('.folio').filter(has=page.locator('.ledger'))).to_have_class('panel folio play')
+                for frag in ('cases','proposal','roadmap','strategy-01'):
+                    page.goto(base+'trend.html#'+frag)
+                    assert page.locator('#'+frag).evaluate("(el)=>el.closest('section').id")=='conclusion'
+                calc=page.locator('.bs-ai-calculator').first
+                ai=page.locator('.bs-ai-launcher')
+                expect(calc).to_be_visible()
+                expect(ai).to_be_visible()
+                if width<400:
+                    bounds=ai.bounding_box()
+                    assert bounds['x']+bounds['width']<=width+1 and bounds['y']+bounds['height']<=height+1
+                ai.click()
+                page.get_by_role('button',name='介紹你的產業分析專案').click()
+                expect(page.get_by_role('link',name='閱讀完整產業研究')).to_have_attribute('href','trend.html#market')
+                prompt=page.get_by_role('textbox',name='輸入作品集相關問題')
+                prompt.fill('研究資料是哪一年？')
+                prompt.press('Enter')
+                expect(page.get_by_role('link',name='查看統計年份與來源')).to_have_attribute('href','trend.html#sources')
+                prompt.fill('前三個月會做什麼？')
+                prompt.press('Enter')
+                expect(page.get_by_role('link',name='查看產業研究結論')).to_have_attribute('href','trend.html#conclusion')
+                assert not errors,(engine,width,errors)
+                context.close()
+            limited=browser.new_context(viewport={"width":390,"height":844},reduced_motion='reduce')
+            page=limited.new_page();page.goto(base+'trend.html')
+            assert page.locator('.turnover').evaluate('(x)=>getComputedStyle(x.querySelector("polyline")).animationName')=='none'
+            limited.close()
+            static=browser.new_context(java_script_enabled=False)
+            page=static.new_page();page.goto(base+'trend.html#cases')
+            expect(page.get_by_role('heading',name='研究結論',exact=True)).to_be_visible()
+            assert page.locator('.viz-key:disabled').count()==6
+            assert page.locator('.ledger-cell').count()==7
+            page.emulate_media(media='print')
+            expect(page.locator('#sources')).to_be_visible()
+            static.close();browser.close()
+            print(f'{engine}: four desktop / phone / landscape widths; routing, charts, dock, no JS, reduced motion and print PASS')
+finally:
+    server.shutdown();server.server_close()

@@ -125,56 +125,9 @@ if __name__=='__main__':
  current={}
  for name,expected in manifest['pages'].items():
   if name in ('mobile.html','mobile-trend.html','mobile-contact.html'):continue
-  if name in ('trend.html','mobile-trend.html'):
-   # Pin the exact user-approved inline-chart publication. This preserves a byte-level guard
-   # over the expanded research pages while allowing no general text exemption.
-   expanded={'trend.html':'d60da7997cd4006d0fc0ecc7f6bcd2f27b7a7535','mobile-trend.html':'690cdb35197be801371212c303776c1865ddcf26'}
-   raw=restore_natural_bytes(name, (ROOT/name).read_bytes())
-   # Only this exact indexing directive may be excluded from the immutable research digest.
-   if name=='trend.html':
-    privacy_meta=b'\n  <meta name="robots" content="noindex,follow">'
-    assert raw.count(privacy_meta)==1,name+': expected exact noindex metadata'
-    raw=raw.replace(privacy_meta,b'',1)
-   # Ignore only the exact static chat asset pair when checking pinned research bytes.
-   ai_widget_head = (
-    b'\n  <link rel="stylesheet" href="assets/ai-assistant.css?v=20261123-guide">\n'
-    b'  <script src="assets/ai-assistant.js?v=20261123-guide" defer></script>\n'
-   )
-   assert raw.count(ai_widget_head)==1,name+": AI guide asset pair missing or repeated"
-   raw=raw.replace(ai_widget_head,b"",1)
-   if name=='mobile-trend.html':raw=restore_mobile_research_source(raw)
-   versioned=b'src="assets/trend-marquee.js?v=20261119-chapter-lock"'
-   assert raw.count(versioned)==1, name+': versioned marquee script missing or duplicated'
-   for label in (b'TRADE AREA &amp; STORE NETWORK',b'DIGITAL RETAIL &amp; OMNICHANNEL'):
-    assert raw.count(b'>'+label+b'</span>')==1, 'encoded heading missing or changed'
-   # Restore only the approved Part 03 title for the strict research byte audit.
-   # All citations, charts and other contents still have to match exactly.
-   short_title='<span class="research-part-title">產業趨勢</span>'.encode('utf-8')
-   original_title='<span class="research-part-title">產業趨勢與數據視覺化</span>'.encode('utf-8')
-   assert raw.count(short_title)==1,name+': approved Part 03 heading missing or repeated'
-   pinned_raw=raw.replace(short_title,original_title,1)
-   # Undo only the user-approved presentational removal of chapter
-   # numbers, then compare the complete immutable research Git blob.
-   chapter_labels=(
-    ('<p class="research-edition" lang="en">RESEARCH EDITION</p>',
-     '<p class="research-edition" lang="en">01 / RESEARCH EDITION</p>'),
-    ('<span class="research-part-label" lang="en">EXECUTIVE SUMMARY</span>',
-     '<span class="research-part-label" lang="en">PART 02 / EXECUTIVE SUMMARY</span>'),
-    ('<span class="research-part-label" lang="en">INDUSTRY TRENDS</span>',
-     '<span class="research-part-label" lang="en">PART 03 / INDUSTRY TRENDS</span>'),
-    ('<span class="research-part-label" lang="en">MARKET ANALYSIS</span>',
-     '<span class="research-part-label" lang="en">PART 04 / MARKET ANALYSIS</span>'),
-    ('<span class="research-part-label" lang="en">REGIONAL STRATEGY</span>',
-     '<span class="research-part-label" lang="en">PART 05 / REGIONAL STRATEGY</span>'),
-    ('<span class="research-part-label" lang="en">EVIDENCE &amp; LIMITS</span>',
-     '<span class="research-part-label" lang="en">PART 06 / EVIDENCE &amp; LIMITS</span>'),
-   )
-   for visible,pinned in chapter_labels:
-    marker=visible.encode('utf-8')
-    assert pinned_raw.count(marker)==1,name+': heading label missing or repeated: '+visible
-    pinned_raw=pinned_raw.replace(marker,pinned.encode('utf-8'),1)
-   actual=hashlib.sha1(b'blob '+str(len(pinned_raw)).encode('ascii')+bytes([0])+pinned_raw).hexdigest()
-   assert actual==expanded[name],name+': expanded research source differs from approved publication'
+  if name=='trend.html':
+   actual=hashlib.sha256((ROOT/name).read_bytes()).hexdigest()
+   assert actual==json.loads((ROOT/'_qa/industry-study-approved.json').read_text())[name],name+': exact industry edition has changed'
    current[name]=actual
   elif name in approved:
    raw=restore_historical_contact_link_labels(

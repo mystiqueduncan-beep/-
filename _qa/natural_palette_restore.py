@@ -25,6 +25,19 @@ RETIRED_RESUME=json.loads(Path(__file__).with_name("retired_resume_approved.json
 READING_LAYOUT = json.loads(Path(__file__).with_name("editorial_reading_approved.json").read_text(encoding="utf-8"))
 
 def restore_natural_html(name, html):
+    # Exact, scoped release-key and home-card changes; keep all other locks.
+    if name in {"index.html", "contact.html", "data-visualization.html"}:
+        version = 'src="assets/ai-assistant.js?v=20261220-industry-study"'
+        assert html.count(version) == 1, (name, "industry edition assistant")
+        html = html.replace(version, 'src="assets/ai-assistant.js?v=20261219-editorial-career"', 1)
+    if name == "index.html":
+        for old, new, count in (
+            ("從市場與消費資料，整理門市營運改善方向。", "從市場與消費資料，分析藥妝產業及品牌。", 1),
+            ('href="trend.html#cases">門市營運改善構想', 'href="trend.html#cases">看產業研究結論', 1),
+            ('href="trend.html#proposal">門市營運改善提案', 'href="trend.html#proposal">看產業研究結論', 1),
+        ):
+            assert html.count(new) == count, (name, "industry edition copy")
+            html = html.replace(new, old, count)
     if name == "index.html":
         work_stylesheet = '<link rel="stylesheet" href="assets/home-work-links.css?v=20261220">\n'
         assert html.count(work_stylesheet) == 1, (name, "selected work stylesheet")

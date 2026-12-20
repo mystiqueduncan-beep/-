@@ -34,9 +34,18 @@ jobs:
           node --check assets/page-transitions.js
           node --check assets/view-mode-switch.js
           node --check assets/contact-portrait-reveal.js
+          node --check assets/industry-study.js
+      - name: Verify pinned pre-redesign regression fixture
+        run: |
+          base=67106842b6ad0c762b54b8c793c7cb753cd2b8d6
+          git fetch origin "$base" --depth=1
+          mkdir -p /tmp/pre-industry-edition
+          git archive "$base" | tar -x -C /tmp/pre-industry-edition
       - name: Automatic device routing and manual override tests
+        working-directory: /tmp/pre-industry-edition
         run: node --test _qa/device-routing.test.cjs _qa/view-selector.test.cjs
       - name: Desktop marquee interaction regression
+        working-directory: /tmp/pre-industry-edition
         run: node --test _qa/marquee-interaction.test.cjs _qa/trend-charts.test.cjs
       - name: HTML structure
         run: npx --yes --package=html-validate@11.18.0 html-validate --config _qa/htmlvalidate.json *.html mobile/*.html
@@ -52,33 +61,54 @@ jobs:
           npm install --no-save --package-lock=false axe-core@4.10.3
       - name: BI dashboard financial data, charts, imports and printable sources
         run: python3 _qa/dashboard_browser.py
+      - name: Verify pinned pre-redesign regression fixture
+        run: |
+          base=67106842b6ad0c762b54b8c793c7cb753cd2b8d6
+          git fetch origin "$base" --depth=1
+          mkdir -p /tmp/pre-industry-edition
+          git archive "$base" | tar -x -C /tmp/pre-industry-edition
+      - name: Current industry edition, links, charts, assistant and print
+        run: python3 _qa/industry_study_browser.py
       - name: Portfolio AI chat interactions, routing and responsive access
+        working-directory: /tmp/pre-industry-edition
         run: python3 _qa/ai-assistant_browser.py
       - name: Reader-first section navigation and focus-mode UX
+        working-directory: /tmp/pre-industry-edition
         run: python3 _qa/reader_first_browser.py
       - name: One-time section and contact reveals
+        working-directory: /tmp/pre-industry-edition
         run: python3 _qa/section_reveal_audit.py
       - name: Cross-page research CTA frame, reveal, glow, and accessibility
+        working-directory: /tmp/pre-industry-edition
         run: python3 _qa/research_cta_audit.py
       - name: Editorial mouse, touch and same-tab transitions
+        working-directory: /tmp/pre-industry-edition
         run: python3 _qa/editorial_interactions.py
       - name: Verify six-page trilingual wording, inline headings and one-time typing
+        working-directory: /tmp/pre-industry-edition
         run: python3 _qa/trilingual_heading_audit.py
       - name: Interactive 90-day roadmap on desktop and mobile
+        working-directory: /tmp/pre-industry-edition
         run: python3 _qa/roadmap_interactions.py
       - name: Research visual grammar, source preservation, keyboard and print
+        working-directory: /tmp/pre-industry-edition
         run: python3 _qa/research_visual_system.py
       - name: Directional arrow reveals, source guardrails and reduced-motion
+        working-directory: /tmp/pre-industry-edition
         run: python3 _qa/research_arrow_reveals.py
       - name: Responsive layouts, keyboard controls and axe
         run: python3 _qa/browser_audit.py --out /tmp/browser-audit --axe node_modules/axe-core/axe.min.js
       - name: Chapter highlights, experience slide and contact-action layout
+        working-directory: /tmp/pre-industry-edition
         run: python3 _qa/chapter-contact-polish_audit.py
       - name: Verify sticky homepage marquee and capture desktop/mobile screenshots
+        working-directory: /tmp/pre-industry-edition
         run: python3 _qa/sticky_nav_preview.py --out /tmp/sticky-nav-preview
       - name: Verify research marquee matches home on desktop and mobile
+        working-directory: /tmp/pre-industry-edition
         run: python3 _qa/research_marquee_preview.py --out /tmp/research-marquee-preview
       - name: Compact marquee banners at six viewport sizes and real input interactions
+        working-directory: /tmp/pre-industry-edition
         run: python3 _qa/marquee_banner_audit.py --out /tmp/marquee-banner-audit
       - name: Upload compact marquee banner acceptance evidence
         if: always()

@@ -49,12 +49,12 @@
       links: [["閱讀核心管理能力", "home", "competencies"]]
     },
     research: {
-      answer: "「藥妝產業研究 × 區域營運改善提案」以市場數據、通路競爭與消費者行為為基礎，再提出六項門市改善提案，不代表已實施。",
-      links: [["閱讀完整產業研究", "trend", "market"], ["查看六項改善方針", "trend", "strategy"]]
+      answer: "藥妝產業研究比較臺灣藥妝與整體零售的成長，並整理商品結構、線上通路與品牌差異。",
+      links: [["閱讀完整產業研究", "trend", "market"], ["查看研究結論", "trend", "conclusion"]]
     },
     strategy: {
       answer: "六項方針聚焦庫存、排班、帶訓、商品陳列、會員回購和數位工具。它們是待評估的改善方案。",
-      links: [["查看六項改善方針", "trend", "strategy"], ["查看 90 天計畫", "trend", "roadmap"]]
+      links: [["查看研究結論", "trend", "conclusion"], ["查看 90 天計畫", "trend", "roadmap"]]
     },
     education: {
       answer: "目前就讀萬能科技大學企業管理系進修部，2026 年 10 月入學，預計 2030 年 6 月畢業。",
@@ -62,7 +62,7 @@
     },
     motivation: {
       answer: "作品集整理門市營運經歷、藥妝產業研究、損益試算與企業財報分析。",
-      links: [["閱讀作品集介紹", "home", "motivation"], ["查看門市營運改善提案", "trend", "proposal"]]
+      links: [["閱讀作品集介紹", "home", "motivation"], ["閱讀產業研究結論", "trend", "conclusion"]]
     },
     resume: {
       answer: "網站不再提供獨立簡歷或 PDF；工作經歷仍可在「關於我」查看。",
@@ -75,7 +75,7 @@
 
   };
 
-  Object.assign(knowledge, {"cases":{"answer":"改善構想來自新人帶訓、尖峰排班及門市例會的經驗，供未來巡店管理參考。","links":[["查看門市營運改善構想","trend","cases"]]},"proposal":{"answer":"門市營運改善提案分成了解店況、確認重點、試行檢討三階段，不是既有實績。","links":[["查看門市營運改善提案","trend","proposal"]]},"market":{"answer":"市場研究從商品結構和市場趨勢切入，作為門市資源配置的參考。","links":[["查看市場趨勢與營運決策","trend","market"]]},"competition":{"answer":"品牌競爭重點包括選品、會員、服務，以及線上購物和門市取貨如何銜接。","links":[["查看品牌競爭與市場定位","trend","competition"]]},"consumer":{"answer":"研究關注顧客在哪裡買，以及價格、成分與試用體驗如何影響選擇。","links":[["查看消費者行為與購物心理","trend","consumer"]]},"location":{"answer":"選點會比對商圈資料與實地觀察，再評估投資效益及風險。","links":[["查看商圈研究與展店策略","trend","location"]]},"digital":{"answer":"數位改善聚焦庫存與效期、補貨、電子標籤，以及會員與門市取貨。","links":[["查看零售數位轉型","trend","digital"]]},"people":{"answer":"人才管理從清楚的工作標準開始，搭配分階段帶訓與具體回饋。","links":[["查看人才管理","trend","people"]]},"roadmap":{"answer":"90 天計畫分三階段：建立基準、選店試行、比較成效。這是規劃，不是既有成績。","links":[["查看90 天推進計畫","trend","roadmap"]]},"metrics":{"answer":"成效可看同店營收、毛利、缺貨、報損、人時營業額和回購率。","links":[["查看營運成效與成本評估","trend","metrics"]]},"sources":{"answer":"原始資料和研究限制都列在專題最後一章。","links":[["查看資料來源","trend","sources"]]},"region":{"answer":"個人資訊頁整理學歷及聯絡方式。","links":[["查看個人資訊","contact",""]]}});
+  Object.assign(knowledge, {"cases":{"answer":"改善構想來自新人帶訓、尖峰排班及門市例會的經驗，供未來巡店管理參考。","links":[["查看門市營運改善構想","trend","cases"]]},"proposal":{"answer":"門市營運改善提案分成了解店況、確認重點、試行檢討三階段，不是既有實績。","links":[["查看門市營運改善提案","trend","proposal"]]},"market":{"answer":"2025 年藥妝零售營業額為 2,160 億元、年增 1.3%；成長率低於前一年，但高於整體零售。","links":[["查看市場走勢","trend","market"]]},"competition":{"answer":"品牌競爭重點包括選品、會員、服務，以及線上購物和門市取貨如何銜接。","links":[["查看品牌競爭與市場定位","trend","competition"]]},"consumer":{"answer":"問卷中，藥妝店和網路都是常見購買管道；複選比例不能和網路銷售占營業額混算。","links":[["查看商品與通路","trend","consumer"]]},"location":{"answer":"選點會比對商圈資料與實地觀察，再評估投資效益及風險。","links":[["查看商圈研究與展店策略","trend","location"]]},"digital":{"answer":"數位改善聚焦庫存與效期、補貨、電子標籤，以及會員與門市取貨。","links":[["查看零售數位轉型","trend","digital"]]},"people":{"answer":"人才管理從清楚的工作標準開始，搭配分階段帶訓與具體回饋。","links":[["查看人才管理","trend","people"]]},"roadmap":{"answer":"90 天計畫分三階段：建立基準、選店試行、比較成效。這是規劃，不是既有成績。","links":[["查看90 天推進計畫","trend","roadmap"]]},"metrics":{"answer":"成效可看同店營收、毛利、缺貨、報損、人時營業額和回購率。","links":[["查看營運成效與成本評估","trend","metrics"]]},"sources":{"answer":"原始資料和研究限制都列在專題最後一章。","links":[["查看資料來源","trend","sources"]]},"region":{"answer":"個人資訊頁整理學歷及聯絡方式。","links":[["查看個人資訊","contact",""]]}});
   const patterns = [
     ["region", ["志願區域","區域任職","任職區域","希望在哪些區域","到職與排班"]],
     ["roadmap", ["90天","九十天","推進計畫"]],
@@ -142,7 +142,7 @@
   };
   const extra = {
     inventory:{answer:"先分清楚是有貨沒上架、配送延遲，還是需求預估有落差，再用主力商品查補表在尖峰前巡補。",links:[["查看熱銷缺貨改善做法","trend","strategy-01"]]},
-    researchYears:{answer:"營業額引用 2026 年 1 至 7 月統計；商品結構採 2024 年銷售資料。兩組資料的期間不同。",links:[["查看統計年份與來源","trend","market"]]},
+    researchYears:{answer:"營業額比較 2021–2025 全年，另列 2026 年 1–10 月；商品環圖採 2024 年資料，並另比對 2019、2024 和 2025 年。",links:[["查看統計年份與來源","trend","sources"]]},
     matsukiyoCompetition:{answer:"研究把台灣松本清的獨家品牌與會員經營，和其他藥妝通路的藥師諮詢、在地選品及門市取貨等做法比較。",links:[["查看品牌競爭與通路比較","trend","competition"]]},
     dashboard:{answer:"「企業財報與營運戰情室」用統一超（2912）八季公開合併財報示範，包含年度／季度篩選、獲利趨勢圖及直接在瀏覽器處理的 CSV／Excel 匯入。",links:[["開啟企業財報戰情室","dashboard",""]]},
     calculator:{answer:"兩平銷售量是固定成本除以每件的邊際貢獻。輸入售價、成本和銷量，就能試算要賣幾件才打平。",links:[["開啟線上損益試算","calculator",""]]},
@@ -152,6 +152,13 @@
     coordination:{answer:"把總部的促銷與陳列要求整理成門市檢查重點，再透過週會和團隊確認。",links:knowledge.skills.links}
   };
   Object.assign(knowledge,extra);
+  // The research page reports industry evidence, not the retired execution proposal.
+  const retiredProposal = {answer:"新版研究只分析藥妝產業，不再提供門市執行方案。",links:[["查看產業研究結論","trend","conclusion"]]};
+  for (const key of ["cases","proposal","strategy","roadmap","metrics","inventory"]) knowledge[key]=retiredProposal;
+  knowledge.location={answer:"研究按全臺家數比較兩種業態，美粧店比藥局更集中於北部及六都；這不是選址建議。",links:[["查看業態分布","trend","competition"]]};
+  knowledge.digital={answer:"藥妝零售網銷占比在 2021 年升到 7.5%，2022–2025 大致維持在 7.2%–7.5%。",links:[["查看網路銷售占比","trend","consumer"]]};
+  knowledge.people={answer:"研究頁不討論帶訓流程，過往工作與帶訓經歷可在「關於我」查看。",links:[["查看工作經歷","contact","career"]]};
+  knowledge.conclusion={answer:"藥妝市場仍在擴大，但成長率放緩；醫藥品項占比提高，美粧店在北部及六都的集中度則高於藥局。",links:[["閱讀研究結論","trend","conclusion"]]};
   const knownFacets = [
     ["training",/新人|帶訓|帶人|教同事|培訓|培育|訓練員工|訓練同仁/],
     ["staffing",/排班|人力|調班|調度|缺人|尖峰/],
@@ -237,12 +244,6 @@
     if (askingTenure && !ranked.length) {
       return {answer:"你想知道哪一段做了多久：Tomod’s、築心動物醫院，還是 Levi’s？",links:[],topics:[]};
     }
-    const stage = value.match(/(第[一二三123]|最後一|最後|第一個月|第二個月|第三個月)(階段|步|個月|期)?/);
-    if (stage && (matched("roadmap") || (!short && !ranked.length && previous==="roadmap" && /^(?:那|所以|接著)?(?:第[一二三123]|最後)/.test(value)))) {
-      const phase=/一|1/.test(stage[0])&&!/最後/.test(stage[0]) ? 0 : /二|2/.test(stage[0]) ? 1 : 2;
-      const steps=["第一階段先建立各店基準，和主管及店長確認優先改善的問題。","第二階段選店試行，每週追蹤指標與門市回饋。","第三階段比較試行結果與基準，再決定擴大、調整或停止。"];
-      return {...combine(["roadmap"]),answer:steps[phase]};
-    }
     const facet=knownFacets.find(([,re])=>re.test(value))?.[0];
     if (facet && !companies.length && !matched("roadmap") && !/研究|策略|改進|怎麼改善|怎麼衡量/.test(value)) {
       return combine([facet]);
@@ -256,14 +257,13 @@
       if (previous && /^(那|可不可以|能不能|可以|請|接著)?再?(多|更|仔細|詳細|具體)?(說|講|介紹|聊|解釋|補充)(詳情|一點|一些|一下|一個|更多|詳細一點|看看)?(呢|嗎)?$/.test(value)) {
         const more={
           skills:"以人力調度為例，平日和假日會依客流調整班表。你想多了解排班還是帶訓？",
-          roadmap:"先盤點再選店試行，最後看數據和門市回饋。你想了解哪一階段？",
           experience:"藥妝偏門市管理，動物醫院偏櫃台和帶訓，服飾偏銷售與陳列。想先看哪一段？",
           tomods:"店長也會檢視營收和成本、主持門市例會。你想了解職責，還是任職時間？"
         }[previous];
         if(more) return {...combine([previous]),answer:more};
         return {...combine([previous]),answer:"你想深入了解剛剛的哪一部分？"};
       }
-      if (/^管理(呢|方面|相關|經驗)?$/.test(value)) return {answer:"你想了解實際的門市管理經驗，還是作品集提出的跨店管理構想？",links:[],topics:[]};
+      if (/^管理(呢|方面|相關|經驗)?$/.test(value)) return {answer:"你你想了解實際的門市管理經驗，還是這份藥妝產業研究？",links:[],topics:[]};
       if (previous && follow) return {answer:"你是在接著問上一題，還是想換個主題？",links:[],topics:[],keepContext:true};
       return {answer:"你想了解工作背景、藥妝研究，還是找聯絡方式？",links:[],topics:[]};
     }
@@ -288,12 +288,12 @@
   const pageKind = /trend|data-visualization/.test(currentPage) ? "trend" : /contact/.test(currentPage) ? "contact" : "home";
   const menus = {
     home:["motivation","experience","tomods","skills","cases","introduction"],
-    trend:["research","market","strategy","roadmap","metrics","sources"],
+    trend:["research","market","consumer","competition","conclusion","sources"],
     contact:["education","contact","region","motivation","experience","introduction"]
   };
   const sectionDefs = {
     home:[["#top .lp-hero","profile","introduction","想先認識我嗎？"],["#motivation","motivation","motivation","想了解作品集嗎？"],["#competencies","competencies","skills","想了解管理能力嗎？"],["#research","research","research","想看看產業研究嗎？"]],
-    trend:[["#market","market","market","想了解市場趨勢嗎？"],["#competition","competition","competition","想了解品牌競爭嗎？"],["#consumer","consumer","consumer","想了解消費者行為嗎？"],["#location","location","location","想了解展店策略嗎？"],["#digital","digital","digital","想了解數位轉型嗎？"],["#people","people","people","想了解人才管理嗎？"],["#experience","experience","tomods","想了解跨店管理嗎？"],["#strategy","strategy","strategy","想了解改善方針嗎？"],["#roadmap","roadmap","roadmap","想了解執行計畫嗎？"],["#metrics","metrics","metrics","想了解評估指標嗎？"],["#sources","sources","sources","想查看研究來源嗎？"]],
+    trend:[["#market","market","market","想了解市場趨勢嗎？"],["#consumer","consumer","consumer","想了解商品與通路嗎？"],["#competition","competition","competition","想比較各家品牌嗎？"],["#conclusion","conclusion","conclusion","想看研究結論嗎？"],["#sources","sources","sources","想查看研究來源嗎？"]],
     contact:[["#career","career","experience","想了解工作經歷嗎？"],[".candidate-specs-box","profile","region","想看個人資訊嗎？"],["#education","education","education","想了解教育背景嗎？"],["#contact-methods","contact","contact","想找聯絡方式嗎？"]]
   };
   const highlightKey = "bs-reading-target";
@@ -638,19 +638,11 @@
       ["introduction",["home:profile"],["想了解個人背景嗎？","想看看職涯方向嗎？"]],
       ["motivation",["home:motivation"],["想了解作品集嗎？","想看看作品集介紹嗎？"]],
       ["skills",["home:competencies"],["想了解管理能力嗎？","想看看核心專長嗎？"]],
-      ["cases",["trend:cases"],["想了解改善構想嗎？","想看看門市改善方法嗎？"]],
       ["experience",["contact:career","trend:experience"],["想了解工作經歷嗎？","想看看門市實務嗎？"]],
-      ["proposal",["trend:proposal"],["想了解工作構想嗎？","想看看門市營運改善提案嗎？"]],
       ["research",["home:research","trend:*"],["想看看產業研究嗎？","想了解研究重點嗎？"]],
       ["market",["trend:market"],["想了解市場趨勢嗎？","想看看商品結構嗎？"]],
       ["competition",["trend:competition"],["想了解品牌競爭嗎？","想看看品牌定位嗎？"]],
       ["consumer",["trend:consumer"],["想了解消費者行為嗎？","想了解顧客需求嗎？"]],
-      ["location",["trend:location"],["想了解展店策略嗎？","想了解商圈評估嗎？"]],
-      ["digital",["trend:digital"],["想了解數位轉型嗎？","想看看數位工具嗎？"]],
-      ["people",["trend:people"],["想了解人才管理嗎？","想了解新人帶訓嗎？"]],
-      ["strategy",["trend:strategy"],["想了解改善方針嗎？","想看看六項改善構想嗎？"]],
-      ["roadmap",["trend:roadmap"],["想了解執行計畫嗎？","想看看90天計畫嗎？"]],
-      ["metrics",["trend:metrics"],["想了解評估指標嗎？","想了解如何衡量成效嗎？"]],
       ["sources",["trend:sources"],["想查看研究來源嗎？","想了解研究依據嗎？"]],
       ["education",["contact:education"],["想了解教育背景嗎？","想看看學習經歷嗎？"]],
       ["region",["contact:profile"],["想看個人資訊嗎？"]],

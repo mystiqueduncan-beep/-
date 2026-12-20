@@ -229,7 +229,10 @@ if any(term in contact_live for term in ('href="resume.html"','href="resume.pdf"
  errors.append('Retired résumé entry still linked from contact')
 for rel,old in base.items():
  if rel in RETIRED:continue
- f=ROOT/rel;p=Page(strip_approved_japanese_ui(rel, restore_natural_html(rel, f.read_text(encoding='utf-8'))));ids=[a['id'] for t,a in p.tags if 'id' in a]
+ f=ROOT/rel
+ source=f.read_text(encoding='utf-8')
+ p=Page(source if rel=='trend.html' else strip_approved_japanese_ui(rel, restore_natural_html(rel, source)))
+ ids=[a['id'] for t,a in p.tags if 'id' in a]
  if len(ids)!=len(set(ids)):errors.append(rel+': duplicate id')
  # Exact source files supplied and approved by user replace only the two
  # research pages. Every other resume page remains checked against the
@@ -237,67 +240,9 @@ for rel,old in base.items():
  # The expanded eleven-chapter research is already published on main.
  # Pin exact Git blobs from main ec5bdddbe536094cc20f4b42e3356a944f68c09e.
  # Keep the older six-chapter fingerprint for historical verification.
- if rel in ('trend.html','mobile-trend.html'):
-  expanded={'trend.html':'d60da7997cd4006d0fc0ecc7f6bcd2f27b7a7535','mobile-trend.html':'690cdb35197be801371212c303776c1865ddcf26'}
-  raw=restore_natural_bytes(rel, f.read_bytes())
-  # Remove only the exact approved indexing metadata before comparing the
-  # immutable research publication. All report content remains byte-pinned.
-  if rel=='trend.html':
-   privacy_meta=b'\n  <meta name="robots" content="noindex,follow">'
-   if raw.count(privacy_meta)!=1:errors.append(rel+': expected exact noindex metadata')
-   else:raw=raw.replace(privacy_meta,b'',1)
-  # Presentation-only AI guide: exclude exactly the new static asset tags
-  # from the immutable research publication digest, never the report body.
-  ai_widget_head = (
-   b'\n  <link rel="stylesheet" href="assets/ai-assistant.css?v=20261123-guide">\n'
-   b'  <script src="assets/ai-assistant.js?v=20261123-guide" defer></script>\n'
-  )
-  if raw.count(ai_widget_head) != 1:
-   errors.append(rel + ": expected one approved static AI guide asset pair")
-  else:
-   raw = raw.replace(ai_widget_head, b"", 1)
-  if rel=='mobile-trend.html':raw=restore_mobile_research_source(raw)
-  # The user-approved inline-chart publication is pinned byte-for-byte.
-  versioned=b'src="assets/trend-marquee.js?v=20261119-chapter-lock"'
-  assert raw.count(versioned)==1, rel+': versioned chapter-lock script missing or duplicated'
-  for label in (b'TRADE AREA &amp; STORE NETWORK',b'DIGITAL RETAIL &amp; OMNICHANNEL'):
-   encoded_heading=b'>'+label+b'</span>'
-   assert raw.count(encoded_heading)==1, 'encoded heading missing or changed'
-  # The user-approved Part 03 title is shorter; restore that one exact
-  # presentation-only string for the immutable chart/research byte audit.
-  # Every other byte must still match the previously approved publication.
-  short_title='<span class="research-part-title">產業趨勢</span>'.encode('utf-8')
-  original_title='<span class="research-part-title">產業趨勢與數據視覺化</span>'.encode('utf-8')
-  if raw.count(short_title)!=1:errors.append(rel+': approved Part 03 heading missing or duplicated')
-  pinned_raw=raw.replace(short_title,original_title,1) if raw.count(short_title)==1 else raw
-  # Allow exactly six visible heading-label simplifications only.
-  # Reverse them before comparing every other research byte to the approved SHA.
-  chapter_labels=(
-   ('<p class="research-edition" lang="en">RESEARCH EDITION</p>',
-    '<p class="research-edition" lang="en">01 / RESEARCH EDITION</p>'),
-   ('<span class="research-part-label" lang="en">EXECUTIVE SUMMARY</span>',
-    '<span class="research-part-label" lang="en">PART 02 / EXECUTIVE SUMMARY</span>'),
-   ('<span class="research-part-label" lang="en">INDUSTRY TRENDS</span>',
-    '<span class="research-part-label" lang="en">PART 03 / INDUSTRY TRENDS</span>'),
-   ('<span class="research-part-label" lang="en">MARKET ANALYSIS</span>',
-    '<span class="research-part-label" lang="en">PART 04 / MARKET ANALYSIS</span>'),
-   ('<span class="research-part-label" lang="en">REGIONAL STRATEGY</span>',
-    '<span class="research-part-label" lang="en">PART 05 / REGIONAL STRATEGY</span>'),
-   ('<span class="research-part-label" lang="en">EVIDENCE &amp; LIMITS</span>',
-    '<span class="research-part-label" lang="en">PART 06 / EVIDENCE &amp; LIMITS</span>'),
-  )
-  for visible,pinned in chapter_labels:
-   marker=visible.encode('utf-8')
-   if pinned_raw.count(marker)!=1:errors.append(rel+': heading label missing or repeated: '+visible)
-   else:pinned_raw=pinned_raw.replace(marker,pinned.encode('utf-8'),1)
-  same=hashlib.sha1(b'blob '+str(len(pinned_raw)).encode('ascii')+bytes([0])+pinned_raw).hexdigest()==expanded[rel]
-  if not same:errors.append(rel+': inline-chart research differs from approved publication; review required')
-  for href in (
-   'https://mnscdn.moea.gov.tw/mns/populace/news/News.aspx?kind=1&amp;menu_id=40&amp;news_id=123868',
-   'https://www.mirai.com.tw/2026-annual-overview-of-taiwans-retail-and-e-commerce-sub-sector-structure/',
-  ):
-   needle=('href="'+href+'"').encode('utf-8')
-   if raw.count(needle)<1:errors.append(rel+': expected published research source URL missing or duplicated')
+ if rel=='trend.html':
+  same=hashlib.sha256(f.read_bytes()).hexdigest()==json.loads((ROOT/'_qa/industry-study-approved.json').read_text())['trend.html']
+  if not same:errors.append(rel+': research differs from approved industry edition')
  elif rel in approved_report:
   raw=restore_historical_contact_link_labels(
    rel, strip_approved_japanese_ui(rel, restore_approved_footer_layout(rel, restore_natural_html(rel, f.read_text(encoding='utf-8'))))
@@ -463,39 +408,21 @@ for rel in ('index.html','contact.html','trend.html'):
  if rel in ('contact.html','mobile-contact.html'):
   if len(re.findall(r'<section\b[^>]*id="education"',html))!=1:
    errors.append(rel+': missing consolidated education panel')
-# Verify availability information is visible only on the personal contact pages.
-# Keep historical sources on the unchanged resume, but validate the replacement
-# report against its own provided source list and conceptual (non-performance) KPIs.
-research_owner = (ROOT/'trend.html').read_text(encoding='utf-8')
-for origin in ('moea.gov.tw','ixresearch.com'):
- if origin not in research_owner:errors.append('trend.html: canonical research source missing '+origin)
-for rel in ('trend.html',):
- html=(ROOT/rel).read_text(encoding='utf-8')
- p=Page(html)
- ids={a.get('id') for t,a in p.tags}
- expected_sections={'market','competition','consumer','location','digital','people','experience','strategy','roadmap','metrics','sources'}
- if not expected_sections.issubset(ids):errors.append(rel+': missing approved regional analysis sections')
- actual_sections={a.get('id') for t,a in p.tags if t=='section'}
- if actual_sections != expected_sections | {'cases','proposal'}:
-  errors.append(rel+': expected eleven analysis sections and two moved appendices')
- for href in (
-  'https://www.moea.gov.tw/Mns/populace/news/EpaperDetail.aspx?volume=20260907',
-  'https://www.moea.gov.tw/MNS/populace/news/wHandNews_File.ashx?file_id=125007#page=3',
-  'https://data.gov.tw/dataset/6842',
- ):
-  if html.count('href="'+href+'"')!=1:errors.append(rel+': equivalent official source missing or duplicated '+href)
- for token in ('2,160','+5.4%','1,272','47.7%','21.4%','13.7%','7.3%','7.0%','2.9%',
-               '六項營運改善方針','90 天','待建立基準','不代表已任職區域經理'):
-  if token not in ''.join(p.text):errors.append(rel+': regional report approved statement missing '+token)
- if len(re.findall(r'data-owner="(?:local|hq)"',html))!=6:
-  errors.append(rel+': expected six action proposals')
- if len(re.findall(r'data-phase="\d"',html))!=3:
-  errors.append(rel+': expected three 90-day phases')
- if len(re.findall(r'class="metric-tile"',html))!=6:
-  errors.append(rel+': expected six noninvented KPI tiles')
- toc=re.search(r'<nav class="lp-index" aria-label="本頁目錄">(.*?)</nav>',html)
- if not toc or re.findall(r'href="#([^"]+)"',toc.group(1))!=['overview-market','overview-plan','sources']:
-  errors.append('trend.html: primary chapter outline missing or out of order')
+# The owner approved removal of all execution sections; check their replacements.
+research_owner=(ROOT/'trend.html').read_text(encoding='utf-8')
+page=Page(research_owner)
+sections=[a.get('id') for t,a in page.tags if t=='section']
+if sections!=['market','consumer','competition','conclusion','sources']:
+ errors.append('trend.html: unexpected research section inventory')
+toc=re.search(r'<nav class="toc lp-index" aria-label="本頁目錄">(.*?)</nav>',research_owner)
+if not toc or re.findall(r'href="#([^"]+)"',toc.group(1))!=sections:
+ errors.append('trend.html: research contents do not match section order')
+for token in ('2,160','1,859','47.7%','21.4%','45.2%','42.5%','48.2%','22.1%','48.9%','76.5%'):
+ if token not in ''.join(page.text):errors.append('trend.html: missing verified data '+token)
+for origin in ('moea.gov.tw','ixresearch.com','tomods.com.tw','watsons.com.tw','cosmed.com.tw','matsumotokiyoshi-tw.com'):
+ if origin not in research_owner:errors.append('trend.html: missing source '+origin)
+if any(term in research_owner for term in ('data-phase-card','data-owner=','metric-tile','90 天','新人帶訓','尖峰排班')):
+ errors.append('trend.html: retired execution content still present')
 # Retain previously approved portrait derivatives as provenance backups.
 portrait_path=ROOT/'contact-portrait-20261109.jpg'
 portrait_sha256='07b12e127431934991eb06749525344e02389b28919bd0465879848897f0ffef'
