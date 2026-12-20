@@ -15,7 +15,7 @@ server=http.server.ThreadingHTTPServer(
 threading.Thread(target=server.serve_forever,daemon=True).start()
 root=f"http://127.0.0.1:{server.server_port}"
 chapters=["market","competition","consumer","location","digital","people",
-          "experience","strategy","roadmap","metrics","sources"]
+          "experience","strategy","roadmap","metrics","cases","sources"]
 
 try:
     with sync_playwright() as pw:
@@ -31,7 +31,7 @@ try:
             expect(guide).to_be_visible()
             expect(guide.locator(".reader-guide__intro")).to_have_text("可以自由選章節閱讀")
             expect(guide.locator(".reader-index-group")).to_have_count(3)
-            expect(guide.locator("a.reader-index-link")).to_have_count(11)
+            expect(guide.locator("a.reader-index-link")).to_have_count(12)
             expect(guide.locator('a[aria-current]')).to_have_count(0)
             palette = guide.locator("a.reader-index-link").evaluate_all("""es=>es.map(e=>{
                 const s=getComputedStyle(e);return [s.backgroundColor,s.borderTopColor,s.color];
@@ -87,14 +87,14 @@ try:
             expect(menu).to_be_visible()
             expect(trigger).to_have_attribute("aria-expanded","true")
             assert abs(page.evaluate("scrollY")-y)<=2
-            expect(menu.locator(".reader-quick-link")).to_have_count(11)
+            expect(menu.locator(".reader-quick-link")).to_have_count(12)
             if width<=720:
                 expect(menu.locator(".reader-quick-group:visible")).to_have_count(1)
                 menu.get_by_role("button",name="市場與消費").click()
                 expect(menu.locator(".reader-quick-link:visible")).to_have_count(4)
             else:
                 expect(menu.locator(".reader-quick-group:visible")).to_have_count(3)
-                expect(menu.locator(".reader-quick-link:visible")).to_have_count(11)
+                expect(menu.locator(".reader-quick-link:visible")).to_have_count(12)
             menu.locator('a[href="#consumer"]').click()
             expect(menu).to_be_hidden()
             expect(compact.locator(".reader-compact-name")).to_have_text("消費心理")
@@ -108,6 +108,11 @@ try:
             page.mouse.click(5, height-150)
             expect(menu).to_be_hidden()
             expect(compact).to_be_visible()
+            guide.locator('a[href="#cases"]').click()
+            expect(compact.locator(".reader-compact-name")).to_have_text("門市案例")
+            expect(compact.locator("[role=progressbar]")).to_have_attribute("aria-valuenow","11")
+            compact.get_by_role("button",name="下一章：資料與限制").click()
+            expect(compact.locator(".reader-compact-name")).to_have_text("資料與限制")
             page.emulate_media(media="print")
             expect(guide).to_be_hidden()
             expect(compact).to_be_hidden()

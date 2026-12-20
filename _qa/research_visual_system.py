@@ -69,6 +69,13 @@ def test_view(browser, base, filename, width):
     expect(page.locator("#market .sec-title-main")).to_be_visible()
     page.emulate_media(media="screen")
 
+    case_layout = page.locator("#cases .case-stack")
+    assert case_layout.evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==(
+        3 if width>980 else 1)
+    expect(page.locator("#cases .research-case-detail > div")).to_have_count(6)
+    expect(page.locator("#proposal .proposal-stages-grid")).to_have_count(0)
+    expect(page.locator("#proposal .research-proposal-direct")).to_have_attribute("href","#roadmap")
+    expect(page.locator("#sources h2:visible")).to_have_count(1)
     if not mobile:
         # Run with normal motion, not the reduced-motion fallback. Wait for
         # the one-time scroll entrance before comparing real pointer hover.
@@ -236,12 +243,12 @@ def test_case_appendix(browser, base, width):
           const r=card.getBoundingClientRect();
           const figure=card.querySelector('figure');
           const f=figure.getBoundingClientRect();
-          const children=[...card.querySelectorAll('.case-header-row,.card-heading,.star-field-box,figure,figure li')];
+          const children=[...card.querySelectorAll('.case-header-row,.card-heading,.research-case-detail > div,figure,figure li')];
           const steps=[...figure.querySelectorAll('li')];
           return steps.length===3 && steps.every(li=>{
             const box=li.getBoundingClientRect();
             return box.left>=f.left+10 && box.right<=f.right-10;
-          }) && children.length>=10 && children.every(node=>{
+          }) && children.length===8 && children.every(node=>{
             const box=node.getBoundingClientRect();
             return box.width>0 && box.left>=r.left+10 && box.right<=r.right-10 &&
               node.scrollWidth<=node.clientWidth+1;
@@ -253,13 +260,13 @@ def test_case_appendix(browser, base, width):
       await document.fonts.ready;
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     }""")
-    last = cards.last.locator(".star-field-box").last
+    last = cards.last.locator(".research-case-detail > div").last
     last.evaluate("""e => {
       const r = e.getBoundingClientRect();
       window.scrollBy({top:(r.top+r.bottom-innerHeight)/2, behavior:"instant"});
     }""")
     page.wait_for_function("""()=>{
-      const r=[...document.querySelectorAll('#cases .star-field-box')].at(-1).getBoundingClientRect();
+      const r=[...document.querySelectorAll('#cases .research-case-detail > div')].at(-1).getBoundingClientRect();
       const dock=document.querySelector('.bs-ai-dock').getBoundingClientRect();
       return r.top>=0 && r.bottom<dock.top;
     }""", timeout=3000)

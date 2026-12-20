@@ -18,7 +18,7 @@ with sync_playwright() as p:
   page.goto(url)
   if name=="trend":
    guide=page.locator(".reader-guide")
-   expect(guide.locator(".reader-index-link")).to_have_count(11)
+   expect(guide.locator(".reader-index-link")).to_have_count(12)
    expect(page.locator("nav.trend-bilingual-nav")).to_have_count(0)
    guide.locator('a[href="#market"]').click()
    expect(page.locator(".reader-compact-name")).to_have_text("市場判讀")

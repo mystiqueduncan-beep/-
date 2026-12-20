@@ -40,7 +40,7 @@ with sync_playwright() as p:
     expect(page.locator("[data-keycap-marquee]")).to_have_count(0)
     if name=="trend.html":
      expect(page.locator("nav.lp-index a")).to_have_count(3)
-     expect(page.locator(".reader-index-link")).to_have_count(11)
+     expect(page.locator(".reader-index-link")).to_have_count(12)
      assert page.locator(".reader-compact").count()==1
     row["shared_navigation"]="passed"
     assert not page.evaluate('document.documentElement.scrollWidth>innerWidth+1'),name
