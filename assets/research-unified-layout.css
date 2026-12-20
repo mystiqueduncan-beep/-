@@ -23,7 +23,7 @@ body.page-trend.quiet-reading #main-content > section:not(#sources) {
  border-bottom:1px solid var(--lp-border)!important;box-shadow:none!important;border-radius:0!important;
 }
 body.page-trend.quiet-reading main#main-content > section:not(#sources) > .section-editorial-header {
- display:flex!important; flex-wrap:wrap; align-items:baseline!important; justify-content:flex-start!important;
+ display:flex!important; flex-wrap:nowrap!important; align-items:center!important; white-space:nowrap!important; justify-content:flex-start!important;
  gap:4px 13px; text-align:left!important;
  background:transparent!important; border:0!important;box-shadow:none!important;
  padding:0!important;margin:0 0 14px!important;position:static!important;
@@ -38,7 +38,7 @@ body.page-trend.quiet-reading main#main-content > section:not(#sources) > .secti
  display:block!important; margin:0!important; padding:0!important;
 }
 body.page-trend.quiet-reading main#main-content > section:not(#sources) > .section-editorial-header .tri-subtitle-line {
- display:flex!important; flex-wrap:wrap; align-items:baseline!important;
+ display:flex!important; flex-wrap:nowrap!important; align-items:center!important; white-space:nowrap!important;
  gap:4px 13px!important; margin:0!important; padding:0!important; min-width:0;
 }
 body.page-trend.quiet-reading main#main-content > section:not(#sources) > .section-editorial-header .tri-subtitle-divider {display:none!important;}
@@ -98,6 +98,10 @@ body.page-trend.quiet-reading #market .box.feature-card:has(.inline-research-viz
 body.page-trend.quiet-reading main#main-content > section:not(#sources)>.note {line-height:1.65;overflow-wrap:anywhere;}
 }
 @media screen and (max-width:650px) {
+ body.page-trend.quiet-reading main#main-content > section:not(#sources) > .section-editorial-header .tri-subtitle-line {
+  flex-wrap:wrap!important; white-space:normal!important;
+ }
+
  body.page-trend.quiet-reading .lp-hero>.lp-index {grid-template-columns:1fr;gap:8px;margin-top:16px;}
  body.page-trend.quiet-reading .lp-hero>.lp-index>a {min-height:46px;padding:9px 14px}
  body.page-trend.quiet-reading #market .stats {grid-template-columns:1fr!important;gap:0!important;
