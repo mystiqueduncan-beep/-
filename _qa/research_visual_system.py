@@ -52,6 +52,23 @@ def test_view(browser, base, filename, width):
     page.goto(f"{base}/{filename}?view={view}",wait_until="load")
     assert_ready(page)
 
+    entries = page.locator(".lp-hero .lp-index a")
+    expect(entries).to_have_count(3)
+    assert entries.evaluate_all("els=>els.map(e=>e.getAttribute('href'))")==[
+        "#overview-market","#overview-plan","#sources"]
+    assert all(e.bounding_box()["height"]>=44 for e in entries.all())
+    y = [e.bounding_box()["y"] for e in entries.all()]
+    assert (y[0]<y[1]<y[2]) if width<=650 else (y[0]==y[1]==y[2])
+    assert len(page.locator("#market .stats").evaluate(
+        "e=>getComputedStyle(e).gridTemplateColumns.split(' ')"))==(1 if width<=650 else 3)
+    assert page.locator("#market .sec-title-main").evaluate(
+        "e=>getComputedStyle(e).fontFamily.includes('Noto Serif')")
+    expect(page.locator("#overview-market .lp-number")).to_be_visible()
+    page.emulate_media(media="print")
+    expect(page.locator(".lp-hero .lp-index")).to_be_hidden()
+    expect(page.locator("#market .sec-title-main")).to_be_visible()
+    page.emulate_media(media="screen")
+
     if not mobile:
         # Run with normal motion, not the reduced-motion fallback. Wait for
         # the one-time scroll entrance before comparing real pointer hover.
