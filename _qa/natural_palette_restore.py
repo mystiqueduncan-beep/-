@@ -25,6 +25,14 @@ RETIRED_RESUME=json.loads(Path(__file__).with_name("retired_resume_approved.json
 READING_LAYOUT = json.loads(Path(__file__).with_name("editorial_reading_approved.json").read_text(encoding="utf-8"))
 
 def restore_natural_html(name, html):
+    if name == "index.html":
+        work_stylesheet = '<link rel="stylesheet" href="assets/home-work-links.css?v=20261220">\n'
+        assert html.count(work_stylesheet) == 1, (name, "selected work stylesheet")
+        html = html.replace(work_stylesheet, "", 1)
+        works = json.loads(Path(__file__).with_name("home_work_links_approved.json").read_text(encoding="utf-8"))
+        for before, after in works:
+            assert html.count(after) == 1 and before not in html, (name, "approved work link")
+            html = html.replace(after, before, 1)
     # Representation only: exact original source text/sequence still audited below.
     if name in {"index.html", "trend.html"}:
         page = "home" if name == "index.html" else "trend"

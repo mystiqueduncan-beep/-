@@ -119,8 +119,9 @@ try:
                 "({scroll:document.documentElement.scrollWidth,window:innerWidth})")
             assert overflow["scroll"]<=width+2,(file,overflow)
             page.close()
-        for file,view in (("index.html","desktop"),("index.html","mobile")):
-            page=browser.new_page(viewport={"width":390 if view=="mobile" else 1440,"height":844})
+        for view, width in (("desktop", 1440), ("mobile", 390), ("mobile", 320)):
+            file = "index.html"
+            page=browser.new_page(viewport={"width":width,"height":844}, has_touch=view=="mobile")
             page.route("https://**/*",lambda route:route.abort())
             page.goto(f"{root}/{file}?view={view}",wait_until="domcontentloaded")
             assert page.locator("#career").count()==1
@@ -129,8 +130,45 @@ try:
             expect(page.locator("nav.lp-nav > a")).to_have_count(3)
             expect(page.locator("nav.home-keycap-strip")).to_have_count(0)
             expect(page.locator("#research .lp-project")).to_have_count(3)
+            links = page.locator("#research .lp-work-link")
+            expect(links).to_have_count(3)
+            expect(page.locator("#research .lp-project-no")).to_have_count(0)
+            targets = ("trend.html#top", "calculator.html", "dashboard.html")
+            for i, target in enumerate(targets):
+                link = links.nth(i)
+                expect(link).to_have_attribute("href", target)
+                expect(link.locator(".lp-meta span[lang]")).to_have_count(2)
+                assert link.bounding_box()["height"] >= 44
+            boxes = [link.bounding_box() for link in links.all()]
+            if view == "mobile":
+                assert boxes[0]["y"] < boxes[1]["y"] < boxes[2]["y"]
+            else:
+                assert boxes[0]["y"] == boxes[1]["y"] == boxes[2]["y"]
+                assert boxes[0]["x"] < boxes[1]["x"] < boxes[2]["x"]
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
+            descriptions = page.locator("#research .lp-work-description")
+            for description in descriptions.all():
+                expect(description).to_be_hidden()
+            page.emulate_media(media="print")
+            for description in descriptions.all():
+                expect(description).to_be_visible()
+            page.emulate_media(media="screen")
+            links.nth(0).focus()
+            page.keyboard.press("Tab")
+            expect(links.nth(1)).to_be_focused()
+            assert links.nth(1).evaluate("e => getComputedStyle(e).outlineStyle") != "none"
             assert page.locator("#career").get_attribute("href")=="contact.html#career"
             assert page.locator('a[href*="trend.html"]').count()>=1
+            for i, target in enumerate(targets):
+                link = links.nth(i)
+                href = f"{root}/{target}"
+                with page.expect_navigation(url=href, wait_until="domcontentloaded"):
+                    if view == "mobile":
+                        link.tap()
+                    else:
+                        link.focus()
+                        page.keyboard.press("Enter")
+                page.goto(f"{root}/{file}?view={view}", wait_until="domcontentloaded")
             page.close()
         browser.close()
 finally:
