@@ -207,6 +207,13 @@ def test_case_appendix(browser, base, width):
                             is_mobile=True, has_touch=True)
     page.route("https://**/*", lambda route: route.abort())
     page.goto(f"{base}/trend.html#cases", wait_until="load")
+    # Let the browser complete its initial fragment jump before simulating a
+    # user's next scroll. An immediate scroll can race that native jump.
+    page.wait_for_function("""() => {
+      const heading = document.querySelector("#cases .section-editorial-header");
+      const {top, bottom} = heading.getBoundingClientRect();
+      return bottom > 0 && top < innerHeight;
+    }""")
     cards = page.locator("#cases .wide-star-case")
     expect(cards).to_have_count(3)
     flows = cards.locator(":scope > :is(.magazine-training-flow,.editorial-case-flow)")
@@ -242,9 +249,15 @@ def test_case_appendix(browser, base, width):
         }"""), (width, i+1, "case text or steps touch or extend beyond the card")
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), width
     page.locator(".bs-ai-dock-ready").wait_for(state="attached")
-    page.evaluate("document.fonts.ready")
+    page.evaluate("""async () => {
+      await document.fonts.ready;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }""")
     last = cards.last.locator(".star-field-box").last
-    last.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+    last.evaluate("""e => {
+      const r = e.getBoundingClientRect();
+      window.scrollBy({top:(r.top+r.bottom-innerHeight)/2, behavior:"instant"});
+    }""")
     page.wait_for_function("""()=>{
       const r=[...document.querySelectorAll('#cases .star-field-box')].at(-1).getBoundingClientRect();
       const dock=document.querySelector('.bs-ai-dock').getBoundingClientRect();
