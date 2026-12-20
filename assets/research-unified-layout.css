@@ -126,7 +126,8 @@ body.page-trend.quiet-reading main#main-content > section:not(#sources)>.note {l
 /* Apply the same reading grammar to the research appendix and sources. */
 @media screen {
  body.page-trend #cases {
-  scroll-margin-top:80px;
+  /* The page already reserves 62px of scroll padding for its compact menu. */
+  scroll-margin-top:18px!important;
   padding:22px 0!important;background:transparent!important;
   border:0!important;border-top:1px solid var(--lp-border)!important;box-shadow:none!important;
  }
