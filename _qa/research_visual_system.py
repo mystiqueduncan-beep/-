@@ -52,6 +52,23 @@ def test_view(browser, base, filename, width):
     page.goto(f"{base}/{filename}?view={view}",wait_until="load")
     assert_ready(page)
 
+    entries = page.locator(".lp-hero .lp-index a")
+    expect(entries).to_have_count(3)
+    assert entries.evaluate_all("els=>els.map(e=>e.getAttribute('href'))")==[
+        "#overview-market","#overview-plan","#sources"]
+    assert all(e.bounding_box()["height"]>=44 for e in entries.all())
+    y = [e.bounding_box()["y"] for e in entries.all()]
+    assert (y[0]<y[1]<y[2]) if width<=650 else (y[0]==y[1]==y[2])
+    assert len(page.locator("#market .stats").evaluate(
+        "e=>getComputedStyle(e).gridTemplateColumns.split(' ')"))==(1 if width<=650 else 3)
+    assert page.locator("#market .sec-title-main").evaluate(
+        "e=>getComputedStyle(e).fontFamily.includes('Noto Serif')")
+    expect(page.locator("#overview-market .lp-number")).to_be_visible()
+    page.emulate_media(media="print")
+    expect(page.locator(".lp-hero .lp-index")).to_be_hidden()
+    expect(page.locator("#market .sec-title-main")).to_be_visible()
+    page.emulate_media(media="screen")
+
     if not mobile:
         # Run with normal motion, not the reduced-motion fallback. Wait for
         # the one-time scroll entrance before comparing real pointer hover.
@@ -190,6 +207,13 @@ def test_case_appendix(browser, base, width):
                             is_mobile=True, has_touch=True)
     page.route("https://**/*", lambda route: route.abort())
     page.goto(f"{base}/trend.html#cases", wait_until="load")
+    # Let the browser complete its initial fragment jump before simulating a
+    # user's next scroll. An immediate scroll can race that native jump.
+    page.wait_for_function("""() => {
+      const heading = document.querySelector("#cases .section-editorial-header");
+      const {top, bottom} = heading.getBoundingClientRect();
+      return bottom > 0 && top < innerHeight;
+    }""")
     cards = page.locator("#cases .wide-star-case")
     expect(cards).to_have_count(3)
     flows = cards.locator(":scope > :is(.magazine-training-flow,.editorial-case-flow)")
@@ -225,9 +249,15 @@ def test_case_appendix(browser, base, width):
         }"""), (width, i+1, "case text or steps touch or extend beyond the card")
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), width
     page.locator(".bs-ai-dock-ready").wait_for(state="attached")
-    page.evaluate("document.fonts.ready")
+    page.evaluate("""async () => {
+      await document.fonts.ready;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }""")
     last = cards.last.locator(".star-field-box").last
-    last.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+    last.evaluate("""e => {
+      const r = e.getBoundingClientRect();
+      window.scrollBy({top:(r.top+r.bottom-innerHeight)/2, behavior:"instant"});
+    }""")
     page.wait_for_function("""()=>{
       const r=[...document.querySelectorAll('#cases .star-field-box')].at(-1).getBoundingClientRect();
       const dock=document.querySelector('.bs-ai-dock').getBoundingClientRect();

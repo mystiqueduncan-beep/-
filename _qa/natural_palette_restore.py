@@ -37,6 +37,9 @@ def restore_natural_html(name, html):
     if name in {"index.html", "trend.html"}:
         page = "home" if name == "index.html" else "trend"
         if page == "trend":
+            layout = '<link rel="stylesheet" href="assets/research-unified-layout.css?v=20261220">\n'
+            assert html.count(layout) == 1, (name, "approved research layout stylesheet")
+            html = html.replace(layout, "", 1)
             versioned = 'href="assets/quiet-reading.css?v=20261220-appendix-all-cases"'
             assert html.count(versioned) == 1, (name, "appendix stylesheet version")
             html = html.replace(versioned, 'href="assets/quiet-reading.css"', 1)
