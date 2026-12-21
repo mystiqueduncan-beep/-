@@ -27,7 +27,7 @@ READING_LAYOUT = json.loads(Path(__file__).with_name("editorial_reading_approved
 def restore_natural_html(name, html):
     # Exact, scoped release-key and home-card changes; keep all other locks.
     if name in {"index.html", "contact.html", "data-visualization.html"}:
-        version = 'src="assets/ai-assistant.js?v=20261220-industry-study"'
+        version = 'src="assets/ai-assistant.js?v=20261221-content-sync"'
         assert html.count(version) == 1, (name, "industry edition assistant")
         html = html.replace(version, 'src="assets/ai-assistant.js?v=20261219-editorial-career"', 1)
     if name == "index.html":

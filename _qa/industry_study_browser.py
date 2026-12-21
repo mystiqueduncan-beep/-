@@ -66,6 +66,21 @@ try:
                 prompt.fill('前三個月會做什麼？')
                 prompt.press('Enter')
                 expect(page.get_by_role('link',name='查看產業研究結論')).to_have_attribute('href','trend.html#conclusion')
+                for question, value, target in [
+                    ("商品結構怎麼變？","48.2%","trend.html#product-mix-chart"),
+                    ("網路銷售占比？","162 億元","trend.html#consumer"),
+                    ("藥局和美粧店家數？","17,590","trend.html#competition"),
+                    ("市場成長與整體零售比較？","1.3%","trend.html#market"),
+                    ("研究結論是什麼？","成長率放緩","trend.html#conclusion"),
+                    ("購買管道調查？","複選","trend.html#consumer"),
+                    ("統一超財報","2912","dashboard.html"),
+                    ("損益兩平怎麼算？","邊際貢獻","calculator.html"),
+                ]:
+                    prompt.fill(question);prompt.press('Enter')
+                    latest=page.locator('.bs-ai-message--bot').last
+                    expect(latest).to_contain_text(value)
+                    expect(latest.locator('a')).to_have_attribute('href',target)
+                    assert latest.locator('a').count()==1
                 assert not errors,(engine,width,errors)
                 context.close()
             limited=browser.new_context(viewport={"width":390,"height":844},reduced_motion='reduce')
