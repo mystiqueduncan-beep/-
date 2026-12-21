@@ -173,8 +173,8 @@
     dashboardRates:{answer:"毛利率＝營業毛利÷營業收入；營益率＝營業利益÷營業收入。戰情室的小計與平均毛利率以金額加總後重算，不直接平均各季百分比。",links:[["查看獲利能力趨勢與表格","dashboard","chart-margin-title"]]},
     dashboardSources:{answer:"戰情室採統一超投資人關係 2024、2025 年合併財報；Goodinfo、財報狗及公開資訊觀測站供查核。Q2–Q4 由累計值相減得到單季。",links:[["查看完整財報來源","dashboard","references"]]},
     dashboardSummary:{answer:"公開示範的八季合計營收 688,666,988 仟元、稅後淨利 27,075,721 仟元，加權毛利率 34.26%；可在戰情室依年度、季度查每期數值。",links:[["查看季度財務表","dashboard","table-title"]]},
-    dashboard2024:{answer:"統一超 2024 年公開合併營收 337,932,397 仟元、營業毛利 115,427,750 仟元、營業利益 13,972,735 仟元、稅後淨利 13,741,439 仟元，毛利率 34.16%。",links:[["查看季度財務表","dashboard","table-title"]]},
-    dashboard2025:{answer:"統一超 2025 年公開合併營收 350,734,591 仟元、營業毛利 120,541,316 仟元、營業利益 13,930,024 仟元、稅後淨利 13,334,282 仟元，毛利率 34.37%。",links:[["查看季度財務表","dashboard","table-title"]]},
+    dashboard2024:{answer:"統一超 2024 年公開合併營收 337,932,397 仟元、營業毛利 115,427,750 仟元、營業利益 13,972,735 仟元、稅後淨利 13,741,439 仟元，毛利率 34.16%、營益率 4.13%。",links:[["查看季度財務表","dashboard","table-title"]]},
+    dashboard2025:{answer:"統一超 2025 年公開合併營收 350,734,591 仟元、營業毛利 120,541,316 仟元、營業利益 13,930,024 仟元、稅後淨利 13,334,282 仟元，毛利率 34.37%、營益率 3.97%。",links:[["查看季度財務表","dashboard","table-title"]]},
     calcDefaults:{answer:"預設商圈藥妝門市：售價 150 元、單位變動成本 60 元、每月固定成本 120,000 元、銷量 2,000 件。損益兩平 1,334 件、理論營業額 200,000 元，預估獲利 60,000 元；這是試算情境，非實績。",links:knowledge.calculator.links},
     calcMargin:{answer:"安全邊際率＝（預估銷售量－理論兩平量）÷預估銷售量×100%；預設為 33.33%。單位邊際貢獻＝售價減單位變動成本。",links:knowledge.calculator.links},
     calcSensitivity:{answer:"敏感度分析每次只變動一項條件 10%，比較售價、成本或銷量變化對月損益的影響；結果是情境試算，不代表實績。",links:knowledge.calculator.links}
@@ -227,10 +227,34 @@
       return {answer:"作品集沒有提供這項資訊。你是想了解工作背景，還是找聯絡方式？",links:[],topics:[]};
     }
 
+    const brandTopics = [
+      ["matsukiyo",/松本清|matsukiyo/],["tomodsBrand",/tomods|tomod|三友藥妝/],
+      ["watsons",/屈臣氏|watsons/],["cosmed",/康是美|cosmed|openpoint/]
+    ].filter(([,re])=>re.test(value)).map(([key])=>key);
+    // A named company, industry, or calculation is a subject, not a synonym
+    // for the dashboard's accounting measures. Resolve it before old context.
+    const dashboardCompany = /統一超|2912/.test(value);
+    const dashboardSubject = dashboardCompany || /戰情室|財務看板|bidashboard/.test(value);
+    const industrySubject = /藥[妝粧](?:零售|產業|市場|業)|(?:臺灣|台灣).*藥[妝粧]|市場(?:規模|營收|營業額|成長|毛利率|營益率)|整體零售|產業(?:營收|營業額|毛利率|營益率)|藥品、?醫療用品及化[妝粧]品零售業/.test(value);
+    const calculatorSubject = /損益|打平|試算|邊際貢獻|安全邊際|固定成本|變動成本|敏感度|break.?even/.test(value);
+    const financialMeasure = /毛利率|營益率|獲利率|淨利率|稅後淨利|營業毛利|營業利益|利潤率|盈餘|財報|獲利|營收|營業額|收入|年增率|成長率|市[占佔]率/.test(value);
+    const profitMeasure = /毛利率|營益率|獲利率|淨利率|稅後淨利|營業毛利|營業利益|利潤率|盈餘|財報|獲利|利潤|毛利|淨利|淨益/.test(value);
+    const brandContext = ["matsukiyo","matsukiyoCompetition","tomodsBrand","watsons","cosmed","competition"].includes(previous);
+    const marketContext = ["market","growthComparison","marketInterpretation","research","conclusion","productMix","consumer","onlineSales","digital","retailFormat","sources"].includes(previous);
+    const financialFollow = /^(?:(?:那|所以|接著|請問|它|這家|這個市場))?(?:20[0-9]{2}年?)?(?:的)?(?:毛利率|營益率|獲利率|淨利率|稅後淨利|營業毛利|營業利益|利潤率|財報|獲利|營收|營業額|收入|年增率|成長率|市[占佔]率)/.test(value);
+    if (financialMeasure && dashboardCompany && (brandTopics.length || industrySubject)) {
+      return {answer:"你想查統一超示範財報，還是藥妝產業／品牌的數據？兩者是不同統計口徑。",links:[],topics:[]};
+    }
+    if (financialMeasure && !dashboardSubject && !calculatorSubject && !/店長|工作|任職|經歷|管理能力/.test(value) && (brandTopics.length || (brandContext && financialFollow && !industrySubject))) {
+      if (/市[占佔]率|市[占佔]/.test(value)) return {...combine(["competition"]),answer:"研究只比較品牌公開商品與服務，沒有品牌市占率、營收或服務品質排名；不能據此判斷哪家最好。"};
+      return {...combine(brandTopics.length===1?brandTopics:["competition"]),answer:"網站研究只比較藥妝品牌的公開商品與服務，沒有公開該品牌的營收、獲利率或財報數值。"};
+    }
+    const industryFinance = !dashboardSubject && !calculatorSubject && (industrySubject || (marketContext && financialFollow));
+    if (industryFinance && profitMeasure) return {...combine(["growthComparison"]),answer:"藥妝產業研究提供營業額、成長率、商品結構與通路等統計，沒有提供全產業毛利率、營益率或獲利金額。"};
     const linkedDashboard = previous.startsWith("dashboard") && /^(那|所以|接著|這|剛剛|請問)?(20[0-9]{2}|毛利率|營益率|營收|稅後|資料|來源|匯入|怎麼算)/.test(value);
-    const explicitDashboard = /戰情室|財報|統一超|2912|財務看板|bidashboard|營益率|毛利率|稅後淨利|營業毛利|營業利益|csv|xlsx|excel|樞紐|匯入本公司/.test(value);
+    const explicitDashboard = dashboardSubject || /財報|營益率|毛利率|稅後淨利|營業毛利|營業利益|csv|xlsx|excel|樞紐|匯入本公司/.test(value);
     if (/毛利率|獲利率/.test(value) && /店長|門市|工作|管理能力/.test(value) && !/統一超|戰情室|財報|2912/.test(value)) return {...combine(["revenueCost"]),answer:"關於我記載營收與成本檢視、耗損及日常成本控管，但沒有公開個別門市毛利率或改善數值。"};
-    if (explicitDashboard || linkedDashboard) {
+    if (dashboardSubject || (!industryFinance && !calculatorSubject && (explicitDashboard || linkedDashboard))) {
       if (/匯入|上傳|下載.*範本|csv|xlsx|excel|內部資料/.test(value)) return combine(["dashboardImport"]);
       if (/來源|出處|哪來|哪裡來|依據/.test(value)) return combine(["dashboardSources"]);
       const year = value.match(/20[0-9]{2}/)?.[0];
@@ -245,7 +269,7 @@
           [2025,3,88929011,31132946,3786559,3381092],[2025,4,89784563,30592278,2648556,2884377]
         ].find(r=>r[0]===Number(year)&&r[1]===q);
         const [,,revenue,gross,operating,net]=row, fmt=n=>n.toLocaleString("en-US");
-        return {...combine(["dashboardSummary"]),answer:`統一超 ${year} Q${q} 公開合併營收 ${fmt(revenue)} 仟元、營業毛利 ${fmt(gross)} 仟元、營業利益 ${fmt(operating)} 仟元、稅後淨利 ${fmt(net)} 仟元，毛利率 ${(gross/revenue*100).toFixed(2)}%。`};
+        return {...combine(["dashboardSummary"]),answer:`統一超 ${year} Q${q} 公開合併營收 ${fmt(revenue)} 仟元、營業毛利 ${fmt(gross)} 仟元、營業利益 ${fmt(operating)} 仟元、稅後淨利 ${fmt(net)} 仟元，毛利率 ${(gross/revenue*100).toFixed(2)}%、營益率 ${(operating/revenue*100).toFixed(2)}%。`};
       }
       if (quarter && !year) return {answer:"你想看 2024 年還是 2025 年的這一季財報？",links:[],topics:["dashboard"]};
       if (/2024|2025/.test(value) && !/2024.*2025|2025.*2024/.test(value)) return combine([/2024/.test(value)?"dashboard2024":"dashboard2025"]);
@@ -267,10 +291,6 @@
     if (/使用者|訪客/.test(value) && /電話|信箱|地址/.test(value)) return {answer:"本站不提供訪客的私人資訊；小助手僅依作品集的公開內容回答。",links:[],topics:[]};
     if (/問卷|調查/.test(value) && /樣本|調查期間|受訪|多少人|幾人|幾份|對象/.test(value)) return combine(["survey"]);
     if (/為什麼|為何|原因/.test(value) && /市場|營業額|成長|放緩|大盤/.test(value)) return combine(["marketInterpretation"]);
-    const brandTopics = [
-      ["matsukiyo",/松本清|matsukiyo/],["tomodsBrand",/tomods|tomod|三友藥妝/],
-      ["watsons",/屈臣氏|watsons/],["cosmed",/康是美|cosmed|openpoint/]
-    ].filter(([,re])=>re.test(value)).map(([key])=>key);
     if (/市占率|市佔率|市占|市佔|品牌.*排名|品牌.*最好|哪家.*最好|哪間.*最好/.test(value) && (brandTopics.length || /藥妝|品牌|通路/.test(value))) return {...combine(["competition"]),answer:"研究只比較品牌公開商品與服務，沒有品牌市占率、營收或服務品質排名；不能據此判斷哪家最好。"};
     if (brandTopics.length && (/品牌|通路|競爭|會員|取貨|獨家|差異|比較|商品|藥師|研究/.test(value) ||
         brandTopics.some(key=>key!=="tomodsBrand") && !/工作|任職|經歷|店長/.test(value))) {
@@ -310,7 +330,7 @@
         const row=shares[yearValue];
         return {...combine(["productMix"]),answer:row?`${yearValue} 年個人清潔、化粧保養占 ${row[0]}%，藥品及醫療用品占 ${row[1]}%；是產業商品營業額組成。`:"研究僅比較 2019、2024、2025 年兩大品類占比，未提供該年度。"};
       }
-      if (/營業額|市場規模|市場走勢|年增率/.test(value) || (isRelatedYear && ["growthComparison","market","marketInterpretation"].includes(previous))) {
+      if (/營業額|市場規模|市場走勢|年增率/.test(value) || (industryFinance && /營收|收入|成長率/.test(value)) || (isRelatedYear && ["growthComparison","market","marketInterpretation"].includes(previous))) {
         const annual={"2021":["1,908","−1.6","4.1"],"2022":["2,019","5.8","8.3"],"2023":["2,068","2.4","6.2"],"2024":["2,132","3.1","2.6"],"2025":["2,160","1.3","−0.2"]};
         const row=annual[yearValue];
         const answer=yearValue==="2026"?"2026 年 1–10 月藥妝營業額累計 1,859 億元，並非全年資料。":row?`${yearValue} 年藥妝營業額 ${row[0]} 億元，年增率 ${row[1]}%，整體零售年增率 ${row[2]}%。`:"研究提供 2021–2025 年全年及 2026 年 1–10 月資料，未提供該年度。";
@@ -321,7 +341,7 @@
     if (/商品結構|商品組成|商品占比|商品銷售結構|化粧保養|化妝保養|藥品及醫療用品|醫材占比|環圖|圓環圖/.test(value) && !/品牌比較|品牌競爭/.test(value)) return combine(["productMix"]);
     if (/網銷|網路銷售|線上銷售|網購占比|網購佔比|電商占比|電商佔比|網購營業額|七年色階/.test(value)) return combine(["onlineSales"]);
     if (/業態分布|業態比較|藥局.*美[妝粧]店|美[妝粧]店.*藥局|北部占比|六都集中|藥局家數|美[妝粧]店家數|地區分布/.test(value)) return combine(["retailFormat"]);
-    if (/市場規模|市場成長|市場大小|市場有多大|整體零售|零售成長|產業營業額|藥妝.*營業額|藥粧.*營業額|市場走勢|成長率差距/.test(value) || (/2019|2021|2024|2025|2026/.test(value) && /^(那|所以|接著)/.test(value) && ["growthComparison","market","marketInterpretation"].includes(previous))) return combine(["growthComparison"]);
+    if ((industryFinance && /營收|營業額|收入|成長率|市場規模/.test(value)) || /市場規模|市場成長|市場大小|市場有多大|整體零售|零售成長|產業營業額|藥妝.*營業額|藥粧.*營業額|市場走勢|成長率差距/.test(value) || (/2019|2021|2024|2025|2026/.test(value) && /^(那|所以|接著)/.test(value) && ["growthComparison","market","marketInterpretation"].includes(previous))) return combine(["growthComparison"]);
     if (/購買管道|購買通路|購買渠道|哪裡買|消費者怎麼買|複選調查/.test(value)) return combine(["consumer"]);
     if (/四家品牌|四大品牌|業態與品牌/.test(value)) return combine(["competition"]);
     if (short === "inventory" ||

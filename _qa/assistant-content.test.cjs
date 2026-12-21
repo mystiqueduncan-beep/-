@@ -77,6 +77,20 @@ test("follow-ups and independent topic changes",()=>{
   check("那康是美呢","OPENPOINT","trend#competition",check("工作經歷","築心","contact#career"));
   check("損益兩平怎麼算","邊際貢獻","calculator",["dashboard"]);
 });
+test("explicit financial subjects outrank metric keywords and previous topics",()=>{
+  check("2025 年臺灣藥妝市場的毛利率是多少？","沒有提供全產業毛利率","trend#market");
+  check("松本清 2025 年營益率多少？","沒有公開該品牌","trend#competition");
+  check("Tomod’s 2024 年財報","沒有公開該品牌","trend#competition");
+  check("2025 年臺灣藥妝市場營收是多少？","2,160 億元","trend#market",["dashboard2025"]);
+  check("2024 年藥妝產業營收","2,132 億元","trend#market",["dashboard"]);
+  check("那毛利率呢？","沒有提供全產業毛利率","trend#market",["growthComparison"]);
+  check("那營益率呢？","沒有公開該品牌","trend#competition",["matsukiyo"]);
+  check("統一超 2025 年營益率多少？","營益率 3.97%","dashboard#table-title",["growthComparison"]);
+  check("統一超 2025 Q1 財報","營益率 4.28%","dashboard#table-title");
+  check("缺貨要怎麼處理","定期盤點","contact#competencies",["dashboard2025"]);
+  check("損益試算毛利率","邊際貢獻","calculator",["dashboard"]);
+  check("統一超與松本清的營收","不同統計口徑",null);
+});
 test("all demo quarters and annual totals match actual dashboard data",()=>{
   const demo=JSON.parse(read("dashboard.html").match(/const DEMO=Object\.freeze\((\[[\s\S]+?\])\.map/)[1]);
   const fmt=n=>n.toLocaleString("en-US");

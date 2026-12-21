@@ -26,7 +26,7 @@ READING_LAYOUT = json.loads(Path(__file__).with_name("editorial_reading_approved
 
 def restore_natural_html(name, html):
     if name in {"index.html","contact.html","data-visualization.html"}:
-        version = 'assets/ai-assistant.js?v=20261221-answer-audit'
+        version = 'assets/ai-assistant.js?v=20261221-answer-entity'
         assert html.count(version) == 1, (name, "approved answer revision")
         html = html.replace(version, 'assets/ai-assistant.js?v=20261221-home-layout', 1)
     if name in {"index.html","contact.html","data-visualization.html"}:
