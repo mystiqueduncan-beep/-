@@ -22,7 +22,7 @@
   }
 
   // Text is drawn from the site's published work experience, skills, study
-  // dates and proposal; proposals are never presented as achieved results.
+  // dates and the current industry research; answers refer only to published facts.
   const knowledge = {
     introduction: {
       answer: "黃博詩目前就讀萬能科技大學企業管理系進修部，曾在 Tomod’s 任職約 6 年、其中約 3 年擔任店長。這裡收錄門市營運經歷、藥妝產業研究與財務分析作品。",
@@ -46,15 +46,11 @@
     },
     skills: {
       answer: "四項核心管理能力：門市營運與人力調度、新人帶訓、顧客服務與客訴處理、總部方針與門市協調。",
-      links: [["閱讀核心管理能力", "home", "competencies"]]
+      links: [["閱讀核心管理能力", "contact", "competencies"]]
     },
     research: {
       answer: "藥妝產業研究比較臺灣藥妝與整體零售的成長，並整理商品結構、線上通路與品牌差異。",
       links: [["閱讀完整產業研究", "trend", "market"], ["查看研究結論", "trend", "conclusion"]]
-    },
-    strategy: {
-      answer: "六項方針聚焦庫存、排班、帶訓、商品陳列、會員回購和數位工具。它們是待評估的改善方案。",
-      links: [["查看研究結論", "trend", "conclusion"], ["查看 90 天計畫", "trend", "roadmap"]]
     },
     education: {
       answer: "目前就讀萬能科技大學企業管理系進修部，2026 年 10 月入學，預計 2030 年 6 月畢業。",
@@ -75,7 +71,7 @@
 
   };
 
-  Object.assign(knowledge, {"cases":{"answer":"改善構想來自新人帶訓、尖峰排班及門市例會的經驗，供未來巡店管理參考。","links":[["查看門市營運改善構想","trend","cases"]]},"proposal":{"answer":"門市營運改善提案分成了解店況、確認重點、試行檢討三階段，不是既有實績。","links":[["查看門市營運改善提案","trend","proposal"]]},"market":{"answer":"2025 年藥妝零售營業額為 2,160 億元、年增 1.3%；成長率低於前一年，但高於整體零售。","links":[["查看市場走勢","trend","market"]]},"competition":{"answer":"品牌競爭重點包括選品、會員、服務，以及線上購物和門市取貨如何銜接。","links":[["查看品牌競爭與市場定位","trend","competition"]]},"consumer":{"answer":"問卷中，藥妝店和網路都是常見購買管道；複選比例不能和網路銷售占營業額混算。","links":[["查看商品與通路","trend","consumer"]]},"location":{"answer":"選點會比對商圈資料與實地觀察，再評估投資效益及風險。","links":[["查看商圈研究與展店策略","trend","location"]]},"digital":{"answer":"數位改善聚焦庫存與效期、補貨、電子標籤，以及會員與門市取貨。","links":[["查看零售數位轉型","trend","digital"]]},"people":{"answer":"人才管理從清楚的工作標準開始，搭配分階段帶訓與具體回饋。","links":[["查看人才管理","trend","people"]]},"roadmap":{"answer":"90 天計畫分三階段：建立基準、選店試行、比較成效。這是規劃，不是既有成績。","links":[["查看90 天推進計畫","trend","roadmap"]]},"metrics":{"answer":"成效可看同店營收、毛利、缺貨、報損、人時營業額和回購率。","links":[["查看營運成效與成本評估","trend","metrics"]]},"sources":{"answer":"原始資料和研究限制都列在專題最後一章。","links":[["查看資料來源","trend","sources"]]},"region":{"answer":"個人資訊頁整理學歷及聯絡方式。","links":[["查看個人資訊","contact",""]]}});
+  Object.assign(knowledge, {"market":{"answer":"2025 年藥妝零售營業額為 2,160 億元、年增 1.3%；成長率低於前一年，但高於整體零售。","links":[["查看市場走勢","trend","market"]]},"competition":{"answer":"四家品牌以公開商品特色、會員服務與門市取貨比較；這些是品牌公開資訊，不是市占率或獲利排名。","links":[["查看業態與品牌","trend","competition"]]},"consumer":{"answer":"問卷中，藥妝店和網路都是常見購買管道；複選比例不能和網路銷售占營業額混算。","links":[["查看商品與通路","trend","consumer"]]},"sources":{"answer":"原始資料和研究限制都列在專題最後一章。","links":[["查看資料來源","trend","sources"]]},"region":{"answer":"個人資訊頁整理學歷及聯絡方式。","links":[["前往關於我","contact",""]]}});
   const patterns = [
     ["region", ["志願區域","區域任職","任職區域","希望在哪些區域","到職與排班"]],
     ["roadmap", ["90天","九十天","推進計畫"]],
@@ -141,7 +137,6 @@
     calculator: ["怎麼算損益","損益試算","損益兩平","損益平衡","打平","試算機","試算表","breakeven","break even"]
   };
   const extra = {
-    inventory:{answer:"先分清楚是有貨沒上架、配送延遲，還是需求預估有落差，再用主力商品查補表在尖峰前巡補。",links:[["查看熱銷缺貨改善做法","trend","strategy-01"]]},
     researchYears:{answer:"營業額比較 2021–2025 全年，另列 2026 年 1–10 月；商品環圖採 2024 年資料，並另比對 2019、2024 和 2025 年。",links:[["查看統計年份與來源","trend","sources"]]},
     matsukiyoCompetition:{answer:"研究把台灣松本清的獨家品牌與會員經營，和其他藥妝通路的藥師諮詢、在地選品及門市取貨等做法比較。",links:[["查看品牌競爭與通路比較","trend","competition"]]},
     dashboard:{answer:"「企業財報與營運戰情室」用統一超（2912）八季公開合併財報示範，包含年度／季度篩選、獲利趨勢圖及直接在瀏覽器處理的 CSV／Excel 匯入。",links:[["開啟企業財報戰情室","dashboard",""]]},
@@ -153,11 +148,15 @@
   };
   Object.assign(knowledge,extra);
   // The research page reports industry evidence, not the retired execution proposal.
-  const retiredProposal = {answer:"新版研究只分析藥妝產業，不再提供門市執行方案。",links:[["查看產業研究結論","trend","conclusion"]]};
+  const retiredProposal = {answer:"本作品集的研究頁聚焦臺灣藥妝產業，不提供門市執行方案；可以閱讀研究結論。",links:[["查看產業研究結論","trend","conclusion"]]};
   for (const key of ["cases","proposal","strategy","roadmap","metrics","inventory"]) knowledge[key]=retiredProposal;
   knowledge.location={answer:"研究按全臺家數比較兩種業態，美粧店比藥局更集中於北部及六都；這不是選址建議。",links:[["查看業態分布","trend","competition"]]};
   knowledge.digital={answer:"藥妝零售網銷占比在 2021 年升到 7.5%，2022–2025 大致維持在 7.2%–7.5%。",links:[["查看網路銷售占比","trend","consumer"]]};
   knowledge.people={answer:"研究頁不討論帶訓流程，過往工作與帶訓經歷可在「關於我」查看。",links:[["查看工作經歷","contact","career"]]};
+  knowledge.productMix={answer:"2024 年個人清潔、化粧保養占 47.7%，藥品及醫療用品占 21.4%；2025 年兩類分別為 48.2% 與 22.1%。這是產業商品銷售額占比，不是品牌市占率。",links:[["查看商品結構圖","trend","product-mix-chart"]]};
+  knowledge.onlineSales={answer:"2025 年藥妝業網路銷售額為 162 億元，占當年營業額 7.5%；2021 年也為 7.5%，2022–2025 大致維持 7.2%–7.5%。",links:[["查看網路銷售占比","trend","consumer"]]};
+  knowledge.retailFormat={answer:"2025 年全臺藥局 17,590 家、美粧店 7,844 家。北部占各自業態 39.2% 與 48.9%；這是營利事業家數，不是品牌門市數或營收。",links:[["查看業態分布","trend","competition"]]};
+  knowledge.growthComparison={answer:"2025 年藥妝業營業額 2,160 億元、年增 1.3%，整體零售則年減 0.2%；2026 年 1–10 月藥妝累計 1,859 億元，不能與全年金額直接比較。",links:[["查看市場走勢","trend","market"]]};
   knowledge.conclusion={answer:"藥妝市場仍在擴大，但成長率放緩；醫藥品項占比提高，美粧店在北部及六都的集中度則高於藥局。",links:[["閱讀研究結論","trend","conclusion"]]};
   const knownFacets = [
     ["training",/新人|帶訓|帶人|教同事|培訓|培育|訓練員工|訓練同仁/],
@@ -187,7 +186,7 @@
     skills:["能力","專業","哪方面擅長","有哪些能力","有什麼技能","強項"],
     experience:["工作","經驗","職歷","工作內容","做過甚麼"],
     education:["學歷","教育","念書","讀書","哪間學校","讀哪裡"],
-    research:["研究","專題","藥妝研究"], strategy:["策略","改善"],
+    conclusion:["結論","研究結論"], productMix:["商品","商品結構"], onlineSales:["網銷","網購"], retailFormat:["業態"], growthComparison:["市場","營業額"], consumer:["通路","購買管道"], research:["研究","專題","藥妝研究"], strategy:["策略","改善"],
     inventory:["缺貨","補貨","庫存改善"], competition:["競爭","品牌比較"],
     roadmap:["三個月","90日","九十日","進度計畫"], sources:["來源","引用","出處"],
     metrics:["成效","指標"], contact:["聯絡","聯繫","聯絡方式","聯絡方法","聯絡管道"],
@@ -229,6 +228,13 @@
     if (/松本清/.test(value) && /競爭|競品|品牌比較|和.*比|跟.*比/.test(value)) {
       return combine(["matsukiyoCompetition"]);
     }
+    if (/研究結論|分析結論|研究發現|市場結論|研究結果|結論/.test(value)) return combine(["conclusion"]);
+    if (/商品結構|商品組成|商品占比|商品銷售結構|化粧保養|化妝保養|藥品及醫療用品|醫材占比|環圖|圓環圖/.test(value) && !/品牌比較|品牌競爭/.test(value)) return combine(["productMix"]);
+    if (/網銷|網路銷售|線上銷售|網購占比|網購營業額|七年色階/.test(value)) return combine(["onlineSales"]);
+    if (/業態分布|業態比較|藥局.*美[妝粧]店|美[妝粧]店.*藥局|北部占比|六都集中|藥局家數|美[妝粧]店家數|地區分布/.test(value)) return combine(["retailFormat"]);
+    if (/市場規模|市場成長|整體零售|零售成長|產業營業額|藥妝.*營業額|藥粧.*營業額|市場走勢|成長率差距/.test(value)) return combine(["growthComparison"]);
+    if (/購買管道|購買通路|購買渠道|哪裡買|消費者怎麼買|複選調查/.test(value)) return combine(["consumer"]);
+    if (/四家品牌|四大品牌|業態與品牌/.test(value)) return combine(["competition"]);
     if (short === "inventory" ||
         (/(缺貨|補貨|庫存)/.test(value) && /(怎麼|怎樣|如何|處理|調整|改善|解決|對策|建議)/.test(value) &&
         !/缺貨率.*(?:計算|怎麼算|公式)|報損成本率|安全庫存量.*(?:計算|怎麼算)/.test(value) &&
@@ -263,7 +269,7 @@
         if(more) return {...combine([previous]),answer:more};
         return {...combine([previous]),answer:"你想深入了解剛剛的哪一部分？"};
       }
-      if (/^管理(呢|方面|相關|經驗)?$/.test(value)) return {answer:"你你想了解實際的門市管理經驗，還是這份藥妝產業研究？",links:[],topics:[]};
+      if (/^管理(呢|方面|相關|經驗)?$/.test(value)) return {answer:"你想了解實際的門市管理經驗，還是這份藥妝產業研究？",links:[],topics:[]};
       if (previous && follow) return {answer:"你是在接著問上一題，還是想換個主題？",links:[],topics:[],keepContext:true};
       return {answer:"你想了解工作背景、藥妝研究，還是找聯絡方式？",links:[],topics:[]};
     }
@@ -287,14 +293,14 @@
 
   const pageKind = /trend|data-visualization/.test(currentPage) ? "trend" : /contact/.test(currentPage) ? "contact" : "home";
   const menus = {
-    home:["motivation","experience","tomods","skills","cases","introduction"],
+    home:["motivation","experience","tomods","skills","research","introduction"],
     trend:["research","market","consumer","competition","conclusion","sources"],
     contact:["education","contact","region","motivation","experience","introduction"]
   };
   const sectionDefs = {
-    home:[["#top .lp-hero","profile","introduction","想先認識我嗎？"],["#motivation","motivation","motivation","想了解作品集嗎？"],["#competencies","competencies","skills","想了解管理能力嗎？"],["#research","research","research","想看看產業研究嗎？"]],
+    home:[["#top .lp-hero","profile","introduction","想先認識我嗎？"],["#motivation","motivation","motivation","想了解作品集嗎？"],["#research","research","research","想看看產業研究嗎？"]],
     trend:[["#market","market","market","想了解市場趨勢嗎？"],["#consumer","consumer","consumer","想了解商品與通路嗎？"],["#competition","competition","competition","想比較各家品牌嗎？"],["#conclusion","conclusion","conclusion","想看研究結論嗎？"],["#sources","sources","sources","想查看研究來源嗎？"]],
-    contact:[["#career","career","experience","想了解工作經歷嗎？"],[".candidate-specs-box","profile","region","想看個人資訊嗎？"],["#education","education","education","想了解教育背景嗎？"],["#contact-methods","contact","contact","想找聯絡方式嗎？"]]
+    contact:[["#career","career","experience","想了解工作經歷嗎？"],["#competencies","competencies","skills","想了解管理能力嗎？"],[".candidate-specs-box","profile","region","想看個人資訊嗎？"],["#education","education","education","想了解教育背景嗎？"],["#contact-methods","contact","contact","想找聯絡方式嗎？"]]
   };
   const highlightKey = "bs-reading-target";
   function revealTarget(section, scroll) {
@@ -637,7 +643,7 @@
     const directions = [
       ["introduction",["home:profile"],["想了解個人背景嗎？","想看看職涯方向嗎？"]],
       ["motivation",["home:motivation"],["想了解作品集嗎？","想看看作品集介紹嗎？"]],
-      ["skills",["home:competencies"],["想了解管理能力嗎？","想看看核心專長嗎？"]],
+      ["skills",["contact:competencies"],["想了解管理能力嗎？","想看看核心專長嗎？"]],
       ["experience",["contact:career","trend:experience"],["想了解工作經歷嗎？","想看看門市實務嗎？"]],
       ["research",["home:research","trend:*"],["想看看產業研究嗎？","想了解研究重點嗎？"]],
       ["market",["trend:market"],["想了解市場趨勢嗎？","想看看商品結構嗎？"]],
@@ -647,12 +653,12 @@
       ["education",["contact:education"],["想了解教育背景嗎？","想看看學習經歷嗎？"]],
       ["region",["contact:profile"],["想看個人資訊嗎？"]],
       ["contact",["contact:contact"],["想了解聯絡方式嗎？","想看看聯絡管道嗎？"]],
-      ["data",["trend:market","trend:consumer","trend:metrics","data:*"],["想看看數據分析嗎？","想了解數據重點嗎？"]]
+      ["data",["trend:market","trend:consumer","trend:conclusion","data:*"],["想看看數據分析嗎？","想了解數據重點嗎？"]]
     ];
     function excluded(direction) {
       const context = pageKind+":"+active.id;
       return direction[1].includes(context) || direction[1].includes(pageKind+":*") ||
-        (currentPage==="data-visualization.html" && ["market","consumer","metrics","data","research"].includes(direction[0]));
+        (currentPage==="data-visualization.html" && ["market","consumer","conclusion","data","research"].includes(direction[0]));
     }
     const key = "bs-ai-guide-timing-v1";
     const timing = { first:2000, enter:400, char:140, hold:10000, fade:600, gap:20000, idle:2000 };

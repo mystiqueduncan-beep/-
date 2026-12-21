@@ -1,0 +1,10 @@
+[
+  [
+    "<head>\n  <link rel=\"stylesheet\" href=\"assets/ai-assistant.css?v=20261218-assistant-style\">\n  <script src=\"assets/ai-assistant.js?v=20261221-content-sync\" defer></script>\n\n  <meta charset=\"utf-8\">\n",
+    "<head>\n  <link rel=\"stylesheet\" href=\"assets/ai-assistant.css?v=20261218-assistant-style\">\n  <script src=\"assets/ai-assistant.js?v=20261221-home-layout\" defer></script>\n\n  <meta charset=\"utf-8\">\n"
+  ],
+  [
+    "  <link rel=\"canonical\" href=\"https://mystiqueduncan-beep.github.io/-/data-visualization.html\">\n  <link rel=\"stylesheet\" href=\"assets/data-visualization.css\">\n</head>\n<body>\n  <a class=\"skip-link\" href=\"#main\">跳到圖表索引</a>\n  <header class=\"masthead\">\n    <a class=\"brand\" href=\"trend.html\"><span>RESEARCH MINI ZINE</span><b>藥妝研究手帖</b></a>\n  </header>\n  <main id=\"main\">\n",
+    "  <link rel=\"canonical\" href=\"https://mystiqueduncan-beep.github.io/-/data-visualization.html\">\n  <link rel=\"stylesheet\" href=\"assets/data-visualization.css\">\n<link rel=\"stylesheet\" href=\"assets/home-about-layout.css?v=20261221\"></head>\n<body>\n  <a class=\"skip-link\" href=\"#main\">跳到圖表索引</a>\n  <header class=\"masthead\">\n    <a class=\"brand\" href=\"trend.html\"><span>RESEARCH MINI ZINE</span><b>藥妝研究手帖</b></a>\n  <nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\">首頁</a><a href=\"trend.html#top\">專題研究</a><a href=\"dashboard.html\">戰情室</a><a href=\"contact.html\">關於我</a></nav>\n  </header>\n  <main id=\"main\">\n"
+  ]
+]

@@ -1,0 +1,62 @@
+/* Portfolio layout: shared brand navigation, editorial work covers, personal sections. */
+.lp-nav{display:flex!important;flex-wrap:wrap;align-items:center;gap:clamp(10px,2vw,24px)!important}
+.lp-nav>a{font-size:.9rem!important;font-weight:700;text-decoration:none;color:inherit;white-space:nowrap}
+.lp-nav>a[aria-current=page]{text-decoration:underline;text-underline-offset:.25em}
+.top.shell,.page-home .lp-mast,.page-contact .lp-mast{flex-wrap:wrap}
+body.layout-preview.page-home .home-cover{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:285px;max-width:1120px;padding-top:48px!important;padding-bottom:50px!important}
+body.layout-preview.page-home .home-cover h1{font-size:clamp(46px,6.5vw,83px)!important;line-height:1.08;letter-spacing:.045em;margin:15px 0!important}
+body.layout-preview.page-home .home-cover p{font-size:clamp(17px,2vw,23px)!important;max-width:38em}
+.cover-sub{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:16px 0 0;color:var(--lp-muted,#445a4c);font-weight:700}
+.cover-sub span[lang=en]{font:650 .78rem/1.2 monospace}
+body.layout-preview.page-home .portfolio-covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+body.layout-preview.page-home .portfolio-covers .lp-project{min-height:174px;position:relative;background:#fdfcf7;border:1px solid #c3cec0;border-top:5px solid #799182;border-radius:10px;padding:0!important;display:flex;flex-direction:column;justify-content:space-between;box-shadow:none!important;transform:none!important}
+body.layout-preview.page-home .portfolio-covers .work-calculator{border-top-color:#b3a36d}
+body.layout-preview.page-home .portfolio-covers .work-dashboard{border-top-color:#8b989c}
+body.layout-preview.page-home .portfolio-covers .lp-work-link{display:flex;align-items:flex-start;background:transparent!important;border:0!important;min-height:99px;gap:10px;padding:24px 19px 10px!important;box-shadow:none!important}
+body.layout-preview.page-home .portfolio-covers .lp-work-link:hover{background:#eef2eb!important}
+body.layout-preview.page-home .portfolio-covers .lp-work-label h3{font-size:clamp(1.12rem,1.9vw,1.55rem);margin:0 0 8px;line-height:1.32}
+body.layout-preview.page-home .portfolio-covers .lp-work-description{padding:0 19px 16px!important;font-size:1rem;line-height:1.6;margin:0!important;color:#44584b}
+body.layout-preview.page-home .lp-legacy{position:absolute;left:-9999px;padding:0!important;max-width:1px;overflow:hidden}
+body.layout-preview.page-home .lp-legacy:has(a:target),body.layout-preview.page-home .lp-legacy:focus-within{position:static;max-width:none;left:auto;overflow:visible}
+body.layout-preview.page-contact .contact-main .about-subsection{margin-block:0 24px;padding-block:16px 10px}
+body.layout-preview.page-contact .about-subsection .relocated-competencies{border:0!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important}
+body.layout-preview.page-contact .relocated-competencies .grid-2x2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+body.layout-preview.page-contact .relocated-competencies .editorial-card{min-width:0;background:#fdfbf6;border:1px solid #c9d1c3;border-radius:12px;padding:18px;color:#344438;box-shadow:none;transform:none!important}
+body.layout-preview.page-contact .relocated-competencies .card-top-tag{display:inline-block;padding:4px 8px;border-radius:4px;color:#415348;background:#e6ece3;font-size:.82rem}
+body.layout-preview.page-contact .relocated-competencies .card-heading{font-size:1.22rem;color:#344438;margin:10px 0}
+body.layout-preview.page-contact .relocated-competencies .card-body-text{font-size:1rem;line-height:1.6}
+body.layout-preview.page-contact .relocated-competencies .task-bullet-list{padding-left:1.12rem;margin:12px 0 0;font-size:.94rem;line-height:1.65}
+body.layout-preview.page-contact .relocated-competencies li+li{margin-top:.4rem}
+body.layout-preview.page-contact .final-contact{padding-bottom:48px}
+body.layout-preview.page-contact .final-contact .contact-methods-stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+body.layout-preview.page-contact .final-contact .method-card{min-width:0;margin:0}
+body.layout-preview.page-contact .final-contact .method-value-row{flex-wrap:wrap}
+body.layout-preview.page-contact .final-contact .method-huge-text{overflow-wrap:anywhere;max-width:100%}
+body.layout-preview.page-contact .candidate-intro-lead{max-width:35em}
+@media(max-width:840px){body.layout-preview.page-contact .final-contact .contact-methods-stack{grid-template-columns:1fr}}
+@media(max-width:640px){.lp-nav{gap:8px 13px!important}.lp-nav>a{font-size:.84rem!important}body.layout-preview.page-home .home-cover{min-height:auto;padding:35px 0!important}body.layout-preview.page-home .portfolio-covers,body.layout-preview.page-contact .relocated-competencies .grid-2x2{grid-template-columns:1fr}body.layout-preview.page-home .portfolio-covers .lp-project{min-height:126px}body.layout-preview.page-home .portfolio-covers .lp-work-link{min-height:0;padding:16px 15px 8px!important}body.layout-preview.page-home .portfolio-covers .lp-work-description{padding:0 15px 14px!important}}
+/* Override the previous title-only card treatment for this edition. */
+body.layout-preview.page-home #research .portfolio-covers .lp-project{border:1px solid #c3cec0!important;border-top:5px solid #799182!important;border-radius:10px!important;background:#fdfcf7!important;min-height:160px!important;padding:0!important;overflow:hidden}
+body.layout-preview.page-home #research .portfolio-covers .work-calculator{border-top-color:#b3a36d!important}
+body.layout-preview.page-home #research .portfolio-covers .work-dashboard{border-top-color:#8b989c!important}
+body.layout-preview.page-home #research .portfolio-covers .lp-work-link{display:flex!important;min-height:95px!important;height:auto!important;padding:22px 18px 8px!important;text-decoration:none!important}
+body.layout-preview.page-home #research .portfolio-covers .lp-work-description{display:block!important;visibility:visible!important;opacity:1!important;padding:0 18px 16px!important;margin:0!important}
+body.layout-preview.page-home .lp-legacy:focus-within,body.layout-preview.page-home .lp-legacy:has(a:target){position:static;max-width:none;left:auto;overflow:visible}
+body.layout-preview.page-contact .contact-main>.container:first-child .contact-card-outer{padding:18px!important;min-height:0!important;background:#fafaf5!important}
+body.layout-preview.page-contact .contact-main>.container:first-child .contact-dossier-grid{grid-template-columns:minmax(190px,260px) minmax(0,1fr)!important;gap:24px!important;align-items:center!important;background:none!important;padding:0!important}
+body.layout-preview.page-contact .candidate-portrait-col{min-width:0!important;margin:0!important;padding:0!important}
+body.layout-preview.page-contact .candidate-portrait-col .photo-frame{width:100%!important;max-width:250px!important;min-height:0!important;margin:0 auto!important}
+body.layout-preview.page-contact .candidate-portrait-col .photo-frame img{width:100%!important;height:auto!important;max-height:305px!important;object-fit:cover}
+body.layout-preview.page-contact .candidate-details-col{padding:22px!important;min-height:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+body.layout-preview.page-contact .candidate-details-col .candidate-specs-box{margin:14px 0 0!important;box-shadow:none!important;max-width:395px!important}
+body.layout-preview.page-contact #competencies .grid-2x2{align-items:stretch!important;gap:18px!important}
+body.layout-preview.page-contact #competencies .grid-2x2>.editorial-card{margin:0!important;padding:18px!important;transform:none!important;box-shadow:none!important;border:1px solid #c9d1c3!important;background:#fdfbf6!important;border-radius:12px!important;opacity:1!important;animation:none!important}
+body.layout-preview.page-contact #competencies .grid-2x2>.editorial-card:hover{transform:none!important}
+@media(max-width:640px){body.layout-preview.page-home #research .portfolio-covers .lp-project{min-height:120px!important}body.layout-preview.page-home #research .portfolio-covers .lp-work-link{min-height:0!important;padding:16px 15px 8px!important}body.layout-preview.page-contact .contact-main>.container:first-child .contact-dossier-grid{grid-template-columns:1fr!important;gap:12px!important}body.layout-preview.page-contact .candidate-details-col{padding:10px!important}}
+
+body.layout-preview.page-home #research .portfolio-covers .lp-project .lp-work-link::after{position:absolute;inset:0;content:""!important;display:block!important;pointer-events:auto}
+
+.masthead:has(.lp-nav){display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+/* Keep the existing one-column tablet profile and allow the new nav to wrap on narrow tool pages. */
+@media(max-width:900px){body.layout-preview.page-contact .contact-main>.container:first-child .contact-dossier-grid{grid-template-columns:1fr!important;gap:12px!important}}
+header:has(>.lp-nav){flex-wrap:wrap}

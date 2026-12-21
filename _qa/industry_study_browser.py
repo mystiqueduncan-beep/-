@@ -25,6 +25,17 @@ try:
                 errors=[]
                 page.on("pageerror",lambda e:errors.append(str(e)))
                 page.goto(base+"index.html")
+                assert page.locator('nav.lp-nav a').all_text_contents()==["首頁","專題研究","戰情室","關於我"]
+                assert page.locator('section#competencies').count()==0
+                page.locator('nav.lp-nav a[href="contact.html"]').click()
+                expect(page).to_have_url(base+"contact.html")
+                assert page.locator('#career,#competencies,#education,#contact-methods').evaluate_all("(els)=>els.map(x=>x.id)")==["career","competencies","education","contact-methods"]
+                assert page.locator('#competencies .editorial-card').count()==4
+                assert page.locator('#contact-methods .method-card').count()==3
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+                page.locator('nav.lp-nav a[href="dashboard.html"]').click()
+                expect(page).to_have_url(base+"dashboard.html")
+                page.locator('nav.lp-nav a[href="index.html"]').click()
                 page.locator('#research a[href="trend.html#top"]').click()
                 expect(page).to_have_url(base+"trend.html#top")
                 assert page.locator('main > section').evaluate_all("(list)=>list.map(x=>x.id)")==sections
@@ -66,6 +77,22 @@ try:
                 prompt.fill('前三個月會做什麼？')
                 prompt.press('Enter')
                 expect(page.get_by_role('link',name='查看產業研究結論')).to_have_attribute('href','trend.html#conclusion')
+                for question, value, target in [
+                    ("商品結構怎麼變？","48.2%","trend.html#product-mix-chart"),
+                    ("網路銷售占比？","162 億元","trend.html#consumer"),
+                    ("藥局和美粧店家數？","17,590","trend.html#competition"),
+                    ("市場成長與整體零售比較？","1.3%","trend.html#market"),
+                    ("研究結論是什麼？","成長率放緩","trend.html#conclusion"),
+                    ("購買管道調查？","複選","trend.html#consumer"),
+                    ("統一超財報","2912","dashboard.html"),
+                    ("損益兩平怎麼算？","邊際貢獻","calculator.html"),
+                    ("核心管理能力","四項核心管理能力","contact.html#competencies"),
+                ]:
+                    prompt.fill(question);prompt.press('Enter')
+                    latest=page.locator('.bs-ai-message--bot').last
+                    expect(latest).to_contain_text(value)
+                    expect(latest.locator('a')).to_have_attribute('href',target)
+                    assert latest.locator('a').count()==1
                 assert not errors,(engine,width,errors)
                 context.close()
             limited=browser.new_context(viewport={"width":390,"height":844},reduced_motion='reduce')
