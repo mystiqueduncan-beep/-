@@ -57,3 +57,6 @@ body.layout-preview.page-contact #competencies .grid-2x2>.editorial-card:hover{t
 body.layout-preview.page-home #research .portfolio-covers .lp-project .lp-work-link::after{position:absolute;inset:0;content:""!important;display:block!important;pointer-events:auto}
 
 .masthead:has(.lp-nav){display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+/* Keep the existing one-column tablet profile and allow the new nav to wrap on narrow tool pages. */
+@media(max-width:900px){body.layout-preview.page-contact .contact-main>.container:first-child .contact-dossier-grid{grid-template-columns:1fr!important;gap:12px!important}}
+header:has(>.lp-nav){flex-wrap:wrap}
