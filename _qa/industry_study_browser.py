@@ -2,11 +2,13 @@
 import functools
 import http.server
 import os
+import subprocess
 from pathlib import Path
 import threading
 from playwright.sync_api import sync_playwright, expect
 
 ROOT=Path(__file__).resolve().parents[1]
+subprocess.run(["node","--test",str(ROOT/"_qa/assistant-content.test.cjs")],check=True,cwd=ROOT)
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*_): pass
     def translate_path(self,path): return super().translate_path(path.removeprefix('/-'))
@@ -87,6 +89,16 @@ try:
                     ("統一超財報","2912","dashboard.html"),
                     ("損益兩平怎麼算？","邊際貢獻","calculator.html"),
                     ("核心管理能力","四項核心管理能力","contact.html#competencies"),
+                    ("你有哪些作品？","三項精選作品","index.html#research"),
+                    ("戰情室","2912","dashboard.html"),
+                    ("那2025年呢","350,734,591","dashboard.html#table-title"),
+                    ("毛利率怎麼算？","營業毛利÷營業收入","dashboard.html#chart-margin-title"),
+                    ("安全邊際率","33.33%","calculator.html"),
+                    ("網購佔比","162 億元","trend.html#consumer"),
+                    ("那2019年呢","4.0%","trend.html#consumer"),
+                    ("屈臣氏和康是美差異","OPENPOINT","trend.html#competition"),
+                    ("缺貨要怎麼處理","定期盤點","contact.html#competencies"),
+                    ("聯絡方式","電話、Email 或 LINE","contact.html#contact-methods"),
                 ]:
                     prompt.fill(question);prompt.press('Enter')
                     latest=page.locator('.bs-ai-message--bot').last
