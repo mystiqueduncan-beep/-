@@ -157,7 +157,10 @@ def test(browser, profile, vendors, full):
             violations=page.evaluate("async () => (await axe.run()).violations.map(v=>[v.id,v.nodes.map(n=>n.target)])")
             assert not violations,violations
     assert not errors, errors
-    assert LAYOUT in requests, "Shared layout stylesheet was not requested"
+    # WebKit can omit intercepted/cached stylesheet requests from its request event.
+    # Verify the exact sheet has loaded into the CSSOM in every engine instead.
+    page.wait_for_function("(href) => Array.from(document.styleSheets).some(s => s.href === href && s.cssRules.length > 0)", arg=LAYOUT)
+    assert nav.evaluate("(el) => getComputedStyle(el).flexWrap") == "wrap"
     assert all(url in [URL, LAYOUT, CHART, SHEET] for url in requests), requests
     print("BI dashboard OK",browser.browser_type.name,profile["viewport"]["width"],"real CDN" if vendors else "CDN blocked")
     page.close()
