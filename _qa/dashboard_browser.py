@@ -1,11 +1,9 @@
 """Run BI dashboard with pinned vendor bytes and synthetic local import files."""
 import base64
 import hashlib
-import http.server
 import os
 import re
 import sys
-import threading
 import urllib.error
 import urllib.request
 import zipfile
@@ -14,29 +12,8 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-LAYOUT_PATH = "/assets/home-about-layout.css?v=20261221"
-
-class LocalDashboard(http.server.BaseHTTPRequestHandler):
-    """Serve the exact two public files; never expose arbitrary local files."""
-    def log_message(self, *_):
-        pass
-
-    def do_GET(self):
-        files = {
-            "/dashboard.html": (ROOT / "dashboard.html", "text/html; charset=utf-8"),
-            LAYOUT_PATH: (ROOT / "assets/home-about-layout.css", "text/css; charset=utf-8"),
-        }
-        if self.path not in files:
-            self.send_error(404)
-            return
-        path, content_type = files[self.path]
-        body = path.read_bytes()
-        self.send_response(200)
-        self.send_header("Content-Type", content_type)
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
-
+URL = "https://portfolio.test/dashboard.html"
+HTML = (ROOT / "dashboard.html").read_text()
 CHART = "https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
 SHEET = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"
 SHA384 = {
@@ -101,8 +78,7 @@ def test(browser, profile, vendors, full):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("request", lambda request: requests.append(request.url))
     page.route("**/*", lambda route: route.abort())
-    page.route(URL, lambda route: route.continue_())
-    page.route(LAYOUT, lambda route: route.continue_())
+    page.route(URL, lambda route: route.fulfill(content_type="text/html; charset=utf-8", body=HTML))
     for url in vendors:
         page.route(url, lambda route: route.fulfill(content_type="application/javascript", headers={"access-control-allow-origin": "*"}, body=vendors[route.request.url]))
     page.goto(URL, wait_until="domcontentloaded")
@@ -126,6 +102,9 @@ def test(browser, profile, vendors, full):
         expect(a).to_have_attribute("href", href)
         assert a.get_attribute("target") in (None, "_self")
     expect(nav.locator('[aria-current="page"]')).to_have_text("戰情室")
+    assert nav.evaluate("(el) => getComputedStyle(el).display") == "flex"
+    assert nav.evaluate("(el) => getComputedStyle(el).flexWrap") == "wrap"
+    assert nav.locator("a").first.evaluate("(el) => getComputedStyle(el).whiteSpace") == "nowrap"
     for a in page.locator("a:not(nav[aria-label='網站導覽'] a)").all():
         if not a.get_attribute("href").startswith("#"):
             expect(a).to_have_attribute("target","_blank")
@@ -179,35 +158,24 @@ def test(browser, profile, vendors, full):
             violations=page.evaluate("async () => (await axe.run()).violations.map(v=>[v.id,v.nodes.map(n=>n.target)])")
             assert not violations,violations
     assert not errors, errors
-    # A real loopback server gives WebKit the normal same-origin CSS security model.
-    page.wait_for_function("(href) => Array.from(document.styleSheets).some(s => s.href === href && s.cssRules.length > 0)", arg=LAYOUT)
-    assert nav.evaluate("(el) => getComputedStyle(el).flexWrap") == "wrap"
-    assert all(url in [URL, LAYOUT, CHART, SHEET] for url in requests), requests
+    assert all(url in [URL, CHART, SHEET] for url in requests), requests
     print("BI dashboard OK",browser.browser_type.name,profile["viewport"]["width"],"real CDN" if vendors else "CDN blocked")
     page.close()
 
 
 if __name__=="__main__":
     vendors={url:js(url) for url in (CHART,SHEET)}
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), LocalDashboard)
-    base = f"http://127.0.0.1:{server.server_port}"
-    URL, LAYOUT = base + "/dashboard.html", base + LAYOUT_PATH
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    try:
-        with sync_playwright() as p:
-            local="--local" in sys.argv
-            if local:
-                cases=[(p.chromium,{"viewport":{"width":1440,"height":900}},vendors,True),
-                       (p.chromium,{"viewport":{"width":320,"height":760},"has_touch":True},vendors,True),
-                       (p.chromium,{"viewport":{"width":390,"height":844}}, {}, True)]
-            else:
-                cases=[(p.chromium,{"viewport":{"width":1440,"height":900}},vendors,True),
-                       (p.webkit,p.devices["iPhone 13"],vendors,True),
-                       (p.chromium,{"viewport":{"width":320,"height":740}}, {}, True)]
-            for engine, profile, assets, full in cases:
-                browser=engine.launch(args=["--no-zygote","--single-process"] if local else [])
-                test(browser,profile,assets,full)
-                browser.close()
-    finally:
-        server.shutdown()
-        server.server_close()
+    with sync_playwright() as p:
+        local="--local" in sys.argv
+        if local:
+            cases=[(p.chromium,{"viewport":{"width":1440,"height":900}},vendors,True),
+                   (p.chromium,{"viewport":{"width":320,"height":760},"has_touch":True},vendors,True),
+                   (p.chromium,{"viewport":{"width":390,"height":844}}, {}, True)]
+        else:
+            cases=[(p.chromium,{"viewport":{"width":1440,"height":900}},vendors,True),
+                   (p.webkit,p.devices["iPhone 13"],vendors,True),
+                   (p.chromium,{"viewport":{"width":320,"height":740}}, {}, True)]
+        for engine, profile, assets, full in cases:
+            browser=engine.launch(args=["--no-zygote","--single-process"] if local else [])
+            test(browser,profile,assets,full)
+            browser.close()
