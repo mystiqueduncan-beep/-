@@ -90,9 +90,21 @@ def test(browser, profile, vendors, full):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     for section in ("#banner-refs", "#table-refs", "#footer-refs"):
         expect(page.locator(section+" a")).to_have_count(3)
-    for a in page.locator("a").all():
-        expect(a).to_have_attribute("target","_blank") if not a.get_attribute("href").startswith("#") else None
+    # Internal shared navigation stays in the same tab; every external
+    # financial citation still requires the original new-tab security attributes.
+    nav = page.get_by_role("navigation", name="網站導覽")
+    expect(nav.locator("a")).to_have_count(4)
+    for a, (label, href) in zip(nav.locator("a").all(), [
+        ("首頁", "index.html"), ("專題研究", "trend.html#top"),
+        ("戰情室", "dashboard.html"), ("關於我", "contact.html")
+    ]):
+        expect(a).to_have_text(label)
+        expect(a).to_have_attribute("href", href)
+        assert a.get_attribute("target") in (None, "_self")
+    expect(nav.locator('[aria-current="page"]')).to_have_text("戰情室")
+    for a in page.locator("a:not(nav[aria-label='網站導覽'] a)").all():
         if not a.get_attribute("href").startswith("#"):
+            expect(a).to_have_attribute("target","_blank")
             expect(a).to_have_attribute("rel","noopener noreferrer")
     old=page.locator("#years").get_by_role("button",name="2025",exact=True)
     old.focus()
