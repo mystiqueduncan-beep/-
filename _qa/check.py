@@ -377,8 +377,8 @@ for rel,old in base.items():
    if literal not in compact(''.join(p.text)):errors.append(rel+': education '+literal)
 # Unified navigation and destination paths are static, including without JS.
 home=(ROOT/'index.html').read_text(encoding='utf-8')
-wanted_nav=[('index.html','首頁'),('trend.html#top','專題研究'),('contact.html','關於我')]
-for name in ('index.html','trend.html','contact.html'):
+wanted_nav=[('index.html','首頁'),('trend.html#top','專題研究'),('dashboard.html','戰情室'),('contact.html','關於我')]
+for name in ('index.html','trend.html','contact.html','calculator.html','dashboard.html','data-visualization.html'):
  layout=(ROOT/name).read_text(encoding='utf-8')
  nav=re.search(r'<nav aria-label="網站導覽" class="lp-nav">(.*?)</nav>',layout)
  if not nav or re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>',nav.group(1))!=wanted_nav:
@@ -390,8 +390,13 @@ if not re.search(r'<section id="career"|<section id="career" ', contact_source)
  errors.append('career content or former home fallback missing')
 if re.search(r'<section id="career" ',home):
  errors.append('career section still duplicated on home')
-for marker in ('href="calculator.html"','href="dashboard.html"','id="competencies"'):
+for marker in ('href="calculator.html"','href="dashboard.html"','href="contact.html#competencies"'):
  if marker not in home:errors.append('index.html: missing '+marker)
+if re.search(r'<section\b[^>]*id="competencies"',home):
+ errors.append('competencies section still duplicated on home')
+positions=[contact_source.find('id="'+k+'"') for k in ('career','competencies','education','contact-methods')]
+if min(positions)<0 or positions!=sorted(positions):errors.append('about: approved section order missing')
+if len(re.findall(r'<section\b[^>]*id="competencies"',contact_source))!=1:errors.append('about: expected one competencies section')
 # Verify all visible version-switch and contact-link labels are consistent.
 for rel in ('index.html','contact.html','trend.html'):
  html=(ROOT/rel).read_text(encoding='utf-8')

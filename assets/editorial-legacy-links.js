@@ -1,5 +1,7 @@
 (() => {
   const moved = {
+    '#competencies': 'contact.html#competencies',
+    '#advantages': 'contact.html#competencies',
     '#career': 'contact.html#career',
     '#cases': 'trend.html#cases',
     '#proposal': 'trend.html#proposal'

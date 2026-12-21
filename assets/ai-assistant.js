@@ -46,7 +46,7 @@
     },
     skills: {
       answer: "四項核心管理能力：門市營運與人力調度、新人帶訓、顧客服務與客訴處理、總部方針與門市協調。",
-      links: [["閱讀核心管理能力", "home", "competencies"]]
+      links: [["閱讀核心管理能力", "contact", "competencies"]]
     },
     research: {
       answer: "藥妝產業研究比較臺灣藥妝與整體零售的成長，並整理商品結構、線上通路與品牌差異。",
@@ -298,9 +298,9 @@
     contact:["education","contact","region","motivation","experience","introduction"]
   };
   const sectionDefs = {
-    home:[["#top .lp-hero","profile","introduction","想先認識我嗎？"],["#motivation","motivation","motivation","想了解作品集嗎？"],["#competencies","competencies","skills","想了解管理能力嗎？"],["#research","research","research","想看看產業研究嗎？"]],
+    home:[["#top .lp-hero","profile","introduction","想先認識我嗎？"],["#motivation","motivation","motivation","想了解作品集嗎？"],["#research","research","research","想看看產業研究嗎？"]],
     trend:[["#market","market","market","想了解市場趨勢嗎？"],["#consumer","consumer","consumer","想了解商品與通路嗎？"],["#competition","competition","competition","想比較各家品牌嗎？"],["#conclusion","conclusion","conclusion","想看研究結論嗎？"],["#sources","sources","sources","想查看研究來源嗎？"]],
-    contact:[["#career","career","experience","想了解工作經歷嗎？"],[".candidate-specs-box","profile","region","想看個人資訊嗎？"],["#education","education","education","想了解教育背景嗎？"],["#contact-methods","contact","contact","想找聯絡方式嗎？"]]
+    contact:[["#career","career","experience","想了解工作經歷嗎？"],["#competencies","competencies","skills","想了解管理能力嗎？"],[".candidate-specs-box","profile","region","想看個人資訊嗎？"],["#education","education","education","想了解教育背景嗎？"],["#contact-methods","contact","contact","想找聯絡方式嗎？"]]
   };
   const highlightKey = "bs-reading-target";
   function revealTarget(section, scroll) {
@@ -643,7 +643,7 @@
     const directions = [
       ["introduction",["home:profile"],["想了解個人背景嗎？","想看看職涯方向嗎？"]],
       ["motivation",["home:motivation"],["想了解作品集嗎？","想看看作品集介紹嗎？"]],
-      ["skills",["home:competencies"],["想了解管理能力嗎？","想看看核心專長嗎？"]],
+      ["skills",["contact:competencies"],["想了解管理能力嗎？","想看看核心專長嗎？"]],
       ["experience",["contact:career","trend:experience"],["想了解工作經歷嗎？","想看看門市實務嗎？"]],
       ["research",["home:research","trend:*"],["想看看產業研究嗎？","想了解研究重點嗎？"]],
       ["market",["trend:market"],["想了解市場趨勢嗎？","想看看商品結構嗎？"]],

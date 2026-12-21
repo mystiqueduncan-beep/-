@@ -25,6 +25,11 @@ RETIRED_RESUME=json.loads(Path(__file__).with_name("retired_resume_approved.json
 READING_LAYOUT = json.loads(Path(__file__).with_name("editorial_reading_approved.json").read_text(encoding="utf-8"))
 
 def restore_natural_html(name, html):
+    if name in {"index.html","contact.html","data-visualization.html"}:
+        approved = json.loads(Path(__file__).with_name(name.split(".")[0]+"-home-layout-approved.json").read_text(encoding="utf-8"))
+        for before, after in reversed(approved):
+            assert html.count(after) == 1, (name, "approved home/about layout content")
+            html=html.replace(after,before,1)
     # Exact, scoped release-key and home-card changes; keep all other locks.
     if name in {"index.html", "contact.html", "data-visualization.html"}:
         version = 'src="assets/ai-assistant.js?v=20261221-content-sync"'

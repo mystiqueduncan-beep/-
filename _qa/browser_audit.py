@@ -34,9 +34,9 @@ with sync_playwright() as p:
    row.update(file=name,width=width,errors=errors)
    if name in ('index.html','trend.html','mobile.html','mobile-trend.html') and width in (390,1440):
     nav=page.locator("nav.lp-nav")
-    expect(nav.locator("a")).to_have_count(3)
+    expect(nav.locator("a")).to_have_count(4)
     expect(nav.locator('a[aria-current="page"]')).to_have_count(1)
-    assert nav.locator("a").all_text_contents()==["首頁","專題研究","關於我"]
+    assert nav.locator("a").all_text_contents()==["首頁","專題研究","戰情室","關於我"]
     expect(page.locator("[data-keycap-marquee]")).to_have_count(0)
     if name=="trend.html":
      expect(page.locator("nav.lp-index a")).to_have_count(5)
