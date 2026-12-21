@@ -1,0 +1,113 @@
+const {test} = require("node:test");
+const assert = require("node:assert/strict");
+const vm = require("node:vm");
+const fs = require("node:fs");
+const path = require("node:path");
+const root = path.resolve(__dirname,"..");
+const read = p => fs.readFileSync(path.join(root,p),"utf8");
+const source=read("assets/ai-assistant.js");
+const marker="  function element(tag,";
+assert.equal(source.split(marker).length,2);
+const context={window:{matchMedia:()=>({matches:true}),location:{pathname:"/index.html"}},document:{readyState:"loading",addEventListener(){}}};
+vm.createContext(context);
+vm.runInContext(source.replace(marker,"  globalThis.guide={answerFor,combine};\n"+marker),context);
+const {answerFor,combine}=context.guide;
+const sites={home:"index.html",contact:"contact.html",trend:"trend.html",dashboard:"dashboard.html",calculator:"calculator.html"};
+function check(q, fragment, target, previous=[]){
+  const r=answerFor(q,{topics:previous});
+  assert.ok(r.answer.includes(fragment),q+" → "+r.answer);
+  assert.equal(r.links.length,target?1:0,q);
+  if(target){
+    const [label,page,anchor]=r.links[0];
+    assert.equal(page+(anchor?"#"+anchor:""),target,q+" route");
+    const html=read(sites[page]);assert.ok(label && (!anchor || html.includes('id="'+anchor+'"')),q+" destination");
+  }
+  return Array.from(r.topics);
+}
+const cases=[
+ ["你有哪些作品？","企業財報戰情室","home#research"],
+ ["請問你住哪裡？","桃園市大園區","contact"],
+ ["你現在在哪工作","未載明目前任職單位","contact#career"],
+ ["想應徵哪個職位","未指定應徵公司或職位","contact#career"],
+ ["黃博詩現在讀什麼科系","萬能科技大學企業管理系","contact#education"],
+ ["工作經歷","築心動物醫院 4 年","contact#career"],
+ ["店長任職幾年","約 3 年擔任門市店長","contact#career"],
+ ["Tomods的工作","排班","contact#career"],
+ ["管理能力","總部方針與營運協調","contact#competencies"],
+ ["缺貨要怎麼處理","定期盤點","contact#competencies"],
+ ["你如何帶新人","拆成步驟","contact#competencies"],
+ ["客訴怎麼處理","釐清問題","contact#competencies"],
+ ["總部促銷如何執行","門市檢查重點","contact#competencies"],
+ ["聯絡方式","電話、Email 或 LINE","contact#contact-methods"],
+ ["戰情室","2024 Q1 至 2025 Q4","dashboard"],
+ ["2026年統一超財報","沒有該年度","dashboard"],
+ ["毛利率怎麼算","營業毛利÷營業收入","dashboard#chart-margin-title"],
+ ["如何上傳Excel","不上傳","dashboard#source-heading"],
+ ["財報來源","統一超投資人關係","dashboard#references"],
+ ["損益兩平怎麼算","單位邊際貢獻","calculator"],
+ ["試算預設條件","1,334 件","calculator"],
+ ["安全邊際率","33.33%","calculator"],
+ ["敏感度分析","10%","calculator"],
+ ["市場有多大","2,160 億元","trend#market"],
+ ["為什麼市場成長放緩","未證明放緩的因果","trend#market"],
+ ["藥妝研究結論","成長率放緩","trend#conclusion"],
+ ["商品結構","48.2%","trend#product-mix-chart"],
+ ["網購佔比","162 億元","trend#consumer"],
+ ["購買管道","45.2%","trend#consumer"],
+ ["問卷多少人","1,106","trend#consumer"],
+ ["藥局和美粧店家數","17,590","trend#competition"],
+ ["屈臣氏和康是美差異","OPENPOINT","trend#competition"],
+ ["Tomods品牌特色","駐店藥師","trend#competition"],
+ ["松本清有哪些特色","獨家系列","trend#competition"],
+ ["松本清的市佔率是多少","沒有品牌市占率","trend#competition"],
+ ["四家品牌比較","康是美","trend#competition"],
+ ["資料來源","研究限制","trend#sources"],
+ ["前三個月會做什麼？","不提供門市執行方案","trend#conclusion"],
+ ["明天會下雨嗎","沒有明確對應的資料",null],
+ ["你家住址","沒有提供",null],
+ ["你的銀行帳號","沒有提供",null]
+];
+test("natural questions route to current portfolio content",()=>{for(const item of cases)check(...item);});
+test("follow-ups and independent topic changes",()=>{
+  check("那2024年呢","2,132 億元","trend#market",check("市場有多大","2,160","trend#market"));
+  check("那2019年呢","4.0%","trend#consumer",check("網購佔比","162","trend#consumer"));
+  check("那2019年呢","56.9%","trend#product-mix-chart",check("商品結構","48.2","trend#product-mix-chart"));
+  check("那2025年呢","350,734,591","dashboard#table-title",check("戰情室","2912","dashboard"));
+  check("那當店長多久","約 3 年","contact#career",check("Tomods的工作","排班","contact#career"));
+  check("那康是美呢","OPENPOINT","trend#competition",check("工作經歷","築心","contact#career"));
+  check("損益兩平怎麼算","邊際貢獻","calculator",["dashboard"]);
+});
+test("explicit financial subjects outrank metric keywords and previous topics",()=>{
+  check("2025 年臺灣藥妝市場的毛利率是多少？","沒有提供全產業毛利率","trend#market");
+  check("松本清 2025 年營益率多少？","沒有公開該品牌","trend#competition");
+  check("Tomod’s 2024 年財報","沒有公開該品牌","trend#competition");
+  check("2025 年臺灣藥妝市場營收是多少？","2,160 億元","trend#market",["dashboard2025"]);
+  check("2024 年藥妝產業營收","2,132 億元","trend#market",["dashboard"]);
+  check("那毛利率呢？","沒有提供全產業毛利率","trend#market",["growthComparison"]);
+  check("那營益率呢？","沒有公開該品牌","trend#competition",["matsukiyo"]);
+  check("統一超 2025 年營益率多少？","營益率 3.97%","dashboard#table-title",["growthComparison"]);
+  check("統一超 2025 Q1 財報","營益率 4.28%","dashboard#table-title");
+  check("缺貨要怎麼處理","定期盤點","contact#competencies",["dashboard2025"]);
+  check("損益試算毛利率","邊際貢獻","calculator",["dashboard"]);
+  check("統一超與松本清的營收","不同統計口徑",null);
+});
+test("all demo quarters and annual totals match actual dashboard data",()=>{
+  const demo=JSON.parse(read("dashboard.html").match(/const DEMO=Object\.freeze\((\[[\s\S]+?\])\.map/)[1]);
+  const fmt=n=>n.toLocaleString("en-US");
+  for(const [year,q,revenue,gross,operating,net] of demo){
+    const r=answerFor(`統一超 ${year} Q${q} 財報`,{topics:[]});
+    for(const n of [revenue,gross,operating,net])assert.ok(r.answer.includes(fmt(n)),r.answer);
+    assert.ok(r.answer.includes((gross/revenue*100).toFixed(2)),r.answer);
+  }
+  for(const year of [2024,2025]){
+    const r=answerFor(`統一超 ${year} 年財報`,{topics:[]});
+    for(const i of [2,3,4,5])assert.ok(r.answer.includes(fmt(demo.filter(d=>d[0]===year).reduce((a,d)=>a+d[i],0))),r.answer);
+  }
+});
+test("four shortcuts remain and current destinations exist",()=>{
+  for(const [topic,destination] of [["introduction","contact#career"],["research","trend#market"],["skills","contact#competencies"],["contact","contact#contact-methods"]]){
+    const r=combine([topic]);assert.equal(r.links.length,1);
+    const [label,page,anchor]=r.links[0];assert.equal(page+"#"+anchor,destination);
+    assert.ok(read(sites[page]).includes('id="'+anchor+'"'));
+  }
+});
