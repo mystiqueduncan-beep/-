@@ -19,8 +19,14 @@ a{color:#255643;text-underline-offset:.18em}a:hover{text-decoration-thickness:2p
 @media(max-width:820px){.chart-grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.shell{width:calc(100% - 24px)}.top{flex-wrap:wrap;gap:3px 10px}.slicers{grid-template-columns:1fr}.chart-wrap{height:248px}.hero .subtitle{letter-spacing:.025em}.btn{white-space:normal}.kpi{padding:10px}}
 @media print{@page{size:A4 landscape;margin:9mm}body{font-size:10pt;background:white;color:#202d28}main.shell,.footer.shell{width:100%}.top,.controls,.slicers,.screen-only,.skip{display:none!important}.hero{padding:12px;border:1px solid #555;background:white;color:#202d28}.hero h1{font-size:23pt}.hero p,.hero .edition,.hero .subtitle{color:#303e35}.panel{padding:10px;margin-top:8px;break-inside:avoid}.chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-wrap{height:165px}.table-view{overflow:visible}table{min-width:0;font-size:8.5pt}th,td{padding:3px 4px}thead th{background:white;color:#202d28;border-bottom:1px solid black}.footer{padding:10px 0 0;break-inside:avoid}.footer a[href^="https:"]::after{content:" (" attr(href) ")";font-size:8pt;font-weight:400;overflow-wrap:anywhere}}
+/* Shared four-item navigation; keep the single-file dashboard and its existing CSP. */
+.lp-nav{display:flex!important;flex-wrap:wrap;align-items:center;gap:clamp(10px,2vw,24px)!important}
+.lp-nav>a{font-size:.9rem!important;font-weight:700;text-decoration:none;color:inherit;white-space:nowrap}
+.lp-nav>a[aria-current=page]{text-decoration:underline;text-underline-offset:.25em}
+.top.shell{flex-wrap:wrap}
+@media(max-width:640px){.lp-nav{gap:8px 13px!important}.lp-nav>a{font-size:.84rem!important}}
 </style>
-<link rel="stylesheet" href="assets/home-about-layout.css?v=20261221"></head>
+</head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
 <header class="top shell"><span class="edition" lang="en">RETAIL PORTFOLIO / BUSINESS INTELLIGENCE</span><nav aria-label="網站導覽" class="lp-nav"><a href="index.html">首頁</a><a href="trend.html#top">專題研究</a><a href="dashboard.html" aria-current="page">戰情室</a><a href="contact.html">關於我</a></nav></header>
