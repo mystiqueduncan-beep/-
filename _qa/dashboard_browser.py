@@ -13,6 +13,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = "https://portfolio.test/dashboard.html"
+LAYOUT = "https://portfolio.test/assets/home-about-layout.css?v=20261221"
 HTML = (ROOT / "dashboard.html").read_text()
 CHART = "https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
 SHEET = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"
@@ -79,6 +80,7 @@ def test(browser, profile, vendors, full):
     page.on("request", lambda request: requests.append(request.url))
     page.route("**/*", lambda route: route.abort())
     page.route(URL, lambda route: route.fulfill(content_type="text/html; charset=utf-8", body=HTML))
+    page.route(LAYOUT, lambda route: route.fulfill(content_type="text/css; charset=utf-8", body=(ROOT / "assets/home-about-layout.css").read_bytes()))
     for url in vendors:
         page.route(url, lambda route: route.fulfill(content_type="application/javascript", headers={"access-control-allow-origin": "*"}, body=vendors[route.request.url]))
     page.goto(URL, wait_until="domcontentloaded")
@@ -155,7 +157,8 @@ def test(browser, profile, vendors, full):
             violations=page.evaluate("async () => (await axe.run()).violations.map(v=>[v.id,v.nodes.map(n=>n.target)])")
             assert not violations,violations
     assert not errors, errors
-    assert all(url in [URL, CHART, SHEET] for url in requests), requests
+    assert LAYOUT in requests, "Shared layout stylesheet was not requested"
+    assert all(url in [URL, LAYOUT, CHART, SHEET] for url in requests), requests
     print("BI dashboard OK",browser.browser_type.name,profile["viewport"]["width"],"real CDN" if vendors else "CDN blocked")
     page.close()
 
