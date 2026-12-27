@@ -6,5 +6,9 @@
   [
     "  <link rel=\"canonical\" href=\"https://mystiqueduncan-beep.github.io/-/data-visualization.html\">\n  <link rel=\"stylesheet\" href=\"assets/data-visualization.css\">\n</head>\n<body>\n  <a class=\"skip-link\" href=\"#main\">跳到圖表索引</a>\n  <header class=\"masthead\">\n    <a class=\"brand\" href=\"trend.html\"><span>RESEARCH MINI ZINE</span><b>藥妝研究手帖</b></a>\n  </header>\n  <main id=\"main\">\n",
     "  <link rel=\"canonical\" href=\"https://mystiqueduncan-beep.github.io/-/data-visualization.html\">\n  <link rel=\"stylesheet\" href=\"assets/data-visualization.css\">\n<link rel=\"stylesheet\" href=\"assets/home-about-layout.css?v=20261221\"></head>\n<body>\n  <a class=\"skip-link\" href=\"#main\">跳到圖表索引</a>\n  <header class=\"masthead\">\n    <a class=\"brand\" href=\"trend.html\"><span>RESEARCH MINI ZINE</span><b>藥妝研究手帖</b></a>\n  <nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\">首頁</a><a href=\"trend.html#top\">專題研究</a><a href=\"dashboard.html\">戰情室</a><a href=\"contact.html\">關於我</a></nav>\n  </header>\n  <main id=\"main\">\n"
+  ],
+  [
+    "圖表、來源與調查限制集中在研究頁。從想看的問題直接進入對應章節。",
+    "選擇想了解的主題，閱讀市場數據、圖表與資料來源。"
   ]
 ]
