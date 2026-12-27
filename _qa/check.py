@@ -377,7 +377,7 @@ for rel,old in base.items():
    if literal not in compact(''.join(p.text)):errors.append(rel+': education '+literal)
 # Unified navigation and destination paths are static, including without JS.
 home=(ROOT/'index.html').read_text(encoding='utf-8')
-wanted_nav=[('index.html','首頁'),('trend.html#top','專題研究'),('dashboard.html','戰情室'),('contact.html','關於我')]
+wanted_nav=[('index.html','首頁'),('trend.html#top','市場研究'),('dashboard.html','財務分析'),('contact.html','關於我')]
 for name in ('index.html','trend.html','contact.html','calculator.html','dashboard.html','data-visualization.html'):
  layout=(ROOT/name).read_text(encoding='utf-8')
  nav=re.search(r'<nav aria-label="網站導覽" class="lp-nav">(.*?)</nav>',layout)

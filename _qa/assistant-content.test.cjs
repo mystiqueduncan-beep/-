@@ -16,6 +16,7 @@ const sites={home:"index.html",contact:"contact.html",trend:"trend.html",dashboa
 function check(q, fragment, target, previous=[]){
   const r=answerFor(q,{topics:previous});
   assert.ok(r.answer.includes(fragment),q+" → "+r.answer);
+  assert.ok(!/戰情室|專題研究/.test(r.answer),q+" → obsolete label");
   assert.equal(r.links.length,target?1:0,q);
   if(target){
     const [label,page,anchor]=r.links[0];
@@ -25,7 +26,7 @@ function check(q, fragment, target, previous=[]){
   return Array.from(r.topics);
 }
 const cases=[
- ["你有哪些作品？","企業財報戰情室","home#research"],
+ ["你有哪些作品？","企業財務分析","home#research"],
  ["請問你住哪裡？","桃園市大園區","contact"],
  ["你現在在哪工作","未載明目前任職單位","contact#career"],
  ["想應徵哪個職位","未指定應徵公司或職位","contact#career"],
@@ -40,6 +41,11 @@ const cases=[
  ["總部促銷如何執行","門市檢查重點","contact#competencies"],
  ["聯絡方式","電話、Email 或 LINE","contact#contact-methods"],
  ["戰情室","2024 Q1 至 2025 Q4","dashboard"],
+ ["財務分析","2024 Q1 至 2025 Q4","dashboard"],
+ ["寶雅財務分析","市場研究沒有收錄各品牌","trend#competition"],
+ ["市場研究","藥妝市場研究","trend#market"],
+ ["介紹市場研究","藥妝市場研究","trend#market"],
+ ["專題研究","藥妝市場研究","trend#market"],
  ["2026年統一超財報","沒有該年度","dashboard"],
  ["毛利率怎麼算","營業毛利÷營業收入","dashboard#chart-margin-title"],
  ["如何上傳Excel","不上傳","dashboard#source-heading"],
