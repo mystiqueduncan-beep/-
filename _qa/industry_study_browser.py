@@ -42,8 +42,16 @@ try:
                 expect(page).to_have_url(base+"trend.html#top")
                 assert page.locator('main > section').evaluate_all("(list)=>list.map(x=>x.id)")==sections
                 assert page.locator('.lp-index a').evaluate_all("(list)=>list.map(x=>x.hash.slice(1))")==sections
-                assert page.locator('main figure').count()==7
-                assert page.locator('tbody tr').count()==4
+                assert page.locator('main figure').count()==8
+                assert page.locator('.format-card').count()==5
+                assert page.locator('.format-brand').count()==11
+                assert page.locator('.format-brand strong').all_text_contents()==[
+                    '屈臣氏','康是美','松本清','Tomod’s（三友藥妝）','日藥本舖','札幌藥粧','寶雅','大樹藥局','丁丁藥局','佑全保健藥妝','杏一']
+                assert page.locator('.format-brand a[target="_blank"][rel="noopener noreferrer"]').count() >= 11
+                for card in page.locator('.format-card').all():
+                    assert card.evaluate("(el)=>el.scrollWidth<=el.clientWidth+1"),(engine,width,'brand card overflow')
+                assert not page.locator('.preview-note').count()
+                assert '研究頁完整預覽' not in page.locator('body').inner_text()
                 assert page.locator('[data-phase-card], [data-owner], .metric-tile').count()==0
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),(engine,width,'overflow')
                 page.locator('.lp-index a[href="#consumer"]').click()
@@ -101,6 +109,11 @@ try:
                     ("網購佔比","162 億元","trend.html#consumer"),
                     ("那2019年呢","4.0%","trend.html#consumer"),
                     ("屈臣氏和康是美差異","OPENPOINT","trend.html#competition"),
+                    ("台灣藥妝店有哪些","寶雅","trend.html#competition"),
+                    ("日藥本舖特色","日本特色商品","trend.html#competition"),
+                    ("大樹藥局","處方領藥","trend.html#competition"),
+                    ("寶雅 2025 年營收","沒有公開該品牌","trend.html#competition"),
+                    ("札幌藥粧與佑全的關係","旗下通路品牌","trend.html#competition"),
                     ("缺貨要怎麼處理","定期盤點","contact.html#competencies"),
                     ("聯絡方式","電話、Email 或 LINE","contact.html#contact-methods"),
                 ]:
@@ -120,6 +133,7 @@ try:
             expect(page.get_by_role('heading',name='研究結論',exact=True)).to_be_visible()
             assert page.locator('.viz-key:disabled').count()==6
             assert page.locator('.ledger-cell').count()==7
+            assert page.locator('.format-brand').count()==11
             page.emulate_media(media='print')
             expect(page.locator('#sources')).to_be_visible()
             static.close();browser.close()

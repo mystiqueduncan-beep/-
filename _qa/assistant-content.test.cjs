@@ -60,7 +60,18 @@ const cases=[
  ["Tomods品牌特色","駐店藥師","trend#competition"],
  ["松本清有哪些特色","獨家系列","trend#competition"],
  ["松本清的市佔率是多少","沒有品牌市占率","trend#competition"],
- ["四家品牌比較","康是美","trend#competition"],
+ ["四家品牌比較","11 個代表品牌","trend#competition"],
+ ["台灣藥妝店有哪些","寶雅","trend#competition"],
+ ["主要通路有哪些品牌","杏一","trend#competition"],
+ ["寶雅是不是藥妝店","美妝生活專賣通路","trend#competition"],
+ ["日藥本舖的特色？","日本特色商品","trend#competition"],
+ ["札幌藥妝","佑全藥品旗下","trend#competition"],
+ ["大樹藥局有哪些商品","處方領藥","trend#competition"],
+ ["丁丁藥局","婦嬰","trend#competition"],
+ ["佑全保健藥妝","社區藥事服務","trend#competition"],
+ ["杏一的定位是什麼","醫療用品通路","trend#competition"],
+ ["札幌藥粧與佑全的關係","旗下通路品牌","trend#competition"],
+ ["Tomod’s有自己的品牌嗎","DOOU","trend#competition"],
  ["資料來源","研究限制","trend#sources"],
  ["前三個月會做什麼？","不提供門市執行方案","trend#conclusion"],
  ["明天會下雨嗎","沒有明確對應的資料",null],
@@ -86,6 +97,12 @@ test("explicit financial subjects outrank metric keywords and previous topics",(
   check("那毛利率呢？","沒有提供全產業毛利率","trend#market",["growthComparison"]);
   check("那營益率呢？","沒有公開該品牌","trend#competition",["matsukiyo"]);
   check("統一超 2025 年營益率多少？","營益率 3.97%","dashboard#table-title",["growthComparison"]);
+  for(const brand of ["寶雅","日藥本舖","札幌藥粧","大樹藥局","丁丁藥局","佑全","杏一"]){
+    check(brand+" 2025 年營益率","沒有公開該品牌","trend#competition",["dashboard2025"]);
+    check(brand+" 的市占率是多少","沒有品牌市占率","trend#competition");
+  }
+  check("那營益率呢","沒有公開該品牌","trend#competition",check("寶雅","美妝生活","trend#competition"));
+  check("統一超 2025 年營益率多少","營益率 3.97%","dashboard#table-title",["poya"]);
   check("統一超 2025 Q1 財報","營益率 4.28%","dashboard#table-title");
   check("缺貨要怎麼處理","定期盤點","contact#competencies",["dashboard2025"]);
   check("損益試算毛利率","邊際貢獻","calculator",["dashboard"]);

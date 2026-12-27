@@ -61,7 +61,7 @@
       links: [["查看三項精選作品", "home", "research"], ["閱讀產業研究結論", "trend", "conclusion"]]
     },
     resume: {
-      answer: "網站不再提供獨立簡歷或 PDF；工作經歷仍可在「關於我」查看。",
+      answer: "工作經歷、核心管理能力與教育背景都在「關於我」，可直接閱讀。",
       links: [["查看工作經歷", "contact", "career"]]
     },
     contact: {
@@ -71,7 +71,7 @@
 
   };
 
-  Object.assign(knowledge, {"market":{"answer":"2025 年藥妝零售營業額為 2,160 億元、年增 1.3%；成長率低於前一年，但高於整體零售。","links":[["查看市場走勢","trend","market"]]},"competition":{"answer":"研究比較松本清、Tomod’s、屈臣氏與康是美公開的商品特色、會員及取貨服務，不作市占率或服務品質排名。","links":[["查看業態與品牌","trend","competition"]]},"consumer":{"answer":"2026 年問卷的購買管道選取率：藥妝店 45.2%、網路 42.5%、生活百貨 28.7%、百貨專櫃 24.4%；複選比例不是市占率。","links":[["查看商品與通路","trend","consumer"]]},"sources":{"answer":"原始資料和研究限制都列在專題最後一章。","links":[["查看資料來源","trend","sources"]]},"region":{"answer":"「關於我」整理工作經歷、四項核心管理能力、教育背景與聯絡方式，並標示居住區域為桃園市大園區。","links":[["前往關於我","contact",""]]}});
+  Object.assign(knowledge, {"market":{"answer":"2025 年藥妝零售營業額為 2,160 億元、年增 1.3%；成長率低於前一年，但高於整體零售。","links":[["查看市場走勢","trend","market"]]},"competition":{"answer":"研究涵蓋五類通路、11 個代表品牌：屈臣氏、康是美；松本清、Tomod’s、日藥本舖、札幌藥粧；寶雅；大樹、丁丁、佑全；杏一。依公開商品與服務比較，不作市占或品質排名。","links":[["查看業態與品牌","trend","competition"]]},"consumer":{"answer":"2026 年問卷的購買管道選取率：藥妝店 45.2%、網路 42.5%、生活百貨 28.7%、百貨專櫃 24.4%；複選比例不是市占率。","links":[["查看商品與通路","trend","consumer"]]},"sources":{"answer":"原始資料和研究限制都列在專題最後一章。","links":[["查看資料來源","trend","sources"]]},"region":{"answer":"「關於我」整理工作經歷、四項核心管理能力、教育背景與聯絡方式，並標示居住區域為桃園市大園區。","links":[["前往關於我","contact",""]]}});
   const patterns = [
     ["region", ["志願區域","區域任職","任職區域","希望在哪些區域","到職與排班"]],
     ["roadmap", ["90天","九十天","推進計畫"]],
@@ -157,18 +157,25 @@
   knowledge.onlineSales={answer:"2025 年藥妝業網路銷售額為 162 億元，占當年營業額 7.5%；2021 年也為 7.5%，2022–2025 大致維持 7.2%–7.5%。",links:[["查看網路銷售占比","trend","consumer"]]};
   knowledge.retailFormat={answer:"2025 年全臺藥局 17,590 家、美粧店 7,844 家。北部占各自業態 39.2% 與 48.9%；這是營利事業家數，不是品牌門市數或營收。",links:[["查看業態分布","trend","competition"]]};
   knowledge.growthComparison={answer:"2025 年藥妝業營業額 2,160 億元、年增 1.3%，整體零售則年減 0.2%；2026 年 1–10 月藥妝累計 1,859 億元，不能與全年金額直接比較。",links:[["查看市場走勢","trend","market"]]};
-  knowledge.conclusion={answer:"藥妝市場仍擴大但成長率放緩，醫藥品項占比提高；美粧店更集中於北部及六都，網銷占比在 2021 年跳升後大致持平。",links:[["閱讀研究結論","trend","conclusion"]]};
+  knowledge.conclusion={answer:"藥妝市場仍擴大但成長率放緩，醫藥品項占比提高；不同通路在美妝、保健與照護品項存在交集，透過選品、服務及虛實通路形成差異。",links:[["閱讀研究結論","trend","conclusion"]]};
   Object.assign(knowledge, {
-    careerTarget:{answer:"這是個人作品集，目前未指定應徵公司或職位；「關於我」呈現已公開的工作經歷及管理能力。",links:[["查看關於我","contact","career"]]},
+    careerTarget:{answer:"這是個人作品集，未指定應徵公司或職位。「關於我」呈現工作經歷與管理能力。",links:[["查看關於我","contact","career"]]},
     currentJob:{answer:"網站列出 Tomod’s、築心動物醫院及 Levi’s 的過往經歷，未載明目前任職單位。",links:[["查看工作經歷","contact","career"]]},
     inventory:{answer:"門市營運能力包括定期盤點、缺貨查補及退換貨流程；這些是公開的管理能力，並非研究頁的執行方案。",links:knowledge.skills.links},
     revenueCost:{answer:"門市店長統整營收、追蹤營業目標，定期檢視耗損與消耗品等營運成本。",links:knowledge.skills.links},
     survey:{answer:"創市際調查於 2026/03/12–03/19 進行，對象為 15–64 歲網友，共 1,106 份有效問卷；購買管道可複選，不能當作市占率。",links:[["查看購買管道調查","trend","consumer"]]},
     marketInterpretation:{answer:"2025 年營業額創高、年增率卻由 2024 年 3.1% 降為 1.3%；藥妝領先整體零售是因整體零售轉為年減 0.2%，不是藥妝加速。研究未證明放緩的因果。",links:[["查看市場走勢","trend","market"]]},
     matsukiyo:{answer:"松本清官網列出 W/Mᴬᴬᴬ 等獨家系列、電子會員點數，並提供實體門市與蝦皮商城服務。",links:knowledge.competition.links},
-    tomodsBrand:{answer:"Tomod’s（三友藥妝）公開介紹駐店藥師、按區域需求調整商品，以及台日韓選品。",links:knowledge.competition.links},
+    tomodsBrand:{answer:"Tomod’s（三友藥妝）公開介紹駐店藥師、按區域需求調整商品、日韓選品；2026 年推出自有品牌 DOOU 多友。",links:knowledge.competition.links},
     watsons:{answer:"屈臣氏官網提供會員點數和門市快速取貨；取貨受營業時間、庫存及人力限制。",links:knowledge.competition.links},
     cosmed:{answer:"康是美的 OPENPOINT 可在實體門市及網購使用，官網也列出門市取貨公告。",links:knowledge.competition.links},
+    poya:{answer:"寶雅屬美妝生活專賣通路，以美妝、保養及生活用品為核心，與藥妝店在部分商品上競爭。",links:knowledge.competition.links},
+    jpmed:{answer:"日藥本舖以日本特色商品、獨家代理與門市藥師服務為特色。",links:knowledge.competition.links},
+    satudora:{answer:"札幌藥粧為佑全藥品旗下日系通路，與日本合作導入商品。",links:knowledge.competition.links},
+    greattree:{answer:"大樹提供處方領藥、婦嬰、營養保健及醫療器材。",links:knowledge.competition.links},
+    tintin:{answer:"丁丁藥局提供家庭健康照護、婦嬰及保健等複合商品。",links:knowledge.competition.links},
+    yourchance:{answer:"佑全保健藥妝以社區藥事服務、保健、婦嬰及醫療器材為重點。",links:knowledge.competition.links},
+    medfirst:{answer:"杏一屬醫療用品通路，提供醫材、居家護理與輔具等服務。",links:knowledge.competition.links},
     dashboardImport:{answer:"先下載標準 CSV 範本，填入每季營收、毛利、營業利益及稅後淨利；可匯入 UTF-8 CSV 或 Excel 第一個工作表（2 MB 以內）。資料只在分頁處理，不上傳或儲存。",links:[["開啟企業財報戰情室","dashboard","source-heading"]]},
     dashboardRates:{answer:"毛利率＝營業毛利÷營業收入；營益率＝營業利益÷營業收入。戰情室的小計與平均毛利率以金額加總後重算，不直接平均各季百分比。",links:[["查看獲利能力趨勢與表格","dashboard","chart-margin-title"]]},
     dashboardSources:{answer:"戰情室採統一超投資人關係 2024、2025 年合併財報；Goodinfo、財報狗及公開資訊觀測站供查核。Q2–Q4 由累計值相減得到單季。",links:[["查看完整財報來源","dashboard","references"]]},
@@ -229,7 +236,7 @@
 
     const brandTopics = [
       ["matsukiyo",/松本清|matsukiyo/],["tomodsBrand",/tomods|tomod|三友藥妝/],
-      ["watsons",/屈臣氏|watsons/],["cosmed",/康是美|cosmed|openpoint/]
+      ["watsons",/屈臣氏|watsons/],["cosmed",/康是美|cosmed|openpoint/],["poya",/寶雅|poya/],["jpmed",/日藥本舖|日藥本鋪/],["satudora",/札幌藥[妝粧]|satudora/],["greattree",/大樹(?:藥局)?|greattree/],["tintin",/丁丁(?:藥局)?|tintin/],["yourchance",/佑全|yourchance/],["medfirst",/杏一|medfirst/]
     ].filter(([,re])=>re.test(value)).map(([key])=>key);
     // A named company, industry, or calculation is a subject, not a synonym
     // for the dashboard's accounting measures. Resolve it before old context.
@@ -239,7 +246,7 @@
     const calculatorSubject = /損益|打平|試算|邊際貢獻|安全邊際|固定成本|變動成本|敏感度|break.?even/.test(value);
     const financialMeasure = /毛利率|營益率|獲利率|淨利率|稅後淨利|營業毛利|營業利益|利潤率|盈餘|財報|獲利|營收|營業額|收入|年增率|成長率|市[占佔]率/.test(value);
     const profitMeasure = /毛利率|營益率|獲利率|淨利率|稅後淨利|營業毛利|營業利益|利潤率|盈餘|財報|獲利|利潤|毛利|淨利|淨益/.test(value);
-    const brandContext = ["matsukiyo","matsukiyoCompetition","tomodsBrand","watsons","cosmed","competition"].includes(previous);
+    const brandContext = ["matsukiyo","matsukiyoCompetition","tomodsBrand","watsons","cosmed","competition","poya","jpmed","satudora","greattree","tintin","yourchance","medfirst"].includes(previous);
     const marketContext = ["market","growthComparison","marketInterpretation","research","conclusion","productMix","consumer","onlineSales","digital","retailFormat","sources"].includes(previous);
     const financialFollow = /^(?:(?:那|所以|接著|請問|它|這家|這個市場))?(?:20[0-9]{2}年?)?(?:的)?(?:毛利率|營益率|獲利率|淨利率|稅後淨利|營業毛利|營業利益|利潤率|財報|獲利|營收|營業額|收入|年增率|成長率|市[占佔]率)/.test(value);
     if (financialMeasure && dashboardCompany && (brandTopics.length || industrySubject)) {
@@ -247,7 +254,7 @@
     }
     if (financialMeasure && !dashboardSubject && !calculatorSubject && !/店長|工作|任職|經歷|管理能力/.test(value) && (brandTopics.length || (brandContext && financialFollow && !industrySubject))) {
       if (/市[占佔]率|市[占佔]/.test(value)) return {...combine(["competition"]),answer:"研究只比較品牌公開商品與服務，沒有品牌市占率、營收或服務品質排名；不能據此判斷哪家最好。"};
-      return {...combine(brandTopics.length===1?brandTopics:["competition"]),answer:"網站研究只比較藥妝品牌的公開商品與服務，沒有公開該品牌的營收、獲利率或財報數值。"};
+      return {...combine(brandTopics.length===1?brandTopics:["competition"]),answer:"本研究比較藥妝通路品牌的公開商品與服務，沒有公開該品牌的營收、獲利率或財報數值。"};
     }
     const industryFinance = !dashboardSubject && !calculatorSubject && (industrySubject || (marketContext && financialFollow));
     if (industryFinance && profitMeasure) return {...combine(["growthComparison"]),answer:"藥妝產業研究提供營業額、成長率、商品結構與通路等統計，沒有提供全產業毛利率、營益率或獲利金額。"};
@@ -292,6 +299,7 @@
     if (/問卷|調查/.test(value) && /樣本|調查期間|受訪|多少人|幾人|幾份|對象/.test(value)) return combine(["survey"]);
     if (/為什麼|為何|原因/.test(value) && /市場|營業額|成長|放緩|大盤/.test(value)) return combine(["marketInterpretation"]);
     if (/市占率|市佔率|市占|市佔|品牌.*排名|品牌.*最好|哪家.*最好|哪間.*最好/.test(value) && (brandTopics.length || /藥妝|品牌|通路/.test(value))) return {...combine(["competition"]),answer:"研究只比較品牌公開商品與服務，沒有品牌市占率、營收或服務品質排名；不能據此判斷哪家最好。"};
+    if (brandTopics.includes("satudora") && brandTopics.includes("yourchance") && /關係|同一|旗下|是不是|公司/.test(value) && !financialMeasure) return {...combine(["competition"]),answer:"札幌藥粧與佑全保健藥妝均為佑全藥品旗下通路品牌；本站把它們按服務定位分組，不當成兩家獨立企業。"};
     if (brandTopics.length && (/品牌|通路|競爭|會員|取貨|獨家|差異|比較|商品|藥師|研究/.test(value) ||
         brandTopics.some(key=>key!=="tomodsBrand") && !/工作|任職|經歷|店長/.test(value))) {
       if (brandTopics.length===1 && brandTopics[0]==="matsukiyo" && /競爭|比較|競品|其他品牌/.test(value)) return combine(["matsukiyoCompetition"]);
@@ -343,7 +351,7 @@
     if (/業態分布|業態比較|藥局.*美[妝粧]店|美[妝粧]店.*藥局|北部占比|六都集中|藥局家數|美[妝粧]店家數|地區分布/.test(value)) return combine(["retailFormat"]);
     if ((industryFinance && /營收|營業額|收入|成長率|市場規模/.test(value)) || /市場規模|市場成長|市場大小|市場有多大|整體零售|零售成長|產業營業額|藥妝.*營業額|藥粧.*營業額|市場走勢|成長率差距/.test(value) || (/2019|2021|2024|2025|2026/.test(value) && /^(那|所以|接著)/.test(value) && ["growthComparison","market","marketInterpretation"].includes(previous))) return combine(["growthComparison"]);
     if (/購買管道|購買通路|購買渠道|哪裡買|消費者怎麼買|複選調查/.test(value)) return combine(["consumer"]);
-    if (/四家品牌|四大品牌|業態與品牌/.test(value)) return combine(["competition"]);
+    if (/四家品牌|四大品牌|主要通路|有哪些品牌|哪些藥妝|通路競爭版圖|業態與品牌|藥[妝粧](?:店|品牌|通路)?(?:有)?哪(?:些|幾)|藥妝店不只|哪些店家|品牌版圖|品牌有哪幾|通路有哪幾|專業連鎖藥局|醫療用品通路/.test(value)) return combine(["competition"]);
     if (short === "inventory" ||
         (/(缺貨|補貨|庫存)/.test(value) && /(怎麼|怎樣|如何|處理|調整|改善|解決|對策|建議)/.test(value) &&
         !/缺貨率.*(?:計算|怎麼算|公式)|報損成本率|安全庫存量.*(?:計算|怎麼算)/.test(value) &&

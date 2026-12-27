@@ -222,7 +222,7 @@ if (ROOT/'.github/workflows/resume-pdf.yml').exists():errors.append('Retired PDF
 if (ROOT/'.github/workflows/print-pdf-sync.yml').exists():errors.append('Obsolete full-portfolio PDF workflow reappeared')
 resume_html=(ROOT/'resume.html').read_text(encoding='utf-8')
 if resume_html.count('<meta name="robots" content="noindex,follow">')!=1:errors.append('Legacy résumé indexing privacy')
-if resume_html!=(ROOT/'mobile-contact.html').read_text(encoding='utf-8').replace('作品集已整合為同一個版本','前往個人及聯絡資訊').replace('前往作品集</a>','前往聯絡頁</a>'):
+if resume_html!=(ROOT/'mobile-contact.html').read_text(encoding='utf-8').replace('前往個人作品集','前往個人及聯絡資訊').replace('前往作品集</a>','前往聯絡頁</a>'):
  errors.append('Legacy résumé must be a contact-only redirect')
 contact_live=(ROOT/'contact.html').read_text(encoding='utf-8')
 if any(term in contact_live for term in ('href="resume.html"','href="resume.pdf"','personal-resume-link','可列印的個人簡歷')):
@@ -424,8 +424,14 @@ if not toc or re.findall(r'href="#([^"]+)"',toc.group(1))!=sections:
  errors.append('trend.html: research contents do not match section order')
 for token in ('2,160','1,859','47.7%','21.4%','45.2%','42.5%','48.2%','22.1%','48.9%','76.5%'):
  if token not in ''.join(page.text):errors.append('trend.html: missing verified data '+token)
-for origin in ('moea.gov.tw','ixresearch.com','tomods.com.tw','watsons.com.tw','cosmed.com.tw','matsumotokiyoshi-tw.com'):
+for origin in ('moea.gov.tw','ixresearch.com','tomods.com.tw','watsons.com.tw','cosmed.com.tw','matsumotokiyoshi-tw.com','poya.com.tw','jpmed.com.tw','yourchance.com.tw','tpex.org.tw','greattree.com.tw','norbelbaby.com.tw','medfirst.com.tw'):
  if origin not in research_owner:errors.append('trend.html: missing source '+origin)
+for brand in ('屈臣氏','康是美','松本清','Tomod’s（三友藥妝）','日藥本舖','札幌藥粧','寶雅','大樹藥局','丁丁藥局','佑全保健藥妝','杏一'):
+ if '<strong>'+brand+'</strong>' not in research_owner:errors.append('trend.html: missing representative brand '+brand)
+if research_owner.count('class="panel format-card"')!=5 or research_owner.count('class="format-brand"')!=11:errors.append('trend.html: retail-format atlas incomplete')
+for name in ('index.html','contact.html','trend.html','calculator.html','dashboard.html','data-visualization.html'):
+ visible=Page((ROOT/name).read_text(encoding='utf-8'))
+ if any(term in ''.join(visible.text) for term in ('尚未更新 GitHub','研究頁完整預覽','這張環圖保留','作品集已整合為同一個版本')):errors.append(name+': internal preview or maintenance note visible')
 if any(term in research_owner for term in ('data-phase-card','data-owner=','metric-tile','90 天','新人帶訓','尖峰排班')):
  errors.append('trend.html: retired execution content still present')
 # Retain previously approved portrait derivatives as provenance backups.
