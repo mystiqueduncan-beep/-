@@ -9,7 +9,7 @@
   const routes = { home:"index.html", trend:"trend.html", contact:"contact.html", calculator:"calculator.html", dashboard:"dashboard.html" };
   const QUICK_QUESTIONS = [
     ["📌","請自我介紹","introduction"],
-    ["📊","介紹你的產業分析專案","research"],
+    ["📊","介紹市場研究","research"],
     ["💼","你的企管核心專長","skills"],
     ["📬","如何聯絡你","contact"]
   ];
@@ -25,7 +25,7 @@
   // dates and the current industry research; answers refer only to published facts.
   const knowledge = {
     introduction: {
-      answer: "黃博詩目前就讀萬能科技大學企業管理系，曾任 Tomod’s 門市店長。這是個人作品集，收錄藥妝產業研究、線上損益試算及企業財報戰情室。",
+      answer: "黃博詩目前就讀萬能科技大學企業管理系，曾任 Tomod’s 門市店長。這是個人作品集，收錄藥妝市場研究、線上損益試算及企業財務分析。",
       links: [["查看工作經歷", "contact", "career"], ["了解作品集", "home", "motivation"]]
     },
     experience: {
@@ -49,16 +49,16 @@
       links: [["閱讀核心管理能力", "contact", "competencies"]]
     },
     research: {
-      answer: "藥妝產業研究比較臺灣藥妝與整體零售的成長，並整理商品結構、線上通路與品牌差異。",
-      links: [["閱讀完整產業研究", "trend", "market"], ["查看研究結論", "trend", "conclusion"]]
+      answer: "藥妝市場研究比較臺灣藥妝與整體零售的成長，並整理商品結構、線上通路與品牌差異。",
+      links: [["閱讀完整市場研究", "trend", "market"], ["查看研究結論", "trend", "conclusion"]]
     },
     education: {
       answer: "目前就讀萬能科技大學企業管理系進修部，2026 年 10 月入學，預計 2030 年 6 月畢業。",
       links: [["查看教育背景", "contact", "education"]]
     },
     motivation: {
-      answer: "首頁的三項精選作品是藥妝產業研究、線上損益試算與企業財報戰情室；工作經歷、核心管理能力、教育背景和聯絡方式集中於「關於我」。",
-      links: [["查看三項精選作品", "home", "research"], ["閱讀產業研究結論", "trend", "conclusion"]]
+      answer: "首頁的三項精選作品是藥妝市場研究、線上損益試算與企業財務分析；工作經歷、核心管理能力、教育背景和聯絡方式集中於「關於我」。",
+      links: [["查看三項精選作品", "home", "research"], ["閱讀市場研究結論", "trend", "conclusion"]]
     },
     resume: {
       answer: "工作經歷、核心管理能力與教育背景都在「關於我」，可直接閱讀。",
@@ -71,7 +71,7 @@
 
   };
 
-  Object.assign(knowledge, {"market":{"answer":"2025 年藥妝零售營業額為 2,160 億元、年增 1.3%；成長率低於前一年，但高於整體零售。","links":[["查看市場走勢","trend","market"]]},"competition":{"answer":"研究涵蓋五類通路、11 個代表品牌：屈臣氏、康是美；松本清、Tomod’s、日藥本舖、札幌藥粧；寶雅；大樹、丁丁、佑全；杏一。依公開商品與服務比較，不作市占或品質排名。","links":[["查看業態與品牌","trend","competition"]]},"consumer":{"answer":"2026 年問卷的購買管道選取率：藥妝店 45.2%、網路 42.5%、生活百貨 28.7%、百貨專櫃 24.4%；複選比例不是市占率。","links":[["查看商品與通路","trend","consumer"]]},"sources":{"answer":"原始資料和研究限制都列在專題最後一章。","links":[["查看資料來源","trend","sources"]]},"region":{"answer":"「關於我」整理工作經歷、四項核心管理能力、教育背景與聯絡方式，並標示居住區域為桃園市大園區。","links":[["前往關於我","contact",""]]}});
+  Object.assign(knowledge, {"market":{"answer":"2025 年藥妝零售營業額為 2,160 億元、年增 1.3%；成長率低於前一年，但高於整體零售。","links":[["查看市場走勢","trend","market"]]},"competition":{"answer":"研究涵蓋五類通路、11 個代表品牌：屈臣氏、康是美；松本清、Tomod’s、日藥本舖、札幌藥粧；寶雅；大樹、丁丁、佑全；杏一。依公開商品與服務比較，不作市占或品質排名。","links":[["查看業態與品牌","trend","competition"]]},"consumer":{"answer":"2026 年問卷的購買管道選取率：藥妝店 45.2%、網路 42.5%、生活百貨 28.7%、百貨專櫃 24.4%；複選比例不是市占率。","links":[["查看商品與通路","trend","consumer"]]},"sources":{"answer":"原始資料和研究限制都列在市場研究最後一章。","links":[["查看資料來源","trend","sources"]]},"region":{"answer":"「關於我」整理工作經歷、四項核心管理能力、教育背景與聯絡方式，並標示居住區域為桃園市大園區。","links":[["前往關於我","contact",""]]}});
   const patterns = [
     ["region", ["志願區域","區域任職","任職區域","希望在哪些區域","到職與排班"]],
     ["roadmap", ["90天","九十天","推進計畫"]],
@@ -139,7 +139,7 @@
   const extra = {
     researchYears:{answer:"營業額比較 2021–2025 全年，另列 2026 年 1–10 月；商品環圖採 2024 年資料，並另比對 2019、2024 和 2025 年。",links:[["查看統計年份與來源","trend","sources"]]},
     matsukiyoCompetition:{answer:"研究把台灣松本清的獨家品牌與會員經營，和其他藥妝通路的藥師諮詢、在地選品及門市取貨等做法比較。",links:[["查看品牌競爭與通路比較","trend","competition"]]},
-    dashboard:{answer:"企業財報與營運戰情室採統一超（2912）2024 Q1 至 2025 Q4 的八季公開合併財報，可依年度或季度篩選，並匯入 CSV／Excel。",links:[["開啟企業財報戰情室","dashboard",""]]},
+    dashboard:{answer:"企業財務分析採統一超（2912）2024 Q1 至 2025 Q4 的八季公開合併財報，可依年度或季度篩選，並匯入 CSV／Excel。",links:[["開啟企業財務分析","dashboard",""]]},
     calculator:{answer:"損益兩平量＝每月固定成本÷單位邊際貢獻（售價減單位變動成本）；最低件數向上取整。可調整四項條件，查看預估每月損益與敏感度。",links:[["開啟線上損益試算","calculator",""]]},
     training:{answer:"帶新人時，先把收銀、補貨、諮詢和退換貨拆成步驟，再針對卡住的地方給回饋。",links:knowledge.skills.links},
     staffing:{answer:"門市排班依平假日客流調整，優先確保尖峰時段的人力。",links:knowledge.skills.links},
@@ -148,7 +148,7 @@
   };
   Object.assign(knowledge,extra);
   // The research page reports industry evidence, not the retired execution proposal.
-  const retiredProposal = {answer:"本作品集的研究頁聚焦臺灣藥妝產業，不提供門市執行方案；可以閱讀研究結論。",links:[["查看產業研究結論","trend","conclusion"]]};
+  const retiredProposal = {answer:"本作品集的研究頁聚焦臺灣藥妝產業，不提供門市執行方案；可以閱讀研究結論。",links:[["查看市場研究結論","trend","conclusion"]]};
   for (const key of ["cases","proposal","strategy","roadmap","metrics","inventory"]) knowledge[key]=retiredProposal;
   knowledge.location={answer:"研究按全臺家數比較兩種業態，美粧店比藥局更集中於北部及六都；這不是選址建議。",links:[["查看業態分布","trend","competition"]]};
   knowledge.digital={answer:"藥妝零售網銷占比在 2021 年升到 7.5%，2022–2025 大致維持在 7.2%–7.5%。",links:[["查看網路銷售占比","trend","consumer"]]};
@@ -176,10 +176,10 @@
     tintin:{answer:"丁丁藥局提供家庭健康照護、婦嬰及保健等複合商品。",links:knowledge.competition.links},
     yourchance:{answer:"佑全保健藥妝以社區藥事服務、保健、婦嬰及醫療器材為重點。",links:knowledge.competition.links},
     medfirst:{answer:"杏一屬醫療用品通路，提供醫材、居家護理與輔具等服務。",links:knowledge.competition.links},
-    dashboardImport:{answer:"先下載標準 CSV 範本，填入每季營收、毛利、營業利益及稅後淨利；可匯入 UTF-8 CSV 或 Excel 第一個工作表（2 MB 以內）。資料只在分頁處理，不上傳或儲存。",links:[["開啟企業財報戰情室","dashboard","source-heading"]]},
-    dashboardRates:{answer:"毛利率＝營業毛利÷營業收入；營益率＝營業利益÷營業收入。戰情室的小計與平均毛利率以金額加總後重算，不直接平均各季百分比。",links:[["查看獲利能力趨勢與表格","dashboard","chart-margin-title"]]},
-    dashboardSources:{answer:"戰情室採統一超投資人關係 2024、2025 年合併財報；Goodinfo、財報狗及公開資訊觀測站供查核。Q2–Q4 由累計值相減得到單季。",links:[["查看完整財報來源","dashboard","references"]]},
-    dashboardSummary:{answer:"公開示範的八季合計營收 688,666,988 仟元、稅後淨利 27,075,721 仟元，加權毛利率 34.26%；可在戰情室依年度、季度查每期數值。",links:[["查看季度財務表","dashboard","table-title"]]},
+    dashboardImport:{answer:"先下載標準 CSV 範本，填入每季營收、毛利、營業利益及稅後淨利；可匯入 UTF-8 CSV 或 Excel 第一個工作表（2 MB 以內）。資料只在分頁處理，不上傳或儲存。",links:[["開啟企業財務分析","dashboard","source-heading"]]},
+    dashboardRates:{answer:"毛利率＝營業毛利÷營業收入；營益率＝營業利益÷營業收入。財務分析頁的小計與平均毛利率以金額加總後重算，不直接平均各季百分比。",links:[["查看獲利能力趨勢與表格","dashboard","chart-margin-title"]]},
+    dashboardSources:{answer:"財務分析頁採統一超投資人關係 2024、2025 年合併財報；Goodinfo、財報狗及公開資訊觀測站供查核。Q2–Q4 由累計值相減得到單季。",links:[["查看完整財報來源","dashboard","references"]]},
+    dashboardSummary:{answer:"公開示範的八季合計營收 688,666,988 仟元、稅後淨利 27,075,721 仟元，加權毛利率 34.26%；可在財務分析頁依年度、季度查每期數值。",links:[["查看季度財務表","dashboard","table-title"]]},
     dashboard2024:{answer:"統一超 2024 年公開合併營收 337,932,397 仟元、營業毛利 115,427,750 仟元、營業利益 13,972,735 仟元、稅後淨利 13,741,439 仟元，毛利率 34.16%、營益率 4.13%。",links:[["查看季度財務表","dashboard","table-title"]]},
     dashboard2025:{answer:"統一超 2025 年公開合併營收 350,734,591 仟元、營業毛利 120,541,316 仟元、營業利益 13,930,024 仟元、稅後淨利 13,334,282 仟元，毛利率 34.37%、營益率 3.97%。",links:[["查看季度財務表","dashboard","table-title"]]},
     calcDefaults:{answer:"預設商圈藥妝門市：售價 150 元、單位變動成本 60 元、每月固定成本 120,000 元、銷量 2,000 件。損益兩平 1,334 件、理論營業額 200,000 元，預估獲利 60,000 元；這是試算情境，非實績。",links:knowledge.calculator.links},
@@ -228,7 +228,7 @@
     // one for a pronoun or a duration question.
     const previous = context.topics.length === 1 ? context.topics[0] : "";
     if (/^(你好|您好|嗨+|哈囉|hello|hi|謝謝(你)?|感謝(你)?)$/.test(value)) {
-      return {answer:/謝|感謝/.test(value) ? "不客氣！想接著了解哪一部分？" : "你好！想看工作經歷，還是了解藥妝研究？", links:[],topics:[]};
+      return {answer:/謝|感謝/.test(value) ? "不客氣！想接著了解哪一部分？" : "你好！想看工作經歷，還是了解市場研究？", links:[],topics:[]};
     }
     if (/天氣|股價|最新新聞|明牌|政治立場|住址|身分證|身份證|銀行帳號|家人電話|生日|性別|健康狀況|前一份薪水|薪資待遇/.test(value)) {
       return {answer:"作品集沒有提供這項資訊。你是想了解工作背景，還是找聯絡方式？",links:[],topics:[]};
@@ -241,31 +241,35 @@
     // A named company, industry, or calculation is a subject, not a synonym
     // for the dashboard's accounting measures. Resolve it before old context.
     const dashboardCompany = /統一超|2912/.test(value);
-    const dashboardSubject = dashboardCompany || /戰情室|財務看板|bidashboard/.test(value);
-    const industrySubject = /藥[妝粧](?:零售|產業|市場|業)|(?:臺灣|台灣).*藥[妝粧]|市場(?:規模|營收|營業額|成長|毛利率|營益率)|整體零售|產業(?:營收|營業額|毛利率|營益率)|藥品、?醫療用品及化[妝粧]品零售業/.test(value);
+    const dashboardSubject = dashboardCompany || /戰情室|財務分析|財報分析|財務看板|bidashboard/.test(value);
+    const industrySubject = /市場研究|藥[妝粧](?:零售|產業|市場|業)|(?:臺灣|台灣).*藥[妝粧]|市場(?:規模|營收|營業額|成長|毛利率|營益率)|整體零售|產業(?:營收|營業額|毛利率|營益率)|藥品、?醫療用品及化[妝粧]品零售業/.test(value);
     const calculatorSubject = /損益|打平|試算|邊際貢獻|安全邊際|固定成本|變動成本|敏感度|break.?even/.test(value);
     const financialMeasure = /毛利率|營益率|獲利率|淨利率|稅後淨利|營業毛利|營業利益|利潤率|盈餘|財報|獲利|營收|營業額|收入|年增率|成長率|市[占佔]率/.test(value);
     const profitMeasure = /毛利率|營益率|獲利率|淨利率|稅後淨利|營業毛利|營業利益|利潤率|盈餘|財報|獲利|利潤|毛利|淨利|淨益/.test(value);
     const brandContext = ["matsukiyo","matsukiyoCompetition","tomodsBrand","watsons","cosmed","competition","poya","jpmed","satudora","greattree","tintin","yourchance","medfirst"].includes(previous);
     const marketContext = ["market","growthComparison","marketInterpretation","research","conclusion","productMix","consumer","onlineSales","digital","retailFormat","sources"].includes(previous);
     const financialFollow = /^(?:(?:那|所以|接著|請問|它|這家|這個市場))?(?:20[0-9]{2}年?)?(?:的)?(?:毛利率|營益率|獲利率|淨利率|稅後淨利|營業毛利|營業利益|利潤率|財報|獲利|營收|營業額|收入|年增率|成長率|市[占佔]率)/.test(value);
-    if (financialMeasure && dashboardCompany && (brandTopics.length || industrySubject)) {
+    if ((financialMeasure || dashboardSubject) && dashboardCompany && (brandTopics.length || industrySubject)) {
       return {answer:"你想查統一超示範財報，還是藥妝產業／品牌的數據？兩者是不同統計口徑。",links:[],topics:[]};
+    }
+    if (dashboardSubject && !dashboardCompany && brandTopics.length) {
+      return {...combine(brandTopics.length===1?brandTopics:["competition"]),answer:"財務分析頁以統一超（2912）為示範；市場研究沒有收錄各品牌的營收或獲利率。"};
     }
     if (financialMeasure && !dashboardSubject && !calculatorSubject && !/店長|工作|任職|經歷|管理能力/.test(value) && (brandTopics.length || (brandContext && financialFollow && !industrySubject))) {
       if (/市[占佔]率|市[占佔]/.test(value)) return {...combine(["competition"]),answer:"研究只比較品牌公開商品與服務，沒有品牌市占率、營收或服務品質排名；不能據此判斷哪家最好。"};
       return {...combine(brandTopics.length===1?brandTopics:["competition"]),answer:"本研究比較藥妝通路品牌的公開商品與服務，沒有公開該品牌的營收、獲利率或財報數值。"};
     }
     const industryFinance = !dashboardSubject && !calculatorSubject && (industrySubject || (marketContext && financialFollow));
-    if (industryFinance && profitMeasure) return {...combine(["growthComparison"]),answer:"藥妝產業研究提供營業額、成長率、商品結構與通路等統計，沒有提供全產業毛利率、營益率或獲利金額。"};
+    if (industryFinance && profitMeasure) return {...combine(["growthComparison"]),answer:"藥妝市場研究提供營業額、成長率、商品結構與通路等統計，沒有提供全產業毛利率、營益率或獲利金額。"};
+    if (/^(?:請)?(?:介紹|看看|查看|前往|開啟)?(?:市場研究|專題研究)(?:是什麼|介紹|嗎)?$/.test(value)) return combine(["research"]);
     const linkedDashboard = previous.startsWith("dashboard") && /^(那|所以|接著|這|剛剛|請問)?(20[0-9]{2}|毛利率|營益率|營收|稅後|資料|來源|匯入|怎麼算)/.test(value);
     const explicitDashboard = dashboardSubject || /財報|營益率|毛利率|稅後淨利|營業毛利|營業利益|csv|xlsx|excel|樞紐|匯入本公司/.test(value);
-    if (/毛利率|獲利率/.test(value) && /店長|門市|工作|管理能力/.test(value) && !/統一超|戰情室|財報|2912/.test(value)) return {...combine(["revenueCost"]),answer:"關於我記載營收與成本檢視、耗損及日常成本控管，但沒有公開個別門市毛利率或改善數值。"};
+    if (/毛利率|獲利率/.test(value) && /店長|門市|工作|管理能力/.test(value) && !/統一超|戰情室|財務分析|財報|2912/.test(value)) return {...combine(["revenueCost"]),answer:"關於我記載營收與成本檢視、耗損及日常成本控管，但沒有公開個別門市毛利率或改善數值。"};
     if (dashboardSubject || (!industryFinance && !calculatorSubject && (explicitDashboard || linkedDashboard))) {
       if (/匯入|上傳|下載.*範本|csv|xlsx|excel|內部資料/.test(value)) return combine(["dashboardImport"]);
       if (/來源|出處|哪來|哪裡來|依據/.test(value)) return combine(["dashboardSources"]);
       const year = value.match(/20[0-9]{2}/)?.[0];
-      if (year && !["2024","2025"].includes(year)) return {...combine(["dashboard"]),answer:"戰情室的公開示範只提供 2024、2025 年八季資料，沒有該年度的公開數值。"};
+      if (year && !["2024","2025"].includes(year)) return {...combine(["dashboard"]),answer:"財務分析頁的公開示範只提供 2024、2025 年八季資料，沒有該年度的公開數值。"};
       const quarter = value.match(/(?:第)?([一二三四1234])季|q([1-4])/);
       if (year && quarter) {
         const q = Number(quarter[2] || ({"一":1,"二":2,"三":3,"四":4}[quarter[1]] || quarter[1]));
@@ -386,9 +390,9 @@
         if(more) return {...combine([previous]),answer:more};
         return {...combine([previous]),answer:"你想深入了解剛剛的哪一部分？"};
       }
-      if (/^管理(呢|方面|相關|經驗)?$/.test(value)) return {answer:"你想了解實際的門市管理經驗，還是這份藥妝產業研究？",links:[],topics:[]};
+      if (/^管理(呢|方面|相關|經驗)?$/.test(value)) return {answer:"你想了解實際的門市管理經驗，還是這份藥妝市場研究？",links:[],topics:[]};
       if (previous && follow) return {answer:"你是在接著問上一題，還是想換個主題？",links:[],topics:[],keepContext:true};
-      return {answer:"這題在作品集沒有明確對應的資料。可以問我工作經歷、藥妝研究、損益試算、財報戰情室或聯絡方式。",links:[],topics:[]};
+      return {answer:"這題在作品集沒有明確對應的資料。可以問我工作經歷、市場研究、損益試算、財務分析或聯絡方式。",links:[],topics:[]};
     }
     if (matched("roadmap")) {
       const other=ranked.find(item=>["contact","education","calculator","resume"].includes(item.key));
@@ -415,7 +419,7 @@
     contact:["education","contact","region","motivation","experience","introduction"]
   };
   const sectionDefs = {
-    home:[["#top .lp-hero","profile","introduction","想先認識我嗎？"],["#motivation","motivation","motivation","想了解作品集嗎？"],["#research","research","research","想看看產業研究嗎？"]],
+    home:[["#top .lp-hero","profile","introduction","想先認識我嗎？"],["#motivation","motivation","motivation","想了解作品集嗎？"],["#research","research","research","想看看市場研究嗎？"]],
     trend:[["#market","market","market","想了解市場趨勢嗎？"],["#consumer","consumer","consumer","想了解商品與通路嗎？"],["#competition","competition","competition","想比較各家品牌嗎？"],["#conclusion","conclusion","conclusion","想看研究結論嗎？"],["#sources","sources","sources","想查看研究來源嗎？"]],
     contact:[["#career","career","experience","想了解工作經歷嗎？"],["#competencies","competencies","skills","想了解管理能力嗎？"],[".candidate-specs-box","profile","region","想看個人資訊嗎？"],["#education","education","education","想了解教育背景嗎？"],["#contact-methods","contact","contact","想找聯絡方式嗎？"]]
   };
@@ -762,7 +766,7 @@
       ["motivation",["home:motivation"],["想了解作品集嗎？","想看看作品集介紹嗎？"]],
       ["skills",["contact:competencies"],["想了解管理能力嗎？","想看看核心專長嗎？"]],
       ["experience",["contact:career","trend:experience"],["想了解工作經歷嗎？","想看看門市實務嗎？"]],
-      ["research",["home:research","trend:*"],["想看看產業研究嗎？","想了解研究重點嗎？"]],
+      ["research",["home:research","trend:*"],["想看看市場研究嗎？","想了解研究重點嗎？"]],
       ["market",["trend:market"],["想了解市場趨勢嗎？","想看看商品結構嗎？"]],
       ["competition",["trend:competition"],["想了解品牌競爭嗎？","想看看品牌定位嗎？"]],
       ["consumer",["trend:consumer"],["想了解消費者行為嗎？","想了解顧客需求嗎？"]],

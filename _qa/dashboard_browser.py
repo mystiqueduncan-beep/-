@@ -95,13 +95,13 @@ def test(browser, profile, vendors, full):
     nav = page.get_by_role("navigation", name="網站導覽")
     expect(nav.locator("a")).to_have_count(4)
     for a, (label, href) in zip(nav.locator("a").all(), [
-        ("首頁", "index.html"), ("專題研究", "trend.html#top"),
-        ("戰情室", "dashboard.html"), ("關於我", "contact.html")
+        ("首頁", "index.html"), ("市場研究", "trend.html#top"),
+        ("財務分析", "dashboard.html"), ("關於我", "contact.html")
     ]):
         expect(a).to_have_text(label)
         expect(a).to_have_attribute("href", href)
         assert a.get_attribute("target") in (None, "_self")
-    expect(nav.locator('[aria-current="page"]')).to_have_text("戰情室")
+    expect(nav.locator('[aria-current="page"]')).to_have_text("財務分析")
     assert nav.evaluate("(el) => getComputedStyle(el).display") == "flex"
     assert nav.evaluate("(el) => getComputedStyle(el).flexWrap") == "wrap"
     assert nav.locator("a").first.evaluate("(el) => getComputedStyle(el).whiteSpace") == "nowrap"

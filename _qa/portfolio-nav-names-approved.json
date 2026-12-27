@@ -1,0 +1,119 @@
+{
+  "index.html": [
+    [
+      "<nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\" aria-current=\"page\">首頁</a><a href=\"trend.html#top\">專題研究</a><a href=\"dashboard.html\">戰情室</a><a href=\"contact.html\">關於我</a></nav>",
+      "<nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\" aria-current=\"page\">首頁</a><a href=\"trend.html#top\">市場研究</a><a href=\"dashboard.html\">財務分析</a><a href=\"contact.html\">關於我</a></nav>",
+      1
+    ],
+    [
+      "assets/ai-assistant.js?v=20261227-industry-retail",
+      "assets/ai-assistant.js?v=20261227-nav-names",
+      1
+    ],
+    [
+      "藥妝產業研究",
+      "藥妝市場研究",
+      3
+    ],
+    [
+      "企業財報戰情室",
+      "企業財務分析",
+      1
+    ],
+    [
+      "<span lang=\"en\">RETAIL RESEARCH</span><span lang=\"ja\">業界研究</span>",
+      "<span lang=\"en\">MARKET RESEARCH</span><span lang=\"ja\">市場分析</span>",
+      1
+    ],
+    [
+      "<span lang=\"en\">FINANCIAL DASHBOARD</span><span lang=\"ja\">財務ダッシュボード</span>",
+      "<span lang=\"en\">FINANCIAL ANALYSIS</span><span lang=\"ja\">財務分析</span>",
+      1
+    ]
+  ],
+  "trend.html": [
+    [
+      "<nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\">首頁</a><a href=\"trend.html#top\" aria-current=\"page\">專題研究</a><a href=\"dashboard.html\">戰情室</a><a href=\"contact.html\">關於我</a></nav>",
+      "<nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\">首頁</a><a href=\"trend.html#top\" aria-current=\"page\">市場研究</a><a href=\"dashboard.html\">財務分析</a><a href=\"contact.html\">關於我</a></nav>",
+      1
+    ],
+    [
+      "assets/ai-assistant.js?v=20261227-industry-retail",
+      "assets/ai-assistant.js?v=20261227-nav-names",
+      1
+    ]
+  ],
+  "contact.html": [
+    [
+      "<nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\">首頁</a><a href=\"trend.html#top\">專題研究</a><a href=\"dashboard.html\">戰情室</a><a href=\"contact.html\" aria-current=\"page\">關於我</a></nav>",
+      "<nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\">首頁</a><a href=\"trend.html#top\">市場研究</a><a href=\"dashboard.html\">財務分析</a><a href=\"contact.html\" aria-current=\"page\">關於我</a></nav>",
+      1
+    ],
+    [
+      "assets/ai-assistant.js?v=20261227-industry-retail",
+      "assets/ai-assistant.js?v=20261227-nav-names",
+      1
+    ]
+  ],
+  "calculator.html": [
+    [
+      "<nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\">首頁</a><a href=\"trend.html#top\">專題研究</a><a href=\"dashboard.html\">戰情室</a><a href=\"contact.html\">關於我</a></nav>",
+      "<nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\">首頁</a><a href=\"trend.html#top\">市場研究</a><a href=\"dashboard.html\">財務分析</a><a href=\"contact.html\">關於我</a></nav>",
+      1
+    ]
+  ],
+  "dashboard.html": [
+    [
+      "<nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\">首頁</a><a href=\"trend.html#top\">專題研究</a><a href=\"dashboard.html\" aria-current=\"page\">戰情室</a><a href=\"contact.html\">關於我</a></nav>",
+      "<nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\">首頁</a><a href=\"trend.html#top\">市場研究</a><a href=\"dashboard.html\" aria-current=\"page\">財務分析</a><a href=\"contact.html\">關於我</a></nav>",
+      1
+    ],
+    [
+      "企業財報戰情室｜統一超 2912",
+      "企業財務分析｜統一超 2912",
+      1
+    ],
+    [
+      ">企業財報與營運戰情室<",
+      ">企業財務分析<",
+      1
+    ],
+    [
+      "FINANCIAL &amp; OPERATING DASHBOARD",
+      "FINANCIAL ANALYSIS",
+      1
+    ],
+    [
+      "lang=\"ja\">財務・経営ダッシュボード<",
+      "lang=\"ja\">財務分析<",
+      1
+    ],
+    [
+      "經營管理專題 · 企業財務",
+      "企業財務 · BUSINESS FINANCE",
+      1
+    ]
+  ],
+  "data-visualization.html": [
+    [
+      "<nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\">首頁</a><a href=\"trend.html#top\">專題研究</a><a href=\"dashboard.html\">戰情室</a><a href=\"contact.html\">關於我</a></nav>",
+      "<nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\">首頁</a><a href=\"trend.html#top\">市場研究</a><a href=\"dashboard.html\">財務分析</a><a href=\"contact.html\">關於我</a></nav>",
+      1
+    ],
+    [
+      "assets/ai-assistant.js?v=20261227-industry-retail",
+      "assets/ai-assistant.js?v=20261227-nav-names",
+      1
+    ],
+    [
+      "專題圖表索引｜藥妝產業研究",
+      "圖表索引｜藥妝市場研究",
+      1
+    ],
+    [
+      "藥妝產業研究的圖表索引",
+      "藥妝市場研究的圖表索引",
+      1
+    ]
+  ]
+}

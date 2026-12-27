@@ -25,6 +25,12 @@ RETIRED_RESUME=json.loads(Path(__file__).with_name("retired_resume_approved.json
 READING_LAYOUT = json.loads(Path(__file__).with_name("editorial_reading_approved.json").read_text(encoding="utf-8"))
 
 def restore_natural_html(name, html):
+    # 2026-12-27: reverse the approved navigation/title and cache-label changes only.
+    labels = json.loads(Path(__file__).with_name("portfolio-nav-names-approved.json").read_text(encoding="utf-8"))
+    if name in {"index.html", "contact.html", "data-visualization.html"}:
+        for old, new, count in reversed(labels[name]):
+            assert html.count(new) == count, (name, "approved navigation wording", new)
+            html = html.replace(new, old, count)
     if name in {"index.html","contact.html","data-visualization.html"}:
         version = 'assets/ai-assistant.js?v=20261227-industry-retail'
         assert html.count(version) == 1, (name, "approved answer revision")

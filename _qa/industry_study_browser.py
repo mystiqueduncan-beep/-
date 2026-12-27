@@ -27,7 +27,7 @@ try:
                 errors=[]
                 page.on("pageerror",lambda e:errors.append(str(e)))
                 page.goto(base+"index.html")
-                assert page.locator('nav.lp-nav a').all_text_contents()==["首頁","專題研究","戰情室","關於我"]
+                assert page.locator('nav.lp-nav a').all_text_contents()==["首頁","市場研究","財務分析","關於我"]
                 assert page.locator('section#competencies').count()==0
                 page.locator('nav.lp-nav a[href="contact.html"]').click()
                 expect(page).to_have_url(base+"contact.html")
@@ -78,15 +78,15 @@ try:
                     bounds=ai.bounding_box()
                     assert bounds['x']+bounds['width']<=width+1 and bounds['y']+bounds['height']<=height+1
                 ai.click()
-                page.get_by_role('button',name='介紹你的產業分析專案').click()
-                expect(page.get_by_role('link',name='閱讀完整產業研究')).to_have_attribute('href','trend.html#market')
+                page.get_by_role('button',name='介紹市場研究').click()
+                expect(page.get_by_role('link',name='閱讀完整市場研究')).to_have_attribute('href','trend.html#market')
                 prompt=page.get_by_role('textbox',name='輸入作品集相關問題')
                 prompt.fill('研究資料是哪一年？')
                 prompt.press('Enter')
                 expect(page.get_by_role('link',name='查看統計年份與來源')).to_have_attribute('href','trend.html#sources')
                 prompt.fill('前三個月會做什麼？')
                 prompt.press('Enter')
-                expect(page.get_by_role('link',name='查看產業研究結論')).to_have_attribute('href','trend.html#conclusion')
+                expect(page.get_by_role('link',name='查看市場研究結論')).to_have_attribute('href','trend.html#conclusion')
                 for question, value, target in [
                     ("商品結構怎麼變？","48.2%","trend.html#product-mix-chart"),
                     ("網路銷售占比？","162 億元","trend.html#consumer"),
@@ -98,8 +98,10 @@ try:
                     ("損益兩平怎麼算？","邊際貢獻","calculator.html"),
                     ("核心管理能力","四項核心管理能力","contact.html#competencies"),
                     ("你有哪些作品？","三項精選作品","index.html#research"),
+                    ("財務分析","2912","dashboard.html"),
                     ("戰情室","2912","dashboard.html"),
                     ("那2025年呢","350,734,591","dashboard.html#table-title"),
+                    ("市場研究","藥妝市場研究","trend.html#market"),
                     ("2025 年臺灣藥妝市場營收是多少？","2,160 億元","trend.html#market"),
                     ("2025 年臺灣藥妝市場的毛利率是多少？","沒有提供全產業毛利率","trend.html#market"),
                     ("松本清 2025 年營益率多少？","沒有公開該品牌","trend.html#competition"),
@@ -120,6 +122,7 @@ try:
                     prompt.fill(question);prompt.press('Enter')
                     latest=page.locator('.bs-ai-message--bot').last
                     expect(latest).to_contain_text(value)
+                    assert '戰情室' not in latest.inner_text()
                     expect(latest.locator('a')).to_have_attribute('href',target)
                     assert latest.locator('a').count()==1
                 assert not errors,(engine,width,errors)
