@@ -58,9 +58,9 @@ const cases=[
  ["為什麼市場成長放緩","未證明放緩的因果","trend#market"],
  ["藥妝研究結論","成長率放緩","trend#conclusion"],
  ["商品結構","48.2%","trend#product-mix-chart"],
- ["網購佔比","162 億元","trend#consumer"],
- ["購買管道","45.2%","trend#consumer"],
- ["問卷多少人","1,106","trend#consumer"],
+ ["網購佔比","162 億元","trend#online-sales"],
+ ["購買管道","45.2%","trend#purchase-channels"],
+ ["問卷多少人","1,106","trend#purchase-channels"],
  ["藥局和美粧店家數","17,590","trend#competition"],
  ["屈臣氏和康是美差異","OPENPOINT","trend#competition"],
  ["Tomods品牌特色","駐店藥師","trend#competition"],
@@ -87,7 +87,7 @@ const cases=[
 test("natural questions route to current portfolio content",()=>{for(const item of cases)check(...item);});
 test("follow-ups and independent topic changes",()=>{
   check("那2024年呢","2,132 億元","trend#market",check("市場有多大","2,160","trend#market"));
-  check("那2019年呢","4.0%","trend#consumer",check("網購佔比","162","trend#consumer"));
+  check("那2019年呢","4.0%","trend#online-sales",check("網購佔比","162","trend#online-sales"));
   check("那2019年呢","56.9%","trend#product-mix-chart",check("商品結構","48.2","trend#product-mix-chart"));
   check("那2025年呢","3,221,803","dashboard#table-title",check("戰情室","6929","dashboard"));
   check("那當店長多久","約 3 年","contact#career",check("Tomods的工作","排班","contact#career"));
@@ -163,4 +163,17 @@ test("CAGR is an explicit estimate, and school has the exact class",()=>{
   check("藥妝市場 CAGR","2.76%","trend#market-cagr");
   check("2026年預估全年營業額","2,251 億元","trend#market-cagr");
   check("哪裡念書","進修部四系1甲","contact#education");
+});
+
+test("consumer evidence routes independently and does not imply shares or earnings",()=>{
+  check("消費者選購考量","價格、產品成分","trend#consumer-decisions");
+  check("男性保養品使用率","46.3%","trend#consumer-decisions");
+  check("女性的彩妝使用率","61.0%","trend#consumer-decisions");
+  check("2026年美妝保養銷售指數","2026 Q3 約 100","trend#beauty-purchases");
+  check("香氛零售銷售額趨勢","136.6%","trend#fragrance-trend");
+  check("香水零售市占率","不包含市場占有率","trend#fragrance-trend");
+  check("全球美妝市場走勢","18%","trend#global-beauty-trends");
+  check("Ulta Beauty","5.8%","trend#global-beauty-trends");
+  check("Ulta 美妝營益率","不提供所詢指標","trend#global-beauty-trends");
+  check("佑全 2025 年營益率","-2.11%","dashboard#table-title",["fragranceTrend"]);
 });

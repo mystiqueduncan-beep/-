@@ -25,6 +25,19 @@ RETIRED_RESUME=json.loads(Path(__file__).with_name("retired_resume_approved.json
 READING_LAYOUT = json.loads(Path(__file__).with_name("editorial_reading_approved.json").read_text(encoding="utf-8"))
 
 def restore_natural_html(name, html):
+    if name=="contact.html":
+        old='<nav class="lp-index" aria-label="本頁目錄"><a href="#career">工作經歷 <span aria-hidden="true">↓</span></a><a href="#competencies">核心管理能力 <span aria-hidden="true">↓</span></a><a href="#education">教育背景 <span aria-hidden="true">↓</span></a><a href="#contact-methods">聯絡方式 <span aria-hidden="true">↓</span></a></nav>'
+        current="<h1>關於我</h1>"
+        assert html.count(current)==1 and old not in html,(name,"approved removal of about shortcuts")
+        html=html.replace(current,current+old,1)
+    if name in {"index.html","contact.html","data-visualization.html","trend.html"}:
+        current="assets/ai-assistant.js?v=20261229-consumer-market"
+        assert html.count(current)==1,(name,"consumer research assistant key")
+        html=html.replace(current,"assets/ai-assistant.js?v=20261228-portfolio-guide",1)
+    if name=="data-visualization.html":
+        current='href="trend.html#purchase-channels">看購買管道圖與樣本說明'
+        assert html.count(current)==1
+        html=html.replace(current,'href="trend.html#consumer">看購買管道圖與樣本說明',1)
     if name in {"index.html","contact.html","data-visualization.html","trend.html"}:
         for asset, prior in (("css","20261218-assistant-style"),("js","20261228-market-cagr")):
             current=f"assets/ai-assistant.{asset}?v=20261228-portfolio-guide"

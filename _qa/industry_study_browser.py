@@ -33,6 +33,8 @@ try:
                 assert page.locator('#research a[href="pitch.html"]').count()==1
                 page.locator('nav.lp-nav a[href="contact.html"]').click()
                 expect(page).to_have_url(base+"contact.html")
+                expect(page.locator("#career,#competencies,#education,#contact-methods")).to_have_count(4)
+                expect(page.locator("nav.lp-index")).to_have_count(0)
                 assert page.locator('#career,#competencies,#education,#contact-methods').evaluate_all("(els)=>els.map(x=>x.id)")==["career","competencies","education","contact-methods"]
                 assert page.locator('#competencies .editorial-card').count()==4
                 assert page.locator('#contact-methods .method-card').count()==3
@@ -45,6 +47,23 @@ try:
                 assert page.locator('main > section').evaluate_all("(list)=>list.map(x=>x.id)")==sections
                 assert page.locator('.lp-index a').evaluate_all("(list)=>list.map(x=>x.hash.slice(1))")==sections
                 assert page.locator('main figure').count()==9
+                expect(page.locator('main > section > header h2')).to_have_text(["市場走勢","消費需求","消費通路","市場發展與研究結論","資料來源與限制"])
+                for target, texts in [
+                    ("#consumer-decisions",["46.3%","79.7%","33.5%","66.1%","28.3%","61.0%","1,106","價格及成分"]),
+                    ("#beauty-purchases",["2024 年第三季","約 102","2026 年第三季約回到 100","未完整揭露"]),
+                    ("#fragrance-trend",["265","627","136.6%","32.8%","香水、香粉"]),
+                    ("#global-beauty-trends",["18%","7.8%","5.8%","單一公司財報"]),
+                ]:
+                    block=page.locator(target)
+                    for t in texts:expect(block).to_contain_text(t)
+                    assert block.evaluate("(e)=>e.scrollWidth<=e.clientWidth+1"),(engine,width,target)
+                    assert block.locator('a[target="_blank"][rel="noopener noreferrer"]').count()>=1
+                for table in page.locator(".demand-table").all():
+                    assert table.evaluate("(e)=>e.scrollWidth<=e.clientWidth+1"),(engine,width,"demand table overflow")
+                assert page.locator("#competition #purchase-channels").count()==1
+                assert page.locator("#competition #online-sales").count()==1
+                assert page.locator("#conclusion #premium-beauty").count()==1
+                assert page.locator("#brand-landscape .format-brand").count()==11
                 assert page.locator('main figure:not(.category-trends)').count()==8
                 assert page.locator('#product-categories .category-grid li').count()==6
                 assert page.locator('#beauty-imports .category-growth-row').count()==5
@@ -102,15 +121,20 @@ try:
                 expect(page.get_by_role('link',name='查看市場研究結論')).to_have_attribute('href','trend.html#conclusion')
                 for question, value, target in [
                     ("商品結構怎麼變？","48.2%","trend.html#product-mix-chart"),
-                    ("網路銷售占比？","162 億元","trend.html#consumer"),
+                    ("網路銷售占比？","162 億元","trend.html#online-sales"),
                     ("藥妝有哪些商品品類？","六大領域","trend.html#product-categories"),
                     ("化妝品進口趨勢？","48.3%","trend.html#beauty-imports"),
                     ("日本藥妝店引進專櫃品牌嗎？","預計 2027/01/30","trend.html#premium-beauty"),
                     ("藥局和美粧店家數？","17,590","trend.html#competition"),
                     ("市場成長與整體零售比較？","1.3%","trend.html#market"),
+                    ("消費者選購考量","價格、產品成分","trend.html#consumer-decisions"),
+                    ("男性保養品使用率","46.3%","trend.html#consumer-decisions"),
+                    ("香氛零售銷售額趨勢","136.6%","trend.html#fragrance-trend"),
+                    ("美妝保養銷售指數","2026 Q3 約 100","trend.html#beauty-purchases"),
+                    ("Ulta Beauty","5.8%","trend.html#global-beauty-trends"),
                     ("藥妝市場 CAGR","2.76%","trend.html#market-cagr"),
                     ("研究結論是什麼？","成長率放緩","trend.html#conclusion"),
-                    ("購買管道調查？","複選","trend.html#consumer"),
+                    ("購買管道調查？","複選","trend.html#purchase-channels"),
                     ("佑全財報","6929","dashboard.html"),
                     ("損益兩平怎麼算？","邊際貢獻","calculator.html"),
                     ("核心管理能力","四項核心管理能力","contact.html#competencies"),
@@ -127,8 +151,8 @@ try:
                     ("佑全 2025 年營益率多少？","營益率 -2.11%","dashboard.html#table-title"),
                     ("毛利率怎麼算？","營業毛利÷營業收入","dashboard.html#chart-margin-title"),
                     ("安全邊際率","33.33%","calculator.html"),
-                    ("網購佔比","162 億元","trend.html#consumer"),
-                    ("那2019年呢","4.0%","trend.html#consumer"),
+                    ("網購佔比","162 億元","trend.html#online-sales"),
+                    ("那2019年呢","4.0%","trend.html#online-sales"),
                     ("屈臣氏和康是美差異","OPENPOINT","trend.html#competition"),
                     ("台灣藥妝店有哪些","寶雅","trend.html#competition"),
                     ("日藥本舖特色","日本特色商品","trend.html#competition"),
@@ -152,7 +176,7 @@ try:
             limited.close()
             static=browser.new_context(java_script_enabled=False)
             page=static.new_page();page.goto(base+'trend.html#cases')
-            expect(page.get_by_role('heading',name='研究結論',exact=True)).to_be_visible()
+            expect(page.get_by_role('heading',name='市場發展與研究結論',exact=True)).to_be_visible()
             assert page.locator('.viz-key:disabled').count()==6
             assert page.locator('.ledger-cell').count()==7
             assert page.locator('.format-brand').count()==11

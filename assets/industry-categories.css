@@ -74,3 +74,24 @@
  display:inline-flex;align-items:center;min-height:28px;min-width:28px;
  padding:2px 3px;line-height:1.4;
 }
+
+/* Consumer evidence: compact, readable tables; retain the existing editorial
+   palette and original chart motion. No hover displacement or extra chart. */
+.demand-panel{min-width:0;padding:16px 18px}
+.demand-panel h3{margin:0 0 9px}
+.demand-table{width:100%;border-collapse:collapse;table-layout:auto;font-size:.88rem;line-height:1.5;font-variant-numeric:tabular-nums}
+.demand-table caption{text-align:left;color:var(--muted);font-size:.77rem;padding:0 0 8px}
+.demand-table th,.demand-table td{padding:8px 5px;text-align:right;border-bottom:1px solid var(--line)}
+.demand-table thead th{background:#e8eee3;color:var(--green)}
+.demand-table th:first-child{text-align:left;overflow-wrap:anywhere}
+.demand-table td{white-space:nowrap}
+#brand-landscape .format-grid{gap:7px}
+#brand-landscape .format-card{padding:11px 14px;gap:8px}
+#brand-landscape .format-card header{padding-bottom:5px;margin-bottom:0}
+#brand-landscape .format-brands li{padding:4px 6px}
+#brand-landscape .format-brands li p{font-size:.81rem;margin:2px 0 0}
+#brand-landscape .format-card h4{font-size:1.05rem}
+#brand-landscape .format-ref a{min-height:24px}
+#global-beauty-trends .finding p{margin:.45em 0}
+@media(max-width:720px){.demand-panel{padding:12px 9px}.demand-table{font-size:.78rem}.demand-table th,.demand-table td{padding:6px 3px}}
+@media print{.demand-panel{break-inside:avoid}.demand-table th,.demand-table td{padding:5px 4px}}
