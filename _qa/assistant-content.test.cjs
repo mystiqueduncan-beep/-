@@ -177,3 +177,16 @@ test("consumer evidence routes independently and does not imply shares or earnin
   check("Ulta 美妝營益率","不提供所詢指標","trend#global-beauty-trends");
   check("佑全 2025 年營益率","-2.11%","dashboard#table-title",["fragranceTrend"]);
 });
+
+test("approved December follow-up: recent market, purchase and channel evidence",()=>{
+  check("2026年11月藥妝零售營業額","191 億元","trend#market");
+  check("2026年1-11月藥妝營業額","2,049 億元","trend#market");
+  check("保養品旺季銷售下滑嗎","5.2%","trend#beauty-purchases");
+  check("2026年美妝保養銷售指數","2026 Q3 約 100","trend#beauty-purchases");
+  check("護髮關注度","站內注意力","trend#category-interest");
+  check("專櫃試用的購物體驗","81.1%","trend#shopping-experience");
+  check("跨境美妝購買動機","64.1%","trend#cross-border-beauty");
+  check("跨境美妝市占率","不是市場占有率","trend#cross-border-beauty");
+  check("購買管道調查樣本","697","trend#purchase-channels");
+  check("佑全2025年營益率","-2.11%","dashboard#table-title",["crossBorderBeauty"]);
+});

@@ -27,3 +27,5 @@
 研究年度營業額及商品圓環兩張原圖以固定 Chart.js 4.4.7／SRI 漸進增強，保留圖例選取、原值、滑鼠 tooltip 和減少動態，CDN 無法載入、停用 JS 或列印時回到原 SVG；不新增重複圖表。
 
 關於我：標題下方四個次目錄入口已依指定刪除，保留四個相應章節 ID 與小助手和其他頁面深連結。
+
+消費市場補充保持靜態資料表，不新增動效；小助手問題連至 #category-interest（圖文關注）、#beauty-purchases（檔期實購）、#shopping-experience（購物體驗）、#cross-border-beauty（跨境問卷），保留原五章與導航。

@@ -95,3 +95,5 @@
 #global-beauty-trends .finding p{margin:.45em 0}
 @media(max-width:720px){.demand-panel{padding:12px 9px}.demand-table{font-size:.78rem}.demand-table th,.demand-table td{padding:6px 3px}}
 @media print{.demand-panel{break-inside:avoid}.demand-table th,.demand-table td{padding:5px 4px}}
+
+#beauty-purchases .inline-stat{font:800 clamp(1.3rem,2.4vw,1.8rem)/1.25 var(--serif);color:#854b3c;font-variant-numeric:tabular-nums;white-space:nowrap}#shopping-experience .demand-table th:first-child{width:75%;white-space:normal}#shopping-experience .demand-table td{width:25%}
