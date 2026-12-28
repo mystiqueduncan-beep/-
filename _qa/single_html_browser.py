@@ -16,8 +16,9 @@ def test_file_pages(browser, chart, sheet):
                 page.on("pageerror",lambda e:errors.append(str(e)))
                 page.on("request",lambda req:requests.append(req.url))
                 page.route("https://**/*",lambda route:route.abort())
-                for url,body in [(CHART,chart),(SHEET,sheet)]:
-                    page.route(url,lambda route,body=body:route.fulfill(body=body,content_type="application/javascript",headers={"access-control-allow-origin":"*"}))
+                vendors={CHART:chart,SHEET:sheet}
+                for url in vendors:
+                    page.route(url,lambda route:route.fulfill(body=vendors[route.request.url],content_type="application/javascript",headers={"access-control-allow-origin":"*"}))
                 page.goto(path.as_uri(),wait_until="domcontentloaded")
                 expect(page.locator(".bs-ai-launcher")).to_be_visible()
                 expect(page.locator(".bs-ai-calculator")).to_be_visible()
