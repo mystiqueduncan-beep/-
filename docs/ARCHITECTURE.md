@@ -37,3 +37,7 @@
 頁內先提供可讀語意 HTML，再由 JS 補上操作；既有圖片使用適合的 WebP／延遲載入與尺寸設定，外部 Google Fonts 保有字型備援，延後載入的 JS 及資產版號應保留。效能修改優先減少冗餘載入、位移和重複計算，不在整頁範圍新增 JS 框架或不必要的遮罩。
 
 三個主要頁共用 `assets/editorial-reading.css`；保留原網址 `contact.html`。首頁原 `#career`、`#cases`、`#proposal` 由 `editorial-legacy-links.js` 導到新位置，停用 JS 仍可使用原錨點處的連結。
+
+## 商務策略提案
+
+`pitch.html` 為獨立單檔 HTML（內嵌 CSS／JS、固定版本且 SRI 驗證的 Chart.js）。首頁第四張作品卡及 AI 小助手連入六頁簡報；七個正式頁均載入同一套浮動工具，簡報播放器控制列與右下工具分開避免遮擋。八季 DATA 必須與 dashboard DEMO 完全一致；更新資料時同步 KPI、洞察、備援表格、引用及測試。

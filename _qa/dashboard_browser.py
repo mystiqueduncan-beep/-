@@ -79,9 +79,17 @@ def test(browser, profile, vendors, full):
     page.on("request", lambda request: requests.append(request.url))
     page.route("**/*", lambda route: route.abort())
     page.route(URL, lambda route: route.fulfill(content_type="text/html; charset=utf-8", body=HTML))
+    local_assets={URL.rsplit("/",1)[0]+"/assets/"+name:ROOT/"assets"/name.split("?",1)[0] for name in ("ai-assistant.css?v=20261218-assistant-style","ai-assistant.js?v=20261228-pitch-tools","portfolio-site-controls.css?v=20261228")}
+    def fulfill_local(route):
+        path=local_assets[route.request.url]
+        route.fulfill(content_type="text/css" if path.suffix==".css" else "application/javascript",body=path.read_bytes())
+    for asset_url in local_assets:
+        page.route(asset_url,fulfill_local)
     for url in vendors:
         page.route(url, lambda route: route.fulfill(content_type="application/javascript", headers={"access-control-allow-origin": "*"}, body=vendors[route.request.url]))
     page.goto(URL, wait_until="domcontentloaded")
+    expect(page.locator(".bs-ai-calculator")).to_be_visible()
+    expect(page.locator(".bs-ai-launcher")).to_be_visible()
     expect(page.locator("#k-revenue")).to_have_text("688,666,988")
     expect(page.locator("#k-gross")).to_have_text("235,969,066")
     expect(page.locator("#k-net")).to_have_text("27,075,721")
@@ -93,10 +101,10 @@ def test(browser, profile, vendors, full):
     # Internal shared navigation stays in the same tab; every external
     # financial citation still requires the original new-tab security attributes.
     nav = page.get_by_role("navigation", name="網站導覽")
-    expect(nav.locator("a")).to_have_count(4)
+    expect(nav.locator("a")).to_have_count(5)
     for a, (label, href) in zip(nav.locator("a").all(), [
         ("首頁", "index.html"), ("市場研究", "trend.html#top"),
-        ("財務分析", "dashboard.html"), ("關於我", "contact.html")
+        ("財務分析", "dashboard.html"), ("策略提案","pitch.html"), ("關於我", "contact.html")
     ]):
         expect(a).to_have_text(label)
         expect(a).to_have_attribute("href", href)
@@ -106,7 +114,7 @@ def test(browser, profile, vendors, full):
     assert nav.evaluate("(el) => getComputedStyle(el).flexWrap") == "wrap"
     assert nav.locator("a").first.evaluate("(el) => getComputedStyle(el).whiteSpace") == "nowrap"
     for a in page.locator("a:not(nav[aria-label='網站導覽'] a)").all():
-        if not a.get_attribute("href").startswith("#"):
+        if a.get_attribute("href").startswith("https://"):
             expect(a).to_have_attribute("target","_blank")
             expect(a).to_have_attribute("rel","noopener noreferrer")
     old=page.locator("#years").get_by_role("button",name="2025",exact=True)
@@ -158,7 +166,7 @@ def test(browser, profile, vendors, full):
             violations=page.evaluate("async () => (await axe.run()).violations.map(v=>[v.id,v.nodes.map(n=>n.target)])")
             assert not violations,violations
     assert not errors, errors
-    assert all(url in [URL, CHART, SHEET] for url in requests), requests
+    assert all(url in [URL, CHART, SHEET,*local_assets] for url in requests), requests
     print("BI dashboard OK",browser.browser_type.name,profile["viewport"]["width"],"real CDN" if vendors else "CDN blocked")
     page.close()
 

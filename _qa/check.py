@@ -377,12 +377,16 @@ for rel,old in base.items():
    if literal not in compact(''.join(p.text)):errors.append(rel+': education '+literal)
 # Unified navigation and destination paths are static, including without JS.
 home=(ROOT/'index.html').read_text(encoding='utf-8')
-wanted_nav=[('index.html','首頁'),('trend.html#top','市場研究'),('dashboard.html','財務分析'),('contact.html','關於我')]
-for name in ('index.html','trend.html','contact.html','calculator.html','dashboard.html','data-visualization.html'):
+wanted_nav=[('index.html','首頁'),('trend.html#top','市場研究'),('dashboard.html','財務分析'),('pitch.html','策略提案'),('contact.html','關於我')]
+for name in ('index.html','trend.html','contact.html','calculator.html','dashboard.html','data-visualization.html','pitch.html'):
  layout=(ROOT/name).read_text(encoding='utf-8')
  nav=re.search(r'<nav aria-label="網站導覽" class="lp-nav">(.*?)</nav>',layout)
  if not nav or re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>',nav.group(1))!=wanted_nav:
   errors.append(name+': inconsistent common navigation')
+ if layout.count('class="portfolio-back-to-top__link"')!=1 or 'href="#top" class="portfolio-back-to-top__link"' not in layout:
+  errors.append(name+': missing common return-to-top')
+ if 'assets/ai-assistant.js?v=20261228-pitch-tools' not in layout or 'assets/portfolio-site-controls.css?v=20261228' not in layout:
+  errors.append(name+': missing common controls')
  if 'data-keycap-marquee' in layout:
   errors.append(name+': obsolete duplicated chapter strip')
 contact_source=(ROOT/'contact.html').read_text(encoding='utf-8')
@@ -429,7 +433,7 @@ for origin in ('moea.gov.tw','ixresearch.com','tomods.com.tw','watsons.com.tw','
 for brand in ('屈臣氏','康是美','松本清','Tomod’s（三友藥妝）','日藥本舖','札幌藥粧','寶雅','大樹藥局','丁丁藥局','佑全保健藥妝','杏一'):
  if '<strong>'+brand+'</strong>' not in research_owner:errors.append('trend.html: missing representative brand '+brand)
 if research_owner.count('class="panel format-card"')!=5 or research_owner.count('class="format-brand"')!=11:errors.append('trend.html: retail-format atlas incomplete')
-for name in ('index.html','contact.html','trend.html','calculator.html','dashboard.html','data-visualization.html'):
+for name in ('index.html','contact.html','trend.html','calculator.html','dashboard.html','data-visualization.html','pitch.html'):
  visible=Page((ROOT/name).read_text(encoding='utf-8'))
  if any(term in ''.join(visible.text) for term in ('尚未更新 GitHub','研究頁完整預覽','這張環圖保留','作品集已整合為同一個版本')):errors.append(name+': internal preview or maintenance note visible')
 if any(term in research_owner for term in ('data-phase-card','data-owner=','metric-tile','90 天','新人帶訓','尖峰排班')):

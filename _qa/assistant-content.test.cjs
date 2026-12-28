@@ -12,7 +12,7 @@ const context={window:{matchMedia:()=>({matches:true}),location:{pathname:"/inde
 vm.createContext(context);
 vm.runInContext(source.replace(marker,"  globalThis.guide={answerFor,combine};\n"+marker),context);
 const {answerFor,combine}=context.guide;
-const sites={home:"index.html",contact:"contact.html",trend:"trend.html",dashboard:"dashboard.html",calculator:"calculator.html"};
+const sites={home:"index.html",contact:"contact.html",trend:"trend.html",dashboard:"dashboard.html",calculator:"calculator.html",pitch:"pitch.html"};
 function check(q, fragment, target, previous=[]){
   const r=answerFor(q,{topics:previous});
   assert.ok(r.answer.includes(fragment),q+" → "+r.answer);
@@ -127,8 +127,8 @@ test("all demo quarters and annual totals match actual dashboard data",()=>{
     for(const i of [2,3,4,5])assert.ok(r.answer.includes(fmt(demo.filter(d=>d[0]===year).reduce((a,d)=>a+d[i],0))),r.answer);
   }
 });
-test("four shortcuts remain and current destinations exist",()=>{
-  for(const [topic,destination] of [["introduction","contact#career"],["research","trend#market"],["skills","contact#competencies"],["contact","contact#contact-methods"]]){
+test("four original shortcuts and new pitch shortcut remain",()=>{
+  for(const [topic,destination] of [["introduction","contact#career"],["research","trend#market"],["skills","contact#competencies"],["contact","contact#contact-methods"],["pitch","pitch#slide-1"]]){
     const r=combine([topic]);assert.equal(r.links.length,1);
     const [label,page,anchor]=r.links[0];assert.equal(page+"#"+anchor,destination);
     assert.ok(read(sites[page]).includes('id="'+anchor+'"'));
@@ -143,4 +143,14 @@ test("product category and prestige research use separate evidence",()=>{
   check("2026年化妝品進口值","沒有 2025 年以後","trend#beauty-imports");
   check("日本藥妝店引進專櫃品牌嗎？","預計 2027/01/30","trend#premium-beauty");
   check("Olive Young專櫃美妝市占率","沒有收錄","trend#premium-beauty");
+});
+
+ test("pitch data and routing are separate from industry and financial topics",()=>{
+  const previous=check("介紹商務策略提案","示範目標","pitch#slide-1");
+  check("那KPI目標呢","Q1","pitch#slide-5",previous);
+  check("統一超 2025 年營益率多少","3.97%","dashboard#table-title",previous);
+  check("有哪些專案","互動式商務策略提案","home#research");
+  const dashboard=JSON.parse(read("dashboard.html").match(/const DEMO=Object\.freeze\((\[[\s\S]+?\])\.map/)[1]);
+  const pitch=JSON.parse(read("pitch.html").match(/const DATA = (\[[^;]+\]);/)[1]);
+  assert.deepEqual(pitch,dashboard);
 });

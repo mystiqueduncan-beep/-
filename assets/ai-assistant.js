@@ -6,12 +6,13 @@
 (() => {
   "use strict";
 
-  const routes = { home:"index.html", trend:"trend.html", contact:"contact.html", calculator:"calculator.html", dashboard:"dashboard.html" };
+  const routes = { home:"index.html", trend:"trend.html", contact:"contact.html", calculator:"calculator.html", dashboard:"dashboard.html", pitch:"pitch.html" };
   const QUICK_QUESTIONS = [
     ["📌","請自我介紹","introduction"],
     ["📊","介紹市場研究","research"],
     ["💼","你的企管核心專長","skills"],
-    ["📬","如何聯絡你","contact"]
+    ["📬","如何聯絡你","contact"],
+    ["📑","介紹商務策略提案","pitch"]
   ];
   const WELCOME = "你好！我是黃博詩的 AI 數位分身，可以為您介紹他的企管專長、門市營運經歷與產業專案。想先了解哪一部分？";
   const reduceMotion = window.matchMedia &&
@@ -25,7 +26,7 @@
   // dates and the current industry research; answers refer only to published facts.
   const knowledge = {
     introduction: {
-      answer: "黃博詩目前就讀萬能科技大學企業管理系，曾任 Tomod’s 門市店長。這是個人作品集，收錄藥妝市場研究、線上損益試算及企業財務分析。",
+      answer: "黃博詩目前就讀萬能科技大學企業管理系，曾任 Tomod’s 門市店長。這是個人作品集，收錄藥妝市場研究、線上損益試算、企業財務分析與互動式商務策略提案。",
       links: [["查看工作經歷", "contact", "career"], ["了解作品集", "home", "motivation"]]
     },
     experience: {
@@ -57,8 +58,8 @@
       links: [["查看教育背景", "contact", "education"]]
     },
     motivation: {
-      answer: "首頁的三項精選作品是藥妝市場研究、線上損益試算與企業財務分析；工作經歷、核心管理能力、教育背景和聯絡方式集中於「關於我」。",
-      links: [["查看三項精選作品", "home", "research"], ["閱讀市場研究結論", "trend", "conclusion"]]
+      answer: "首頁的四項精選作品是藥妝市場研究、線上損益試算、企業財務分析與互動式商務策略提案；工作經歷、核心管理能力、教育背景和聯絡方式集中於「關於我」。",
+      links: [["查看四項精選作品", "home", "research"], ["閱讀市場研究結論", "trend", "conclusion"]]
     },
     resume: {
       answer: "工作經歷、核心管理能力與教育背景都在「關於我」，可直接閱讀。",
@@ -137,6 +138,8 @@
     calculator: ["怎麼算損益","損益試算","損益兩平","損益平衡","打平","試算機","試算表","breakeven","break even"]
   };
   const extra = {
+    pitch:{answer:"互動式商務策略提案以統一超（2912）2024–2025 年合併財報為基礎，整理財務洞察、SWOT 與年度三階段行動方案。提案 KPI 為示範目標，不是實際成效。",links:[["開啟互動式商務策略提案","pitch","slide-1"]]},
+    pitchAction:{answer:"Q1 建立基準，Q2–Q3 試點驗證，Q4 僅推廣有正向增量營業利益的方案；KPI 是提案目標，不是統一超實績。",links:[["查看策略行動方案","pitch","slide-5"]]},
     researchYears:{answer:"營業額比較 2021–2025 全年，另列 2026 年 1–10 月；商品環圖採 2024 年資料，並另比對 2019、2024 和 2025 年。",links:[["查看統計年份與來源","trend","sources"]]},
     matsukiyoCompetition:{answer:"研究把台灣松本清的獨家品牌與會員經營，和其他藥妝通路的藥師諮詢、在地選品及門市取貨等做法比較。",links:[["查看品牌競爭與通路比較","trend","competition"]]},
     dashboard:{answer:"企業財務分析採統一超（2912）2024 Q1 至 2025 Q4 的八季公開合併財報，可依年度或季度篩選，並匯入 CSV／Excel。",links:[["開啟企業財務分析","dashboard",""]]},
@@ -237,6 +240,12 @@
       return {answer:"作品集沒有提供這項資訊。你是想了解工作背景，還是找聯絡方式？",links:[],topics:[]};
     }
 
+    const explicitPitch=/商務策略提案|商業策略提案|策略提案|策略簡報|互動式簡報|網頁簡報|全螢幕簡報|webpitchdeck|pitchdeck|pitchhtml|swot/.test(value);
+    const pitchFollow=previous.startsWith("pitch") && /^(那|所以|接著|請問|這個)?(提案|行動|kpi|目標|時間軸|階段|怎麼執行|如何執行)/.test(value);
+    if(explicitPitch||pitchFollow){
+      if(/kpi|行動|時間軸|階段|目標|執行/.test(value))return combine(["pitchAction"]);
+      return combine(["pitch"]);
+    }
     const brandTopics = [
       ["matsukiyo",/松本清|matsukiyo/],["tomodsBrand",/tomods|tomod|三友藥妝/],
       ["watsons",/屈臣氏|watsons/],["cosmed",/康是美|cosmed|openpoint/],["poya",/寶雅|poya/],["jpmed",/日藥本舖|日藥本鋪/],["satudora",/札幌藥[妝粧]|satudora/],["greattree",/大樹(?:藥局)?|greattree/],["tintin",/丁丁(?:藥局)?|tintin/],["yourchance",/佑全|yourchance/],["medfirst",/杏一|medfirst/]
@@ -317,7 +326,7 @@
     }
     if (/應徵|職涯目標|求職|區域經理|區域營運經理|目標職位|下一份工作|想去哪工作/.test(value)) return combine(["careerTarget"]);
     if (/現在.*(?:工作|任職|上班)|目前.*(?:工作|任職|上班)|現職/.test(value)) return combine(["currentJob"]);
-    if (/精選作品|作品有哪些|作品有什麼|作品集有什麼|有哪些作品|三項作品|三個作品|網站.*(?:內容|功能|介紹|介紹什麼|主要是什麼)|作品集.*做什麼/.test(value) || /^(作品集|作品|網站|專案有哪些)$/.test(value)) return combine(["motivation"]);
+    if (/精選作品|專案有哪些|有哪些專案|專案有什麼|作品有哪些|作品有什麼|作品集有什麼|有哪些作品|三項作品|三個作品|四項作品|四個作品|網站.*(?:內容|功能|介紹|介紹什麼|主要是什麼)|作品集.*做什麼/.test(value) || /^(作品集|作品|網站|專案有哪些)$/.test(value)) return combine(["motivation"]);
     if (/^(?:請問)?(?:你|黃博詩)?(?:個人資料|個人資訊|關於我|居住區域|住哪裡|住在哪裡|在哪個地區)(?:呢|嗎)?$/.test(value)) return combine(["region"]);
     if (/使用者|訪客/.test(value) && /電話|信箱|地址/.test(value)) return {answer:"本站不提供訪客的私人資訊；小助手僅依作品集的公開內容回答。",links:[],topics:[]};
     if (/問卷|調查/.test(value) && /樣本|調查期間|受訪|多少人|幾人|幾份|對象/.test(value)) return combine(["survey"]);
@@ -412,7 +421,7 @@
       }
       if (/^管理(呢|方面|相關|經驗)?$/.test(value)) return {answer:"你想了解實際的門市管理經驗，還是這份藥妝市場研究？",links:[],topics:[]};
       if (previous && follow) return {answer:"你是在接著問上一題，還是想換個主題？",links:[],topics:[],keepContext:true};
-      return {answer:"這題在作品集沒有明確對應的資料。可以問我工作經歷、市場研究、損益試算、財務分析或聯絡方式。",links:[],topics:[]};
+      return {answer:"這題在作品集沒有明確對應的資料。可以問我工作經歷、市場研究、損益試算、財務分析、商務策略提案或聯絡方式。",links:[],topics:[]};
     }
     if (matched("roadmap")) {
       const other=ranked.find(item=>["contact","education","calculator","resume"].includes(item.key));
@@ -432,15 +441,19 @@
     return node;
   }
 
-  const pageKind = /trend|data-visualization/.test(currentPage) ? "trend" : /contact/.test(currentPage) ? "contact" : "home";
+  const pageKind = /trend|data-visualization/.test(currentPage) ? "trend" : /contact/.test(currentPage) ? "contact" : /pitch/.test(currentPage) ? "pitch" : /calculator/.test(currentPage) ? "calculator" : /dashboard/.test(currentPage) ? "dashboard" : "home";
   const menus = {
     home:["motivation","experience","tomods","skills","research","introduction"],
     trend:["research","market","consumer","competition","conclusion","sources"],
-    contact:["education","contact","region","motivation","experience","introduction"]
+    contact:["education","contact","region","motivation","experience","introduction"],
+    pitch:["pitch"],calculator:["calculator"],dashboard:["dashboard"]
   };
   const sectionDefs = {
     home:[["#top .lp-hero","profile","introduction","想先認識我嗎？"],["#motivation","motivation","motivation","想了解作品集嗎？"],["#research","research","research","想看看市場研究嗎？"]],
     trend:[["#market","market","market","想了解市場趨勢嗎？"],["#consumer","consumer","consumer","想了解商品與通路嗎？"],["#competition","competition","competition","想比較各家品牌嗎？"],["#conclusion","conclusion","conclusion","想看研究結論嗎？"],["#sources","sources","sources","想查看研究來源嗎？"]],
+    pitch:[[".slide:not([hidden])","presentation","pitch","想了解策略提案嗎？"]],
+    calculator:[["#main","calculator","calculator","想了解損益試算嗎？"]],
+    dashboard:[["#main","dashboard","dashboard","想了解企業財務分析嗎？"]],
     contact:[["#career","career","experience","想了解工作經歷嗎？"],["#competencies","competencies","skills","想了解管理能力嗎？"],[".candidate-specs-box","profile","region","想看個人資訊嗎？"],["#education","education","education","想了解教育背景嗎？"],["#contact-methods","contact","contact","想找聯絡方式嗎？"]]
   };
   const highlightKey = "bs-reading-target";
@@ -786,6 +799,9 @@
       ["motivation",["home:motivation"],["想了解作品集嗎？","想看看作品集介紹嗎？"]],
       ["skills",["contact:competencies"],["想了解管理能力嗎？","想看看核心專長嗎？"]],
       ["experience",["contact:career","trend:experience"],["想了解工作經歷嗎？","想看看門市實務嗎？"]],
+      ["pitch",["pitch:*"],["想看看商務策略提案嗎？"]],
+      ["dashboard",["dashboard:*"],["想看看財務分析嗎？"]],
+      ["calculator",["calculator:*"],["想試算門市損益嗎？"]],
       ["research",["home:research","trend:*"],["想看看市場研究嗎？","想了解研究重點嗎？"]],
       ["market",["trend:market"],["想了解市場趨勢嗎？","想看看商品結構嗎？"]],
       ["competition",["trend:competition"],["想了解品牌競爭嗎？","想看看品牌定位嗎？"]],

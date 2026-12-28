@@ -60,3 +60,8 @@ body.layout-preview.page-home #research .portfolio-covers .lp-project .lp-work-l
 /* Keep the existing one-column tablet profile and allow the new nav to wrap on narrow tool pages. */
 @media(max-width:900px){body.layout-preview.page-contact .contact-main>.container:first-child .contact-dossier-grid{grid-template-columns:1fr!important;gap:12px!important}}
 header:has(>.lp-nav){flex-wrap:wrap}
+
+/* Four selected works: balanced desktop grid; retain the original narrow layout. */
+@media screen and (min-width:641px){body.layout-preview.page-home #research .portfolio-covers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top-color:#57745a!important}
+.lp-pitch-cta{display:inline-block;margin-top:10px;color:#314f42;font-weight:800;font-size:.9rem}

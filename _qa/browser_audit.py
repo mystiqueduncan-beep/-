@@ -34,9 +34,9 @@ with sync_playwright() as p:
    row.update(file=name,width=width,errors=errors)
    if name in ('index.html','trend.html','mobile.html','mobile-trend.html') and width in (390,1440):
     nav=page.locator("nav.lp-nav")
-    expect(nav.locator("a")).to_have_count(4)
+    expect(nav.locator("a")).to_have_count(5)
     expect(nav.locator('a[aria-current="page"]')).to_have_count(1)
-    assert nav.locator("a").all_text_contents()==["首頁","市場研究","財務分析","關於我"]
+    assert nav.locator("a").all_text_contents()==["首頁","市場研究","財務分析","策略提案","關於我"]
     expect(page.locator("[data-keycap-marquee]")).to_have_count(0)
     if name=="trend.html":
      expect(page.locator("nav.lp-index a")).to_have_count(5)
@@ -85,7 +85,7 @@ with sync_playwright() as p:
    # User-approved removal of redundant cover introduction on both editions.
    assert page.locator('.mobile-profile-intro, .hero-professional-intro, .cover-introduction').count()==0,name
    assert page.locator('h1').count()==1,name
-   assert page.locator('.lp-project').count()==3,name
+   assert page.locator('.lp-project').count()==4,name
    assert page.locator('#career').count()==1,name
   if name in ('contact.html','mobile-contact.html'):
    education=page.locator('#education')

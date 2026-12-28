@@ -61,6 +61,10 @@ jobs:
           npm install --no-save --package-lock=false axe-core@4.10.3
       - name: BI dashboard financial data, charts, imports and printable sources
         run: python3 _qa/dashboard_browser.py
+      - name: Strategy pitch, responsive player, citations and six-page PDF
+        run: python3 _qa/pitch_browser.py
+      - name: Seven-page navigation, shared floating tools and return to top
+        run: python3 _qa/site_controls_browser.py
       - name: Verify pinned pre-redesign regression fixture
         run: |
           base=67106842b6ad0c762b54b8c793c7cb753cd2b8d6

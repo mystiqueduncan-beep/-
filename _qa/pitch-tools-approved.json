@@ -1,0 +1,77 @@
+{
+  "patches": {
+    "index.html": [
+      [
+        "<nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\" aria-current=\"page\">首頁</a><a href=\"trend.html#top\">市場研究</a><a href=\"dashboard.html\">財務分析</a><a href=\"contact.html\">關於我</a></nav>",
+        "<nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\" aria-current=\"page\">首頁</a><a href=\"trend.html#top\">市場研究</a><a href=\"dashboard.html\">財務分析</a><a href=\"pitch.html\">策略提案</a><a href=\"contact.html\">關於我</a></nav>"
+      ],
+      [
+        "assets/ai-assistant.js?v=20261228-pitch",
+        "assets/ai-assistant.js?v=20261228-pitch-tools"
+      ],
+      [
+        "</head>",
+        "<link rel=\"stylesheet\" href=\"assets/portfolio-site-controls.css?v=20261228\"></head>"
+      ]
+    ],
+    "trend.html": [
+      [
+        "<nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\">首頁</a><a href=\"trend.html#top\" aria-current=\"page\">市場研究</a><a href=\"dashboard.html\">財務分析</a><a href=\"contact.html\">關於我</a></nav>",
+        "<nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\">首頁</a><a href=\"trend.html#top\" aria-current=\"page\">市場研究</a><a href=\"dashboard.html\">財務分析</a><a href=\"pitch.html\">策略提案</a><a href=\"contact.html\">關於我</a></nav>"
+      ],
+      [
+        "<a href=\"#main-content\">回到研究開頭</a>",
+        "<a href=\"#top\" class=\"portfolio-back-to-top__link\">↑ 回頂端</a>"
+      ],
+      [
+        "assets/ai-assistant.js?v=20261228-pitch",
+        "assets/ai-assistant.js?v=20261228-pitch-tools"
+      ],
+      [
+        "</head>",
+        "<link rel=\"stylesheet\" href=\"assets/portfolio-site-controls.css?v=20261228\"></head>"
+      ]
+    ],
+    "contact.html": [
+      [
+        "<nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\">首頁</a><a href=\"trend.html#top\">市場研究</a><a href=\"dashboard.html\">財務分析</a><a href=\"contact.html\" aria-current=\"page\">關於我</a></nav>",
+        "<nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\">首頁</a><a href=\"trend.html#top\">市場研究</a><a href=\"dashboard.html\">財務分析</a><a href=\"pitch.html\">策略提案</a><a href=\"contact.html\" aria-current=\"page\">關於我</a></nav>"
+      ],
+      [
+        "<p class=\"portfolio-footer-v2__copyright\" lang=\"en\">",
+        "<div class=\"portfolio-footer-v2__actions\"><a href=\"#top\" class=\"portfolio-back-to-top__link\">↑ 回頂端</a></div>\n      <p class=\"portfolio-footer-v2__copyright\" lang=\"en\">"
+      ],
+      [
+        "assets/ai-assistant.js?v=20261228-pitch",
+        "assets/ai-assistant.js?v=20261228-pitch-tools"
+      ],
+      [
+        "</head>",
+        "<link rel=\"stylesheet\" href=\"assets/portfolio-site-controls.css?v=20261228\"></head>"
+      ]
+    ],
+    "data-visualization.html": [
+      [
+        "<nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\">首頁</a><a href=\"trend.html#top\">市場研究</a><a href=\"dashboard.html\">財務分析</a><a href=\"contact.html\">關於我</a></nav>",
+        "<nav aria-label=\"網站導覽\" class=\"lp-nav\"><a href=\"index.html\">首頁</a><a href=\"trend.html#top\">市場研究</a><a href=\"dashboard.html\">財務分析</a><a href=\"pitch.html\">策略提案</a><a href=\"contact.html\">關於我</a></nav>"
+      ],
+      [
+        "<header class=\"masthead\">",
+        "<header class=\"masthead\" id=\"top\">"
+      ],
+      [
+        "<footer><span>藥妝研究手帖・圖表索引</span></footer>",
+        "<footer><span>藥妝研究手帖・圖表索引</span><div class=\"site-top-action\"><a href=\"#top\" class=\"portfolio-back-to-top__link\">↑ 回頂端</a></div></footer>"
+      ],
+      [
+        "assets/ai-assistant.js?v=20261228-pitch",
+        "assets/ai-assistant.js?v=20261228-pitch-tools"
+      ],
+      [
+        "</head>",
+        "<link rel=\"stylesheet\" href=\"assets/portfolio-site-controls.css?v=20261228\"></head>"
+      ]
+    ]
+  },
+  "font_additions": ""
+}

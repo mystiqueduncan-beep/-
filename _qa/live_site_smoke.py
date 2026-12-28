@@ -97,6 +97,12 @@ def verify():
                                + ("PR base" if BASE_SHA else "latest main"))
         print(f"OK {path}: published bytes match "
               + ("PR base" if BASE_SHA else "latest main"), flush=True)
+    for path in ("calculator.html","dashboard.html","data-visualization.html","pitch.html","assets/portfolio-site-controls.css"):
+        if BASE_SHA and subprocess.run(["git","cat-file","-e",f"{BASE_SHA}:{path}"],cwd=ROOT,capture_output=True).returncode != 0:
+            continue
+        if remote_file(path)!=expected_file(path):
+            raise RuntimeError(f"{path}: deployed bytes differ from expected revision")
+        print(f"OK {path}: deployed bytes match",flush=True)
     if not BASE_SHA:
         # Compare the new ICO bytes as served by the public site, not merely
         # the repository file. All ten HTML pages must reference it.
