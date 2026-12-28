@@ -67,3 +67,7 @@ Linux 缺系統庫按 workflow 用 `python -m playwright install --with-deps chr
 `python3 _qa/site_controls_browser.py` 檢查七頁共同五項導覽、原版雙懸浮工具、回頂端樣式與功能及新提案快捷。
 
 `python3 _qa/market_chartjs_browser.py` 用實際 SRI 匹配的 Chart.js 驗證兩個圖表的滑鼠 tooltip、圖例鍵盤操作、窄版、九圖總數與原圖列印備援；`_qa/finance-demo-6929.json` 是核准財報來源及八季數值的驗證基準。
+
+## 消費市場版驗收
+
+industry_study_browser.py 確認五章新標題、九個既有 figure、通路移位及深連結、兩張消費需求數據表的真實可讀性、查證來源、四視口及兩引擎。assistant-content.test.cjs 驗證消費需求、香氛分類、實購與國際報告獨立路由，並保留財務問答與手冊要求。
