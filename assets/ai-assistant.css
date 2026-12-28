@@ -637,6 +637,48 @@
 
 }
 
+/* In a short visual viewport, keep the composer and full-height quick
+   questions on screen. The five shortcuts remain in order in a single
+   horizontally scrollable row; the conversation scrolls independently. */
+@media screen {
+  .bs-ai-root.bs-ai-compact-panel .bs-ai-panel {
+    width: min(560px, calc(100vw - 28px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  }
+  .bs-ai-root.bs-ai-compact-panel .bs-ai-header { padding: 5px 10px; }
+  .bs-ai-root.bs-ai-compact-panel .bs-ai-chips {
+    display: flex;
+    flex-wrap: nowrap;
+    flex: 0 0 auto;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 5px 8px;
+    gap: 5px;
+  }
+  .bs-ai-root.bs-ai-compact-panel .bs-ai-chip {
+    flex: 0 0 auto;
+    min-height: 36px;
+    white-space: nowrap;
+    padding: 5px 8px;
+  }
+  .bs-ai-root.bs-ai-compact-panel .bs-ai-messages {
+    flex: 1 1 0;
+    min-height: 32px;
+    padding: 6px 10px;
+  }
+  .bs-ai-root.bs-ai-compact-panel .bs-ai-form { padding: 5px 10px; }
+  .bs-ai-root.bs-ai-compact-panel .bs-ai-disclaimer { padding-bottom: 4px; }
+  .bs-ai-root--open.bs-ai-very-short-panel .bs-ai-dock { visibility: hidden; }
+  .bs-ai-root--open.bs-ai-very-short-panel .bs-ai-panel {
+    bottom: 0;
+    height: calc(100dvh - 36px);
+    max-height: none;
+  }
+  html.bs-ai-dock-pinned .bs-ai-root--open.bs-ai-very-short-panel .bs-ai-panel {
+    height: calc(var(--bs-dock-visible-height, 100dvh) - var(--bs-dock-bottom) - 8px);
+  }
+}
+
 /* Response reveal does not alter the text exposed to the live region. */
 @media (prefers-reduced-motion: no-preference) {
   .bs-ai-root .bs-ai-message--revealed .bs-ai-message-text {

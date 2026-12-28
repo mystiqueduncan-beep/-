@@ -14,7 +14,7 @@
     ["📬","如何聯絡你","contact"],
     ["📑","介紹商務策略提案","pitch"]
   ];
-  const WELCOME = "你好！我是黃博詩的 AI 數位分身，可以為您介紹他的企管專長、門市營運經歷與產業專案。想先了解哪一部分？";
+  const WELCOME = "你好！我是這個作品集的 AI 小助手，可以為您介紹企管專長、門市營運經歷與各項作品。想先了解哪一部分？";
   const reduceMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
@@ -489,7 +489,7 @@
     const titleBlock = element("div", "bs-ai-title-block");
     titleBlock.append(
       element("strong", "bs-ai-title", "AI小助手"),
-      element("span", "bs-ai-kicker", "AI RÉSUMÉ AVATAR / 個人 AI 數位履歷分身")
+      element("span", "bs-ai-kicker", "AI PORTFOLIO GUIDE ／ 作品集導覽")
     );
     const close = element("button", "bs-ai-close", "×");
     close.type = "button";
@@ -512,7 +512,7 @@
     const messages = element("div", "bs-ai-messages");
     messages.id = "bs-ai-messages";
     messages.setAttribute("role", "log");
-    messages.setAttribute("aria-label", "履歷導覽對話紀錄");
+    messages.setAttribute("aria-label", "作品集導覽對話紀錄");
     messages.setAttribute("aria-live", "polite");
     messages.setAttribute("aria-relevant", "additions");
 
@@ -645,6 +645,9 @@
     }
     function syncDockViewport() {
       const viewport = window.visualViewport;
+      const visibleHeight = (!panel.hidden && pinDock.matches && viewport?.scale === 1) ? viewport.height : innerHeight;
+      root.classList.toggle("bs-ai-compact-panel", visibleHeight <= 500 && (innerWidth > visibleHeight || visibleHeight <= 320));
+      root.classList.toggle("bs-ai-very-short-panel", visibleHeight <= 320);
       if (!pinDock.matches || panel.hidden || !viewport || viewport.scale !== 1) {
         root.style.removeProperty("--bs-dock-keyboard-height");
         root.style.removeProperty("--bs-dock-visible-height");
