@@ -25,6 +25,11 @@ RETIRED_RESUME=json.loads(Path(__file__).with_name("retired_resume_approved.json
 READING_LAYOUT = json.loads(Path(__file__).with_name("editorial_reading_approved.json").read_text(encoding="utf-8"))
 
 def restore_natural_html(name, html):
+    # 2026-12-28: remove only the exact approved shared assistant cache key.
+    if name in {"index.html", "contact.html", "data-visualization.html"}:
+        current = "assets/ai-assistant.js?v=20261228-product-categories"
+        assert html.count(current)==1, (name, "approved product category assistant release")
+        html=html.replace(current, "assets/ai-assistant.js?v=20261227-nav-names", 1)
     # 2026-12-27: reverse the approved navigation/title and cache-label changes only.
     labels = json.loads(Path(__file__).with_name("portfolio-nav-names-approved.json").read_text(encoding="utf-8"))
     if name in {"index.html", "contact.html", "data-visualization.html"}:

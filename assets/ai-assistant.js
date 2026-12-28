@@ -49,7 +49,7 @@
       links: [["閱讀核心管理能力", "contact", "competencies"]]
     },
     research: {
-      answer: "藥妝市場研究比較臺灣藥妝與整體零售的成長，並整理商品結構、線上通路與品牌差異。",
+      answer: "藥妝市場研究比較臺灣藥妝與整體零售的成長，並整理商品結構、六大商品品類、線上通路與品牌差異，包括臺日韓專櫃美妝通路案例。",
       links: [["閱讀完整市場研究", "trend", "market"], ["查看研究結論", "trend", "conclusion"]]
     },
     education: {
@@ -154,10 +154,13 @@
   knowledge.digital={answer:"藥妝零售網銷占比在 2021 年升到 7.5%，2022–2025 大致維持在 7.2%–7.5%。",links:[["查看網路銷售占比","trend","consumer"]]};
   knowledge.people=knowledge.training;
   knowledge.productMix={answer:"2024 年個人清潔、化粧保養占 47.7%，藥品及醫療用品占 21.4%；2025 年兩類分別為 48.2% 與 22.1%。這是產業商品銷售額占比，不是品牌市占率。",links:[["查看商品結構圖","trend","product-mix-chart"]]};
+  knowledge.categoryLandscape={answer:"研究以美妝彩妝、肌膚保養、個人清潔與護理、生活及個人用品、健康保健、藥品與醫療用品六大領域觀察商品。這是研究用分類，不是官方各品類營收。",links:[["查看藥妝商品版圖","trend","product-categories"]]};
+  knowledge.beautyImports={answer:"經濟部歷史資料顯示，2023 年保養品占化妝品進口值 48.3%，2024 年 1–10 月臉部彩妝進口值年增 3.4%；這不是國內零售市占，也不是 2026 年現況。",links:[["查看化妝品進口品類","trend","beauty-imports"]]};
+  knowledge.premiumBeauty={answer:"臺灣資生堂列有部分屈臣氏、康是美及寶雅專櫃；日本松本清大阪旗艦店公告預計 2027/01/30 開幕並引進高端美妝；韓國 Olive Young 於 2023 年推出 Luxe Edit。這些是選定通路案例，不代表全產業市占。",links:[["閱讀專櫃美妝通路研究","trend","premium-beauty"]]};
   knowledge.onlineSales={answer:"2025 年藥妝業網路銷售額為 162 億元，占當年營業額 7.5%；2021 年也為 7.5%，2022–2025 大致維持 7.2%–7.5%。",links:[["查看網路銷售占比","trend","consumer"]]};
   knowledge.retailFormat={answer:"2025 年全臺藥局 17,590 家、美粧店 7,844 家。北部占各自業態 39.2% 與 48.9%；這是營利事業家數，不是品牌門市數或營收。",links:[["查看業態分布","trend","competition"]]};
   knowledge.growthComparison={answer:"2025 年藥妝業營業額 2,160 億元、年增 1.3%，整體零售則年減 0.2%；2026 年 1–10 月藥妝累計 1,859 億元，不能與全年金額直接比較。",links:[["查看市場走勢","trend","market"]]};
-  knowledge.conclusion={answer:"藥妝市場仍擴大但成長率放緩，醫藥品項占比提高；不同通路在美妝、保健與照護品項存在交集，透過選品、服務及虛實通路形成差異。",links:[["閱讀研究結論","trend","conclusion"]]};
+  knowledge.conclusion={answer:"藥妝市場仍擴大但成長率放緩，醫藥品項占比提高；不同通路在美妝、保健與照護品項存在交集，部分通路也引進專櫃品牌，擴展價格帶。",links:[["閱讀研究結論","trend","conclusion"]]};
   Object.assign(knowledge, {
     careerTarget:{answer:"這是個人作品集，未指定應徵公司或職位。「關於我」呈現工作經歷與管理能力。",links:[["查看關於我","contact","career"]]},
     currentJob:{answer:"網站列出 Tomod’s、築心動物醫院及 Levi’s 的過往經歷，未載明目前任職單位。",links:[["查看工作經歷","contact","career"]]},
@@ -238,6 +241,23 @@
       ["matsukiyo",/松本清|matsukiyo/],["tomodsBrand",/tomods|tomod|三友藥妝/],
       ["watsons",/屈臣氏|watsons/],["cosmed",/康是美|cosmed|openpoint/],["poya",/寶雅|poya/],["jpmed",/日藥本舖|日藥本鋪/],["satudora",/札幌藥[妝粧]|satudora/],["greattree",/大樹(?:藥局)?|greattree/],["tintin",/丁丁(?:藥局)?|tintin/],["yourchance",/佑全|yourchance/],["medfirst",/杏一|medfirst/]
     ].filter(([,re])=>re.test(value)).map(([key])=>key);
+    const premiumResearch = /專櫃|高端美妝|高階美妝|高級美妝|prestige|luxeedit|oliveyoung|心齋橋|雪花秀|黛珂|beautyedition/.test(value);
+    const importsResearch = /化[妝粧]品進口|美[妝粧]進口|彩[妝粧]進口|進口品類|進口值|保養品進口|清潔類進口/.test(value);
+    const categoryResearch = /商品品類|商品版圖|商品分類|有哪些商品|彩妝有哪些|個人清潔與護理|生活用品|個人用品|健康保健|肌膚保養|美妝彩妝/.test(value);
+    const explicitOtherSubject = /統一超|2912|損益試算|固定成本|邊際貢獻|工作經歷|管理能力|聯絡方式/.test(value);
+    if (!explicitOtherSubject && premiumResearch) {
+      if (/毛利率|營益率|營收|獲利|市[占佔]率|財報|銷售額/.test(value)) return {...combine(["premiumBeauty"]),answer:"研究列舉臺灣、日本和韓國的高端美妝通路案例，沒有收錄這些品牌的營收、市占率或獲利數字。"};
+      return combine(["premiumBeauty"]);
+    }
+    if (!explicitOtherSubject && importsResearch) {
+      if (/2025|2026|2027|最新|今年/.test(value)) return {...combine(["beautyImports"]),answer:"研究收錄 2023 年化妝品進口占比及 2024 年 1–10 月進口值年增率；沒有 2025 年以後的同口徑品類資料，不能以歷史值代表現況。"};
+      if (/零售市[占佔]率|毛利率|營益率|財報|獲利/.test(value)) return {...combine(["beautyImports"]),answer:"圖中的數字是海關進口值的占比與同期增減，並非零售營收、市占率或獲利率。"};
+      return combine(["beautyImports"]);
+    }
+    if (!explicitOtherSubject && categoryResearch && !brandTopics.length && !/品牌比較/.test(value)) {
+      if (/營收|營業額|市[占佔]率|占比|佔比|年增率|成長率|毛利率|營益率|財報/.test(value)) return {...combine(["categoryLandscape"]),answer:"六大商品領域是研究分類。經濟部零售統計把個人清潔及美妝保養合併，未拆出這六領域各自的營收與占比。"};
+      return combine(["categoryLandscape"]);
+    }
     // A named company, industry, or calculation is a subject, not a synonym
     // for the dashboard's accounting measures. Resolve it before old context.
     const dashboardCompany = /統一超|2912/.test(value);
