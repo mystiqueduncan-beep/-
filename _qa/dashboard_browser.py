@@ -80,8 +80,11 @@ def test(browser, profile, vendors, full):
     page.route("**/*", lambda route: route.abort())
     page.route(URL, lambda route: route.fulfill(content_type="text/html; charset=utf-8", body=HTML))
     local_assets={URL.rsplit("/",1)[0]+"/assets/"+name:ROOT/"assets"/name.split("?",1)[0] for name in ("ai-assistant.css?v=20261218-assistant-style","ai-assistant.js?v=20261228-pitch-tools","portfolio-site-controls.css?v=20261228")}
-    for asset_url,path in local_assets.items():
-        page.route(asset_url,lambda route,path=path:route.fulfill(content_type="text/css" if path.suffix==".css" else "application/javascript",body=path.read_bytes()))
+    def fulfill_local(route):
+        path=local_assets[route.request.url]
+        route.fulfill(content_type="text/css" if path.suffix==".css" else "application/javascript",body=path.read_bytes())
+    for asset_url in local_assets:
+        page.route(asset_url,fulfill_local)
     for url in vendors:
         page.route(url, lambda route: route.fulfill(content_type="application/javascript", headers={"access-control-allow-origin": "*"}, body=vendors[route.request.url]))
     page.goto(URL, wait_until="domcontentloaded")
