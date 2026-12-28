@@ -73,3 +73,7 @@ Linux 缺系統庫按 workflow 用 `python -m playwright install --with-deps chr
 industry_study_browser.py 確認五章新標題、九個既有 figure、通路移位及深連結、兩張消費需求數據表的真實可讀性、查證來源、四視口及兩引擎。assistant-content.test.cjs 驗證消費需求、香氛分類、實購與國際報告獨立路由，並保留財務問答與手冊要求。
 
 消費市場補充：新增四個資料區塊及最新單月營業額的直接覆核、697 購買管道題分母，保持圖表、CAGR、章節、來源新分頁安全與原視口；問答檢查新增五項自然問句及跨境市占不可推斷。
+
+## 期末單檔驗收
+
+`python3 _qa/single_html.py --check` 驗證四頁完整生成結果及 SHA hash，不移除原始內容指紋檢查。`_qa/single_html_browser.py`（亦由現有 market_chartjs_browser 測試執行）把每頁單獨複製到空目錄，以 file:// 開啟並用原 SRI 核對的 CDN 資源驗證圖表、試算、XLSX 匯入、簡報切換、雙懸浮工具、站內跳轉及桌機手機視口。完整網站 HTTP／瀏覽器、PDF 和發布驗證仍必須通過。

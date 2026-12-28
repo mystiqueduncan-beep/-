@@ -2,12 +2,14 @@
 import functools,http.server,threading,math,re,hashlib
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
-from dashboard_browser import CHART,js
+from dashboard_browser import CHART,SHEET,js
+from single_html_browser import test_file_pages
 ROOT=Path(__file__).resolve().parents[1]
 server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}/"
 vendor=js(CHART)
+sheet=js(SHEET)
 assert round(((2049+194*1.042)/2132)**.5*100-100,2)==2.76
 try:
  with sync_playwright() as p:
@@ -48,6 +50,7 @@ try:
     expect(page.locator("#market-revenue-chart")).to_be_hidden()
     assert not errors,(width,errors)
     page.close()
+   test_file_pages(browser,vendor,sheet)
    browser.close()
 finally:
  server.shutdown()
