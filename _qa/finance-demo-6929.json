@@ -1,0 +1,95 @@
+{
+  "company": "佑全藥品",
+  "symbol": "6929",
+  "unit": "新臺幣仟元",
+  "scope": "個別財報",
+  "rows": [
+    [
+      2024,
+      1,
+      818097,
+      295419,
+      11839,
+      10807
+    ],
+    [
+      2024,
+      2,
+      823878,
+      278266,
+      -7190,
+      -3295
+    ],
+    [
+      2024,
+      3,
+      812587,
+      269211,
+      -23106,
+      -20888
+    ],
+    [
+      2024,
+      4,
+      814642,
+      261014,
+      -31554,
+      -33800
+    ],
+    [
+      2025,
+      1,
+      797872,
+      269579,
+      -11244,
+      -12425
+    ],
+    [
+      2025,
+      2,
+      816840,
+      274236,
+      -4885,
+      -6660
+    ],
+    [
+      2025,
+      3,
+      789549,
+      263583,
+      -23416,
+      -26241
+    ],
+    [
+      2025,
+      4,
+      817542,
+      260643,
+      -28479,
+      -27886
+    ]
+  ],
+  "original_reports": [
+    "https://www.yourchance.com.tw/userfiles/202401_6929_AI2_20250227_102252.pdf#page=5",
+    "https://www.yourchance.com.tw/userfiles/202402_6929_AI2_20250227_102716.pdf#page=5",
+    "https://www.yourchance.com.tw/userfiles/202403_6929_AI2_20250227_102802.pdf#page=5",
+    "https://www.yourchance.com.tw/userfiles/202404_6929_AI2_20250725_182614.pdf#page=7",
+    "https://www.yourchance.com.tw/userfiles/202501_6929_AI2_20250725_182558.pdf#page=5",
+    "https://www.yourchance.com.tw/userfiles/202502_6929_AI2_20250915_171035.pdf#page=5",
+    "https://www.yourchance.com.tw/userfiles/202503_6929_AI2_20251125_100252.pdf#page=5",
+    "https://www.yourchance.com.tw/userfiles/114Q4%E8%B2%A1%E5%A0%B1.pdf#page=7"
+  ],
+  "annual_2024": [
+    3269204,
+    1103910,
+    -50011,
+    -47176
+  ],
+  "annual_2025": [
+    3221803,
+    1068041,
+    -68024,
+    -73212
+  ],
+  "method": "Q1 當期，Q2–Q4 依各期累計相減，八季同口徑。"
+}

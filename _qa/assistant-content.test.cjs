@@ -46,10 +46,10 @@ const cases=[
  ["市場研究","藥妝市場研究","trend#market"],
  ["介紹市場研究","藥妝市場研究","trend#market"],
  ["專題研究","藥妝市場研究","trend#market"],
- ["2026年統一超財報","沒有該年度","dashboard"],
+ ["2026年佑全財報","沒有該年度","dashboard"],
  ["毛利率怎麼算","營業毛利÷營業收入","dashboard#chart-margin-title"],
  ["如何上傳Excel","不上傳","dashboard#source-heading"],
- ["財報來源","統一超投資人關係","dashboard#references"],
+ ["財報來源","佑全藥品財務資訊","dashboard#references"],
  ["損益兩平怎麼算","單位邊際貢獻","calculator"],
  ["試算預設條件","1,334 件","calculator"],
  ["安全邊際率","33.33%","calculator"],
@@ -89,7 +89,7 @@ test("follow-ups and independent topic changes",()=>{
   check("那2024年呢","2,132 億元","trend#market",check("市場有多大","2,160","trend#market"));
   check("那2019年呢","4.0%","trend#consumer",check("網購佔比","162","trend#consumer"));
   check("那2019年呢","56.9%","trend#product-mix-chart",check("商品結構","48.2","trend#product-mix-chart"));
-  check("那2025年呢","350,734,591","dashboard#table-title",check("戰情室","2912","dashboard"));
+  check("那2025年呢","3,221,803","dashboard#table-title",check("戰情室","6929","dashboard"));
   check("那當店長多久","約 3 年","contact#career",check("Tomods的工作","排班","contact#career"));
   check("那康是美呢","OPENPOINT","trend#competition",check("工作經歷","築心","contact#career"));
   check("損益兩平怎麼算","邊際貢獻","calculator",["dashboard"]);
@@ -102,28 +102,31 @@ test("explicit financial subjects outrank metric keywords and previous topics",(
   check("2024 年藥妝產業營收","2,132 億元","trend#market",["dashboard"]);
   check("那毛利率呢？","沒有提供全產業毛利率","trend#market",["growthComparison"]);
   check("那營益率呢？","沒有公開該品牌","trend#competition",["matsukiyo"]);
-  check("統一超 2025 年營益率多少？","營益率 3.97%","dashboard#table-title",["growthComparison"]);
-  for(const brand of ["寶雅","日藥本舖","札幌藥粧","大樹藥局","丁丁藥局","佑全","杏一"]){
+  check("佑全 2025 年營益率多少？","營益率 -2.11%","dashboard#table-title",["growthComparison"]);
+  for(const brand of ["寶雅","日藥本舖","札幌藥粧","大樹藥局","丁丁藥局","杏一"]){
     check(brand+" 2025 年營益率","沒有公開該品牌","trend#competition",["dashboard2025"]);
     check(brand+" 的市占率是多少","沒有品牌市占率","trend#competition");
   }
   check("那營益率呢","沒有公開該品牌","trend#competition",check("寶雅","美妝生活","trend#competition"));
-  check("統一超 2025 年營益率多少","營益率 3.97%","dashboard#table-title",["poya"]);
-  check("統一超 2025 Q1 財報","營益率 4.28%","dashboard#table-title");
+  check("佑全 2025 年營益率多少","營益率 -2.11%","dashboard#table-title",["poya"]);
+  check("佑全 2025 Q1 財報","營益率 -1.41%","dashboard#table-title");
   check("缺貨要怎麼處理","定期盤點","contact#competencies",["dashboard2025"]);
+  check("佑全 2025 年營益率","-2.11%","dashboard#table-title");
+  check("佑全的市占率是多少","沒有品牌市占率","trend#competition");
+  check("統一超 2025 年營收","不提供統一超","dashboard");
   check("損益試算毛利率","邊際貢獻","calculator",["dashboard"]);
-  check("統一超與松本清的營收","不同統計口徑",null);
+  check("佑全與松本清的營收","不同統計口徑",null);
 });
 test("all demo quarters and annual totals match actual dashboard data",()=>{
   const demo=JSON.parse(read("dashboard.html").match(/const DEMO=Object\.freeze\((\[[\s\S]+?\])\.map/)[1]);
   const fmt=n=>n.toLocaleString("en-US");
   for(const [year,q,revenue,gross,operating,net] of demo){
-    const r=answerFor(`統一超 ${year} Q${q} 財報`,{topics:[]});
+    const r=answerFor(`佑全 ${year} Q${q} 財報`,{topics:[]});
     for(const n of [revenue,gross,operating,net])assert.ok(r.answer.includes(fmt(n)),r.answer);
     assert.ok(r.answer.includes((gross/revenue*100).toFixed(2)),r.answer);
   }
   for(const year of [2024,2025]){
-    const r=answerFor(`統一超 ${year} 年財報`,{topics:[]});
+    const r=answerFor(`佑全 ${year} 年財報`,{topics:[]});
     for(const i of [2,3,4,5])assert.ok(r.answer.includes(fmt(demo.filter(d=>d[0]===year).reduce((a,d)=>a+d[i],0))),r.answer);
   }
 });
@@ -148,9 +151,16 @@ test("product category and prestige research use separate evidence",()=>{
  test("pitch data and routing are separate from industry and financial topics",()=>{
   const previous=check("介紹商務策略提案","示範目標","pitch#slide-1");
   check("那KPI目標呢","Q1","pitch#slide-5",previous);
-  check("統一超 2025 年營益率多少","3.97%","dashboard#table-title",previous);
+  check("佑全 2025 年營益率多少","-2.11%","dashboard#table-title",previous);
   check("有哪些專案","互動式商務策略提案","home#research");
   const dashboard=JSON.parse(read("dashboard.html").match(/const DEMO=Object\.freeze\((\[[\s\S]+?\])\.map/)[1]);
   const pitch=JSON.parse(read("pitch.html").match(/const DATA = (\[[^;]+\]);/)[1]);
   assert.deepEqual(pitch,dashboard);
+  assert.deepEqual(dashboard,JSON.parse(read("_qa/finance-demo-6929.json")).rows);
+});
+
+test("CAGR is an explicit estimate, and school has the exact class",()=>{
+  check("藥妝市場 CAGR","2.76%","trend#market-cagr");
+  check("2026年預估全年營業額","2,251 億元","trend#market-cagr");
+  check("哪裡念書","進修部四系1甲","contact#education");
 });

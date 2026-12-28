@@ -71,6 +71,8 @@ jobs:
           git fetch origin "$base" --depth=1
           mkdir -p /tmp/pre-industry-edition
           git archive "$base" | tar -x -C /tmp/pre-industry-edition
+      - name: Pinned Chart.js research enhancements and CAGR
+        run: python3 _qa/market_chartjs_browser.py
       - name: Current industry edition, links, charts, assistant and print
         run: python3 _qa/industry_study_browser.py
       - name: Portfolio AI chat interactions, routing and responsive access

@@ -25,6 +25,21 @@ RETIRED_RESUME=json.loads(Path(__file__).with_name("retired_resume_approved.json
 READING_LAYOUT = json.loads(Path(__file__).with_name("editorial_reading_approved.json").read_text(encoding="utf-8"))
 
 def restore_natural_html(name, html):
+    if name=="index.html":
+        from urllib.parse import quote, unquote
+        added=set('佑')
+        if added:
+            def remove_company_glyphs(m):
+                chars=unquote(m[1]);assert added<=set(chars)
+                return "&text="+quote("".join(c for c in chars if c not in added),safe="")
+            html,count=re.subn(r'&text=([^"<>]*)',remove_company_glyphs,html);assert count==2
+        for old,new in (("以統一超財報為例","以佑全財報為例"),("以統一超財報洞察","以佑全財報洞察")):
+            assert html.count(new)==1,(name,new)
+            html=html.replace(new,old,1)
+    if name in {"index.html","contact.html","data-visualization.html","trend.html"}:
+        current="assets/ai-assistant.js?v=20261228-market-cagr"
+        assert html.count(current)==1,(name,"market CAGR assistant release")
+        html=html.replace(current,"assets/ai-assistant.js?v=20261228-pitch-tools",1)
     approved=json.loads(Path(__file__).with_name("pitch-tools-approved.json").read_text(encoding="utf-8"))
     if name=="index.html" and approved["font_additions"]:
         from urllib.parse import quote,unquote
