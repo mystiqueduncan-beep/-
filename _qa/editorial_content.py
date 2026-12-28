@@ -1,3 +1,4 @@
+from single_html import unbundle
 from natural_palette_restore import restore_natural_html, restore_natural_bytes
 from research_marquee_approved import restore_mobile_research_source
 """Whole-page text fingerprints of the approved portfolio after intentional UI removals. Facts and data are independently checked by check.py."""
@@ -126,7 +127,7 @@ if __name__=='__main__':
  for name,expected in manifest['pages'].items():
   if name in ('mobile.html','mobile-trend.html','mobile-contact.html'):continue
   if name=='trend.html':
-   actual=hashlib.sha256((ROOT/name).read_bytes()).hexdigest()
+   actual=hashlib.sha256(unbundle((ROOT/name).read_text(encoding='utf-8')).encode()).hexdigest()
    assert actual==json.loads((ROOT/'_qa/industry-study-approved.json').read_text())[name],name+': exact industry edition has changed'
    current[name]=actual
   elif name in approved:

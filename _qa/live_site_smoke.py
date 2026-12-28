@@ -1,3 +1,4 @@
+from single_html import unbundle
 """Verify that GitHub Pages serves the canonical site and the exact checked-in assets.
 
 On pull requests compare to the current main (PR base), not the unpublished PR.
@@ -75,7 +76,7 @@ def verify():
         # can only be required after main is merged and Pages deploys it.
         if not BASE_SHA:
             expected_icon = b'href="../favicon.ico"' if page.startswith("mobile/") else b'href="favicon.ico"'
-            if expected_icon not in content:
+            if expected_icon not in unbundle(content.decode()).encode():
                 raise RuntimeError(f"{page}: does not declare the new 16/32 flower ICO")
             if b'favicon-floral-20261114.svg' in content:
                 raise RuntimeError(f"{page}: still points at the older SVG icon URL")

@@ -1,3 +1,4 @@
+from single_html import unbundle
 """Regression guard: every portfolio entry keeps the same early floral favicon."""
 from pathlib import Path
 import re
@@ -43,7 +44,7 @@ assert svg.tag.endswith("svg"), "Original flower SVG missing"
 assert not any(el.tag.endswith("text") for el in svg.iter()), (
     "Original flower icon was replaced by a text glyph")
 for page in PAGES:
-    source = (ROOT / page).read_text(encoding="utf-8")
+    source = unbundle((ROOT / page).read_text(encoding="utf-8"))
     head = source.split("</head>", 1)[0]
     links = re.findall(r'<link\s+[^>]*rel="icon"[^>]*>', head)
     assert len(links) == 1, f"{page}: expected exactly one favicon link"

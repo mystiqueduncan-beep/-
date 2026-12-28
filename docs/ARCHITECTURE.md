@@ -41,3 +41,7 @@
 ## 商務策略提案
 
 `pitch.html` 為獨立單檔 HTML（內嵌 CSS／JS、固定版本且 SRI 驗證的 Chart.js）。首頁第四張作品卡及 AI 小助手連入六頁簡報；七個正式頁均載入同一套浮動工具，簡報播放器控制列與右下工具分開避免遮擋。八季 DATA 必須與 dashboard DEMO 完全一致；更新資料時同步 KPI、洞察、備援表格、引用及測試。
+
+## 期末單一 HTML 正式版
+
+`trend.html`、`calculator.html`、`dashboard.html`、`pitch.html` 是四個可離開 repo 個別開啟的正式 HTML，不另設重複的手機版本或公開頁面。以同一頁原 HTML 及 `assets/` 作為編輯來源。 `_qa/single_html.py` 依原載入順序把本地 stylesheet、defer JS 與 icon 內嵌；生成標記能無損還原原始標籤，`--check` 比較完整生成檔。原 CSP 只增加該頁精確 inline script hash，原 CDN SRI／CSP 與資料安全限制均保留。下載檔模式仍可操作本頁；跨頁連結會導向同一正式網站。

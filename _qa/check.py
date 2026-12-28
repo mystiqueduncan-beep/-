@@ -1,3 +1,4 @@
+from single_html import unbundle, verify as verify_single_html
 from natural_palette_restore import restore_natural_html, restore_natural_bytes
 from research_marquee_approved import restore_mobile_research_source
 """Standard-library source integrity, local links and SEO checks. Run from any cwd."""
@@ -11,6 +12,7 @@ from contact_link_labels import restore_historical_contact_link_labels
 from roadmap_approval import restore_approved_roadmap
 from footer_badge_labels import restore_historical_footer_badge, restore_approved_footer_layout
 ROOT=Path(__file__).resolve().parents[1]
+verify_single_html()
 RETIRED={"mobile.html","mobile-contact.html","mobile-trend.html","mobile/index.html","mobile/contact.html","mobile/trend.html"}
 class Page(HTMLParser):
  def __init__(self,s):
@@ -241,7 +243,7 @@ for rel,old in base.items():
  # Pin exact Git blobs from main ec5bdddbe536094cc20f4b42e3356a944f68c09e.
  # Keep the older six-chapter fingerprint for historical verification.
  if rel=='trend.html':
-  same=hashlib.sha256(f.read_bytes()).hexdigest()==json.loads((ROOT/'_qa/industry-study-approved.json').read_text())['trend.html']
+  same=hashlib.sha256(unbundle(source).encode()).hexdigest()==json.loads((ROOT/'_qa/industry-study-approved.json').read_text())['trend.html']
   if not same:errors.append(rel+': research differs from approved industry edition')
  elif rel in approved_report:
   raw=restore_historical_contact_link_labels(
@@ -419,7 +421,7 @@ for rel in ('index.html','contact.html','trend.html'):
   if len(re.findall(r'<section\b[^>]*id="education"',html))!=1:
    errors.append(rel+': missing consolidated education panel')
 # The owner approved removal of all execution sections; check their replacements.
-research_owner=(ROOT/'trend.html').read_text(encoding='utf-8')
+research_owner=unbundle((ROOT/'trend.html').read_text(encoding='utf-8'))
 page=Page(research_owner)
 sections=[a.get('id') for t,a in page.tags if t=='section']
 if sections!=['market','consumer','competition','conclusion','sources']:

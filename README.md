@@ -15,6 +15,12 @@
 | [商務策略提案](pitch.html) | 佑全公開個別財報延伸的六頁互動提案、SWOT 與策略驗證方案 |
 | 舊簡歷網址 | 導向聯絡頁；不再提供獨立簡歷與 PDF。 |
 
+## 期末作業單一 HTML
+
+市場研究、線上損益試算、企業財務分析與商務策略提案的正式頁均為可分別下載、直接開啟的單一 HTML，內嵌本地 CSS／JavaScript、圖示與資料。Chart.js、SheetJS 及字型仍按原本的 CDN 方式載入；跨頁導覽在本機檔案模式會帶往正式網站，原有站內導覽不變。無網路時保留原 HTML、圖表備援或文字試算。
+
+維護共用資產仍在 `assets/`；四個頁面標有 `data-single-tag` 的區塊是產生內容，不直接修改。新增或修改共用資產後執行 `python3 _qa/single_html.py`，再執行 `python3 _qa/single_html.py --check` 與完整 CI；不要保留不同步的內嵌副本。
+
 ## 維護入口
 
 - [AGENTS.md 核心規則](AGENTS.md)：人工與 AI 都先讀。
@@ -28,6 +34,6 @@ cd portfolio
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-開啟 <http://127.0.0.1:8000/> 預覽，勿以 `file://` 代替；本機根路徑與正式站的 `/-/` 不同，部署仍須驗專案子路徑。GitHub 網站上的 Markdown 連結用來找原始檔，完整畫面請從正式站或 HTTP 預覽開啟。
+開啟 <http://127.0.0.1:8000/> 預覽，完整網站測試勿以 `file://` 代替（四項單檔作品另驗本機開啟）；本機根路徑與正式站的 `/-/` 不同，部署仍須驗專案子路徑。GitHub 網站上的 Markdown 連結用來找原始檔，完整畫面請從正式站或 HTTP 預覽開啟。
 
 本文件取代舊版 README 對雙版本路由及舊版問答設計等過時做法的說明。舊測試、[稽核報告](_audit/report.md)和 [Git 歷史](https://github.com/mystiqueduncan-beep/-/commits/main/)保留供比對，不作為重建舊設計的指示。
