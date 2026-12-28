@@ -1,0 +1,38 @@
+/* One shared site navigation and the homepage's approved return-to-top control. */
+@media screen {
+  body nav.lp-nav{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px clamp(10px,1.6vw,24px)!important}
+  body nav.lp-nav>a{white-space:nowrap;min-height:28px;display:inline-flex;align-items:center;text-decoration:none;color:inherit;font-weight:700}
+  body nav.lp-nav>a[aria-current="page"]{text-decoration:underline;text-underline-offset:.25em}
+  body a.portfolio-back-to-top__link {
+    box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
+    gap:8px;min-height:46px;min-width:116px;padding:10px 20px;
+    border:1.5px solid #81a083;border-radius:19px 19px 19px 5px;
+    background:#fdfbf6;color:#435247;box-shadow:3px 3px 0 #d3dccf;
+    font:800 .875rem/1.45 "Noto Sans TC","PingFang TC",sans-serif;
+    letter-spacing:.05em;text-decoration:none;white-space:nowrap;
+    transition:background-color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease
+  }
+  body a.portfolio-back-to-top__link:hover{background:#e7ece5;border-color:#536457;color:#354636;box-shadow:4px 4px 0 #c0ccbb;transform:translateY(-2px)}
+  body a.portfolio-back-to-top__link:focus-visible{outline:3px solid #536457;outline-offset:4px}
+  .site-top-action{display:flex;justify-content:center;margin:16px 0}
+  /* The pitch is a normal seventh portfolio page; controls never occupy the tool dock. */
+  body.page-pitch .top{flex-wrap:wrap}
+  body.page-pitch .top .controls{width:100%;justify-content:flex-end}
+  body.page-pitch .slide{min-height:clamp(440px,calc(100dvh - 268px),800px)}
+  body.page-pitch .pitch-player-footer.js-only{flex-direction:row-reverse;justify-content:flex-end;padding-right:min(35vw,390px)}
+  body.page-pitch .pitch-player-footer .navigation{flex-wrap:wrap}
+  body.page-pitch .pitch-player-footer .status{margin-left:auto}
+  @media(max-width:760px){
+    body nav.lp-nav{justify-content:flex-start;gap:5px 12px!important}
+    body.page-pitch .top .controls{justify-content:flex-start}
+    body.page-pitch .pitch-player-footer.js-only{bottom:calc(70px + env(safe-area-inset-bottom,0px));padding-right:14px}
+    body.page-pitch .pitch-player-footer .navigation{width:100%;justify-content:flex-start;gap:6px}
+    body.page-pitch .pitch-player-footer .navigation button{padding-inline:10px}
+    body.page-pitch .pitch-player-footer .status{display:none}
+    body.page-pitch .pitch-player-footer .portfolio-back-to-top__link{min-width:0;padding-inline:10px}
+  }
+}
+@media(prefers-reduced-motion:reduce){body a.portfolio-back-to-top__link{transition:none;transform:none}}
+@media print{
+  body a.portfolio-back-to-top__link,.site-top-action,.bs-ai-root,.bs-ai-dock-clearance{display:none!important}
+}

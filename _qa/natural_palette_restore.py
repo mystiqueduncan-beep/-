@@ -25,6 +25,42 @@ RETIRED_RESUME=json.loads(Path(__file__).with_name("retired_resume_approved.json
 READING_LAYOUT = json.loads(Path(__file__).with_name("editorial_reading_approved.json").read_text(encoding="utf-8"))
 
 def restore_natural_html(name, html):
+    approved=json.loads(Path(__file__).with_name("pitch-tools-approved.json").read_text(encoding="utf-8"))
+    if name=="index.html" and approved["font_additions"]:
+        from urllib.parse import quote,unquote
+        added=set(approved["font_additions"])
+        def reverse_tools_font(m):
+            chars=unquote(m[1])
+            assert added<=set(chars)
+            return "&text="+quote("".join(c for c in chars if c not in added),safe="")
+        html,count=re.subn(r'&text=([^"<>]*)',reverse_tools_font,html)
+        assert count==2
+    for old,new in reversed(approved["patches"].get(name,[])):
+        assert html.count(new)==1,(name,"approved unified controls",new[:100])
+        html=html.replace(new,old,1)
+    # Exact candidate pitch release: reverse the authorized additions only.
+    if name in {"index.html", "contact.html", "data-visualization.html"}:
+        current="assets/ai-assistant.js?v=20261228-pitch"
+        assert html.count(current)==1,(name,"pitch assistant cache key")
+        html=html.replace(current,"assets/ai-assistant.js?v=20261228-product-categories",1)
+    if name=="index.html":
+        from urllib.parse import quote, unquote
+        added=set("互入全呈営幕年式戦洞略簡経螢")
+        def restore_pitch_font(match):
+            chars=unquote(match[1])
+            assert added<=set(chars)
+            return "&text="+quote("".join(c for c in chars if c not in added),safe="")
+        html,count=re.subn(r'&text=([^"<>]*)',restore_pitch_font,html)
+        assert count==2
+        card='<article class="lp-project work-pitch"><a class="lp-work-link" href="pitch.html"><div class="lp-work-label"><h3>互動式商務策略提案</h3><div class="lp-meta"><span lang="en">WEB PITCH DECK</span><span lang="ja">経営戦略提案</span></div><span class="lp-pitch-cta">進入全螢幕簡報</span></div><span class="lp-work-arrow" aria-hidden="true">↗</span></a><p class="lp-work-description">以統一超財報洞察、SWOT 與年度行動方案，呈現互動式商務簡報。</p></article>'
+        assert html.count(card)==1,(name,"pitch card")
+        html=html.replace(card,"",1)
+        for before,after,count in (
+            ("損益試算與財務分析。","損益試算、財務分析與商務策略提案。",2),
+            ("assets/home-about-layout.css?v=20261221","assets/home-about-layout.css?v=20261228-pitch",1),
+        ):
+            assert html.count(after)==count,(name,after)
+            html=html.replace(after,before,count)
     # 2026-12-28: remove only the exact approved shared assistant cache key.
     if name in {"index.html", "contact.html", "data-visualization.html"}:
         current = "assets/ai-assistant.js?v=20261228-product-categories"

@@ -50,10 +50,10 @@ footer{border-top:1px dashed #aebfa9;margin-top:25px;padding-top:14px}
 .kpi .calc-title-meta{font-size:.65rem}
 .formula summary .calc-title-meta{margin:4px 0 0 15px}
 </style>
-<link rel="stylesheet" href="assets/home-about-layout.css?v=20261221"></head>
+<link rel="stylesheet" href="assets/home-about-layout.css?v=20261221"><link rel="stylesheet" href="assets/ai-assistant.css?v=20261218-assistant-style"><script src="assets/ai-assistant.js?v=20261228-pitch-tools" defer></script><link rel="stylesheet" href="assets/portfolio-site-controls.css?v=20261228"></head>
 <body>
 <a class="skip" href="#main">跳至主要內容</a>
-<header><span class="eyebrow">個人作品集 ｜ PORTFOLIO</span><nav aria-label="網站導覽" class="lp-nav"><a href="index.html">首頁</a><a href="trend.html#top">市場研究</a><a href="dashboard.html">財務分析</a><a href="contact.html">關於我</a></nav></header>
+<header id="top"><span class="eyebrow">個人作品集 ｜ PORTFOLIO</span><nav aria-label="網站導覽" class="lp-nav"><a href="index.html">首頁</a><a href="trend.html#top">市場研究</a><a href="dashboard.html">財務分析</a><a href="pitch.html">策略提案</a><a href="contact.html">關於我</a></nav></header>
 <main id="main">
 <section class="hero"><div class="eyebrow">門市營運工具 ｜ RETAIL TOOLS</div><div class="calc-title-block"><h1>線上損益試算</h1><span class="calc-title-meta"><span lang="en">ONLINE PROFIT &amp; LOSS CALCULATOR</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">オンライン損益シミュレーション</span></span></div><p class="scenario">情境｜商圈藥妝門市</p><span class="calc-title-meta scenario-meta"><span lang="en">NEIGHBORHOOD DRUGSTORE</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">商圏のドラッグストア</span></span><p>用損益兩平分析找出門市至少要賣多少才能打平，再透過敏感度分析，看售價、成本或銷量變動時，每月損益會差多少。</p><small>金額以新台幣計。結果依輸入條件試算，不代表實際門市績效。</small></section>
 <div class="layout">
@@ -69,7 +69,7 @@ footer{border-top:1px dashed #aebfa9;margin-top:25px;padding-top:14px}
 <section class="panel"><div class="calc-title-block"><h2>04｜條件變動時的損益</h2><span class="calc-title-meta"><span lang="en">SENSITIVITY ANALYSIS</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">感度分析</span></span></div><p class="muted">一次變動一個條件 10%，比較每月損益的差異。銷量以整件計。</p><div class="sensitivity" id="sensitivity"></div></section>
 <details class="panel formula"><summary>計算公式與假設<span class="calc-title-meta"><span lang="en">FORMULAS &amp; ASSUMPTIONS</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">計算式と前提条件</span></span></summary><p>單位邊際貢獻＝售價－單位變動成本。理論損益兩平量＝固定成本 ÷ 單位邊際貢獻；最低整數銷售量向上取整。理論損益兩平營業額＝理論銷售量 × 售價。月利潤＝銷售量 × 單位邊際貢獻－固定成本。安全邊際率＝（預估銷售量－理論損益兩平量）÷ 預估銷售量 × 100%。當邊際貢獻小於或等於零時，無法靠增加銷量覆蓋固定成本；固定成本為零時則另行判讀。</p><p>假設商品採單一平均售價，成本隨銷量線性變動；未列入成本的稅金與利息不納入。結果僅適用於輸入的情境。</p></details>
 </div></div></main>
-<footer>© 2026 BO-SHIH HUANG. ALL RIGHTS RESERVED.</footer>
+<footer><div class="site-top-action"><a href="#top" class="portfolio-back-to-top__link">↑ 回頂端</a></div>© 2026 BO-SHIH HUANG. ALL RIGHTS RESERVED.</footer>
 <noscript>本試算機需要啟用 JavaScript。</noscript>
 <script>
 "use strict";

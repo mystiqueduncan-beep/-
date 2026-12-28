@@ -1,0 +1,70 @@
+"""Validate the standalone pitch, source data, keyboard, print and fallback."""
+import functools, http.server, threading, tempfile, re, json, hashlib, base64
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+from dashboard_browser import js, CHART
+ROOT=Path(__file__).resolve().parents[1]
+source=(ROOT/'pitch.html').read_text()
+dashboard=(ROOT/'dashboard.html').read_text()
+rows=json.loads(re.search(r'const DEMO=Object.freeze\((\[[\s\S]+?\])\.map',dashboard)[1])
+assert json.loads(re.search(r'const DATA = (\[[^;]+\]);',source)[1])==rows
+script=re.search(r'<script>(.*?)</script>',source,re.S)[1]
+assert 'sha256-'+base64.b64encode(hashlib.sha256(script.encode()).digest()).decode() in source
+server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f"http://127.0.0.1:{server.server_port}/"
+try:
+    with sync_playwright() as p:
+        for name in ('chromium','webkit'):
+            browser=getattr(p,name).launch()
+            for width,height in [(1440,900),(390,844),(320,650),(844,390)]:
+                context=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce')
+                page=context.new_page()
+                page.route('https://**/*',lambda route:route.abort())
+                errors=[]
+                page.on('pageerror',lambda e:errors.append(str(e)))
+                page.goto(base+'index.html')
+                page.locator('#research a[href="pitch.html"]').click()
+                expect(page.locator('.slide:visible')).to_have_count(1)
+                expect(page.locator('#slide-1')).to_be_visible()
+                expect(page.locator('#prev')).to_be_disabled()
+                page.locator('#next').click()
+                expect(page.locator('#slide-2')).to_be_visible()
+                assert '3,507.3' in page.locator('#slide-2').inner_text()
+                page.keyboard.press('Space')
+                expect(page.locator('#slide-3')).to_be_visible()
+                assert page.locator('#exact-data tbody tr').count()==8
+                expect(page.locator('#chart-status')).to_be_visible()
+                for i in range(3,7):
+                    expect(page.locator(f'#slide-{i}')).to_be_visible()
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(name,width,i)
+                    page.locator(f'#slide-{i} .refs a').first.scroll_into_view_if_needed()
+                    assert page.locator(f'#slide-{i} .refs a[target="_blank"][rel="noopener noreferrer"]').count()==5
+                    if i<6: page.keyboard.press('ArrowRight')
+                expect(page.locator('#next')).to_be_disabled()
+                page.keyboard.press('ArrowLeft')
+                expect(page.locator('#slide-5')).to_be_visible()
+                assert page.locator('.phase').count()==3
+                page.emulate_media(media='print')
+                expect(page.locator('.slide:visible')).to_have_count(6)
+                assert page.locator('#slide-6 .refs a').count()==5
+                page.emulate_media(media='screen')
+                page.get_by_role('link',name='返回個人首頁').click()
+                expect(page).to_have_url(base+'index.html')
+                assert not errors,(name,width,errors)
+                context.close()
+            browser.close()
+        # Real Chart.js CDN and actual PDF page count: same exact data as dashboard.
+        browser=p.chromium.launch()
+        page=browser.new_page(viewport={'width':1440,'height':900},reduced_motion='reduce')
+        chart_bytes=js(CHART)
+        page.route(CHART,lambda route:route.fulfill(content_type="application/javascript",headers={"access-control-allow-origin":"*"},body=chart_bytes))
+        page.goto(base+'pitch.html#slide-3')
+        page.locator('#chart-box.ready').wait_for(timeout=20000)
+        assert page.evaluate('Chart.getChart("trends").data.datasets[0].data.length')==8
+        pdf=page.pdf(prefer_css_page_size=True,print_background=True)
+        assert len(re.findall(rb'/Type\s*/Page\b',pdf))==6
+        browser.close()
+finally:
+    server.shutdown()
+print('Pitch: responsive navigation, financial data, citations, print and real chart passed')
