@@ -30,7 +30,7 @@ try:
                 expect(page.locator('#prev')).to_be_disabled()
                 page.locator('#next').click()
                 expect(page.locator('#slide-2')).to_be_visible()
-                assert '3,507.3' in page.locator('#slide-2').inner_text()
+                assert '32.22' in page.locator('#slide-2').inner_text()
                 page.keyboard.press('Space')
                 expect(page.locator('#slide-3')).to_be_visible()
                 assert page.locator('#exact-data tbody tr').count()==8

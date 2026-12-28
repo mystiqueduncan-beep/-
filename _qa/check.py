@@ -385,7 +385,7 @@ for name in ('index.html','trend.html','contact.html','calculator.html','dashboa
   errors.append(name+': inconsistent common navigation')
  if layout.count('class="portfolio-back-to-top__link"')!=1 or 'href="#top" class="portfolio-back-to-top__link"' not in layout:
   errors.append(name+': missing common return-to-top')
- if 'assets/ai-assistant.js?v=20261228-pitch-tools' not in layout or 'assets/portfolio-site-controls.css?v=20261228' not in layout:
+ if 'assets/ai-assistant.js?v=20261228-market-cagr' not in layout or 'assets/portfolio-site-controls.css?v=20261228' not in layout:
   errors.append(name+': missing common controls')
  if 'data-keycap-marquee' in layout:
   errors.append(name+': obsolete duplicated chapter strip')
@@ -426,7 +426,7 @@ if sections!=['market','consumer','competition','conclusion','sources']:
 toc=re.search(r'<nav class="toc lp-index" aria-label="本頁目錄">(.*?)</nav>',research_owner)
 if not toc or re.findall(r'href="#([^"]+)"',toc.group(1))!=sections:
  errors.append('trend.html: research contents do not match section order')
-for token in ('2,160','1,859','47.7%','21.4%','45.2%','42.5%','48.2%','22.1%','48.9%','76.5%'):
+for token in ('2,160','2,049','2.76%','47.7%','21.4%','45.2%','42.5%','48.2%','22.1%','48.9%','76.5%'):
  if token not in ''.join(page.text):errors.append('trend.html: missing verified data '+token)
 for origin in ('moea.gov.tw','ixresearch.com','tomods.com.tw','watsons.com.tw','cosmed.com.tw','matsumotokiyoshi-tw.com','poya.com.tw','jpmed.com.tw','yourchance.com.tw','tpex.org.tw','greattree.com.tw','norbelbaby.com.tw','medfirst.com.tw'):
  if origin not in research_owner:errors.append('trend.html: missing source '+origin)

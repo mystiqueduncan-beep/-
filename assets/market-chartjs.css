@@ -1,0 +1,17 @@
+/* Progressive enhancement of the two existing research figures. SVGs are the
+   exact original fallback and print view; never show two charts for one figure. */
+.market-canvas-wrap[hidden]{display:none!important}
+.market-canvas-wrap{position:relative;min-width:0;width:100%;margin:0 auto}
+.market-canvas-turnover{aspect-ratio:410 / 230}
+.market-canvas-ring{width:min(100%,320px);aspect-ratio:1}
+.market-canvas-wrap canvas{display:block;max-width:100%}
+@media screen{
+  .market-chart-ready>.turnover,.market-chart-ready>.viz-ring{display:none!important}
+  .cagr-inset h4{margin:.25rem 0 .1rem;color:#403c34;font-size:1rem}
+  .cagr-inset .cagr-method{font-size:.86rem;color:#62564d;line-height:1.65;overflow-wrap:anywhere}
+  .cagr-inset a{display:inline-flex;align-items:center;min-height:28px}
+}
+@media print{
+  .market-canvas-wrap{display:none!important}
+  .market-chart-ready>.turnover,.market-chart-ready>.viz-ring{display:block!important}
+}

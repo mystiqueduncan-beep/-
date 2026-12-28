@@ -20,7 +20,8 @@ class Audit(HTMLParser):
             if url.scheme.lower() in ('http','javascript','vbscript'):
                 self.errors.append((tag,key,url.scheme))
             if tag=='script' and key=='src' and (url.scheme or url.netloc):
-                self.errors.append(('external-script',url.netloc))
+                approved=(self.page=='trend.html' and raw=='https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js' and a.get('integrity')=='sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC' and a.get('crossorigin')=='anonymous' and 'async' in a)
+                if not approved:self.errors.append(('external-script',url.netloc))
         if tag=='a' and (a.get('target') or '').lower()=='_blank':
             self.new_tabs+=1
             if 'noopener' not in (a.get('rel') or '').lower().split():

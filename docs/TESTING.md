@@ -40,7 +40,7 @@ Linux 缺系統庫按 workflow 用 `python -m playwright install --with-deps chr
 | AI 小助手 | 愛心膠囊入口、星點及標籤、四個指定快捷及商務策略提案、歡迎詞、專案導覽；關鍵字、短問題、上下文及換話題、疑義澄清、最多一個有效站內連結；氣泡與兩按鈕同步且焦點可恢復。iPhone 模擬及短視窗捲過完整目錄時，兩入口同列、固定右下；驗章節連結實際可點、頁尾可捲出遮擋、橫向短視窗仍可操作輸入。 |
 | 研究 | 五個可直達章節，不含執行方案。驗證兩張既有圖表可選取、新圖表以官方同口徑資料呈現、窄版不溢出、列印有來源、減少動態模式可讀。舊案例／提案連結移至研究結論，不恢復舊文案。 |
 | 試算 | 預設 150、60、120000、2000 → 1,334 件、理論損益兩平營收 NT$200,000、預估獲利 NT$60,000、安全邊際 33.33%；另驗售價≤變動成本、銷量 0、重設、刻意延遲 CDN 時欄位和文字結果須先可操作，圖表稍後採用最新輸入；阻斷 CDN 時保留文字結果及備援。 |
-| 企業財務分析 | `python _qa/dashboard_browser.py`：驗證統一超八季合計、同季年比、雙軸圖、CSV 範本、CSV／XLSX 匯入、失敗保留與還原、列印來源，以及 CDN 阻斷時的文字備援。 |
+| 企業財務分析 | `python _qa/dashboard_browser.py`：驗證佑全八季合計、同季年比、雙軸圖、CSV 範本、CSV／XLSX 匯入、失敗保留與還原、列印來源，以及 CDN 阻斷時的文字備援。 |
 | 無障礙 | 手動查焦點順序、skip link、ARIA/可存取名稱、讀屏、觸控、放大、對比與減少動態；axe 或 Lighthouse 不等於完整 WCAG 認證。 |
 | 效能 | 用 workflow 同版本跑 `_qa/release_audit.py --out /tmp/portfolio-release-audit`（腳本使用 Lighthouse 12.8.2、每裝置三次並留 JSON）；比較同網路／瀏覽器條件下的基準、截圖、載入、位移及第三方資源。基準步驟允許失敗以收集候選證據，不能把基準失敗說成比較通過。 |
 
@@ -65,3 +65,5 @@ Linux 缺系統庫按 workflow 用 `python -m playwright install --with-deps chr
 `python3 _qa/pitch_browser.py` 檢驗桌機與窄版、鍵盤、首頁入口、財報八季一致、引用、CDN 阻斷備援、Chart.js 真實載入及六頁 PDF；小助手新增提案與追問路由的單元／瀏覽器測試，並保留原四快問、既有研究和財報問答。
 
 `python3 _qa/site_controls_browser.py` 檢查七頁共同五項導覽、原版雙懸浮工具、回頂端樣式與功能及新提案快捷。
+
+`python3 _qa/market_chartjs_browser.py` 用實際 SRI 匹配的 Chart.js 驗證兩個圖表的滑鼠 tooltip、圖例鍵盤操作、窄版、九圖總數與原圖列印備援；`_qa/finance-demo-6929.json` 是核准財報來源及八季數值的驗證基準。

@@ -79,7 +79,7 @@ def test(browser, profile, vendors, full):
     page.on("request", lambda request: requests.append(request.url))
     page.route("**/*", lambda route: route.abort())
     page.route(URL, lambda route: route.fulfill(content_type="text/html; charset=utf-8", body=HTML))
-    local_assets={URL.rsplit("/",1)[0]+"/assets/"+name:ROOT/"assets"/name.split("?",1)[0] for name in ("ai-assistant.css?v=20261218-assistant-style","ai-assistant.js?v=20261228-pitch-tools","portfolio-site-controls.css?v=20261228")}
+    local_assets={URL.rsplit("/",1)[0]+"/assets/"+name:ROOT/"assets"/name.split("?",1)[0] for name in ("ai-assistant.css?v=20261218-assistant-style","ai-assistant.js?v=20261228-market-cagr","portfolio-site-controls.css?v=20261228")}
     def fulfill_local(route):
         path=local_assets[route.request.url]
         route.fulfill(content_type="text/css" if path.suffix==".css" else "application/javascript",body=path.read_bytes())
@@ -90,10 +90,10 @@ def test(browser, profile, vendors, full):
     page.goto(URL, wait_until="domcontentloaded")
     expect(page.locator(".bs-ai-calculator")).to_be_visible()
     expect(page.locator(".bs-ai-launcher")).to_be_visible()
-    expect(page.locator("#k-revenue")).to_have_text("688,666,988")
-    expect(page.locator("#k-gross")).to_have_text("235,969,066")
-    expect(page.locator("#k-net")).to_have_text("27,075,721")
-    expect(page.locator("#growth")).to_contain_text("2025 年較上年同期")
+    expect(page.locator("#k-revenue")).to_have_text("6,491,007")
+    expect(page.locator("#k-gross")).to_have_text("2,171,951")
+    expect(page.locator("#k-net")).to_have_text("-120,388")
+    expect(page.locator("#growth")).to_contain_text("淨損擴大 55.19%")
     expect(page.locator("#pivot tr")).to_have_count(10)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     for section in ("#banner-refs", "#table-refs", "#footer-refs"):
@@ -122,13 +122,14 @@ def test(browser, profile, vendors, full):
     page.keyboard.press("Enter")
     expect(page.locator("#years").get_by_role("button",name="2025",exact=True)).to_be_focused()
     page.get_by_role("button",name="Q4",exact=True).click()
-    expect(page.locator("#k-revenue")).to_have_text("89,784,563")
-    expect(page.locator("#k-net")).to_have_text("2,884,377")
+    expect(page.locator("#k-revenue")).to_have_text("817,542")
+    expect(page.locator("#k-net")).to_have_text("-27,886")
     expect(page.locator("#pivot tr")).to_have_count(2)
+    expect(page.locator("#growth")).to_contain_text("淨損收斂")
     if CHART in vendors:
         page.wait_for_function("Chart.getChart('income').data.labels.join() === '2025 Q4'")
         assert page.evaluate("Chart.getChart('income').data.datasets[1].yAxisID === 'net-axis'")
-        assert page.evaluate("Chart.getChart('margin').data.datasets[1].data[0] > 2")
+        assert page.evaluate("Chart.getChart('margin').data.datasets[1].data[0] < -3")
     else:
         expect(page.locator("#chart-status")).to_contain_text("無法載入")
     if full:
@@ -154,7 +155,7 @@ def test(browser, profile, vendors, full):
             expect(page.locator("#k-margin")).to_have_text("44.55%")
         page.get_by_role("button",name="切回上市櫃示範財報").click()
         expect(page.locator("#banner-refs")).to_be_visible()
-        expect(page.locator("#k-net")).to_have_text("27,075,721")
+        expect(page.locator("#k-net")).to_have_text("-120,388")
         page.emulate_media(media="print")
         expect(page.locator("#footer-refs")).to_be_visible()
         expect(page.locator("#issuer-refs")).to_be_visible()
