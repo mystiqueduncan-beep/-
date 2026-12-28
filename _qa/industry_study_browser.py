@@ -42,7 +42,16 @@ try:
                 expect(page).to_have_url(base+"trend.html#top")
                 assert page.locator('main > section').evaluate_all("(list)=>list.map(x=>x.id)")==sections
                 assert page.locator('.lp-index a').evaluate_all("(list)=>list.map(x=>x.hash.slice(1))")==sections
-                assert page.locator('main figure').count()==8
+                assert page.locator('main figure').count()==9
+                assert page.locator('main figure:not(.category-trends)').count()==8
+                assert page.locator('#product-categories .category-grid li').count()==6
+                assert page.locator('#beauty-imports .category-growth-row').count()==5
+                assert page.locator('#premium-beauty .premium-table tbody tr').count()==5
+                assert page.locator('#premium-beauty .premium-table tbody td').count()==15
+                assert page.locator('#premium-beauty .premium-table tbody a[target="_blank"][rel="noopener noreferrer"]').count()==6
+                assert '預計 2027/01/30 開幕' in page.locator('#premium-beauty').inner_text()
+                for block in page.locator('#product-categories .category-grid, #beauty-imports .category-trends, #premium-beauty .premium-table').all():
+                    assert block.evaluate('(el)=>el.scrollWidth<=el.clientWidth+1'),(engine,width,'category or comparison overflow')
                 assert page.locator('.format-card').count()==5
                 assert page.locator('.format-brand').count()==11
                 assert page.locator('.format-brand strong').all_text_contents()==[
@@ -90,6 +99,9 @@ try:
                 for question, value, target in [
                     ("商品結構怎麼變？","48.2%","trend.html#product-mix-chart"),
                     ("網路銷售占比？","162 億元","trend.html#consumer"),
+                    ("藥妝有哪些商品品類？","六大領域","trend.html#product-categories"),
+                    ("化妝品進口趨勢？","48.3%","trend.html#beauty-imports"),
+                    ("日本藥妝店引進專櫃品牌嗎？","預計 2027/01/30","trend.html#premium-beauty"),
                     ("藥局和美粧店家數？","17,590","trend.html#competition"),
                     ("市場成長與整體零售比較？","1.3%","trend.html#market"),
                     ("研究結論是什麼？","成長率放緩","trend.html#conclusion"),
@@ -137,6 +149,8 @@ try:
             assert page.locator('.viz-key:disabled').count()==6
             assert page.locator('.ledger-cell').count()==7
             assert page.locator('.format-brand').count()==11
+            assert page.locator('.category-growth-row').count()==5
+            assert page.locator('.premium-table tbody td').count()==15
             page.emulate_media(media='print')
             expect(page.locator('#sources')).to_be_visible()
             static.close();browser.close()

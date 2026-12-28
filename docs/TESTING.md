@@ -55,3 +55,7 @@ Linux 缺系統庫按 workflow 用 `python -m playwright install --with-deps chr
 ## 研究改版回歸
 
 既有提案及其互動測試保留在 CI 的固定前版樣本（Git SHA `67106842b6ad0c762b54b8c793c7cb753cd2b8d6`）；正式版用 `_qa/industry_study_browser.py`、頁面雜湊及全站公開／無障礙檢查。兩組都必須通過。
+
+## 商品品類及高端美妝比較
+
+目前市場研究仍是五章；九個 figure 含八個既有 figure 與一個獲准的歷史進口比較。新增檢查包含六領域、五筆進口資料、三國五列比較、來源連結、計畫日期、手機不溢出及小助手三類問答；保留既有動態、歷史 fixture 與全部 CI。

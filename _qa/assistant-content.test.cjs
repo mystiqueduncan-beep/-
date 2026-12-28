@@ -134,3 +134,13 @@ test("four shortcuts remain and current destinations exist",()=>{
     assert.ok(read(sites[page]).includes('id="'+anchor+'"'));
   }
 });
+
+
+test("product category and prestige research use separate evidence",()=>{
+  check("藥妝有哪些商品分類？","六大領域","trend#product-categories");
+  check("個人用品占比多少？","未拆出","trend#product-categories");
+  check("2023年化妝品進口趨勢","48.3%","trend#beauty-imports");
+  check("2026年化妝品進口值","沒有 2025 年以後","trend#beauty-imports");
+  check("日本藥妝店引進專櫃品牌嗎？","預計 2027/01/30","trend#premium-beauty");
+  check("Olive Young專櫃美妝市占率","沒有收錄","trend#premium-beauty");
+});
