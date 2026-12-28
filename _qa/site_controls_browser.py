@@ -1,4 +1,4 @@
-import functools,http.server,threading
+import functools,http.server,threading,os,re
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[1]
@@ -8,8 +8,8 @@ base=f"http://127.0.0.1:{srv.server_port}/"
 PAGES=("index.html","trend.html","dashboard.html","pitch.html","contact.html","calculator.html","data-visualization.html")
 try:
  with sync_playwright() as p:
-  for engine in (p.chromium,p.webkit):
-   browser=engine.launch()
+  for engine in (getattr(p,name) for name in os.environ.get("SITE_CONTROL_BROWSERS","chromium,webkit").split(",")):
+   browser=engine.launch(**({"executable_path":os.environ["CHROME_PATH"]} if engine.name=="chromium" and os.environ.get("CHROME_PATH") else {}))
    for w,h in ((1440,900),(390,844),(320,650),(844,390)):
     context=browser.new_context(viewport={"width":w,"height":h},has_touch=w<900,reduced_motion="reduce")
     page=context.new_page(); page.route("https://**/*",lambda r:r.abort())
@@ -32,9 +32,44 @@ try:
      top.scroll_into_view_if_needed();top.click();expect(page).to_have_url(base+name+"#top")
      expect(page.locator(".bs-ai-launcher")).to_be_visible()
      page.locator(".bs-ai-launcher").click()
+     expect(page.locator(".bs-ai-kicker")).to_have_text("AI PORTFOLIO GUIDE ／ 作品集導覽")
+     expect(page.get_by_role("log",name="作品集導覽對話紀錄")).to_contain_text("我是這個作品集的 AI 小助手")
+     expect(page.get_by_role("group",name="快速提問").get_by_role("button")).to_have_count(5)
      expect(page.get_by_role("button",name="介紹商務策略提案")).to_be_visible()
      page.get_by_role("button",name="關閉AI小助手").click()
      assert not errs,(name,w,errs)
+    context.close()
+   # Short landscape view: the actual screenshot-like size and smaller
+   # visible height both preserve the complete text input, footer, and chat.
+   for w,h in ((844,390),(768,306),(640,360),(568,280)):
+    context=browser.new_context(viewport={"width":w,"height":h},has_touch=True,reduced_motion="reduce")
+    page=context.new_page();page.route("https://**/*",lambda r:r.abort())
+    page.goto(base+"trend.html")
+    page.locator(".bs-ai-launcher").click()
+    panel=page.locator(".bs-ai-panel")
+    expect(panel).to_be_visible()
+    expect(page.locator(".bs-ai-root")).to_have_class(re.compile("bs-ai-compact-panel"))
+    # Detect actual visible, unobscured hit areas, not only CSS visibility.
+    for selector in (".bs-ai-close",".bs-ai-input",".bs-ai-send",".bs-ai-disclaimer"):
+     el=page.locator(selector)
+     geometry=el.evaluate("""e=>{const r=e.getBoundingClientRect(), p=e.closest('.bs-ai-panel').getBoundingClientRect();
+      const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+      return {ok:r.top>=p.top-1 && r.bottom<=p.bottom+1 && r.bottom<=innerHeight+1 && (e===hit||e.contains(hit)), rect:r.toJSON(),panel:p.toJSON(),hit:hit?.outerHTML.slice(0,160),height:innerHeight,visualHeight:visualViewport?.height};}""")
+     assert geometry["ok"],(engine.name,w,h,selector,geometry)
+    chat=page.get_by_role("log")
+    assert chat.evaluate("e=>e.clientHeight>=32"),(engine.name,w,h,"conversation height")
+    chips=page.get_by_role("group",name="快速提問")
+    expect(chips.get_by_role("button")).to_have_count(5)
+    last=chips.get_by_role("button",name="介紹商務策略提案")
+    last.scroll_into_view_if_needed()
+    last.click()
+    expect(chat.get_by_role("link",name="開啟互動式商務策略提案")).to_be_visible()
+    prompt=page.get_by_role("textbox",name="輸入作品集相關問題")
+    prompt.fill("佑全2025年營益率多少");prompt.press("Enter")
+    expect(chat).to_contain_text("-2.11%")
+    page.get_by_role("button",name="關閉AI小助手").click()
+    expect(page.locator(".bs-ai-launcher")).to_be_visible()
+    expect(page.locator(".bs-ai-calculator")).to_be_visible()
     context.close()
    browser.close()
 finally:

@@ -25,6 +25,11 @@ RETIRED_RESUME=json.loads(Path(__file__).with_name("retired_resume_approved.json
 READING_LAYOUT = json.loads(Path(__file__).with_name("editorial_reading_approved.json").read_text(encoding="utf-8"))
 
 def restore_natural_html(name, html):
+    if name in {"index.html","contact.html","data-visualization.html","trend.html"}:
+        for asset, prior in (("css","20261218-assistant-style"),("js","20261228-market-cagr")):
+            current=f"assets/ai-assistant.{asset}?v=20261228-portfolio-guide"
+            assert html.count(current)==1,(name,"portfolio guide release key")
+            html=html.replace(current,f"assets/ai-assistant.{asset}?v={prior}",1)
     if name=="index.html":
         from urllib.parse import quote, unquote
         added=set('佑')
