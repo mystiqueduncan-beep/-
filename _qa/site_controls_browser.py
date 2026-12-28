@@ -52,9 +52,10 @@ try:
     # Detect actual visible, unobscured hit areas, not only CSS visibility.
     for selector in (".bs-ai-close",".bs-ai-input",".bs-ai-send",".bs-ai-disclaimer"):
      el=page.locator(selector)
-     assert el.evaluate("""e=>{const r=e.getBoundingClientRect(), p=e.closest('.bs-ai-panel').getBoundingClientRect();
+     geometry=el.evaluate("""e=>{const r=e.getBoundingClientRect(), p=e.closest('.bs-ai-panel').getBoundingClientRect();
       const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
-      return r.top>=p.top-1 && r.bottom<=p.bottom+1 && r.bottom<=innerHeight+1 && (e===hit||e.contains(hit));}"""),(engine.name,w,h,selector)
+      return {ok:r.top>=p.top-1 && r.bottom<=p.bottom+1 && r.bottom<=innerHeight+1 && (e===hit||e.contains(hit)), rect:r.toJSON(),panel:p.toJSON(),hit:hit?.outerHTML.slice(0,160),height:innerHeight,visualHeight:visualViewport?.height};}""")
+     assert geometry["ok"],(engine.name,w,h,selector,geometry)
     chat=page.get_by_role("log")
     assert chat.evaluate("e=>e.clientHeight>=32"),(engine.name,w,h,"conversation height")
     chips=page.get_by_role("group",name="快速提問")

@@ -642,6 +642,7 @@
    horizontally scrollable row; the conversation scrolls independently. */
 @media screen {
   .bs-ai-root.bs-ai-compact-panel .bs-ai-panel {
+    z-index: 4;
     width: min(560px, calc(100vw - 28px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
   }
   .bs-ai-root.bs-ai-compact-panel .bs-ai-header { padding: 5px 10px; }
@@ -668,7 +669,7 @@
   }
   .bs-ai-root.bs-ai-compact-panel .bs-ai-form { padding: 5px 10px; }
   .bs-ai-root.bs-ai-compact-panel .bs-ai-disclaimer { padding-bottom: 4px; }
-  .bs-ai-root--open.bs-ai-very-short-panel .bs-ai-dock { visibility: hidden; }
+  .bs-ai-root--open.bs-ai-very-short-panel .bs-ai-dock { display: none !important; }
   .bs-ai-root--open.bs-ai-very-short-panel .bs-ai-panel {
     bottom: 0;
     height: calc(100dvh - 36px);
