@@ -69,3 +69,8 @@
 /* The original research table emphasizes its second column; here countries are equal. */
 .premium-table td:nth-child(2){width:auto;font-weight:400}
 @media(max-width:720px){.premium-table td:nth-child(2){width:100%}}
+/* Consecutive citation links need distinct keyboard and pointer target bounds. */
+.premium-table .premium-sources td a {
+ display:inline-flex;align-items:center;min-height:28px;min-width:28px;
+ padding:2px 3px;line-height:1.4;
+}

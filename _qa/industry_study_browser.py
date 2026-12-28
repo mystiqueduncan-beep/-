@@ -49,6 +49,8 @@ try:
                 assert page.locator('#premium-beauty .premium-table tbody tr').count()==5
                 assert page.locator('#premium-beauty .premium-table tbody td').count()==15
                 assert page.locator('#premium-beauty .premium-table tbody a[target="_blank"][rel="noopener noreferrer"]').count()==6
+                for link in page.locator("#premium-beauty .premium-sources a").all():
+                    assert link.evaluate("(el)=>el.getBoundingClientRect().height>=24"),(engine,width,"citation target size")
                 assert '預計 2027/01/30 開幕' in page.locator('#premium-beauty').inner_text()
                 for block in page.locator('#product-categories .category-grid, #beauty-imports .category-trends, #premium-beauty .premium-table').all():
                     assert block.evaluate('(el)=>el.scrollWidth<=el.clientWidth+1'),(engine,width,'category or comparison overflow')
