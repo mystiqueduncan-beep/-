@@ -50,7 +50,11 @@ try:
                 expect(page.locator('main > section > header h2')).to_have_text(["市場走勢","消費需求","消費通路","市場發展與研究結論","資料來源與限制"])
                 for target, texts in [
                     ("#consumer-decisions",["46.3%","79.7%","33.5%","66.1%","28.3%","61.0%","1,106","價格及成分"]),
-                    ("#beauty-purchases",["2024 年第三季","約 102","2026 年第三季約回到 100","未完整揭露"]),
+                    ("#beauty-purchases",["2024 年第三季","約 102","2026 年第三季約回到 100","未完整揭露","−5.2%"]),
+                    ("#category-interest",["1.0 個百分點","1.2 個百分點","不代表交易"]),
+                    ("#shopping-experience",["81.1%","70.3%","57.6%","51.7%","656"]),
+                    ("#cross-border-beauty",["545","473","64.1%","62.9%","並非全臺"]),
+                    ("#purchase-channels",["697","1,106","複選"]),
                     ("#fragrance-trend",["265","627","136.6%","32.8%","香水、香粉"]),
                     ("#global-beauty-trends",["18%","7.8%","5.8%","單一公司財報"]),
                 ]:
@@ -132,6 +136,11 @@ try:
                     ("香氛零售銷售額趨勢","136.6%","trend.html#fragrance-trend"),
                     ("美妝保養銷售指數","2026 Q3 約 100","trend.html#beauty-purchases"),
                     ("Ulta Beauty","5.8%","trend.html#global-beauty-trends"),
+                    ("2026年11月藥妝零售營業額","191 億元","trend.html#market"),
+                    ("保養品旺季銷售下滑嗎","5.2%","trend.html#beauty-purchases"),
+                    ("護髮關注度","站內注意力","trend.html#category-interest"),
+                    ("專櫃試用的購物體驗","81.1%","trend.html#shopping-experience"),
+                    ("跨境美妝購買動機","64.1%","trend.html#cross-border-beauty"),
                     ("藥妝市場 CAGR","2.76%","trend.html#market-cagr"),
                     ("研究結論是什麼？","成長率放緩","trend.html#conclusion"),
                     ("購買管道調查？","複選","trend.html#purchase-channels"),

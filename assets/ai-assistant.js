@@ -72,7 +72,7 @@
 
   };
 
-  Object.assign(knowledge, {"market":{"answer":"2025 年藥妝零售營業額為 2,160 億元、年增 1.3%；成長率低於前一年，但高於整體零售。","links":[["查看市場走勢","trend","market"]]},"competition":{"answer":"研究涵蓋五類通路、11 個代表品牌：屈臣氏、康是美；松本清、Tomod’s、日藥本舖、札幌藥粧；寶雅；大樹、丁丁、佑全；杏一。依公開商品與服務比較，不作市占或品質排名。","links":[["查看消費通路","trend","competition"]]},"consumer":{"answer":"2026 年問卷的購買管道選取率：藥妝店 45.2%、網路 42.5%、生活百貨 28.7%、百貨專櫃 24.4%；複選比例不是市占率。","links":[["查看購買通路","trend","purchase-channels"]]},"sources":{"answer":"原始資料和研究限制都列在市場研究最後一章。","links":[["查看資料來源","trend","sources"]]},"region":{"answer":"「關於我」整理工作經歷、四項核心管理能力、教育背景與聯絡方式，並標示居住區域為桃園市大園區。","links":[["前往關於我","contact",""]]}});
+  Object.assign(knowledge, {"market":{"answer":"2025 年藥妝零售營業額為 2,160 億元、年增 1.3%；成長率低於前一年，但高於整體零售。","links":[["查看市場走勢","trend","market"]]},"competition":{"answer":"研究涵蓋五類通路、11 個代表品牌：屈臣氏、康是美；松本清、Tomod’s、日藥本舖、札幌藥粧；寶雅；大樹、丁丁、佑全；杏一。依公開商品與服務比較，不作市占或品質排名。","links":[["查看消費通路","trend","competition"]]},"consumer":{"answer":"2026 年問卷的購買管道選取率：藥妝店 45.2%、網路 42.5%、生活百貨 28.7%、百貨專櫃 24.4%；此題以 697 名使用者為基數，複選比例不是市占率。","links":[["查看購買通路","trend","purchase-channels"]]},"sources":{"answer":"原始資料和研究限制都列在市場研究最後一章。","links":[["查看資料來源","trend","sources"]]},"region":{"answer":"「關於我」整理工作經歷、四項核心管理能力、教育背景與聯絡方式，並標示居住區域為桃園市大園區。","links":[["前往關於我","contact",""]]}});
   const patterns = [
     ["region", ["志願區域","區域任職","任職區域","希望在哪些區域","到職與排班"]],
     ["roadmap", ["90天","九十天","推進計畫"]],
@@ -162,21 +162,25 @@
   knowledge.premiumBeauty={answer:"臺灣資生堂列有部分屈臣氏、康是美及寶雅專櫃；日本松本清大阪旗艦店公告預計 2027/01/30 開幕並引進高端美妝；韓國 Olive Young 於 2023 年推出 Luxe Edit。這些是選定通路案例，不代表全產業市占。",links:[["閱讀專櫃美妝通路研究","trend","premium-beauty"]]};
   knowledge.consumerDecisions={answer:"創市際 2026 年 3 月調查指出，價格、產品成分是美妝保養品的主要考量，之後為便利易用與取得難易；1,106 份網友問卷不代表全體市場銷售。",links:[["查看消費需求","trend","consumer-decisions"]]};
   knowledge.beautyUse={answer:"調查中肌膚保養品男性使用率 46.3%、女性 79.7%；底妝為 33.5%、66.1%，彩妝為 28.3%、61.0%。2026 年 3 月網友問卷，使用率不等於營收。",links:[["查看美妝使用率","trend","consumer-decisions"]]};
-  knowledge.beautyPurchases={answer:"invosData 的美妝保養銷售指數以 2024 Q3 為 100，2025 Q3 約 102，2026 Q3 約 100；公開摘要未完整揭露樣本與通路口徑，不能代表全臺美妝營業額。",links:[["查看美妝購買量能","trend","beauty-purchases"]]};
+  knowledge.beautyPurchases={answer:"invosData 的美妝保養銷售指數以 2024 Q3 為 100，2025 Q3 約 102，2026 Q3 約 100；9–11 月追蹤的精華液等五類保養品合計銷售額年減 5.2%。公開摘要未完整揭露樣本與通路口徑，不能代表全臺美妝營業額。",links:[["查看美妝購買量能","trend","beauty-purchases"]]};
+  knowledge.monthlyMarket={answer:"經濟部 2026 年 11 月藥妝零售營業額 191 億元、年減 1.5%；1–11 月累計 2,049 億元、年增 4.2%，同期整體零售年增 4.8%。",links:[["查看市場走勢","trend","market"]]};
+  knowledge.categoryInterest={answer:"CMRI 2026 Q3 的 @cosme 瀏覽資料顯示洗臉、護髮、洗髮、香氛與沐浴清潔較受關注；臉部保養的洗臉品項占比較去年增加 1.0 個百分點。這是站內注意力，不代表銷售額。",links:[["查看品類關注","trend","category-interest"]]};
+  knowledge.shoppingExperience={answer:"CMRI 2026 年 7 月 656 份美妝消費者調查中，81.1% 認同專櫃實際試用的優勢，70.3% 認同網購便利；57.6% 覺得試用不買尷尬、51.7% 不想被推銷。樣本以北部 30–44 歲女性為主，不能推論全臺消費者。",links:[["查看購物體驗","trend","shopping-experience"]]};
+  knowledge.crossBorderBeauty={answer:"CMRI 2026 年 9 月調查共有 545 份樣本，其中 473 人具跨境購買經驗；跨境經驗者提及價格較低 64.1%、臺灣未販售商品 62.9%。限 @cosme 會員樣本，不是全臺市占率。",links:[["查看跨境美妝調查","trend","cross-border-beauty"]]};
   knowledge.fragranceTrend={answer:"財政部統計香氛用品專賣零售（香水、香粉）2020 年 265 百萬元、2025 年 627 百萬元，增加 136.6%；2026 年前九月年減 32.8%，與企業整併引起行業分類變動有關，非全體香氛消費。",links:[["查看香氛專賣統計","trend","fragrance-trend"]]};
   knowledge.beautyGlobal={answer:"NIQ 2026 研究摘要觀察部分消費者重視成分、功效與精簡程序；2025 全球美妝電商銷售額增長 18%。電通臺灣報告則指出季節、生活情境與服務影響消費選擇。不同市場不能直接外推。",links:[["查看市場發展","trend","global-beauty-trends"]]};
   knowledge.ulta={answer:"Ulta Beauty 截至 2026/10/31 的季度合併淨銷售額年增 7.8%、可比銷售年增 5.8%。這是單一企業財報，不代表全美市場或臺灣通路，也不能直接歸因於跨價格帶策略。",links:[["查看國際零售案例","trend","global-beauty-trends"]]};
   knowledge.onlineSales={answer:"2025 年藥妝業網路銷售額為 162 億元，占當年營業額 7.5%；2021 年也為 7.5%，2022–2025 大致維持 7.2%–7.5%。",links:[["查看網路銷售占比","trend","online-sales"]]};
   knowledge.retailFormat={answer:"2025 年全臺藥局 17,590 家、美粧店 7,844 家。北部占各自業態 39.2% 與 48.9%；這是營利事業家數，不是品牌門市數或營收。",links:[["查看業態分布","trend","competition"]]};
   knowledge.marketCagr={answer:"依 2024 全年 2,132 億元、2026 年前十一月 2,049 億元及 2025 年 12 月 194 億元乘以 1.042 推估，2026 全年約 2,251 億元，2024–2026 預估 CAGR 約 2.76%；這不是官方全年實績或預測。",links:[["查看市場成長率推估","trend","market-cagr"]]};
-  knowledge.growthComparison={answer:"2025 年藥妝業營業額 2,160 億元、年增 1.3%，整體零售則年減 0.2%；2026 年 1–11 月藥妝累計 2,049 億元、年增 4.2%，不能與全年金額直接比較。",links:[["查看市場走勢","trend","market"]]};
-  knowledge.conclusion={answer:"藥妝市場仍擴大但成長率放緩，不等於美妝需求同步成長。調查中價格與成分是選購重點；實體和網路是主要購買管道，應按不同資料口徑解讀。",links:[["閱讀研究結論","trend","conclusion"]]};
+  knowledge.growthComparison={answer:"2025 年藥妝業營業額 2,160 億元、年增 1.3%，整體零售則年減 0.2%；2026 年 1–11 月藥妝累計 2,049 億元、年增 4.2%，同期整體零售年增 4.8%；11 月藥妝年減 1.5%。",links:[["查看市場走勢","trend","market"]]};
+  knowledge.conclusion={answer:"藥妝市場仍擴大但成長率放緩，不等於美妝需求同步成長。部分保養品檔期銷售轉弱；價格及成分、購物體驗及跨境選擇可作為通路比較維度。各資料口徑不同。",links:[["閱讀研究結論","trend","conclusion"]]};
   Object.assign(knowledge, {
     careerTarget:{answer:"這是個人作品集，未指定應徵公司或職位。「關於我」呈現工作經歷與管理能力。",links:[["查看關於我","contact","career"]]},
     currentJob:{answer:"網站列出 Tomod’s、築心動物醫院及 Levi’s 的過往經歷，未載明目前任職單位。",links:[["查看工作經歷","contact","career"]]},
     inventory:{answer:"門市營運能力包括定期盤點、缺貨查補及退換貨流程；這些是公開的管理能力，並非研究頁的執行方案。",links:knowledge.skills.links},
     revenueCost:{answer:"門市店長統整營收、追蹤營業目標，定期檢視耗損與消耗品等營運成本。",links:knowledge.skills.links},
-    survey:{answer:"創市際調查於 2026/03/12–03/19 進行，對象為 15–64 歲網友，共 1,106 份有效問卷；購買管道可複選，不能當作市占率。",links:[["查看購買管道調查","trend","purchase-channels"]]},
+    survey:{answer:"創市際調查於 2026/03/12–03/19 進行，對象為 15–64 歲網友，共 1,106 份有效問卷，其中 697 名美妝保養品使用者回答購買管道題；可複選，不能當作市占率。",links:[["查看購買管道調查","trend","purchase-channels"]]},
     marketInterpretation:{answer:"2025 年營業額創高、年增率卻由 2024 年 3.1% 降為 1.3%；藥妝領先整體零售是因整體零售轉為年減 0.2%，不是藥妝加速。研究未證明放緩的因果。",links:[["查看市場走勢","trend","market"]]},
     matsukiyo:{answer:"松本清官網列出 W/Mᴬᴬᴬ 等獨家系列、電子會員點數，並提供實體門市與蝦皮商城服務。",links:knowledge.competition.links},
     tomodsBrand:{answer:"Tomod’s（三友藥妝）公開介紹駐店藥師、按區域需求調整商品、日韓選品；2026 年推出自有品牌 DOOU 多友。",links:knowledge.competition.links},
@@ -268,12 +272,19 @@
         if (/毛利率|營益率|淨利|獲利|市[占佔]率/.test(value)) return {...combine(["ulta"]),answer:"本站僅列 Ulta Beauty 該季的淨銷售及可比銷售成長率，不提供所詢指標。"};
         return combine(["ulta"]);
       }
+      if (/跨境.*(?:美妝|保養|消費|購買|電商)|(?:美妝|保養|彩妝).*跨境|海外(?:購買|購物)|臺灣未販售|台灣未販售/.test(value)) {
+        if (/毛利率|營益率|淨利|獲利|市[占佔]率|營收|營業額/.test(value)) return {...combine(["crossBorderBeauty"]),answer:"本站跨境美妝資料為 @cosme 會員問卷，不是市場占有率、營業額或獲利資料。"};
+        return combine(["crossBorderBeauty"]);
+      }
+      if (/購物體驗|專櫃.*(?:試用|推銷|購物習慣|壓力|選擇|購物動機)|(?:試用|推銷).*專櫃|不想被推銷|試用不買|實體體驗|自主選購/.test(value)) return combine(["shoppingExperience"]);
+      if (/品類關注|商品關注|購物關注|站內瀏覽|頭皮護理.*(?:趨勢|關注)|(?:洗臉|護髮|洗髮|沐浴|髮品|清潔|香氛).*(?:關注|瀏覽)|關注.*(?:洗臉|護髮|洗髮|沐浴|髮品|清潔|香氛)/.test(value)) return combine(["categoryInterest"]);
+      if (/11月|十一月/.test(value) && /藥[妝粧]|零售|市場/.test(value) && !/保養品|美妝實購|網銷|網路銷售|全年|前11月|前十一月|111月|1至11月|1到11月|1至十一月/.test(value)) return combine(["monthlyMarket"]);
       if (/香氛|香水零售|香粉|療癒經濟/.test(value) && !premiumResearch) {
         if (/毛利率|營益率|淨利|獲利|市[占佔]率/.test(value)) return {...combine(["fragranceTrend"]),answer:"本站的香氛資料為財政部特定專賣業別銷售額及增幅，不包含市場占有率或獲利率。"};
         return combine(["fragranceTrend"]);
       }
       if (/使用率|男性.*(?:保養|彩妝|底妝)|女性.*(?:保養|彩妝|底妝)|性別.*(?:美妝|保養)/.test(value)) return combine(["beautyUse"]);
-      if (/invosdata|實購|實際購買走勢|美妝保養銷售指數|美妝購買量能|美妝市場量能/.test(value)) return combine(["beautyPurchases"]);
+      if (/invosdata|實購|實際購買走勢|美妝保養銷售指數|美妝購買量能|美妝市場量能|保養品.*(?:銷售|購買).*?(?:下滑|下降|年減|放緩|趨勢|走勢)|保養品旺季|保養品檔期|五類保養品|9月至11月.*保養/.test(value)) return combine(["beautyPurchases"]);
       if (/消費需求|選購因素|選購考量|購買考量|消費決策|購物心理|顧客重視|消費者行為|成分.*價格|價格.*成分|為什麼買/.test(value)) return combine(["consumerDecisions"]);
       if (/全球美妝|國際美妝趨勢|niq|電通|功效訴求|保養簡化|市場發展/.test(value)) return combine(["beautyGlobal"]);
     }

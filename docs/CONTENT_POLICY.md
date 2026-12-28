@@ -49,8 +49,18 @@
 ## 2026-12-29 消費市場研究取向
 
 - 臺灣藥妝與美妝消費市場為主題；商品需求、價格／成分、使用率、消費通路、國際洞察優先。既有品牌比較僅為供給案例，不新增無關零售品牌或大賣場，不以品牌數推論市場。
-- [創市際 2026/04/15](https://www.ixresearch.com/reports/%E5%89%B5%E5%B8%82%E9%9A%9B%E9%9B%99%E9%80%B1%E5%88%8A%E7%AC%AC289%E6%9C%9F-20260415/)：2026/03/12–19，1,106 名 15–64 歲網友，男性／女性保養 46.3/79.7%、底妝 33.5/66.1%、彩妝 28.3/61.0%；用途為使用率與選購因素，非營收或市占。
+- [創市際 2026/04/15](https://www.ixresearch.com/wp-content/uploads/2026/04/InsightXplorer-Biweekly-Report_20260415.pdf)：2026/03/12–19，1,106 名 15–64 歲網友，男性／女性保養 46.3/79.7%、底妝 33.5/66.1%、彩妝 28.3/61.0%；用途為使用率與選購因素，非營收或市占。
 - [財政部統計處 2026/12/17 第21號](https://service.mof.gov.tw/public/Data/statistic/bulletin/115/2026_21_Fragrance_products.pdf)：稅務業別 4752-11/12/14，2020–2025 銷售百萬元：頭部清潔 1,441→1,978（37.3%）；身體臉部 888→1,071（20.6%）；香水香粉 265→627（136.6%）。2026 前九月香氛該業年減 32.8%，企業整併引起分類變動；不得當成全通路香氛商品需求降幅。
 - [invosData 2026/10/20](https://invosdata.com/whitepaper-2026q3-beauty/) 公開摘要：2024 Q3 100、2025 Q3 約 102、2026 Q3 約 100，該實購樣本指數，樣本與通路細節未完整公開，不以此推估全臺市場。
 - 電通臺灣 2026/10/30 及 NIQ Global Beauty Views 2026/04/06 是消費洞察，不一概外推；Ulta 2026/12/03 公開季度財報 7.8%、5.8% 是單一企業的合併淨銷售與可比銷售年增，不替代國家市場資料。
 - 消費需求、實購與香氛統計新增專屬深連結；原兩個通路圖搬至 purchase-channels、online-sales，原 location、digital 仍存在；原九 figure、原 SVG 數值、兩 Chart.js 互動圖保持。研究頁結尾來源區完整列各來源與限制。
+
+
+## 2026-12-29 消費市場補充
+
+- [經濟部 2026/12/23 表 2](https://www.moea.gov.tw/MNS/DOS/Publish/wHandPublish_File.ashx?pub_id=3409#page=2)：行業 475 的 11 月 191 億元、年減 1.5%；前 11 月累計 2,049 億元增 4.2%，同期間整體零售增 4.8%。區分單月與累計。
+- [創市際原始調查圖表第14頁](https://www.ixresearch.com/wp-content/uploads/2026/04/InsightXplorer-Biweekly-Report_20260415.pdf#page=14)：購買管道題是 697 位美妝保養使用者，多選；調查整體 1,106 人不是此題分母。
+- [invosData 2026 年 11 月](https://invosdata.com/taiwan-retail-climate-index-2026-11/)：9–11 月追蹤的精華液、化妝水、眼霜、乳液及面霜合計銷售值同比 −5.2%，特定發票樣本、非全臺。
+- [CMRI 2026 Q3](https://cmri.itrue.com.tw/2026/10/12/2026q3_report/)：@cosme 7–9 月站內產品瀏覽，洗臉品項在臉部保養的關注占比同比增加 1.0 個百分點；護髮在頭髮保養增加 1.2 個百分點，非市場營收。
+- [CMRI 2026/08/07](https://cmri.itrue.com.tw/2026/08/07/2026-taiwan-beauty-shopping-habits-survey-behavioral-patterns-and-attitude-changes-of-beauty-shoppers-at-department-stores/)：7 月 656 份樣本，主要為北部 30–44 歲女性；各題不同構面，不能互相比較為銷售占比。
+- [CMRI 2026/10/02](https://cmri.itrue.com.tw/2026/10/02/2026-taiwan-consumers-cross-border-beauty-product-purchase-survey/)：9 月 14–20 日 545 份 @cosme 會員樣本，其中 473 人具跨境購買經驗；價格和未販售商品動機為具經驗者的問卷結果。
