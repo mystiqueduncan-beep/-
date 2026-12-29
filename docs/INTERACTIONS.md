@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | 首頁章節列 | 追蹤 hash／捲動，對應項目有 `aria-current`。窄版僅使用者觸控或鍵盤橫滑；不自動跑馬、不複製導航項目、不以 JS 自動捲到選中項 | `trend-marquee.js/css`，`_qa/marquee_banner_audit.py` |
 | 正文與聯絡進場 | 首頁與研究正文（包括標題、卡片、管理觀點和附錄）一律直接可讀，不淡入、打字或浮起；關於我保留原照和聯絡元件的單次進場、減少動態及列印備援 | `quiet-reading.css`、`mk-inspired.js`、`page-transitions.js`、`contact-portrait-reveal.js`；`_qa/section_reveal_audit.py` |
-| 研究目錄 | 市場走勢、消費需求、消費通路、市場發展、資料來源五個入口可直接閱讀與跳轉；舊方案深連結落在相應現行章節。 | `trend.html`；`_qa/industry_study_browser.py` |
+| 研究目錄 | 產業背景、市場走勢、消費需求、消費通路、市場展望、資料來源六個入口可直接閱讀與跳轉；舊方案深連結落在相應現行章節。 | `trend.html`；`_qa/industry_study_browser.py` |
 | 研究圖表 | 原商品環圖與購買管道圖可選圖例；新增年增率差距、商品變化、網銷色階、業態分布圖。首次進入視窗時只播放圖形，正文與數值直接可讀；減少動態時呈現完成狀態。 | `industry-study.js/css`；`_qa/industry_study_browser.py` |
 | 聯絡、試算 | 剪貼簿失敗有文字備援；舊簡歷網址指往聯絡頁。試算數值欄與滑桿同步，輸出／圖更新，重設回預設；不可用的損益兩平值顯示說明而非 NaN 或 0 假值 | `contact.js`、`calculator.html` |
 | AI 小助手與試算 dock | 兩按鈕共用位移時鐘，試算在左、AI 小助手在右、導覽提醒氣泡在上。固定命中區與預留氣泡尺寸，等待首輪佈局穩定才顯示，不因逐字顯示整組跳位。桌機保留既有控件避讓；粗指標且寬 ≤960px 或寬 ≤760px、高 ≤500px 的視窗固定右下角，不因捲動和章節而改位。頁尾留可捲空間讓按鈕下方的連結能移出遮擋；開啟對話時以 visual viewport 和 safe-area 因應軟鍵盤。動畫週期 2.7 秒、垂直振幅最大 6px，開啟對話、頁面隱藏、hover、鍵盤焦點或減少動態時停止推進 | `ai-assistant.js/css` 的 `mount`、`animateMotion`、`placeDock`；`_qa/ai-assistant_browser.py`、`_qa/unified_public_browser.py` |
@@ -28,4 +28,4 @@
 
 關於我：標題下方四個次目錄入口已依指定刪除，保留四個相應章節 ID 與小助手和其他頁面深連結。
 
-消費市場補充保持靜態資料表，不新增動效；小助手問題連至 #category-interest（圖文關注）、#beauty-purchases（檔期實購）、#shopping-experience（購物體驗）、#cross-border-beauty（跨境問卷），保留原五章與導航。
+消費市場補充保持靜態資料表，不新增動效；小助手問題連至 #category-interest（圖文關注）、#beauty-purchases（檔期實購）、#shopping-experience（購物體驗）、#cross-border-beauty（跨境問卷），保留既有深連結，現為六章導航。

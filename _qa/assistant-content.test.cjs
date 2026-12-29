@@ -43,9 +43,9 @@ const cases=[
  ["戰情室","2024 Q1 至 2025 Q4","dashboard"],
  ["財務分析","2024 Q1 至 2025 Q4","dashboard"],
  ["寶雅財務分析","市場研究沒有收錄各品牌","trend#competition"],
- ["市場研究","藥妝市場研究","trend#market"],
- ["介紹市場研究","藥妝市場研究","trend#market"],
- ["專題研究","藥妝市場研究","trend#market"],
+ ["市場研究","藥妝市場研究","trend#background"],
+ ["介紹市場研究","藥妝市場研究","trend#background"],
+ ["專題研究","藥妝市場研究","trend#background"],
  ["2026年佑全財報","沒有該年度","dashboard"],
  ["毛利率怎麼算","營業毛利÷營業收入","dashboard#chart-margin-title"],
  ["如何上傳Excel","不上傳","dashboard#source-heading"],
@@ -131,7 +131,7 @@ test("all demo quarters and annual totals match actual dashboard data",()=>{
   }
 });
 test("four original shortcuts and new pitch shortcut remain",()=>{
-  for(const [topic,destination] of [["introduction","contact#career"],["research","trend#market"],["skills","contact#competencies"],["contact","contact#contact-methods"],["pitch","pitch#slide-1"]]){
+  for(const [topic,destination] of [["introduction","contact#career"],["research","trend#background"],["skills","contact#competencies"],["contact","contact#contact-methods"],["pitch","pitch#slide-1"]]){
     const r=combine([topic]);assert.equal(r.links.length,1);
     const [label,page,anchor]=r.links[0];assert.equal(page+"#"+anchor,destination);
     assert.ok(read(sites[page]).includes('id="'+anchor+'"'));
@@ -160,6 +160,8 @@ test("product category and prestige research use separate evidence",()=>{
 });
 
 test("CAGR is an explicit estimate, and school has the exact class",()=>{
+  check("藥妝產業背景","4.5%","trend#background");
+  check("4751 和 4752 是什麼","藥品及醫療用品零售","trend#background");
   check("藥妝市場 CAGR","2.76%","trend#market-cagr");
   check("2026年預估全年營業額","2,251 億元","trend#market-cagr");
   check("哪裡念書","進修部四系1甲","contact#education");

@@ -154,8 +154,8 @@ body.page-trend .inline-research-viz :is(.viz-ring-value,.viz-channel-value){opa
  .deep table td,.deep table th{padding:6px 3px;font-size:.76rem;overflow-wrap:anywhere}
 }
 @media print{.hero{background:none}.toc,.proof,.foot{display:none}.wrap{width:100%}.entry{padding:14px 0}.panel,figure{break-inside:avoid}.thesis{border:0}.numbers,.findings,.triple,.chartlayout{display:block}}
-@media(min-width:901px){.toc{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(min-width:651px) and (max-width:900px){.toc{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:901px){.toc{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:651px) and (max-width:900px){.toc{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .fig-title{font-weight:800;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem .75rem}
 .fig-title span{font-size:.875rem;font-weight:600;color:var(--muted)}
 .turnover{display:block;width:100%;height:auto;overflow:visible;font:600 12px var(--sans);fill:var(--green)}

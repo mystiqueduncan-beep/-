@@ -58,7 +58,7 @@ Linux 缺系統庫按 workflow 用 `python -m playwright install --with-deps chr
 
 ## 商品品類及高端美妝比較
 
-目前市場研究仍是五章；九個 figure 含八個既有 figure 與一個獲准的歷史進口比較。新增檢查包含六領域、五筆進口資料、三國五列比較、來源連結、計畫日期、手機不溢出及小助手三類問答；保留既有動態、歷史 fixture 與全部 CI。
+目前市場研究為六章；九個 figure 含八個既有 figure 與一個獲准的歷史進口比較。新增檢查包含六領域、五筆進口資料、三國五列比較、來源連結、計畫日期、手機不溢出及小助手三類問答；保留既有動態、歷史 fixture 與全部 CI。
 
 ## 商務策略簡報
 
@@ -70,7 +70,7 @@ Linux 缺系統庫按 workflow 用 `python -m playwright install --with-deps chr
 
 ## 消費市場版驗收
 
-industry_study_browser.py 確認五章新標題、九個既有 figure、通路移位及深連結、兩張消費需求數據表的真實可讀性、查證來源、四視口及兩引擎。assistant-content.test.cjs 驗證消費需求、香氛分類、實購與國際報告獨立路由，並保留財務問答與手冊要求。
+industry_study_browser.py 確認六章標題、九個既有 figure、通路移位及深連結、兩張消費需求數據表的真實可讀性、查證來源、四視口及兩引擎。assistant-content.test.cjs 驗證消費需求、香氛分類、實購與國際報告獨立路由，並保留財務問答與手冊要求。
 
 消費市場補充：新增四個資料區塊及最新單月營業額的直接覆核、697 購買管道題分母，保持圖表、CAGR、章節、來源新分頁安全與原視口；問答檢查新增五項自然問句及跨境市占不可推斷。
 

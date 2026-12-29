@@ -387,7 +387,7 @@ for name in ('index.html','trend.html','contact.html','calculator.html','dashboa
   errors.append(name+': inconsistent common navigation')
  if layout.count('class="portfolio-back-to-top__link"')!=1 or 'href="#top" class="portfolio-back-to-top__link"' not in layout:
   errors.append(name+': missing common return-to-top')
- if 'assets/ai-assistant.js?v=20261229-source-audit' not in layout or 'assets/ai-assistant.css?v=20261228-portfolio-guide' not in layout or 'assets/portfolio-site-controls.css?v=20261229-brand' not in layout:
+ if 'assets/ai-assistant.js?v=20261229-six-chapters' not in layout or 'assets/ai-assistant.css?v=20261228-portfolio-guide' not in layout or 'assets/portfolio-site-controls.css?v=20261229-brand' not in layout:
   errors.append(name+': missing common controls')
  if 'data-keycap-marquee' in layout:
   errors.append(name+': obsolete duplicated chapter strip')
@@ -424,12 +424,12 @@ for rel in ('index.html','contact.html','trend.html'):
 research_owner=unbundle((ROOT/'trend.html').read_text(encoding='utf-8'))
 page=Page(research_owner)
 sections=[a.get('id') for t,a in page.tags if t=='section']
-if sections!=['market','consumer','competition','conclusion','sources']:
+if sections!=['background','market','consumer','competition','conclusion','sources']:
  errors.append('trend.html: unexpected research section inventory')
 toc=re.search(r'<nav class="toc lp-index" aria-label="本頁目錄">(.*?)</nav>',research_owner)
 if not toc or re.findall(r'href="#([^"]+)"',toc.group(1))!=sections:
  errors.append('trend.html: research contents do not match section order')
-for token in ('2,160','2,049','2.76%','47.7%','21.4%','45.2%','42.5%','48.2%','22.1%','48.9%','76.5%','46.3%','79.7%','33.5%','66.1%','28.3%','61.0%','136.6%','32.8%','191 億元','1.5%','5.2%','81.1%','70.3%','57.6%','51.7%','64.1%','62.9%','697','1.0 個百分點','1.2 個百分點'):
+for token in ('4.5%','4751','4752','2,160','2,049','2.76%','47.7%','21.4%','45.2%','42.5%','48.2%','22.1%','48.9%','76.5%','46.3%','79.7%','33.5%','66.1%','28.3%','61.0%','136.6%','32.8%','191 億元','1.5%','5.2%','81.1%','70.3%','57.6%','51.7%','64.1%','62.9%','697','1.0 個百分點','1.2 個百分點'):
  if token not in ''.join(page.text):errors.append('trend.html: missing verified data '+token)
 for origin in ('moea.gov.tw','ixresearch.com','tomods.com.tw','watsons.com.tw','cosmed.com.tw','matsumotokiyoshi-tw.com','poya.com.tw','jpmed.com.tw','yourchance.com.tw','tpex.org.tw','greattree.com.tw','norbelbaby.com.tw','medfirst.com.tw','service.mof.gov.tw','invosdata.com','dentsu.com','nielseniq.com','ulta.com','cmri.itrue.com.tw'):
  if origin not in research_owner:errors.append('trend.html: missing source '+origin)
@@ -452,7 +452,7 @@ for filename in ("trend.html","dashboard.html","pitch.html"):
    errors.append(filename+": unsafe external citation "+a["href"])
  hrefs=[a["href"] for a in references]
  if filename=="trend.html":
-  for required in (report_url+"2",report_url+"9",report_url+"11","https://www.watsons.com.tw/clickandcollect","https://shop.cosmed.com.tw/v2/official/SalePageCategory/461476"):
+  for required in ("https://www.stat.gov.tw/StandardIndustrialClassificationContent.aspx?Level=3&PID=NDc1&RID=11&n=3144&sms=11195","https://www.moea.gov.tw/Mns/populace/news/wHandNews_File.ashx?file_id=128488#page=16",report_url+"2",report_url+"9",report_url+"11","https://www.watsons.com.tw/clickandcollect","https://shop.cosmed.com.tw/v2/official/SalePageCategory/461476"):
    if required not in hrefs:errors.append(filename+": missing verified citation "+required)
   if report_url+"3" in hrefs or "2026 年 1–11 月・初步統計" not in reference_source or "預計 2027/01/30 開幕（尚未營運）" not in reference_source:
    errors.append(filename+": preliminary statistics/planned opening misrepresented")
