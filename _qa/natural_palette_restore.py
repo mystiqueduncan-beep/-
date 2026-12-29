@@ -25,6 +25,15 @@ RETIRED_RESUME=json.loads(Path(__file__).with_name("retired_resume_approved.json
 READING_LAYOUT = json.loads(Path(__file__).with_name("editorial_reading_approved.json").read_text(encoding="utf-8"))
 
 def restore_natural_html(name, html):
+    # Reverse only the approved shared masthead and its cache key for historical locks.
+    if name in {"index.html","contact.html","data-visualization.html","trend.html"}:
+        current='<a class="lp-mark" href="index.html" lang="en">HUANG BO-SHIH <span>/ PORTFOLIO</span></a>'
+        old=('<a class="brand" href="trend.html"><span>RESEARCH MINI ZINE</span><b>藥妝研究手帖</b></a>' if name=="data-visualization.html" else '<a class="lp-mark" href="index.html">黃博詩 <span lang="en">/ PORTFOLIO</span></a>')
+        assert html.count(current)==1,(name,"approved portfolio masthead")
+        html=html.replace(current,old,1)
+        cache="assets/portfolio-site-controls.css?v=20261229-brand"
+        assert html.count(cache)==1,(name,"approved brand cache key")
+        html=html.replace(cache,"assets/portfolio-site-controls.css?v=20261228",1)
     if name=="contact.html":
         old='<nav class="lp-index" aria-label="本頁目錄"><a href="#career">工作經歷 <span aria-hidden="true">↓</span></a><a href="#competencies">核心管理能力 <span aria-hidden="true">↓</span></a><a href="#education">教育背景 <span aria-hidden="true">↓</span></a><a href="#contact-methods">聯絡方式 <span aria-hidden="true">↓</span></a></nav>'
         current="<h1>關於我</h1>"
