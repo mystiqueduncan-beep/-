@@ -14,9 +14,17 @@ try:
     context=browser.new_context(viewport={"width":w,"height":h},has_touch=w<900,reduced_motion="reduce")
     page=context.new_page(); page.route("https://**/*",lambda r:r.abort())
     errs=[]; page.on("pageerror",lambda e:errs.append(str(e)))
-    styles=None
+    styles=None; brand_styles=None
     for name in PAGES:
      page.goto(base+name)
+     brand=page.locator("#top a.lp-mark")
+     expect(brand).to_have_text("HUANG BO-SHIH / PORTFOLIO")
+     expect(brand.locator("span")).to_be_visible()
+     assert brand.get_attribute("href")=="index.html"
+     brand_style=brand.evaluate("(e)=>[e,e.querySelector('span')].map(n=>{const s=getComputedStyle(n);return [s.fontFamily,s.fontSize,s.fontWeight,s.color,s.letterSpacing]})")
+     if brand_styles is None:brand_styles=brand_style
+     assert brand_style==brand_styles,(name,w,brand_style,brand_styles)
+     assert brand.evaluate("(e)=>{const r=e.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth+1}"),(name,w)
      expect(page.locator("nav.lp-nav a")).to_have_text(["首頁","市場研究","財務分析","策略提案","關於我"])
      expect(page.locator("nav.lp-nav a[href='pitch.html']")).to_have_count(1)
      expect(page.locator(".bs-ai-calculator")).to_be_visible()

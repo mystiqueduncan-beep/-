@@ -15,7 +15,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Handler,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}/-/"
-sections=["market","consumer","competition","conclusion","sources"]
+sections=["background","market","consumer","competition","conclusion","sources"]
 try:
     with sync_playwright() as p:
         for engine in os.environ.get('INDUSTRY_BROWSERS','chromium,webkit').split(','):
@@ -47,7 +47,7 @@ try:
                 assert page.locator('main > section').evaluate_all("(list)=>list.map(x=>x.id)")==sections
                 assert page.locator('.lp-index a').evaluate_all("(list)=>list.map(x=>x.hash.slice(1))")==sections
                 assert page.locator('main figure').count()==9
-                expect(page.locator('main > section > header h2')).to_have_text(["市場走勢","消費需求","消費通路","市場發展與研究結論","資料來源與限制"])
+                expect(page.locator('main > section > header h2')).to_have_text(["產業背景","市場走勢","消費需求","消費通路","市場展望與研究結論","資料來源與限制"])
                 for target, texts in [
                     ("#consumer-decisions",["46.3%","79.7%","33.5%","66.1%","28.3%","61.0%","1,106","價格及成分"]),
                     ("#beauty-purchases",["2024 年第三季","約 102","2026 年第三季約回到 100","未完整揭露","−5.2%"]),
@@ -66,7 +66,12 @@ try:
                     assert table.evaluate("(e)=>e.scrollWidth<=e.clientWidth+1"),(engine,width,"demand table overflow")
                 assert page.locator("#competition #purchase-channels").count()==1
                 assert page.locator("#competition #online-sales").count()==1
-                assert page.locator("#conclusion #premium-beauty").count()==1
+                assert page.locator("#competition #premium-beauty").count()==1
+                assert page.locator("#background #product-categories").count()==1
+                assert page.locator("#market #product-mix-chart, #market #beauty-imports").count()==2
+                assert page.locator("#consumer #consumer-decisions, #consumer #beauty-purchases, #consumer #category-interest, #consumer #fragrance-trend").count()==4
+                expect(page.locator("#background")).to_contain_text("4.5%")
+                assert page.locator("#background a[href*='stat.gov.tw'][target='_blank'][rel='noopener noreferrer']").count()==1
                 assert page.locator("#brand-landscape .format-brand").count()==11
                 assert page.locator('main figure:not(.category-trends)').count()==8
                 assert page.locator('#product-categories .category-grid li').count()==6
@@ -115,7 +120,7 @@ try:
                     assert bounds['x']+bounds['width']<=width+1 and bounds['y']+bounds['height']<=height+1
                 ai.click()
                 page.get_by_role('button',name='介紹市場研究').click()
-                expect(page.get_by_role('link',name='閱讀完整市場研究')).to_have_attribute('href','trend.html#market')
+                expect(page.get_by_role('link',name='閱讀完整市場研究')).to_have_attribute('href','trend.html#background')
                 prompt=page.get_by_role('textbox',name='輸入作品集相關問題')
                 prompt.fill('研究資料是哪一年？')
                 prompt.press('Enter')
@@ -153,7 +158,8 @@ try:
                     ("財務分析","6929","dashboard.html"),
                     ("戰情室","6929","dashboard.html"),
                     ("那2025年呢","3,221,803","dashboard.html#table-title"),
-                    ("市場研究","藥妝市場研究","trend.html#market"),
+                    ("市場研究","藥妝市場研究","trend.html#background"),
+                    ("藥妝產業背景","4.5%","trend.html#background"),
                     ("2025 年臺灣藥妝市場營收是多少？","2,160 億元","trend.html#market"),
                     ("2025 年臺灣藥妝市場的毛利率是多少？","沒有提供全產業毛利率","trend.html#market"),
                     ("松本清 2025 年營益率多少？","沒有公開該品牌","trend.html#competition"),
@@ -185,7 +191,7 @@ try:
             limited.close()
             static=browser.new_context(java_script_enabled=False)
             page=static.new_page();page.goto(base+'trend.html#cases')
-            expect(page.get_by_role('heading',name='市場發展與研究結論',exact=True)).to_be_visible()
+            expect(page.get_by_role('heading',name='市場展望與研究結論',exact=True)).to_be_visible()
             assert page.locator('.viz-key:disabled').count()==6
             assert page.locator('.ledger-cell').count()==7
             assert page.locator('.format-brand').count()==11
