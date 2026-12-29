@@ -27,11 +27,28 @@ try:
      assert brand.evaluate("(e)=>{const r=e.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth+1}"),(name,w)
      expect(page.locator("nav.lp-nav a")).to_have_text(["首頁","市場研究","財務分析","策略提案","關於我"])
      expect(page.locator("nav.lp-nav a[href='pitch.html']")).to_have_count(1)
+     # Existing trilingual headings are audited across each page's actual entry point.
+     if name=="contact.html":
+      expect(page.locator(".candidate-furigana")).to_have_text("HUANG BO-SHIH")
+      expect(page.locator("#competencies .lp-meta [lang=ja]")).to_have_text("マネジメントの中核スキル")
+      expect(page.locator(".final-contact .lp-meta [lang=ja]")).to_have_text("連絡先")
+     if name=="trend.html":
+      expect(page.locator(".hero [lang=ja]")).to_contain_text("台湾のドラッグストア・美容消費市場調査")
+     if name=="dashboard.html":
+      expect(page.locator(".subtitle [lang=ja]")).to_have_text(["財務分析","四半期業績概要","四半期財務比較"])
+     if name=="pitch.html":
+      expect(page.locator("#slide-2 .eyebrow")).to_have_text("EXECUTIVE SUMMARY ／ エグゼクティブサマリー")
+      expect(page.locator("#slide-4 .eyebrow")).to_have_text("SWOT ANALYSIS ／ SWOT分析")
+     if name=="data-visualization.html":
+      expect(page.locator(".eyebrow [lang=ja]")).to_have_text("市場データ索引")
      if name=="index.html":
       cards=page.locator("#research .portfolio-covers .lp-project")
       expect(cards).to_have_count(4)
       cover=page.locator(".home-cover.clean-logo-cover")
-      expect(cover.locator("h1 .logo-cover-title")).to_have_text("個人作品集")
+      expect(cover.locator("h1 .logo-cover-title")).to_have_text("黃博詩")
+      expect(page.locator("#research .lp-section-head h2")).to_have_text("作品集")
+      expect(page.locator("#research .lp-section-head [lang=en]")).to_have_text("PORTFOLIO")
+      expect(page.locator("#research .lp-section-head [lang=ja]")).to_have_text("ポートフォリオ")
       expect(cover.locator(".lp-meta, .cover-sub, p")).to_have_count(0)
       canvas=cover.locator(".pearl-canvas")
       expect(canvas).to_be_visible()

@@ -197,3 +197,11 @@ test("approved December follow-up: recent market, purchase and channel evidence"
   check("購買管道調查樣本","697","trend#purchase-channels");
   check("佑全2025年營益率","-2.11%","dashboard#table-title",["crossBorderBeauty"]);
 });
+
+test("latest official product mix, historical comparisons and portfolio heading",()=>{
+  const latest=check("商品銷售結構","48.2%","trend#product-mix-chart");
+  for(const value of ["22.1%","13.6%","7.8%","5.9%","2.4%"]) check("2025 年商品銷售結構",value,"trend#product-mix-chart");
+  check("那2024年呢","47.7%","trend#product-mix-chart",latest);
+  check("2026 年商品銷售結構","尚未公布","trend#product-mix-chart");
+  check("你有哪些作品？","四項作品","home#research");
+});

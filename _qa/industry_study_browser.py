@@ -35,6 +35,7 @@ try:
                 expect(page).to_have_url(base+"contact.html")
                 expect(page.locator("#career,#competencies,#education,#contact-methods")).to_have_count(4)
                 expect(page.locator("nav.lp-index")).to_have_count(0)
+                expect(page.locator(".candidate-furigana")).to_have_text("HUANG BO-SHIH")
                 expect(page.locator(".candidate-specs-box,.candidate-intro-lead")).to_have_count(0)
                 assert page.locator('#career .career-entry-card').count()==3
                 assert page.locator('#career,#competencies,#education,#contact-methods').evaluate_all("(els)=>els.map(x=>x.id)")==["education","competencies","career","contact-methods"]
@@ -154,7 +155,7 @@ try:
                     ("佑全財報","6929","dashboard.html"),
                     ("損益兩平怎麼算？","邊際貢獻","calculator.html"),
                     ("核心管理能力","四項核心管理能力","contact.html#competencies"),
-                    ("你有哪些作品？","四項精選作品","index.html#research"),
+                    ("你有哪些作品？","四項作品","index.html#research"),
                     ("互動式商務策略提案","示範目標","pitch.html#slide-1"),
                     ("策略提案的行動方案","Q1","pitch.html#slide-5"),
                     ("財務分析","6929","dashboard.html"),

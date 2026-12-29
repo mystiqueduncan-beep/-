@@ -1,5 +1,5 @@
 /* The original research SVGs remain the accessible/source fallback. Chart.js
- * enhances only two figures with the exact previously published data. */
+ * enhances only two figures using the exact cited official data. */
 (() => {
  "use strict";
  const vendor=document.getElementById("market-chart-vendor");
@@ -55,10 +55,10 @@
      arcs.forEach((arc,i)=>{
        const pos=arc.tooltipPosition();ctx.fillStyle=i===0?"#fffdf7":ink;
        ctx.font="700 12px system-ui, sans-serif";
-       // The narrow 2.9% slice retains its exact value in the interactive legend.
+       // Narrow slices retain their exact values in the interactive legend.
        if(chart.data.datasets[0].data[i]>=7)ctx.fillText(chart.data.datasets[0].data[i].toFixed(1)+"%",pos.x,pos.y);
      });
-     const {x,y}=arcs[0];ctx.fillStyle=sage;ctx.font="800 17px system-ui, sans-serif";ctx.fillText("2024",x,y-26);
+     const {x,y}=arcs[0];ctx.fillStyle=sage;ctx.font="800 17px system-ui, sans-serif";ctx.fillText(chart.canvas.closest("figure").querySelector(".viz-ring-year").textContent.trim(),x,y-26);
      ctx.fillStyle=muted;ctx.font="600 12px system-ui, sans-serif";ctx.fillText("商品銷售結構",x,y-8);
      ctx.fillStyle=sage;ctx.font="800 24px system-ui, sans-serif";ctx.fillText("100%",x,y+17);
      ctx.fillStyle=muted;ctx.font="600 12px system-ui, sans-serif";ctx.fillText("各品類合計",x,y+38);ctx.restore();

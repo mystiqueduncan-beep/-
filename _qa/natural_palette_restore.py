@@ -46,6 +46,12 @@ def restore_signature_palette(name, html):
     # The approved 2026-12-29 home signature and all-page muted colors are
     # exact, position-based edits. Reconstruct only these bytes before the
     # older immutable content checks; every other byte remains guarded.
+    # Undo the exact approved 2025 official-data and trilingual text edits.
+    # Only the unbundled current document is used, as for the prior palette fixture.
+    latest = json.loads(Path(__file__).with_name("market2025-trilingual-approved.json").read_text(encoding="utf-8"))
+    for offset, current, prior in reversed(latest.get(name, [])):
+        assert html[offset:offset+len(current)] == current,(name,offset,"unapproved product or translation edit")
+        html=html[:offset]+prior+html[offset+len(current):]
     # Undo only the exact new assistant cache key before position-based palette checks.
     if name in ("index.html", "contact.html", "data-visualization.html", "trend.html", "calculator.html", "dashboard.html", "pitch.html"):
         current = "assets/ai-assistant.js?v=20261229-line-icons"
