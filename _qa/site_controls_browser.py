@@ -27,6 +27,13 @@ try:
      assert brand.evaluate("(e)=>{const r=e.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth+1}"),(name,w)
      expect(page.locator("nav.lp-nav a")).to_have_text(["首頁","市場研究","財務分析","策略提案","關於我"])
      expect(page.locator("nav.lp-nav a[href='pitch.html']")).to_have_count(1)
+     if name=="index.html":
+      cards=page.locator("#research .portfolio-covers .lp-project")
+      expect(cards).to_have_count(4)
+      assert cards.locator(".lp-work-link").evaluate_all("els=>els.map(e=>e.getAttribute('href'))")==["trend.html#top","calculator.html","dashboard.html","pitch.html"]
+      assert cards.locator(".lp-work-link").all_inner_texts()==["閱讀研究","開始試算","查看財報","進入全螢幕簡報"]
+      expect(cards.locator(".lp-work-arrow,.lp-work-link h3,.lp-work-link .lp-work-description")).to_have_count(0)
+      assert cards.evaluate_all("""els=>els.every(e=>{const link=e.querySelector('.work-entry-button'), label=e.querySelector('h3'), r=link.getBoundingClientRect(), card=e.getBoundingClientRect();return !label.closest('a') && e.querySelectorAll('a').length===1 && r.width<card.width && r.height<card.height && getComputedStyle(link,'::after').display==='none' && getComputedStyle(e,'::before').animationName==='none'})""")
      calculator=page.locator(".bs-ai-calculator")
      assistant=page.locator(".bs-ai-launcher")
      expect(assistant).to_be_visible()
@@ -68,6 +75,12 @@ try:
      page.get_by_role("button",name="關閉AI小助手").click()
      assert not errs,(name,w,errs)
     context.close()
+   # The approved live motion is paint-only and honours reduced motion above.
+   context=browser.new_context(viewport={"width":1440,"height":900},reduced_motion="no-preference")
+   page=context.new_page();page.route("https://**/*",lambda r:r.abort());page.goto(base+"index.html")
+   cards=page.locator("#research .portfolio-covers .lp-project")
+   assert cards.evaluate_all("""els=>els.every(e=>{const accent=getComputedStyle(e,'::before'),card=getComputedStyle(e);return accent.animationName==='work-card-light-sweep' && accent.animationDuration==='8s' && card.transform==='none' && accent.pointerEvents==='none'})""")
+   context.close()
    # Short landscape view: the actual screenshot-like size and smaller
    # visible height both preserve the complete text input, footer, and chat.
    for w,h in ((844,390),(768,306),(640,360),(568,280)):

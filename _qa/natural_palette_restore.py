@@ -45,12 +45,23 @@ def restore_about_layout(name, html):
 def restore_dock_cache(name, html):
     # Preserve historical file locks by reversing the two exact approved asset keys.
     if name in ("index.html", "contact.html", "data-visualization.html", "trend.html"):
-        for current, prior in (("assets/ai-assistant.js?v=20261229-about-order", "assets/ai-assistant.js?v=20261229-six-chapters"), ("assets/ai-assistant.css?v=20261229-fixed-dock", "assets/ai-assistant.css?v=20261228-portfolio-guide")):
+        for current, prior in (("assets/ai-assistant.js?v=20261229-education-label", "assets/ai-assistant.js?v=20261229-six-chapters"), ("assets/ai-assistant.css?v=20261229-fixed-dock", "assets/ai-assistant.css?v=20261228-portfolio-guide")):
             assert html.count(current)==1 and prior not in html,(name,"fixed dock release key")
             html=html.replace(current,prior,1)
     return html
 
 def restore_natural_html(name, html):
+    if name == "index.html":
+        # Reverse only the approved four-card markup and its stylesheet link.
+        approved=json.loads(Path(__file__).with_name("home-work-cards-approved.json").read_text(encoding="utf-8"))
+        assert html.count(approved["after"])==1 and approved["before"] not in html,(name,"approved entry cards")
+        assert html.count(approved["css"])==1,(name,"approved entry card stylesheet")
+        html=html.replace(approved["after"],approved["before"],1).replace(approved["css"],"",1)
+        from urllib.parse import quote, unquote
+        def reverse_cards_font(m):
+            chars=unquote(m[1]);assert set("始讀開閱")<=set(chars)
+            return "&text="+quote("".join(c for c in chars if c not in "始讀開閱"),safe="")
+        html,count=re.subn(r'&text=([^"<>]*)',reverse_cards_font,html);assert count==2
     html=restore_dock_cache(name, html)
     html=restore_about_layout(name, html)
     # Exact approved homepage tagline and its added font glyphs.
