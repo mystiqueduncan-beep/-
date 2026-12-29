@@ -10,7 +10,7 @@ const marker="  function element(tag,";
 assert.equal(source.split(marker).length,2);
 const context={window:{matchMedia:()=>({matches:true}),location:{pathname:"/index.html"}},document:{readyState:"loading",addEventListener(){}}};
 vm.createContext(context);
-vm.runInContext(source.replace(marker,"  globalThis.guide={answerFor,combine,knowledge,destination,QUICK_QUESTIONS};\n"+marker),context);
+vm.runInContext(source.replace(marker,"  globalThis.guide={answerFor,combine,knowledge,destination,QUICK_QUESTIONS};\n"+marker).replace("  const highlightKey =","  globalThis.guide.directions=GUIDE_DIRECTIONS; globalThis.guide.sections=sectionDefs;\n  const highlightKey ="),context);
 const {answerFor,combine}=context.guide;
 const sites={home:"index.html",contact:"contact.html",trend:"trend.html",dashboard:"dashboard.html",calculator:"calculator.html",pitch:"pitch.html"};
 function check(q, fragment, target, previous=[]){
@@ -225,4 +225,19 @@ test("every assistant knowledge link resolves to an existing public page and anc
   assert.ok(checked>=50,"knowledge link coverage");
   assert.equal(destination("calculator"),"calculator.html");
   console.log("Verified "+checked+" knowledge links and five quick topics");
+});
+
+test("reminder bubble targets reflect current portfolio topics, not retired sections",()=>{
+  const {directions,sections,knowledge}=context.guide;
+  const names=directions.map(d=>d[0]);
+  assert.equal(new Set(names).size,names.length);
+  for(const [target,excluded,phrases] of directions){
+    assert.ok(knowledge[target] && knowledge[target].links.length,target);
+    assert.ok(excluded.length && phrases.length,target);
+    assert.ok(phrases.every(p=>!/(90天|專題研究|履歷下載|數位分身|應徵|戰情室|精選作品|數據分析)/.test(p)),target);
+  }
+  assert.ok(!names.includes("data")&&!names.includes("roadmap")&&!names.includes("resume"));
+  assert.deepEqual(Array.from(sections.home,d=>d[1]),["profile","research"]);
+  assert.deepEqual(Array.from(sections.trend,d=>d[1]),["background","market","consumer","competition","conclusion","sources"]);
+  assert.equal(knowledge.introduction.links[1][2],"research");
 });

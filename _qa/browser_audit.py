@@ -93,7 +93,7 @@ with sync_playwright() as p:
    education=page.locator('#education')
    expect(education).to_have_count(1)
    assert '萬能科技大學' in education.text_content()
-   assert '2026.10' in education.text_content() and '2030.06' in education.text_content()
+   assert '2026 年入學' in education.text_content() and '預計 2030 年畢業' in education.text_content() and '持續累積管理知識' not in education.text_content()
   if name=='contact.html':
    columns=page.locator('.contact-dossier-grid.interview-spread').evaluate(
     '(e)=>getComputedStyle(e).gridTemplateColumns.trim().split(/\s+/).length')

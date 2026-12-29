@@ -30,6 +30,8 @@ try:
      # Existing trilingual headings are audited across each page's actual entry point.
      if name=="contact.html":
       expect(page.locator(".candidate-furigana")).to_have_text("HUANG BO-SHIH")
+      expect(page.locator("#education .education-profile__meta")).to_contain_text("2026 年入學 ｜ 預計 2030 年畢業")
+      expect(page.locator("#education")).not_to_contain_text("持續累積管理知識")
       expect(page.locator("#competencies .lp-meta [lang=ja]")).to_have_text("マネジメントの中核スキル")
       expect(page.locator(".final-contact .lp-meta [lang=ja]")).to_have_text("連絡先")
      if name=="trend.html":
@@ -44,6 +46,7 @@ try:
      if name=="index.html":
       cards=page.locator("#research .portfolio-covers .lp-project")
       expect(cards).to_have_count(4)
+      assert cards.evaluate_all("""els=>els.every(e=>{const p=getComputedStyle(e,'::before'),c=getComputedStyle(e);return p.content==='none' && p.display==='none' && c.borderTopWidth==='1px' && c.borderTopColor===c.borderLeftColor})"""),(engine.name,w,"no colored card top edges")
       cover=page.locator(".home-cover.clean-logo-cover")
       expect(cover.locator("h1 .logo-cover-title")).to_have_text("黃博詩")
       expect(page.locator("#research .lp-section-head h2")).to_have_text("作品集")
@@ -115,13 +118,33 @@ try:
       expect(page.locator("input[type=range]")).to_have_count(4)
      assert not errs,(name,w,errs)
     context.close()
+   # Force a current, known reminder via ordinary session-local reminder state.
+   # The widget uses its real scheduling and UI, never a fake DOM or simulated answer.
+   for w,h in ((1440,900),(390,844)):
+    context=browser.new_context(viewport={"width":w,"height":h},has_touch=w<900,reduced_motion="reduce")
+    page=context.new_page();page.route("https://**/*",lambda r:r.abort())
+    page.add_init_script("""()=>{try{sessionStorage.setItem('bs-ai-guide-timing-v1',JSON.stringify({seen:true,nextAt:Date.now()+1500,last:'',lastTarget:'',used:[],usedTargets:['introduction','motivation','skills','experience','research','industryBackground','market','competition','consumerDecisions','conclusion','sources','calculator','dashboard','pitch','education','contact']}))}catch(e){}}""")
+    page.goto(base+"calculator.html")
+    hint=page.locator(".bs-ai-guide-hint")
+    expect(hint).to_have_class("bs-ai-guide-hint is-visible",timeout=15000)
+    expect(hint).to_have_attribute("data-target","productMix")
+    expect(hint.locator(".bs-ai-guide-hint-text")).to_have_text("想看看商品銷售結構嗎？")
+    assert hint.evaluate("""e=>{const r=e.getBoundingClientRect(),a=document.querySelector('.bs-ai-launcher').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=a.top+2&&r.top>=0}"""),(engine.name,w,"reminder geometry")
+    hint.click();expect(page.locator(".bs-ai-panel")).to_be_visible()
+    prompt=page.get_by_role("textbox",name="輸入作品集相關問題")
+    prompt.fill("2025 年商品銷售結構");prompt.press("Enter")
+    expect(page.get_by_role("log")).to_contain_text("48.2%")
+    link=page.get_by_role("link",name="查看商品結構圖")
+    expect(link).to_have_attribute("href","trend.html#product-mix-chart")
+    link.click();expect(page).to_have_url(base+"trend.html#product-mix-chart")
+    context.close()
    # Reduced motion above checks the static, transparent signature. The approved
    # live motion has moved from the cards to the logo; verify stationary cards,
    # one-time writing, transparent canvas and continuous dock-synchronized pearl.
    context=browser.new_context(viewport={"width":1440,"height":900},reduced_motion="no-preference")
    page=context.new_page();page.route("https://**/*",lambda r:r.abort());page.goto(base+"index.html")
    cards=page.locator("#research .portfolio-covers .lp-project")
-   assert cards.evaluate_all("""els=>els.every(e=>{const a=getComputedStyle(e,'::before'),c=getComputedStyle(e);return a.animationName==='none' && c.transform==='none' && a.pointerEvents==='none' && a.backgroundColor!=='rgba(0, 0, 0, 0)'})""")
+   assert cards.evaluate_all("""els=>els.every(e=>{const a=getComputedStyle(e,'::before'),c=getComputedStyle(e);return a.animationName==='none' && c.transform==='none' && a.pointerEvents==='none' && a.content==='none' && a.display==='none' && c.borderTopWidth==='1px' && c.borderTopColor===c.borderLeftColor})""")
    expect(page.locator(".pearl-canvas-logo")).to_have_attribute("data-canvas-ready","true")
    # Verify the drawn alpha mask stays identical after handwriting completes,
    # while the pearl color changes. Sampled alpha hashes guard against replay.

@@ -46,6 +46,11 @@ def restore_signature_palette(name, html):
     # The approved 2026-12-29 home signature and all-page muted colors are
     # exact, position-based edits. Reconstruct only these bytes before the
     # older immutable content checks; every other byte remains guarded.
+    # Reverse the exact approved education, quiet card and assistant-key changes.
+    hint_approved=json.loads(Path(__file__).with_name("hint-clean-approved.json").read_text(encoding="utf-8"))
+    for offset,current,prior in reversed(hint_approved.get(name,[])):
+        assert html[offset:offset+len(current)]==current,(name,offset,"unapproved hint or education change")
+        html=html[:offset]+prior+html[offset+len(current):]
     # Restore only the approved six-item navigation, single-dock cache keys and font additions.
     nav_approved=json.loads(Path(__file__).with_name("calculator-nav-approved.json").read_text(encoding="utf-8"))
     for offset,current,prior in reversed(nav_approved.get(name,[])):

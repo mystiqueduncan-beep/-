@@ -1,11 +1,8 @@
 /* Selected works: quiet editorial highlights, and a single actual link per card. */
 @media screen {
 body.layout-preview.page-home #research .portfolio-covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-body.layout-preview.page-home #research .portfolio-covers .lp-project{--accent:#76887d;--delay:0s;position:relative;display:flex!important;flex-direction:column;justify-content:flex-start!important;align-items:stretch!important;gap:10px!important;min-width:0;min-height:192px!important;padding:22px!important;border:1px solid #cbd1c8!important;border-radius:14px!important;overflow:hidden!important;background:#fafaf6!important;isolation:isolate;box-shadow:none!important;transform:none!important;transition:none!important;cursor:auto!important}
-body.layout-preview.page-home #research .portfolio-covers .work-calculator{--accent:#958a69;--delay:-1s}
-body.layout-preview.page-home #research .portfolio-covers .work-dashboard{--accent:#7d8989;--delay:-2s}
-body.layout-preview.page-home #research .portfolio-covers .work-pitch{--accent:#5f7364;--delay:-3s}
-body.layout-preview.page-home #research .portfolio-covers .lp-project::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);animation:none;pointer-events:none;border-radius:14px 14px 0 0;z-index:0}
+body.layout-preview.page-home #research .portfolio-covers .lp-project{position:relative;display:flex!important;flex-direction:column;justify-content:flex-start!important;align-items:stretch!important;gap:10px!important;min-width:0;min-height:192px!important;padding:22px!important;border:1px solid #cbd1c8!important;border-radius:14px!important;overflow:hidden!important;background:#fafaf6!important;isolation:isolate;box-shadow:none!important;transform:none!important;transition:none!important;cursor:auto!important}
+body.layout-preview.page-home #research .portfolio-covers .lp-project::before{content:none!important;display:none!important;animation:none!important;pointer-events:none!important}
 body.layout-preview.page-home #research .portfolio-covers .lp-project .lp-work-label{width:100%;min-width:0;position:relative;cursor:auto!important}
 body.layout-preview.page-home #research .portfolio-covers .lp-project .lp-work-label h3{font-size:clamp(1.14rem,2vw,1.5rem)!important;margin:0 0 7px!important;line-height:1.35!important;letter-spacing:.035em!important;color:#38433a!important}
 body.layout-preview.page-home #research .portfolio-covers .lp-project .lp-work-label .lp-meta{font-size:.72rem!important;line-height:1.5!important;gap:5px 9px!important;color:#4f5a52!important;flex-wrap:wrap!important;white-space:normal!important}
