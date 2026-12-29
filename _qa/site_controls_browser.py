@@ -27,9 +27,30 @@ try:
      assert brand.evaluate("(e)=>{const r=e.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth+1}"),(name,w)
      expect(page.locator("nav.lp-nav a")).to_have_text(["首頁","市場研究","財務分析","策略提案","關於我"])
      expect(page.locator("nav.lp-nav a[href='pitch.html']")).to_have_count(1)
-     expect(page.locator(".bs-ai-calculator")).to_be_visible()
-     expect(page.locator(".bs-ai-launcher")).to_be_visible()
-     assert page.locator(".bs-ai-calculator").get_attribute("href")=="calculator.html"
+     calculator=page.locator(".bs-ai-calculator")
+     assistant=page.locator(".bs-ai-launcher")
+     expect(assistant).to_be_visible()
+     if name=="calculator.html":
+      expect(calculator).to_have_count(0)
+     else:
+      expect(calculator).to_be_visible()
+      assert calculator.get_attribute("href")=="calculator.html"
+     # Both hit targets stay right/bottom anchored during scroll, and cannot
+     # grow to page-wide buttons from a page-specific generic button rule.
+     def dock_rects():
+      return page.evaluate("""()=>[...document.querySelectorAll('.bs-ai-dock > .bs-ai-calculator,.bs-ai-dock > .bs-ai-launcher')].map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:innerWidth-r.right,bottom:innerHeight-r.bottom}})""")
+     initial=dock_rects()
+     assert len(initial)==(1 if name=="calculator.html" else 2),(engine.name,name,w,initial)
+     assert 8<=initial[-1]['right']<=24 and 12<=initial[-1]['bottom']<=32,(engine.name,name,w,initial)
+     assert all(r['x']>=0 and r['y']>=0 and r['w']<240 and r['h']>=44 for r in initial),(engine.name,name,w,initial)
+     if len(initial)==2:
+      gap=initial[1]['x']-initial[0]['x']-initial[0]['w']
+      assert 6<=gap<=13 and abs(initial[0]['y']-initial[1]['y'])<=1,(engine.name,name,w,initial)
+     for position in (0.33,0.66,1,0):
+      page.evaluate("fraction=>window.scrollTo({top:(document.documentElement.scrollHeight-innerHeight)*fraction,behavior:'instant'})",position)
+      page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
+      after=dock_rects()
+      assert all(abs(before[k]-now[k])<=1 for before,now in zip(initial,after) for k in ('x','y','w','h')),(engine.name,name,w,position,initial,after)
      assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(name,w)
      top=page.locator("a.portfolio-back-to-top__link")
      expect(top).to_have_count(1)

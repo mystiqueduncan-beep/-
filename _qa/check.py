@@ -1,5 +1,5 @@
 from single_html import unbundle, verify as verify_single_html
-from natural_palette_restore import restore_natural_html, restore_natural_bytes
+from natural_palette_restore import restore_natural_html, restore_natural_bytes, restore_dock_cache
 from research_marquee_approved import restore_mobile_research_source
 """Standard-library source integrity, local links and SEO checks. Run from any cwd."""
 from pathlib import Path
@@ -243,7 +243,7 @@ for rel,old in base.items():
  # Pin exact Git blobs from main ec5bdddbe536094cc20f4b42e3356a944f68c09e.
  # Keep the older six-chapter fingerprint for historical verification.
  if rel=='trend.html':
-  same=hashlib.sha256(unbundle(source).encode()).hexdigest()==json.loads((ROOT/'_qa/industry-study-approved.json').read_text())['trend.html']
+  same=hashlib.sha256(restore_dock_cache(rel,unbundle(source)).encode()).hexdigest()==json.loads((ROOT/'_qa/industry-study-approved.json').read_text())['trend.html']
   if not same:errors.append(rel+': research differs from approved industry edition')
  elif rel in approved_report:
   raw=restore_historical_contact_link_labels(
@@ -387,7 +387,7 @@ for name in ('index.html','trend.html','contact.html','calculator.html','dashboa
   errors.append(name+': inconsistent common navigation')
  if layout.count('class="portfolio-back-to-top__link"')!=1 or 'href="#top" class="portfolio-back-to-top__link"' not in layout:
   errors.append(name+': missing common return-to-top')
- if 'assets/ai-assistant.js?v=20261229-six-chapters' not in layout or 'assets/ai-assistant.css?v=20261228-portfolio-guide' not in layout or 'assets/portfolio-site-controls.css?v=20261229-brand' not in layout:
+ if 'assets/ai-assistant.js?v=20261229-fixed-dock' not in layout or 'assets/ai-assistant.css?v=20261229-fixed-dock' not in layout or 'assets/portfolio-site-controls.css?v=20261229-brand' not in layout:
   errors.append(name+': missing common controls')
  if 'data-keycap-marquee' in layout:
   errors.append(name+': obsolete duplicated chapter strip')

@@ -24,7 +24,16 @@ RETIRED_RESUME=json.loads(Path(__file__).with_name("retired_resume_approved.json
 
 READING_LAYOUT = json.loads(Path(__file__).with_name("editorial_reading_approved.json").read_text(encoding="utf-8"))
 
+def restore_dock_cache(name, html):
+    # Preserve historical file locks by reversing the two exact approved asset keys.
+    if name in ("index.html", "contact.html", "data-visualization.html", "trend.html"):
+        for current, prior in (("assets/ai-assistant.js?v=20261229-fixed-dock", "assets/ai-assistant.js?v=20261229-six-chapters"), ("assets/ai-assistant.css?v=20261229-fixed-dock", "assets/ai-assistant.css?v=20261228-portfolio-guide")):
+            assert html.count(current)==1 and prior not in html,(name,"fixed dock release key")
+            html=html.replace(current,prior,1)
+    return html
+
 def restore_natural_html(name, html):
+    html=restore_dock_cache(name, html)
     # Exact approved homepage tagline and its added font glyphs.
     if name == "index.html":
         from urllib.parse import quote, unquote

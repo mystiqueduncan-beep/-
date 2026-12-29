@@ -21,7 +21,10 @@ def test_file_pages(browser, chart, sheet):
                     page.route(url,lambda route:route.fulfill(body=vendors[route.request.url],content_type="application/javascript",headers={"access-control-allow-origin":"*"}))
                 page.goto(path.as_uri(),wait_until="domcontentloaded")
                 expect(page.locator(".bs-ai-launcher")).to_be_visible()
-                expect(page.locator(".bs-ai-calculator")).to_be_visible()
+                if name=="calculator.html":
+                    expect(page.locator(".bs-ai-calculator")).to_have_count(0)
+                else:
+                    expect(page.locator(".bs-ai-calculator")).to_be_visible()
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(name,width)
                 if name=="trend.html":
                     expect(page.locator("#market-cagr")).to_contain_text("2.76%")
