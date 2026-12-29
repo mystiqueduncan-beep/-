@@ -4,7 +4,8 @@
 @media screen {
   .bs-ai-root {
     position: fixed;
-    translate: var(--bs-dock-x, 0px) var(--bs-dock-y, 0px);
+    width: max-content;
+    max-width: calc(100% - 24px);
     z-index: 9000;
     right: max(16px, env(safe-area-inset-right));
     bottom: max(18px, env(safe-area-inset-bottom));
@@ -511,7 +512,7 @@
 @media screen {
   .bs-ai-root .bs-ai-dock {align-items:flex-start;}
   .bs-ai-root .bs-ai-dock > .bs-ai-launcher {
-    align-self:flex-start;flex:0 0 auto;top:0;
+    align-self:flex-start;flex:0 0 auto;top:0;width:auto;
     animation:none!important;transform:none!important;transition:none!important;
   }
   .bs-ai-root .bs-ai-dock > .bs-ai-guide-hint {
@@ -522,7 +523,7 @@
 /* Sibling tools share the same reading offset; only their painted faces move.
    The original guide keeps its own row above the right-hand assistant. */
 @media screen {
-  .bs-ai-root .bs-ai-dock {gap:11px;max-width:calc(100vw - 24px);}
+  .bs-ai-root .bs-ai-dock {gap:11px;width:max-content;max-width:calc(100vw - 24px);}
   .bs-ai-root .bs-ai-calculator {
     pointer-events:auto;display:inline-flex;flex:0 0 auto;align-self:flex-start;
     border-radius:999px;color:#403c34;text-decoration:none;letter-spacing:.015em;

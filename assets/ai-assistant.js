@@ -609,7 +609,8 @@
     const dock = element("div","bs-ai-dock");
     dock.setAttribute("role", "navigation");
     dock.setAttribute("aria-label", "作品集工具");
-    dock.append(calculator, launcher, hint);
+    if (pageKind !== "calculator") dock.append(calculator);
+    dock.append(launcher, hint);
     root.append(panel, dock);
     const dockClearance = element("div", "bs-ai-dock-clearance");
     dockClearance.setAttribute("aria-hidden", "true");
@@ -661,159 +662,31 @@
     document.addEventListener("visibilitychange", updateMotion);
     updateMotion();
 
-    // Preserve the ordinary bottom-right dock unless it would cover a page
-    // control. Choose another position for the whole dock, not its faces.
-    // On phones and compact, short windows, scrolling content passes above
-    // a predictable fixed dock instead of pushing the buttons into the page.
-    // Reserve the reading bubble's footprint even before it appears. A
-    // changing measured text width used to move both launcher buttons.
-    const blockersSelector = "a[href], button, input, select, textarea, summary, [role=button], [role=tab], [contenteditable=true]";
-    const pinDock = matchMedia("(pointer: coarse) and (max-width: 960px), (max-width: 760px) and (max-height: 500px)");
-    let placementFrame = 0, dockX = 0, dockY = 0;
+    // Pin the shared hit targets at the bottom right on every viewport.
+    // Scroll clearance keeps the last page controls reachable. Only the open
+    // conversation may follow the visual viewport when the keyboard appears.
     let placementReady = false;
-    function schedulePlacement() {
-      if (!pinDock.matches && placementReady && !placementFrame) {
-        placementFrame = requestAnimationFrame(placeDock);
-      }
-    }
     function syncDockViewport() {
       const viewport = window.visualViewport;
-      const visibleHeight = (!panel.hidden && pinDock.matches && viewport?.scale === 1) ? viewport.height : innerHeight;
+      const visibleHeight = (!panel.hidden && viewport?.scale === 1) ? viewport.height : innerHeight;
       root.classList.toggle("bs-ai-compact-panel", visibleHeight <= 500 && (innerWidth > visibleHeight || visibleHeight <= 320));
       root.classList.toggle("bs-ai-very-short-panel", visibleHeight <= 320);
-      if (!pinDock.matches || panel.hidden || !viewport || viewport.scale !== 1) {
+      if (panel.hidden || !viewport || viewport.scale !== 1) {
         root.style.removeProperty("--bs-dock-keyboard-height");
         root.style.removeProperty("--bs-dock-visible-height");
         return;
       }
-      // iOS can pan the layout viewport and shorten the visual viewport
-      // without resizing CSS viewport units when the keyboard opens.
       const inset = Math.max(0, innerHeight - viewport.height - viewport.offsetTop);
       root.style.setProperty("--bs-dock-keyboard-height", inset + "px");
       root.style.setProperty("--bs-dock-visible-height", viewport.height + "px");
     }
-    function syncDockMode() {
-      document.documentElement.classList.toggle("bs-ai-dock-pinned", pinDock.matches);
-      if (pinDock.matches) setDockPosition(0, 0);
-      else schedulePlacement();
-      syncDockViewport();
-    }
-    function setDockPosition(x, y) {
-      if (x === dockX && y === dockY) return;
-      dockX = x; dockY = y;
-      root.style.setProperty("--bs-dock-x", x + "px");
-      root.style.setProperty("--bs-dock-y", y + "px");
-    }
-    function placeDock() {
-      placementFrame = 0;
-      if (pinDock.matches || !panel.hidden) { setDockPosition(0, 0); return; }
-      // Don't move a tool out from under a reader using its pointer or keys.
-      if (dock.querySelector(":focus-visible") ||
-          (matchMedia("(hover: hover)").matches && dock.matches(":hover"))) return;
-      const viewportWidth = document.documentElement.clientWidth;
-      const viewportHeight = document.documentElement.clientHeight;
-      const base = dock.getBoundingClientRect();
-      if (!base.width || !base.height) return;
-      const pad = 7;
-      const boxes = [calculator, launcher].map(e => {
-        const r = e.getBoundingClientRect();
-        return {left:r.left-dockX-pad, right:r.right-dockX+pad,
-                top:r.top-dockY-pad-motionHeight, bottom:r.bottom-dockY+pad};
-      });
-      const reminder = hint.getBoundingClientRect();
-      // Reserve enough for every existing question plus the cursor and face
-      // padding. The hint is right-anchored, so typing never affects this.
-      const reminderWidth = Math.min(184, viewportWidth - 45);
-      boxes.push({left:reminder.right-dockX-reminderWidth-pad, right:reminder.right-dockX+pad,
-                  top:reminder.top-dockY-pad-motionHeight, bottom:reminder.bottom-dockY+pad});
-      const margin = Math.min(16, viewportWidth * .04);
-      const leftmost = Math.min(...boxes.map(r => r.left)) + pad;
-      const rightmost = Math.max(...boxes.map(r => r.right)) - pad;
-      const dxMin = Math.min(0, Math.ceil(margin - leftmost));
-      const dxMax = Math.max(0, Math.floor(viewportWidth - margin - rightmost));
-      const dyMin = Math.min(0, Math.ceil(margin - Math.min(...boxes.map(r => r.top))));
-      const dyMax = Math.max(0, Math.floor(viewportHeight - margin - Math.max(...boxes.map(r => r.bottom))));
-      const controls = [];
-      for (const el of document.querySelectorAll(blockersSelector)) {
-        if (root.contains(el) || el.closest("[inert], [aria-hidden=true]") || el.matches(":disabled")) continue;
-        const r = el.getBoundingClientRect();
-        if (r.width < 1 || r.height < 1 || r.right <= 0 || r.left >= viewportWidth ||
-            r.bottom <= 0 || r.top >= viewportHeight) continue;
-        const paint = getComputedStyle(el);
-        if (paint.visibility !== "visible" || paint.pointerEvents === "none") continue;
-        controls.push(r);
-      }
-      const overlaps = (box, r, x, y) =>
-        box.left+x < r.right && box.right+x > r.left &&
-        box.top+y < r.bottom && box.bottom+y > r.top;
-      function overlapArea(x, y) {
-        let area = 0;
-        for (const box of boxes) for (const r of controls) {
-          if (overlaps(box,r,x,y)) area +=
-            (Math.min(box.right+x,r.right)-Math.max(box.left+x,r.left)) *
-            (Math.min(box.bottom+y,r.bottom)-Math.max(box.top+y,r.top));
-        }
-        return area;
-      }
-      if (!overlapArea(0, 0)) { setDockPosition(0, 0); return; }
-      // Look for the closest unobstructed position on either side. Candidates
-      // include the edges of controls so there are no viewport-specific guesses.
-      let best = {x:0, y:0, area:Infinity, distance:Infinity};
-      const columns = new Set([0, dxMin, dxMax]);
-      for (const r of controls) for (const box of boxes) {
-        if (r.top < box.bottom && r.bottom > box.top) {
-          for (const x of [Math.floor(r.left-box.right), Math.ceil(r.right-box.left)]) {
-            if (x >= dxMin && x <= dxMax) columns.add(x);
-          }
-        }
-      }
-      for (const x of columns) {
-        const levels = new Set([0, dyMin, dyMax]);
-        for (const r of controls) for (const box of boxes) {
-          if (r.left >= box.right+x || r.right <= box.left+x) continue;
-          for (const y of [Math.floor(r.top-box.bottom), Math.ceil(r.bottom-box.top)]) {
-            if (y >= dyMin && y <= dyMax) levels.add(y);
-          }
-        }
-        for (const y of levels) {
-          const distance = Math.abs(x) * 1.25 + Math.abs(y);
-          if (best.area === 0 && distance >= best.distance) continue;
-          const area = overlapArea(x,y);
-          if (area < best.area || (area === best.area && distance < best.distance)) best = {x,y,area,distance};
-        }
-      }
-      // Keep a nearby previous safe position while controls pass by; this
-      // avoids jumping between sides when two candidates are equally good.
-      const previousDistance = Math.abs(dockX) * 1.25 + Math.abs(dockY);
-      if (best.area === 0 && dockX >= dxMin && dockX <= dxMax &&
-          dockY >= dyMin && dockY <= dyMax && previousDistance <= best.distance + 16 &&
-          !overlapArea(dockX,dockY)) return;
-      setDockPosition(best.x,best.y);
-    }
-    window.addEventListener("scroll", event => {
-      if (!(event.target instanceof Node) || !root.contains(event.target)) schedulePlacement();
-    }, {capture:true, passive:true});
-    window.addEventListener("resize", syncDockMode, {passive:true});
-    pinDock.addEventListener("change", syncDockMode);
+    document.documentElement.classList.add("bs-ai-dock-pinned");
+    window.addEventListener("resize", syncDockViewport, {passive:true});
     window.visualViewport?.addEventListener("resize", syncDockViewport, {passive:true});
     window.visualViewport?.addEventListener("scroll", syncDockViewport, {passive:true});
-    syncDockMode();
-    window.addEventListener("load", schedulePlacement, {once:true});
-    window.addEventListener("pageshow", schedulePlacement);
-    document.addEventListener("focusout", schedulePlacement);
-    document.addEventListener("toggle", schedulePlacement, true);
-    dock.addEventListener("pointerleave", schedulePlacement);
-    document.fonts?.ready?.then(schedulePlacement);
-    if ("ResizeObserver" in window) {
-      const layoutObserver = new ResizeObserver(schedulePlacement);
-      layoutObserver.observe(document.body);
-      layoutObserver.observe(dock);
-    }
-    // Let the first-screen entrance settle before exposing a clickable
-    // dock. Measure and reveal in one frame, with no visible relocation.
+    syncDockViewport();
     window.setTimeout(() => requestAnimationFrame(() => {
       placementReady = true;
-      placeDock();
       root.classList.add("bs-ai-dock-ready");
       scheduleHint();
     }), 850);
@@ -1051,8 +924,6 @@
 
     function setOpen(open) {
       panel.hidden = !open;
-      if (open) setDockPosition(0, 0);
-      else schedulePlacement();
       root.classList.toggle("bs-ai-root--open", open);
       syncDockViewport();
       updateMotion();
