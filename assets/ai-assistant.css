@@ -520,19 +520,9 @@
   }
 }
 
-/* Sibling tools share the same reading offset; only their painted faces move.
-   The original guide keeps its own row above the right-hand assistant. */
+/* The assistant and guide share the reading offset; only their painted faces move. */
 @media screen {
   .bs-ai-root .bs-ai-dock {gap:11px;width:max-content;max-width:calc(100vw - 24px);}
-  .bs-ai-root .bs-ai-calculator {
-    pointer-events:auto;display:inline-flex;flex:0 0 auto;align-self:flex-start;
-    border-radius:999px;color:#3f3c37;text-decoration:none;letter-spacing:.015em;
-  }
-  .bs-ai-root .bs-ai-calculator .bs-ai-launcher-face {
-    background:linear-gradient(135deg,#f8f7f5,#e8ece5);
-  }
-  .bs-ai-root .bs-ai-calculator .bs-ai-launcher-emblem {animation:none;}
-  .bs-ai-root .bs-ai-calculator .bs-ai-launcher-face::after {animation:none;opacity:0;}
   .bs-ai-root .bs-ai-guide-hint {z-index:3;}
   .bs-ai-root .bs-ai-actions {display:flex;gap:4px 12px;}
   .bs-ai-root .bs-ai-actions .bs-ai-action-link {

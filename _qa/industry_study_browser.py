@@ -27,7 +27,7 @@ try:
                 errors=[]
                 page.on("pageerror",lambda e:errors.append(str(e)))
                 page.goto(base+"index.html")
-                assert page.locator('nav.lp-nav a').all_text_contents()==["首頁","市場研究","財務分析","策略提案","關於我"]
+                assert page.locator('nav.lp-nav a').all_text_contents()==["首頁","市場研究","損益試算","財務分析","策略提案","關於我"]
                 assert page.locator('section#competencies').count()==0
                 assert page.locator('#research .lp-project').count()==4
                 assert page.locator('#research a[href="pitch.html"]').count()==1
@@ -114,9 +114,10 @@ try:
                 for frag in ('cases','proposal','roadmap','strategy-01'):
                     page.goto(base+'trend.html#'+frag)
                     assert page.locator('#'+frag).evaluate("(el)=>el.closest('section').id")=='conclusion'
-                calc=page.locator('.bs-ai-calculator').first
+                calc=page.locator('nav.lp-nav a[href="calculator.html"]')
                 ai=page.locator('.bs-ai-launcher')
                 expect(calc).to_be_visible()
+                expect(page.locator(".bs-ai-calculator")).to_have_count(0)
                 expect(ai).to_be_visible()
                 if width<400:
                     bounds=ai.bounding_box()

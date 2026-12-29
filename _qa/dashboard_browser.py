@@ -79,7 +79,7 @@ def test(browser, profile, vendors, full):
     page.on("request", lambda request: requests.append(request.url))
     page.route("**/*", lambda route: route.abort())
     page.route(URL, lambda route: route.fulfill(content_type="text/html; charset=utf-8", body=HTML))
-    local_assets={URL.rsplit("/",1)[0]+"/assets/"+name:ROOT/"assets"/name.split("?",1)[0] for name in ("ai-assistant.css?v=20261229-fixed-dock","ai-assistant.css?v=20261229-fixed-dock&muted=20261229","ai-assistant.js?v=20261229-mix2025","portfolio-site-controls.css?v=20261229-brand","portfolio-site-controls.css?v=20261229-brand&muted=20261229")}
+    local_assets={URL.rsplit("/",1)[0]+"/assets/"+name:ROOT/"assets"/name.split("?",1)[0] for name in ("ai-assistant.css?v=20261229-single-dock","ai-assistant.css?v=20261229-single-dock&muted=20261229","ai-assistant.js?v=20261229-single-dock","portfolio-site-controls.css?v=20261229-brand","portfolio-site-controls.css?v=20261229-brand&muted=20261229")}
     def fulfill_local(route):
         path=local_assets[route.request.url]
         route.fulfill(content_type="text/css" if path.suffix==".css" else "application/javascript",body=path.read_bytes())
@@ -88,7 +88,7 @@ def test(browser, profile, vendors, full):
     for url in vendors:
         page.route(url, lambda route: route.fulfill(content_type="application/javascript", headers={"access-control-allow-origin": "*"}, body=vendors[route.request.url]))
     page.goto(URL, wait_until="domcontentloaded")
-    expect(page.locator(".bs-ai-calculator")).to_be_visible()
+    expect(page.locator(".bs-ai-calculator")).to_have_count(0)
     expect(page.locator(".bs-ai-launcher")).to_be_visible()
     expect(page.locator("#k-revenue")).to_have_text("6,491,007")
     expect(page.locator("#k-gross")).to_have_text("2,171,951")
@@ -101,9 +101,9 @@ def test(browser, profile, vendors, full):
     # Internal shared navigation stays in the same tab; every external
     # financial citation still requires the original new-tab security attributes.
     nav = page.get_by_role("navigation", name="網站導覽")
-    expect(nav.locator("a")).to_have_count(5)
+    expect(nav.locator("a")).to_have_count(6)
     for a, (label, href) in zip(nav.locator("a").all(), [
-        ("首頁", "index.html"), ("市場研究", "trend.html#top"),
+        ("首頁", "index.html"), ("市場研究", "trend.html#top"), ("損益試算","calculator.html"),
         ("財務分析", "dashboard.html"), ("策略提案","pitch.html"), ("關於我", "contact.html")
     ]):
         expect(a).to_have_text(label)

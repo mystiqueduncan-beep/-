@@ -379,7 +379,7 @@ for rel,old in base.items():
    if literal not in compact(''.join(p.text)):errors.append(rel+': education '+literal)
 # Unified navigation and destination paths are static, including without JS.
 home=(ROOT/'index.html').read_text(encoding='utf-8')
-wanted_nav=[('index.html','首頁'),('trend.html#top','市場研究'),('dashboard.html','財務分析'),('pitch.html','策略提案'),('contact.html','關於我')]
+wanted_nav=[('index.html','首頁'),('trend.html#top','市場研究'),('calculator.html','損益試算'),('dashboard.html','財務分析'),('pitch.html','策略提案'),('contact.html','關於我')]
 for name in ('index.html','trend.html','contact.html','calculator.html','dashboard.html','data-visualization.html','pitch.html'):
  layout=(ROOT/name).read_text(encoding='utf-8')
  nav=re.search(r'<nav aria-label="網站導覽" class="lp-nav">(.*?)</nav>',layout)
@@ -387,7 +387,7 @@ for name in ('index.html','trend.html','contact.html','calculator.html','dashboa
   errors.append(name+': inconsistent common navigation')
  if layout.count('class="portfolio-back-to-top__link"')!=1 or 'href="#top" class="portfolio-back-to-top__link"' not in layout:
   errors.append(name+': missing common return-to-top')
- if 'assets/ai-assistant.js?v=20261229-mix2025' not in layout or 'assets/ai-assistant.css?v=20261229-fixed-dock' not in layout or 'assets/portfolio-site-controls.css?v=20261229-brand' not in layout:
+ if 'assets/ai-assistant.js?v=20261229-single-dock' not in layout or 'assets/ai-assistant.css?v=20261229-single-dock' not in layout or 'assets/portfolio-site-controls.css?v=20261229-brand' not in layout:
   errors.append(name+': missing common controls')
  if 'data-keycap-marquee' in layout:
   errors.append(name+': obsolete duplicated chapter strip')

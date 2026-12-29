@@ -16,7 +16,7 @@
 | `assets/site.css`、`desktop-compact.css`、`accessibility-overrides.css` | 共用響應式、鍵盤與換行基礎；實際載入以各 HTML 的 link 順序為準。class 名中的 `desktop` / `mobile` 可能只是同頁樣式或窄版元件。 |
 | `assets/{retro-editorial,pastel-details,portfolio-polish,mk-inspired}.css` | 共用日雜視覺的多層覆寫；`research-editorial.css`、`research-marquee-pastel.css` 管研究專屬樣式。不要全站重排載入順序。 |
 | `assets/{research-cta,trend-marquee,career-images,page-transitions}.*`、`print-layout.css` | 研究 CTA、章節導航、工作照、各頁揭示、列印等具名子系統；詳見 [互動](INTERACTIONS.md)。 |
-| `assets/ai-assistant.{js,css}` | 首頁、聯絡、研究和圖表索引上共用浮動工具；試算與簡歷頁不掛載。 |
+| `assets/ai-assistant.{js,css}` | 七個正式頁共用 AI 小助手及氣泡；損益試算是獨立頁面，主導覽及首頁作品卡皆可直達。 |
 | `assets/view-router.js`、`view-mode-switch.*`、`mobile-home.bundle.css` 等 | 歷史相容或單獨驗證用，並非六個正式頁的載入依據。不得因看似閒置就刪除，也不要重新掛載。 |
 | `assets/` 與根目錄圖檔、`favicon.ico` | 視覺素材、照片、標誌，包含歷次保留檔；照片要按實際 DOM/網路請求確認來源。 |
 | `_qa/`、`_audit/` | Python/Node 測試、批准差異與基準雜湊、歷史證據，供開發，不是前端依賴。部分測試仍使用歷史檔名以確保相容。 |
