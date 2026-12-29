@@ -123,7 +123,7 @@ try:
    for w,h in ((1440,900),(390,844)):
     context=browser.new_context(viewport={"width":w,"height":h},has_touch=w<900,reduced_motion="reduce")
     page=context.new_page();page.route("https://**/*",lambda r:r.abort())
-    page.add_init_script("""()=>{try{sessionStorage.setItem('bs-ai-guide-timing-v1',JSON.stringify({seen:true,nextAt:Date.now()+1500,last:'',lastTarget:'',used:[],usedTargets:['introduction','motivation','skills','experience','research','industryBackground','market','competition','consumerDecisions','conclusion','sources','calculator','dashboard','pitch','education','contact']}))}catch(e){}}""")
+    page.add_init_script("""(()=>{try{sessionStorage.setItem('bs-ai-guide-timing-v1',JSON.stringify({seen:true,nextAt:Date.now()+1500,last:'',lastTarget:'',used:[],usedTargets:['introduction','motivation','skills','experience','research','industryBackground','market','competition','consumerDecisions','conclusion','sources','calculator','dashboard','pitch','education','contact']}))}catch(e){}})()""")
     page.goto(base+"calculator.html")
     hint=page.locator(".bs-ai-guide-hint")
     expect(hint).to_have_class("bs-ai-guide-hint is-visible",timeout=15000)
