@@ -1,0 +1,18 @@
+/* Approved home signature: one-time handwriting, synchronized transparent pearl. */
+body.page-home.layout-preview .home-cover .hero-personal-logo{display:flex;align-items:center;min-height:clamp(67px,7.4vw,106px);margin:15px 0!important;line-height:1!important;letter-spacing:normal!important}
+.hero-personal-logo .logo-option{display:inline-flex;align-items:center;gap:clamp(12px,2vw,24px);height:clamp(67px,7.4vw,106px);max-width:100%;color:inherit}
+body.page-home.layout-preview .home-cover.clean-logo-cover{align-items:center;justify-content:center;min-height:clamp(260px,25vw,352px);padding-top:clamp(48px,5vw,64px)!important;padding-bottom:clamp(48px,5vw,64px)!important}
+body.page-home.layout-preview .home-cover.clean-logo-cover .hero-personal-logo{justify-content:center;align-items:center;min-height:0!important;margin:0!important;width:100%}
+body.page-home.layout-preview .home-cover.clean-logo-cover .hero-personal-logo .logo-option{height:clamp(142px,13.7vw,194px);max-width:100%}
+body.page-home.layout-preview .home-cover.clean-logo-cover .hero-personal-logo svg{height:100%;width:auto;max-width:100%}
+@media(max-width:640px){body.page-home.layout-preview .home-cover.clean-logo-cover{min-height:220px;padding-top:40px!important;padding-bottom:40px!important}}
+body.page-home.layout-preview .home-cover.clean-logo-cover .hero-personal-logo{flex-direction:column;gap:clamp(18px,2vw,28px)}
+body.page-home.layout-preview .home-cover.clean-logo-cover .logo-cover-title{color:#38433a;font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:clamp(20px,2.28vw,30px);font-weight:600;line-height:1.4;letter-spacing:.14em;text-indent:.14em}
+@media(max-width:640px){.hero-personal-logo .logo-option{max-width:calc(100vw - 60px)}}
+body.page-home.layout-preview .home-cover.clean-logo-cover .pearl-canvas-logo{display:block;position:relative;aspect-ratio:var(--signature-ratio);height:clamp(142px,13.7vw,194px);width:auto;max-width:100%;overflow:hidden;background:transparent!important}
+.pearl-canvas-logo img,.pearl-canvas-logo canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:transparent!important;mix-blend-mode:normal!important;pointer-events:none}
+.pearl-canvas-logo canvas{visibility:hidden}
+.pearl-canvas-logo[data-canvas-ready=true] canvas{visibility:visible}
+.pearl-canvas-logo[data-canvas-ready=true] img{visibility:hidden}
+@media(max-width:400px){body.page-home.layout-preview .home-cover.clean-logo-cover .pearl-canvas-logo{width:min(294px,100%);height:auto;aspect-ratio:var(--signature-ratio)}}
+@media print{.pearl-canvas-logo canvas{visibility:hidden!important}.pearl-canvas-logo img{visibility:visible!important}}

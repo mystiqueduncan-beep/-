@@ -1,10 +1,10 @@
 /* Shared quality improvements. Page-specific editorial styles stay in each HTML file. */
-:root { --ink-muted: #625a4e; }
+:root { --ink-muted: #605a52; }
 html { scroll-padding-top: 100px; }
 body { overflow-wrap: break-word; }
 main:focus { outline: none; }
-:focus-visible { outline: 3px solid var(--mk-red, #4d674f); outline-offset: 4px; }
-.skip-link { position: fixed; top: 12px; left: 12px; transform: translateY(-200%); z-index: 10000; padding: 12px 18px; background: #fff; color: #1c221e; border: 2px solid #1c221e; font-weight: 700; }
+:focus-visible { outline: 3px solid var(--mk-red, #536554); outline-offset: 4px; }
+.skip-link { position: fixed; top: 12px; left: 12px; transform: translateY(-200%); z-index: 10000; padding: 12px 18px; background: #fdfdfc; color: #1d211f; border: 2px solid #1d211f; font-weight: 700; }
 .skip-link:focus { transform: none; }
 img { max-width: 100%; }
 main, .container, .subnav-items, .subnav-links, .editorial-card, .contact-card-item,
@@ -81,7 +81,7 @@ section[id] { scroll-margin-top: 110px; }
   h1, h2, h3, h4 { break-after: avoid; }
   p, li { orphans: 3; widows: 3; }
 }
-:root { --mk-red: #4d674f; }
+:root { --mk-red: #536554; }
 .mobile-card-title { font-size: inherit; }
 .trend-subnav-items a { min-height: 44px; }
 @media (max-width: 640px) {
@@ -90,7 +90,7 @@ section[id] { scroll-margin-top: 110px; }
   .trend-subnav-items a { white-space: normal; }
 }
 
-.nav-btn-mk span.num { color: #415743; }
+.nav-btn-mk span.num { color: #465547; }
 .cards-2col-grid, .cards-2x2-grid, .feature-card { min-width: 0; }
 .feature-card { overflow-wrap: anywhere; }
 @media (max-width: 768px) {
@@ -99,13 +99,13 @@ section[id] { scroll-margin-top: 110px; }
 
 
 /* Verified, attributed illustrative photographs. No real employment scene is implied. */
-.source-photo { max-width: 680px; margin: 18px 0 24px; overflow: hidden; background: #fff; border: 1px solid #dfd7cb; border-radius: 5px; }
-.source-photo-image { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #f0ede7; }
+.source-photo { max-width: 680px; margin: 18px 0 24px; overflow: hidden; background: #fdfdfc; border: 1px solid #ddd7cf; border-radius: 5px; }
+.source-photo-image { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #f0eeea; }
 .source-photo-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.source-photo-credit { position: absolute; bottom: 8px; right: 8px; max-width: calc(100% - 16px); color: #fff; background: rgba(17,21,19,.92); padding: 5px 9px; font-size: .73rem; line-height: 1.35; }
-.source-photo figcaption { padding: 10px 12px; font-size: .8rem; line-height: 1.65; color: #433e36; }
-.source-photo figcaption a, .source-verification a { color: #2f3933; text-underline-offset: 3px; }
-.source-verification { margin: 18px 0; padding: 14px 16px; background: #fdfcfc; border: 1px solid #dfd7cb; border-left: 4px solid #1c221e; color: #2c3630; font-size: .83rem; line-height: 1.8; overflow-wrap: anywhere; }
+.source-photo-credit { position: absolute; bottom: 8px; right: 8px; max-width: calc(100% - 16px); color: #fff; background: rgba(18, 21, 19, .92); padding: 5px 9px; font-size: .73rem; line-height: 1.35; }
+.source-photo figcaption { padding: 10px 12px; font-size: .8rem; line-height: 1.65; color: #423e39; }
+.source-photo figcaption a, .source-verification a { color: #313834; text-underline-offset: 3px; }
+.source-verification { margin: 18px 0; padding: 14px 16px; background: #fbfaf9; border: 1px solid #ddd7cf; border-left: 4px solid #1d211f; color: #2e3531; font-size: .83rem; line-height: 1.8; overflow-wrap: anywhere; }
 .source-verification a { display: inline; overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .source-photo { margin: 12px 0 18px; }
@@ -113,7 +113,7 @@ section[id] { scroll-margin-top: 110px; }
   .source-photo-credit { font-size: .66rem; bottom: 6px; right: 6px; }
   .source-verification { padding: 12px; font-size: .78rem; }
 }
-@media print { .source-photo { break-inside: avoid; } .source-photo-credit { position: static; background: transparent; color: #1c221e; } }
+@media print { .source-photo { break-inside: avoid; } .source-photo-credit { position: static; background: transparent; color: #1d211f; } }
 
 /* ==========================================================================
    Page Transitions: Smooth Cross-Document Transitions & Fallback
@@ -211,16 +211,16 @@ html.page-trans-fallback body.is-page-exiting {
    the phone. Screen only: the actual printed resume layout is not changed. */
 @media screen {
   body.page-contact .method-card.method-card--print {
-    background: #f8faf8 !important;
-    border: 2px dashed #b9a58c !important;
+    background: #f7f9f6 !important;
+    border: 2px dashed #b4a695 !important;
     border-radius: 23px !important;
-    box-shadow: 0 5px 16px rgba(87, 115, 89, .08) !important;
+    box-shadow: 0 5px 16px rgba(94, 112, 95, .08) !important;
   }
   body.page-contact .method-card--print .method-card-label {
-    color: #4e6750 !important;
+    color: #546555 !important;
   }
   body.page-contact .method-card--print .method-huge-text {
-    color: #435844 !important;
+    color: #485648 !important;
     overflow-wrap: anywhere;
   }
   body.page-contact .method-card--print .method-action-btns a {
@@ -229,20 +229,20 @@ html.page-trans-fallback body.is-page-exiting {
     justify-content: center;
     gap: 6px;
     min-height: 44px;
-    color: #3d513e !important;
-    background: #fbfbf9 !important;
-    border: 1.5px solid #8ca88f !important;
+    color: #424f42 !important;
+    background: #f9faf8 !important;
+    border: 1.5px solid #92a594 !important;
     border-radius: 15px !important;
-    box-shadow: 1px 2px 0 #d1dbcd !important;
+    box-shadow: 1px 2px 0 #d3dad0 !important;
     font-weight: 800;
     text-decoration: none;
   }
   body.page-contact .method-card--print .method-action-btns a:is(:hover,:focus-visible) {
-    color: #2f3e30 !important;
-    background: #e0e7de !important;
+    color: #333d33 !important;
+    background: #e5e9e3 !important;
   }
   body.page-contact .method-card--print .method-action-btns a:focus-visible {
-    outline: 3px solid #4e6750 !important;
+    outline: 3px solid #546555 !important;
     outline-offset: 3px;
   }
 }
@@ -268,19 +268,19 @@ html.page-trans-fallback body.is-page-exiting {
     min-height: 116px;
     padding: 26px clamp(20px, 5vw, 42px) !important;
     margin: 0 !important;
-    border: 2px dashed #b9a58c !important;
+    border: 2px dashed #b4a695 !important;
     border-radius: 24px !important;
-    color: #3d513f !important;
+    color: #424f43 !important;
     background:
-      linear-gradient(105deg, rgba(252,251,250,.98) 0%, rgba(242,245,241,.96) 63%, rgba(229,235,227,.88) 100%),
+      linear-gradient(105deg, rgba(252,251,250,.98) 0%, rgba(243, 245, 242, .96) 63%, rgba(230, 234, 229, .88) 100%),
       url("island-stitched-flora.svg") right 16px center / 105px auto no-repeat !important;
-    box-shadow: 0 8px 24px rgba(67,82,71,.13), 0 0 0 1px #d3ddd0 !important;
+    box-shadow: 0 8px 24px rgba(71, 81, 73, .13), 0 0 0 1px #d5dcd3 !important;
     text-decoration: none !important;
     font-weight: 900;
     line-height: 1.4;
     overflow: visible !important;
     cursor: pointer;
-    -webkit-tap-highlight-color: rgba(185,165,140,.2);
+    -webkit-tap-highlight-color: rgba(180, 166, 149, .2);
     animation: research-soft-glow 4.5s ease-in-out 1s infinite;
     transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease !important;
   }
@@ -292,7 +292,7 @@ html.page-trans-fallback body.is-page-exiting {
     left: 50%;
     width: 72px;
     height: 16px;
-    background: repeating-linear-gradient(130deg,#abbca6 0 9px,#e0e7de 9px 18px);
+    background: repeating-linear-gradient(130deg,#afbaab 0 9px,#e5e9e3 9px 18px);
     transform: translateX(-50%) rotate(-5deg);
     border-radius: 2px;
     opacity: .95;
@@ -304,7 +304,7 @@ html.page-trans-fallback body.is-page-exiting {
     right: 12px;
     bottom: -14px;
     font: 21px/1 Georgia,serif;
-    color: #6b8d6e;
+    color: #738a75;
     pointer-events: none;
   }
   body.page-contact .personal-resume-link__icon {
@@ -314,11 +314,11 @@ html.page-trans-fallback body.is-page-exiting {
     place-items: center;
     flex: 0 0 58px;
     height: 58px;
-    border: 1.5px dashed #809f82;
+    border: 1.5px dashed #879c88;
     border-radius: 50%;
-    background: #e4eae2;
-    color: #4e6750;
-    box-shadow: inset 0 0 0 3px #faf9f7;
+    background: #e8ebe6;
+    color: #546555;
+    box-shadow: inset 0 0 0 3px #faf9f8;
     pointer-events: none;
   }
   body.page-contact .personal-resume-link__icon svg {
@@ -333,8 +333,8 @@ html.page-trans-fallback body.is-page-exiting {
     font-size: clamp(1.5rem,3vw,2rem);
     font-weight: 900;
     letter-spacing: .10em;
-    color: #405542;
-    text-shadow: 0 1px 0 #fdfbf6;
+    color: #455346;
+    text-shadow: 0 1px 0 #fcfbf8;
     pointer-events: none;
   }
   body.page-contact .personal-resume-link__arrow {
@@ -345,7 +345,7 @@ html.page-trans-fallback body.is-page-exiting {
     width: 38px;
     height: 38px;
     flex: 0 0 38px;
-    color: #4e6851;
+    color: #546656;
     border-radius: 50%;
     background: rgba(255,255,255,.7);
     pointer-events: none;
@@ -353,12 +353,12 @@ html.page-trans-fallback body.is-page-exiting {
   body.page-contact .personal-resume-link__arrow svg { width: 22px; height: 22px; }
   body.page-contact a.personal-resume-link:hover {
     background:
-      linear-gradient(105deg,#f8faf8,#dde5db 72%,#cfd9cb),
+      linear-gradient(105deg,#f7f9f6,#e3e7e1 72%,#d8ded5),
       url("island-stitched-flora.svg") right 16px center / 105px auto no-repeat !important;
-    box-shadow: 0 9px 24px rgba(70,93,72,.20), 0 0 0 1px #b4c3af !important;
+    box-shadow: 0 9px 24px rgba(75, 91, 77, .20), 0 0 0 1px #b7c1b4 !important;
   }
   body.page-contact a.personal-resume-link:focus-visible {
-    outline: 3px solid #475f49 !important;
+    outline: 3px solid #4d5d4e !important;
     outline-offset: 5px !important;
   }
   /* Same full-card diagonal meteor shimmer as the research entry. */
@@ -375,7 +375,7 @@ html.page-trans-fallback body.is-page-exiting {
     position: absolute;
     top: -55%; bottom: -55%; left: -74%;
     width: 75%;
-    background: linear-gradient(90deg,transparent 0%,rgba(249,250,249,.06) 11%,rgba(255,252,255,.20) 29%,rgba(255,255,255,.47) 46%,rgba(255,255,255,.68) 50%,rgba(251,252,250,.34) 59%,rgba(251,252,250,.06) 80%,transparent 100%);
+    background: linear-gradient(90deg,transparent 0%,rgba(249,250,249,.06) 11%,rgba(254, 252, 254, .20) 29%,rgba(255,255,255,.47) 46%,rgba(255,255,255,.68) 50%,rgba(251,252,250,.34) 59%,rgba(251,252,250,.06) 80%,transparent 100%);
     filter: blur(4px);
     mix-blend-mode: screen;
     opacity: 0;

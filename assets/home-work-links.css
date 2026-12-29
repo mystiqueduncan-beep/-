@@ -17,24 +17,24 @@
     gap: 10px;
     min-height: 72px;
     padding: 11px 15px;
-    border: 1px solid #a6b4a4;
+    border: 1px solid #a9b2a8;
     border-radius: 12px;
-    background: #edf0e8;
-    color: #283a2f;
-    box-shadow: 0 2px 0 #dce4da;
+    background: #eef1eb;
+    color: #2d3831;
+    box-shadow: 0 2px 0 #dee3dc;
     text-decoration: none;
     transition: none;
     transform: none;
   }
 
   .page-home #research .lp-work-link:hover {
-    background: #e1eadf;
-    color: #24392b;
+    background: #e6ebe4;
+    color: #29372e;
     text-decoration: none;
   }
 
   .page-home #research .lp-work-link:focus-visible {
-    outline: 2px solid #405b46;
+    outline: 2px solid #47594a;
     outline-offset: 3px;
   }
 
@@ -50,14 +50,14 @@
     flex-wrap: wrap;
     gap: 2px 8px;
     margin: 4px 0 0;
-    color: #435649;
+    color: #48544b;
     font-size: 10px;
     line-height: 1.4;
     letter-spacing: .04em;
   }
 
   .page-home #research .lp-work-arrow {
-    color: #3e5d47;
+    color: #465a4b;
     font: 700 18px var(--lp-sans);
   }
 
