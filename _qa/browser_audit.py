@@ -39,8 +39,10 @@ with sync_playwright() as p:
     assert nav.locator("a").all_text_contents()==["首頁","市場研究","財務分析","策略提案","關於我"]
     expect(page.locator("[data-keycap-marquee]")).to_have_count(0)
     if name=="trend.html":
-     expect(page.locator("nav.lp-index a")).to_have_count(5)
-     assert page.locator("main > section").count()==5
+     sections=["background","market","consumer","competition","conclusion","sources"]
+     expect(page.locator("nav.lp-index a")).to_have_count(len(sections))
+     assert page.locator("nav.lp-index a").evaluate_all("(list)=>list.map(x=>x.hash.slice(1))")==sections
+     assert page.locator("main > section").evaluate_all("(list)=>list.map(x=>x.id)")==sections
     row["shared_navigation"]="passed"
     assert not page.evaluate('document.documentElement.scrollWidth>innerWidth+1'),name
 
