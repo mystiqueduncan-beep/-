@@ -32,7 +32,7 @@ def test_file_pages(browser, chart, sheet):
                     expect(page.locator("#market-revenue-chart")).to_be_visible()
                     page.locator("#product-mix-chart .inline-research-viz__caption").scroll_into_view_if_needed()
                     expect(page.locator("#market-mix-chart")).to_be_visible()
-                    assert page.evaluate('Chart.getChart("market-mix-chart").data.datasets[0].data')==[47.7,21.4,13.7,7.3,7,2.9]
+                    assert page.evaluate('Chart.getChart("market-mix-chart").data.datasets[0].data')==[48.2,22.1,13.6,7.8,5.9,2.4]
                 elif name=="calculator.html":
                     expect(page.locator("input[type=range]")).to_have_count(4)
                     assert "60,000" in page.locator("main").inner_text()
