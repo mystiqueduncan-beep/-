@@ -25,6 +25,17 @@ RETIRED_RESUME=json.loads(Path(__file__).with_name("retired_resume_approved.json
 READING_LAYOUT = json.loads(Path(__file__).with_name("editorial_reading_approved.json").read_text(encoding="utf-8"))
 
 def restore_natural_html(name, html):
+    # Exact approved homepage tagline and its two added font glyphs.
+    if name == "index.html":
+        from urllib.parse import quote, unquote
+        current='<p>從市場觀察到商業思考。</p>'
+        prior='<p>從門市現場到營運分析。</p>'
+        assert html.count(current)==1 and prior not in html,(name,"approved homepage tagline")
+        html=html.replace(current,prior,1)
+        def reverse_tagline_font(m):
+            chars=unquote(m[1]);assert set("思考")<=set(chars)
+            return "&text="+quote("".join(c for c in chars if c not in "思考"),safe="")
+        html,count=re.subn(r'&text=([^"<>]*)',reverse_tagline_font,html);assert count==2
     # Reverse only the approved shared masthead and its cache key for historical locks.
     if name in {"index.html","contact.html","data-visualization.html","trend.html"}:
         current='<a class="lp-mark" href="index.html" lang="en">HUANG BO-SHIH <span>/ PORTFOLIO</span></a>'
