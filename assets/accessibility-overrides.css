@@ -1,6 +1,6 @@
 /* Additive accessibility and narrow-screen safeguards. No content changes. */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 3px solid #4d674f;
+  outline: 3px solid #536554;
   outline-offset: 3px;
 }
 @media (max-width: 640px) {

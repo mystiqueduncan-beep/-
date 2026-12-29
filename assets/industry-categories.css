@@ -17,17 +17,17 @@
 .category-growth-axis{margin-top:7px;font-size:.68rem}
 .category-axis-scale{display:flex;justify-content:space-between;color:var(--muted)}
 .category-growth-list{padding:0;margin:0;list-style:none}
-.category-growth-row{padding:9px 0;border-bottom:1px solid #dde4d8;font-size:.85rem;line-height:1.35}
+.category-growth-row{padding:9px 0;border-bottom:1px solid #dee3db;font-size:.85rem;line-height:1.35}
 .category-growth-share{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
 .category-growth-head span:nth-child(2){text-align:right}
-.category-growth-track{height:18px;background:#edf0e8;border-radius:3px;position:relative}
-.category-growth-track:after{content:"";position:absolute;inset:0 auto 0 50%;border-left:1px solid #6d7a6d}
+.category-growth-track{height:18px;background:#eef1eb;border-radius:3px;position:relative}
+.category-growth-track:after{content:"";position:absolute;inset:0 auto 0 50%;border-left:1px solid #707970}
 .category-growth-track i{position:absolute;top:3px;bottom:3px;left:var(--bar-left);width:var(--bar-width);border-radius:2px}
-.category-growth-track .positive{background:#537763;transform-origin:left}
-.category-growth-track .negative{background:#9a6350;transform-origin:right}
+.category-growth-track .positive{background:#5c7466;transform-origin:left}
+.category-growth-track .negative{background:#8e695c;transform-origin:right}
 .category-growth-row strong{text-align:right;font-size:.84rem;white-space:nowrap;font-variant-numeric:tabular-nums}
-.category-growth-row strong.positive{color:#315843}
-.category-growth-row strong.negative{color:#854b3c}
+.category-growth-row strong.positive{color:#3c5547}
+.category-growth-row strong.negative{color:#795247}
 @media screen and (prefers-reduced-motion:no-preference){.category-trends.play .category-growth-track i{animation:category-growth-reveal .7s cubic-bezier(.22,1,.36,1) both}}
 @keyframes category-growth-reveal{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(max-width:720px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category-grid li:nth-child(3n){border-right:1px solid var(--line)}.category-grid li:nth-child(2n){border-right:0}.category-grid li:nth-child(n+3){border-top:1px solid var(--line)}.category-grid li{padding:11px 9px}.category-grid h4{font-size:1rem}.category-grid p{font-size:.83rem}}
@@ -36,19 +36,19 @@
 
 .category-growth-head span:nth-child(3){text-align:center}
 
-.premium-comparison{padding:0;overflow:hidden;border-top:3px solid #9cac96}
+.premium-comparison{padding:0;overflow:hidden;border-top:3px solid #9faa9b}
 .premium-table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left;font-size:.9rem;line-height:1.55}
 .premium-criterion-col{width:14%}
 .premium-table th,.premium-table td{padding:13px 16px;vertical-align:top;overflow-wrap:anywhere}
-.premium-table thead th{background:#e8eee3;border-bottom:1px solid #a9bcaa;font:800 1.2rem/1.4 var(--serif);color:var(--green)}
+.premium-table thead th{background:#ebeee8;border-bottom:1px solid #adbaae;font:800 1.2rem/1.4 var(--serif);color:var(--green)}
 .premium-table-kicker{display:block;font:700 .68rem/1.4 ui-monospace,monospace;color:var(--muted);letter-spacing:.055em;margin-bottom:.35rem}
 .premium-table thead th:first-child{font-size:.93rem;vertical-align:bottom}
-.premium-table tbody th{background:#f1f3eb;font-weight:750;text-align:left}
-.premium-table td,.premium-table thead th:not(:first-child){border-left:1px solid #d7dfd2}
-.premium-table tbody tr+tr>*{border-top:1px solid #d7dfd2}
+.premium-table tbody th{background:#f1f3ed;font-weight:750;text-align:left}
+.premium-table td,.premium-table thead th:not(:first-child){border-left:1px solid #d9ded5}
+.premium-table tbody tr+tr>*{border-top:1px solid #d9ded5}
 .premium-table td strong{font-size:.98rem;font-weight:780;display:block;margin:0 0 3px}
 .premium-table td small{display:block;font-size:.79rem;line-height:1.45;color:var(--muted);margin-top:3px}
-.premium-table .planned-text{font-weight:750;color:#775626}
+.premium-table .planned-text{font-weight:750;color:#6f593b}
 .premium-table .premium-sources td,.premium-table .premium-sources th{font-size:.8rem}
 @media (max-width:720px){
  .premium-comparison{overflow:visible}
@@ -56,7 +56,7 @@
  .premium-table thead,.premium-table colgroup{position:absolute;width:1px;height:1px;padding:0;clip-path:inset(50%);overflow:hidden}
  .premium-table tbody th{padding:9px 13px}
  .premium-table td{display:grid;grid-template-columns:3.1em minmax(0,1fr);gap:2px 8px;border-left:0!important;padding:9px 13px}
- .premium-table td+td{border-top:1px solid #e1e6db}
+ .premium-table td+td{border-top:1px solid #e2e5de}
  .premium-table td::before{content:attr(data-country);font-weight:750;color:var(--muted);grid-row:1 / span 5}
  .premium-table td strong,.premium-table td small,.premium-table td a{grid-column:2}
  .premium-table td br{display:none}
@@ -82,7 +82,7 @@
 .demand-table{width:100%;border-collapse:collapse;table-layout:auto;font-size:.88rem;line-height:1.5;font-variant-numeric:tabular-nums}
 .demand-table caption{text-align:left;color:var(--muted);font-size:.77rem;padding:0 0 8px}
 .demand-table th,.demand-table td{padding:8px 5px;text-align:right;border-bottom:1px solid var(--line)}
-.demand-table thead th{background:#e8eee3;color:var(--green)}
+.demand-table thead th{background:#ebeee8;color:var(--green)}
 .demand-table th:first-child{text-align:left;overflow-wrap:anywhere}
 .demand-table td{white-space:nowrap}
 #brand-landscape .format-grid{gap:7px}
@@ -96,4 +96,4 @@
 @media(max-width:720px){.demand-panel{padding:12px 9px}.demand-table{font-size:.78rem}.demand-table th,.demand-table td{padding:6px 3px}}
 @media print{.demand-panel{break-inside:avoid}.demand-table th,.demand-table td{padding:5px 4px}}
 
-#beauty-purchases .inline-stat{font:800 clamp(1.3rem,2.4vw,1.8rem)/1.25 var(--serif);color:#854b3c;font-variant-numeric:tabular-nums;white-space:nowrap}#shopping-experience .demand-table th:first-child{width:75%;white-space:normal}#shopping-experience .demand-table td{width:25%}
+#beauty-purchases .inline-stat{font:800 clamp(1.3rem,2.4vw,1.8rem)/1.25 var(--serif);color:#795247;font-variant-numeric:tabular-nums;white-space:nowrap}#shopping-experience .demand-table th:first-child{width:75%;white-space:normal}#shopping-experience .demand-table td{width:25%}

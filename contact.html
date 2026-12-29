@@ -6,7 +6,7 @@
   <!-- Keep the shared favicon available before device routing and large stylesheets. -->
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="assets/ai-assistant.css?v=20261229-fixed-dock">
+  <link rel="stylesheet" href="assets/ai-assistant.css?v=20261229-fixed-dock&amp;muted=20261229">
   <script src="assets/ai-assistant.js?v=20261229-education-label" defer></script>
 
   <title>關於我 ｜ 黃博詩 (HUANG BO-SHIH) ｜ 個人作品集</title>
@@ -25,23 +25,23 @@
        ========================================================================== */
     :root {
       /* Matsukiyo Signature Colors */
-      --mk-yellow: #dfd8cc;
-      --mk-yellow-light: #f9f8f5;
+      --mk-yellow: #ddd8d0;
+      --mk-yellow-light: #f9f8f6;
       --mk-yellow-tint: #fdfdfc;
-      --mk-navy: #1c221e;
-      --mk-navy-dark: #111513;
-      --mk-navy-light: #2d3731;
-      --mk-navy-soft: #404e46;
-      --mk-red: #59765b;
-      --mk-red-soft: #f1f4f0;
+      --mk-navy: #1d211f;
+      --mk-navy-dark: #121513;
+      --mk-navy-light: #2f3632;
+      --mk-navy-soft: #434d47;
+      --mk-red: #607361;
+      --mk-red-soft: #f2f4f1;
 
-      --paper-bg: #f4f1e9;
-      --paper-card: #FFFFFF;
-      --paper-subtle: #f2efea;
-      --ink-primary: #1C1C1E;
-      --ink-secondary: #504a40;
-      --ink-muted: #827869;
-      --hairline: #e4dfd4;
+      --paper-bg: #f3f2ed;
+      --paper-card: #fdfdfc;
+      --paper-subtle: #f1f0ed;
+      --ink-primary: #1c1c1d;
+      --ink-secondary: #4e4a44;
+      --ink-muted: #7f786e;
+      --hairline: #e2dfd8;
 
       --font-serif-tc: 'Noto Serif TC', 'Shippori Mincho', serif;
       --font-serif-jp: 'Shippori Mincho', 'Noto Serif TC', serif;
@@ -52,8 +52,8 @@
       --radius-sm: 4px;
       --radius-md: 8px;
       --radius-lg: 14px;
-      --shadow-editorial: 0 4px 20px rgba(28, 34, 30, 0.06);
-      --shadow-hover: 0 10px 30px rgba(28, 34, 30, 0.12);
+      --shadow-editorial: 0 4px 20px rgba(29, 33, 31, 0.06);
+      --shadow-hover: 0 10px 30px rgba(29, 33, 31, 0.12);
     }
 
     * {
@@ -123,7 +123,7 @@
 
     /* Magazine Header */
     header.mag-header {
-      background-color: #FFFFFF;
+      background-color: #fdfdfc;
       border-bottom: 1px solid var(--hairline);
       padding: 24px 0;
     }
@@ -177,7 +177,7 @@
 
     /* Subnav Strip: Responsive & Compact */
     .mag-subnav-strip {
-      background: #FFFFFF;
+      background: #fdfdfc;
       border-top: 1px solid var(--hairline);
       border-bottom: 2px solid var(--mk-navy);
       padding: 10px 0;
@@ -186,7 +186,7 @@
       z-index: 100;
       backdrop-filter: blur(8px);
       background: rgba(255, 255, 255, 0.98);
-      box-shadow: 0 2px 10px rgba(28, 34, 30, 0.06);
+      box-shadow: 0 2px 10px rgba(29, 33, 31, 0.06);
     }
 
     .subnav-items {
@@ -234,7 +234,7 @@
     .nav-btn-mk:hover {
       transform: translate(-1px, -1px);
       box-shadow: 3px 3px 0 var(--mk-navy);
-      background: #e5e0d6;
+      background: #e7e4dd;
       color: var(--mk-navy);
     }
 
@@ -273,7 +273,7 @@
     }
 
     .nav-btn-mk.outline {
-      background: #FFFFFF;
+      background: #fdfdfc;
       color: var(--mk-navy);
     }
 
@@ -288,11 +288,11 @@
       font-family: var(--font-sans);
       font-size: 0.8rem;
       font-weight: 700;
-      color: #3a4835;
-      background: #dde4da;
+      color: #3d473a;
+      background: #e2e6e0;
       padding: 4px 12px;
       border-radius: 30px;
-      border: 1px solid #ccd7c8;
+      border: 1px solid #ced6cc;
       white-space: nowrap;
     }
 
@@ -300,7 +300,7 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #62795a;
+      background: #677762;
       animation: pulseGlow 1.8s infinite;
     }
 
@@ -316,7 +316,7 @@
     }
 
     .contact-card-outer {
-      background: #FFFFFF;
+      background: #fdfdfc;
       border: 2px solid var(--mk-navy);
       border-radius: var(--radius-sm);
       box-shadow: 6px 6px 0px var(--mk-navy);
@@ -342,7 +342,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      background: #FAFAFA;
+      background: #f9f9f8;
     }
 
     .contact-header-badge span {
@@ -370,7 +370,7 @@
 
     .photo-frame {
       position: relative;
-      background: #FFFFFF;
+      background: #fdfdfc;
       border: 2px solid var(--mk-navy);
       box-shadow: 4px 4px 0 var(--mk-yellow), 4px 4px 0 2px var(--mk-navy);
       border-radius: var(--radius-sm);
@@ -393,7 +393,7 @@
       position: absolute;
       bottom: 10px;
       left: 10px;
-      background: rgba(28, 34, 30, 0.9);
+      background: rgba(29, 33, 31, 0.9);
       color: #FFFFFF;
       font-family: var(--font-mono);
       font-size: 0.65rem;
@@ -520,7 +520,7 @@
       font-size: 0.95rem;
       color: var(--ink-secondary);
       line-height: 1.8;
-      background: #FDFCF9;
+      background: #fbfaf8;
       border-left: 3px solid var(--mk-yellow);
       padding: 12px 16px;
       border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
@@ -534,7 +534,7 @@
     }
 
     .method-card {
-      background: #FFFFFF;
+      background: #fdfdfc;
       border: 1.5px solid var(--mk-navy);
       border-radius: var(--radius-sm);
       padding: 18px 20px;
@@ -630,7 +630,7 @@
 
     /* Bottom Links Strip */
     .contact-bottom-links {
-      background: #FAFAFA;
+      background: #f9f9f8;
       border-top: 1px solid var(--hairline);
       padding: 20px 32px;
       display: flex;
@@ -672,7 +672,7 @@
 
     /* Editorial Footer */
     footer.mag-footer {
-      background: #FFFFFF;
+      background: #fdfdfc;
       border-top: 1px solid var(--hairline);
       padding: 30px 0;
       margin-top: auto;
@@ -726,14 +726,14 @@
   <meta property="og:image" content="https://mystiqueduncan-beep.github.io/-/assets/portrait-contact-20261204.webp">
   <meta property="og:image:alt" content="黃博詩">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="assets/site.css">
-  <link rel="stylesheet" href="assets/mk-inspired.css">
+  <link rel="stylesheet" href="assets/site.css?muted=20261229">
+  <link rel="stylesheet" href="assets/mk-inspired.css?muted=20261229">
   <script src="assets/mk-inspired.js" defer></script>
   <script src="assets/page-transitions.js?v=20261219-reading" defer></script>
-  <link rel="stylesheet" href="assets/retro-editorial.css">
-  <link rel="stylesheet" href="assets/pastel-details.css?v=20261118-heading2">
+  <link rel="stylesheet" href="assets/retro-editorial.css?muted=20261229">
+  <link rel="stylesheet" href="assets/pastel-details.css?v=20261118-heading2&amp;muted=20261229">
   <link rel="preload" as="image" href="assets/portrait-contact-20261204.webp" fetchpriority="high">
-  <link rel="stylesheet" href="assets/contact-portrait-fade.css">
+  <link rel="stylesheet" href="assets/contact-portrait-fade.css?muted=20261229">
 
   <script>
     document.documentElement.classList.add("portrait-reveal-js");
@@ -741,11 +741,11 @@
       if (!window.__portraitObserverInitialized) document.documentElement.classList.remove("portrait-reveal-js");
     },{once:true});
   </script>
-  <link rel="stylesheet" href="assets/career-images.css">
+  <link rel="stylesheet" href="assets/career-images.css?muted=20261229">
   <script src="assets/contact-portrait-reveal.js" defer></script>
-  <link rel="stylesheet" href="assets/research-cta.css">
+  <link rel="stylesheet" href="assets/research-cta.css?muted=20261229">
   <script src="assets/research-cta.js" defer></script>
-  <link rel="stylesheet" href="assets/print-layout.css" media="print">
+  <link rel="stylesheet" href="assets/print-layout.css?muted=20261229" media="print">
 <style id="japanese-section-heading-style">
 /* Bilingual sublabels under existing Chinese headings. */
 .section-locale-line {
@@ -755,9 +755,9 @@
 }
 .section-locale-line [lang="ja"] { font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans TC",sans-serif; }
 </style>
-<link rel="stylesheet" href="assets/portfolio-polish.css?v=20261203-unified-research-pill">
-  <link rel="stylesheet" href="assets/editorial-reading.css?v=20261219-reading">
-<link rel="stylesheet" href="assets/home-about-layout.css?v=20261221"><link rel="stylesheet" href="assets/portfolio-site-controls.css?v=20261229-brand"><link rel="stylesheet" href="assets/about-layout.css?v=20261229"></head>
+<link rel="stylesheet" href="assets/portfolio-polish.css?v=20261203-unified-research-pill&amp;muted=20261229">
+  <link rel="stylesheet" href="assets/editorial-reading.css?v=20261219-reading&amp;muted=20261229">
+<link rel="stylesheet" href="assets/home-about-layout.css?v=20261221&amp;muted=20261229"><link rel="stylesheet" href="assets/portfolio-site-controls.css?v=20261229-brand&amp;muted=20261229"><link rel="stylesheet" href="assets/about-layout.css?v=20261229&amp;muted=20261229"><style id="muted-preview-charts">@media screen { canvas { filter:saturate(.84); } }</style></head>
 <body class="page-contact page-desktop layout-preview quiet-reading">
   <a class="skip-link" href="#main-content">跳至主要內容</a>
 

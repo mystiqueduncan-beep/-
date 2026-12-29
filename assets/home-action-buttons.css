@@ -18,10 +18,10 @@ body.page-home .home-quick-actions .home-action-pill {
   min-height: 50px !important;
   padding: 11px 13px !important;
   box-sizing: border-box;
-  border: 1.5px solid #8ba88e !important;
+  border: 1.5px solid #92a594 !important;
   border-radius: 999px !important;
-  background: #fdfbf6 !important;
-  color: #435247 !important;
+  background: #fafaf6 !important;
+  color: #475149 !important;
   box-shadow: none !important;
   text-decoration: none !important;
   text-align: center !important;
@@ -40,13 +40,13 @@ body.page-home .home-quick-actions .home-action-pill svg {
 }
 body.page-home .home-quick-actions .home-action-pill--solid,
 body.page-home .home-quick-actions .home-action-pill--project {
-  background: #536457 !important;
-  color: #fdfbf6 !important;
-  border-color: #536457 !important;
+  background: #57625a !important;
+  color: #fcfbf8 !important;
+  border-color: #57625a !important;
 }
 body.page-home .home-quick-actions .home-action-pill--project {
-  background: #526e54 !important;
-  border-color: #526e54 !important;
+  background: #596b5a !important;
+  border-color: #596b5a !important;
 }
 body.page-home .home-quick-actions .home-action-pill--print {
   border-style: dashed !important;
@@ -71,20 +71,20 @@ body.page-home .home-quick-actions .home-file-actions > a { min-width: 0 !import
 @media (hover: hover) and (pointer: fine) {
   body.page-home .home-quick-actions .home-action-pill:hover {
     transform: translateY(-2px);
-    border-color: #536457 !important;
+    border-color: #57625a !important;
   }
   body.page-home .home-quick-actions .home-action-pill--outline:hover {
-    background: #e6ece4 !important;
+    background: #e9ede8 !important;
   }
   body.page-home .home-quick-actions .home-action-pill--solid:hover {
-    background: #415643 !important;
+    background: #465447 !important;
   }
   body.page-home .home-quick-actions .home-action-pill--project:hover {
-    background: #4c654e !important;
+    background: #526353 !important;
   }
 }
 body.page-home .home-quick-actions .home-action-pill:focus-visible {
-  outline: 3px solid #536457 !important;
+  outline: 3px solid #57625a !important;
   outline-offset: 3px !important;
 }
 @media (max-width: 520px) {

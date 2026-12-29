@@ -30,6 +30,12 @@ try:
      if name=="index.html":
       cards=page.locator("#research .portfolio-covers .lp-project")
       expect(cards).to_have_count(4)
+      cover=page.locator(".home-cover.clean-logo-cover")
+      expect(cover.locator("h1 .logo-cover-title")).to_have_text("個人作品集")
+      expect(cover.locator(".lp-meta, .cover-sub, p")).to_have_count(0)
+      canvas=cover.locator(".pearl-canvas")
+      expect(canvas).to_be_visible()
+      assert canvas.evaluate("""e=>{const c=e.getContext('2d'),r=e.getBoundingClientRect();const a=c.getImageData(0,0,1,1).data[3];return a===0 && r.width>0 && r.left>=0 && r.right<=innerWidth+1 && c.getImageData(0,0,e.width,e.height).data.some((v,i)=>i%4===3&&v>0)}"""),(engine.name,w,"transparent, static reduced-motion signature")
       assert cards.locator(".lp-work-link").evaluate_all("els=>els.map(e=>e.getAttribute('href'))")==["trend.html#top","calculator.html","dashboard.html","pitch.html"]
       assert cards.locator(".lp-work-link").all_inner_texts()==["閱讀研究","開始試算","查看財報","進入全螢幕簡報"]
       expect(cards.locator(".lp-work-arrow,.lp-work-link h3,.lp-work-link .lp-work-description")).to_have_count(0)
@@ -75,17 +81,27 @@ try:
      page.get_by_role("button",name="關閉AI小助手").click()
      assert not errs,(name,w,errs)
     context.close()
-   # The approved live motion is paint-only and honours reduced motion above.
+   # Reduced motion above checks the static, transparent signature. The approved
+   # live motion has moved from the cards to the logo; verify stationary cards,
+   # one-time writing, transparent canvas and continuous dock-synchronized pearl.
    context=browser.new_context(viewport={"width":1440,"height":900},reduced_motion="no-preference")
    page=context.new_page();page.route("https://**/*",lambda r:r.abort());page.goto(base+"index.html")
    cards=page.locator("#research .portfolio-covers .lp-project")
-   assert cards.evaluate_all("""els=>els.every(e=>{const accent=getComputedStyle(e,'::before'),card=getComputedStyle(e);return accent.animationName==='work-card-light-sweep' && accent.animationDuration==='8s' && card.transform==='none' && accent.pointerEvents==='none'})""")
-   # A looping repeated background must travel an integer number of tiles,
-   # otherwise CSS jumps to a different visual phase on animation restart.
-   loop=page.evaluate(r"""()=>{const e=document.querySelector('#research .lp-project'),sty=getComputedStyle(e,'::before'),sheet=[...document.styleSheets].find(s=>s.href?.includes('home-work-cards.css')),scan=rules=>{for(const r of rules){if(r.name==='work-card-light-sweep')return r;if(r.cssRules){const found=scan(r.cssRules);if(found)return found}}},keyframes=scan(sheet.cssRules),first=keyframes.cssRules[0].style.backgroundPosition,last=keyframes.cssRules[keyframes.cssRules.length-1].style.backgroundPosition,tile=parseFloat(sty.backgroundSize)/100,travel=(1-tile)*(parseFloat(first)-parseFloat(last))/100;return {tile,travel,repeat:sty.backgroundRepeat,timing:sty.animationTimingFunction,colors:sty.backgroundImage.match(/rgba?\([^)]*\)/g)}}""")
-   assert loop['repeat'] in ('repeat-x','repeat no-repeat') and loop['timing']=='linear',loop
-   assert loop['tile']>1 and abs(loop['travel']/loop['tile']-round(loop['travel']/loop['tile']))<1e-8 and abs(loop['travel'])>0,loop
-   assert loop['colors'][0]==loop['colors'][-1],loop
+   assert cards.evaluate_all("""els=>els.every(e=>{const a=getComputedStyle(e,'::before'),c=getComputedStyle(e);return a.animationName==='none' && c.transform==='none' && a.pointerEvents==='none' && a.backgroundColor!=='rgba(0, 0, 0, 0)'})""")
+   expect(page.locator(".pearl-canvas-logo")).to_have_attribute("data-canvas-ready","true")
+   # Verify the drawn alpha mask stays identical after handwriting completes,
+   # while the pearl color changes. Sampled alpha hashes guard against replay.
+   expect(page.locator('.pearl-canvas-logo')).to_have_attribute('data-writing-complete','true',timeout=7000)
+   sample="""()=>{const e=document.querySelector('.pearl-canvas'),d=e.getContext('2d').getImageData(0,0,e.width,e.height).data;let count=0,hash=2166136261,colors=2166136261;for(let i=0;i<d.length;i+=4){const a=d[i+3];if(a>0){count++;hash=Math.imul(hash^a,16777619);colors=Math.imul(colors^d[i],16777619);colors=Math.imul(colors^d[i+1],16777619);colors=Math.imul(colors^d[i+2],16777619)}}return {count,hash,colors,corner:d[3],dock:document.querySelector('.bs-ai-dock')?.style.getPropertyValue('--bs-reading-offset')}}"""
+   first=page.evaluate(sample)
+   assert first['count']>2000 and first['corner']==0 and first['dock'],first
+   changed=False
+   for _ in range(5):
+    page.wait_for_timeout(550)
+    now=page.evaluate(sample)
+    assert now['count']==first['count'] and now['hash']==first['hash'] and now['corner']==0,(first,now)
+    changed=changed or now['colors']!=first['colors']
+   assert changed,"Pearl color must change across a full 2.7s cycle"
    context.close()
    # Short landscape view: the actual screenshot-like size and smaller
    # visible height both preserve the complete text input, footer, and chat.

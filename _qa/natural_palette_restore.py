@@ -42,7 +42,20 @@ def restore_about_layout(name, html):
         html=html.replace(current,original,1)
     return html
 
-def restore_dock_cache(name, html):
+def restore_signature_palette(name, html):
+    # The approved 2026-12-29 home signature and all-page muted colors are
+    # exact, position-based edits. Reconstruct only these bytes before the
+    # older immutable content checks; every other byte remains guarded.
+    approved = json.loads(Path(__file__).with_name("home-signature-palette-approved.json").read_text(encoding="utf-8"))
+    for offset, current, prior in reversed(approved.get(name, [])):
+        assert html[offset:offset+len(current)] == current, (name, offset, "unapproved signature or palette change")
+        html = html[:offset] + prior + html[offset+len(current):]
+    return html
+
+def restore_dock_cache(name, html, *, restore_signature=True):
+    if restore_signature:
+        html = restore_signature_palette(name, html)
+
     # Preserve historical file locks by reversing the two exact approved asset keys.
     if name in ("index.html", "contact.html", "data-visualization.html", "trend.html"):
         for current, prior in (("assets/ai-assistant.js?v=20261229-education-label", "assets/ai-assistant.js?v=20261229-six-chapters"), ("assets/ai-assistant.css?v=20261229-fixed-dock", "assets/ai-assistant.css?v=20261228-portfolio-guide")):
@@ -51,6 +64,7 @@ def restore_dock_cache(name, html):
     return html
 
 def restore_natural_html(name, html):
+    html = restore_signature_palette(name, html)
     if name == "index.html":
         # Reverse only the approved four-card markup and its stylesheet link.
         approved=json.loads(Path(__file__).with_name("home-work-cards-approved.json").read_text(encoding="utf-8"))
@@ -62,7 +76,7 @@ def restore_natural_html(name, html):
             chars=unquote(m[1]);assert set("始讀開閱")<=set(chars)
             return "&text="+quote("".join(c for c in chars if c not in "始讀開閱"),safe="")
         html,count=re.subn(r'&text=([^"<>]*)',reverse_cards_font,html);assert count==2
-    html=restore_dock_cache(name, html)
+    html=restore_dock_cache(name, html, restore_signature=False)
     html=restore_about_layout(name, html)
     # Exact approved homepage tagline and its added font glyphs.
     if name == "index.html":

@@ -35,6 +35,7 @@ jobs:
           node --check assets/view-mode-switch.js
           node --check assets/contact-portrait-reveal.js
           node --check assets/industry-study.js
+          node --check assets/home-signature.js
       - name: Verify pinned pre-redesign regression fixture
         run: |
           base=67106842b6ad0c762b54b8c793c7cb753cd2b8d6

@@ -7,8 +7,8 @@
 .market-canvas-wrap canvas{display:block;max-width:100%}
 @media screen{
   .market-chart-ready>.turnover,.market-chart-ready>.viz-ring{display:none!important}
-  .cagr-inset h4{margin:.25rem 0 .1rem;color:#403c34;font-size:1rem}
-  .cagr-inset .cagr-method{font-size:.86rem;color:#62564d;line-height:1.65;overflow-wrap:anywhere}
+  .cagr-inset h4{margin:.25rem 0 .1rem;color:#3f3c37;font-size:1rem}
+  .cagr-inset .cagr-method{font-size:.86rem;color:#5f5751;line-height:1.65;overflow-wrap:anywhere}
   .cagr-inset a{display:inline-flex;align-items:center;min-height:28px}
 }
 @media print{
