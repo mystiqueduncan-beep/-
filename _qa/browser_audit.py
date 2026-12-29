@@ -97,7 +97,11 @@ with sync_playwright() as p:
   if name=='contact.html':
    columns=page.locator('.contact-dossier-grid.interview-spread').evaluate(
     '(e)=>getComputedStyle(e).gridTemplateColumns.trim().split(/\s+/).length')
-   assert columns==1,('tablet contact columns',columns)
+   assert columns==2,('approved compact tablet profile columns',columns)
+   profile=page.locator('.contact-dossier-grid.interview-spread')
+   geometry=profile.evaluate("""e=>{const r=e.getBoundingClientRect(), photo=e.querySelector('.candidate-portrait-col').getBoundingClientRect(),name=e.querySelector('.candidate-details-col').getBoundingClientRect();return {within:photo.left>=r.left-1 && name.right<=r.right+1, sideBySide:photo.right<=name.left && Math.abs(photo.y+photo.height/2-name.y-name.height/2)<=2, width:r.width, photo:photo.width, name:name.width}}""")
+   assert geometry['within'] and geometry['sideBySide'] and geometry['photo']<=190 and geometry['name']>=120,('compact tablet profile geometry',geometry)
+   expect(page.locator('.candidate-specs-box,.candidate-intro-lead')).to_have_count(0)
   page.close()
  # Scope: retired résumé actions no longer precede the three contact methods.
  for width in (390, 820, 1440):
