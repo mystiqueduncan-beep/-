@@ -35,7 +35,9 @@ try:
                 expect(page).to_have_url(base+"contact.html")
                 expect(page.locator("#career,#competencies,#education,#contact-methods")).to_have_count(4)
                 expect(page.locator("nav.lp-index")).to_have_count(0)
-                assert page.locator('#career,#competencies,#education,#contact-methods').evaluate_all("(els)=>els.map(x=>x.id)")==["career","competencies","education","contact-methods"]
+                expect(page.locator(".candidate-specs-box,.candidate-intro-lead")).to_have_count(0)
+                assert page.locator('#career .career-entry-card').count()==3
+                assert page.locator('#career,#competencies,#education,#contact-methods').evaluate_all("(els)=>els.map(x=>x.id)")==["education","competencies","career","contact-methods"]
                 assert page.locator('#competencies .editorial-card').count()==4
                 assert page.locator('#contact-methods .method-card').count()==3
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")

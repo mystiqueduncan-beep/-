@@ -27,7 +27,7 @@ function check(q, fragment, target, previous=[]){
 }
 const cases=[
  ["你有哪些作品？","企業財務分析","home#research"],
- ["請問你住哪裡？","桃園市大園區","contact"],
+ ["請問你住哪裡？","本站不提供居住區域","contact"],
  ["你現在在哪工作","未載明目前任職單位","contact#career"],
  ["想應徵哪個職位","未指定應徵公司或職位","contact#career"],
  ["黃博詩現在讀什麼科系","萬能科技大學企業管理系","contact#education"],
