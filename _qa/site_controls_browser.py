@@ -77,6 +77,12 @@ try:
      expect(page.locator(".bs-ai-kicker")).to_have_text("AI PORTFOLIO GUIDE ／ 作品集導覽")
      expect(page.get_by_role("log",name="作品集導覽對話紀錄")).to_contain_text("我是這個作品集的 AI 小助手")
      expect(page.get_by_role("group",name="快速提問").get_by_role("button")).to_have_count(5)
+     # Every current page shows the five approved semantic SVG line icons.
+     quick=page.get_by_role("group",name="快速提問")
+     assert quick.get_by_role("button").all_text_contents()==["請自我介紹","介紹市場研究","你的企管核心專長","如何聯絡你","介紹商務策略提案"]
+     icons=quick.locator(".bs-ai-chip-icon svg")
+     expect(icons).to_have_count(5)
+     assert icons.evaluate_all("""els=>new Set(els.map(e=>e.querySelector('path').getAttribute('d'))).size===5 && els.every(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return e.getAttribute('aria-hidden')==='true' && e.getAttribute('focusable')==='false' && e.getAttribute('fill')==='none' && e.getAttribute('stroke')==='currentColor' && s.stroke!=='none' && r.width>0 && r.height>0})"""),(engine.name,name,w,"quick question SVGs")
      expect(page.get_by_role("button",name="介紹商務策略提案")).to_be_visible()
      page.get_by_role("button",name="關閉AI小助手").click()
      assert not errs,(name,w,errs)

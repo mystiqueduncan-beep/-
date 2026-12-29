@@ -46,6 +46,15 @@ def restore_signature_palette(name, html):
     # The approved 2026-12-29 home signature and all-page muted colors are
     # exact, position-based edits. Reconstruct only these bytes before the
     # older immutable content checks; every other byte remains guarded.
+    # Undo only the exact new assistant cache key before position-based palette checks.
+    if name in ("index.html", "contact.html", "data-visualization.html", "trend.html", "calculator.html", "dashboard.html", "pitch.html"):
+        current = "assets/ai-assistant.js?v=20261229-line-icons"
+        prior = "assets/ai-assistant.js?v=20261229-education-label"
+        # Input to these historical checks is the unbundled document for trend;
+        # other historical checks that use raw HTML only inspect external assets.
+        if current in html:
+            assert html.count(current)==1 and prior not in html,(name,"approved icon cache key")
+            html=html.replace(current,prior,1)
     approved = json.loads(Path(__file__).with_name("home-signature-palette-approved.json").read_text(encoding="utf-8"))
     for offset, current, prior in reversed(approved.get(name, [])):
         assert html[offset:offset+len(current)] == current, (name, offset, "unapproved signature or palette change")
