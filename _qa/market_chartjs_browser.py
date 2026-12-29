@@ -38,7 +38,12 @@ try:
     page.locator("#product-mix-chart .inline-research-viz__caption").scroll_into_view_if_needed()
     expect(page.locator("#market-mix-chart")).to_be_visible(timeout=15000)
     expect(page.locator("svg.viz-ring")).to_be_hidden()
-    assert page.evaluate('Chart.getChart("market-mix-chart").data.datasets[0].data')==[47.7,21.4,13.7,7.3,7,2.9]
+    assert page.evaluate('Chart.getChart("market-mix-chart").data.datasets[0].data')==[48.2,22.1,13.6,7.8,5.9,2.4]
+    expect(page.locator("#product-mix-chart .viz-ring-year")).to_have_text("2025")
+    expect(page.locator("#product-mix-chart .inline-research-viz__caption")).to_contain_text("2025 年商品銷售結構")
+    assert page.locator("#product-mix-chart .viz-key b").all_text_contents()==["48.2%","22.1%","13.6%","7.8%","5.9%","2.4%"]
+    assert page.locator("#product-mix-chart .viz-ring-arc").evaluate_all("els=>els.map(e=>Number(e.getAttribute('stroke-dasharray').split(' ')[0]))")==[48.2,22.1,13.6,7.8,5.9,2.4]
+    assert page.locator("#product-mix-chart figcaption a[href*='file_id=40164'][target='_blank'][rel='noopener noreferrer']").count()==1
     key=page.locator(".viz-key").first;key.click()
     expect(key).to_have_attribute("aria-pressed","true")
     assert page.evaluate('Chart.getChart("market-mix-chart").data.datasets[0].offset[0]')==9
