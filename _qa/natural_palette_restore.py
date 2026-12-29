@@ -28,13 +28,17 @@ def restore_natural_html(name, html):
     # Exact approved homepage tagline and its added font glyphs.
     if name == "index.html":
         from urllib.parse import quote, unquote
-        current='<p>萬能大學進修部企業管理 黃博詩</p>'
+        current='<p>萬能科技大學・企業管理系</p>'
         prior='<p>從門市現場到營運分析。</p>'
         assert html.count(current)==1 and prior not in html,(name,"approved homepage tagline")
         html=html.replace(current,prior,1)
+        current_names='<div class="cover-sub"><span>黃博詩</span></div>'
+        prior_names='<div class="cover-sub"><span>黃博詩</span><span lang="en">HUANG BO-SHIH</span></div>'
+        assert html.count(current_names)==1 and prior_names not in html,(name,"approved homepage cover name")
+        html=html.replace(current_names,prior_names,1)
         def reverse_tagline_font(m):
-            chars=unquote(m[1]);assert set("修大萬")<=set(chars)
-            return "&text="+quote("".join(c for c in chars if c not in "修大萬"),safe="")
+            chars=unquote(m[1]);assert set("・大技科萬")<=set(chars)
+            return "&text="+quote("".join(c for c in chars if c not in "・大技科萬"),safe="")
         html,count=re.subn(r'&text=([^"<>]*)',reverse_tagline_font,html);assert count==2
     # Reverse only the approved shared masthead and its cache key for historical locks.
     if name in {"index.html","contact.html","data-visualization.html","trend.html"}:
