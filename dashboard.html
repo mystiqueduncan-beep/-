@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,follow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#203d33">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-wnMuLL6TEFFUetXEmVeWI+jQirjZY2OgrU28uXWKitc=' 'sha256-4VmEdl5fHkhnRTX0mLkKGH0T6wNBQ6aw9AD/WKbvVG8=' 'sha256-sn3vTmZQhI/HSbgZY4gS/QHh+JNtEORioUNknTq2VGo=' https://cdn.jsdelivr.net https://cdn.sheetjs.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'" data-single-tag="PG1ldGEgaHR0cC1lcXVpdj0iQ29udGVudC1TZWN1cml0eS1Qb2xpY3kiIGNvbnRlbnQ9ImRlZmF1bHQtc3JjICdub25lJzsgc2NyaXB0LXNyYyAnc2VsZicgJ3NoYTI1Ni1zbjN2VG1aUWhJL0hTYmdaWTRnUy9RSGgrSk50RU9SaW9VTmtuVHEyVkdvPScgaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0IGh0dHBzOi8vY2RuLnNoZWV0anMuY29tOyBzdHlsZS1zcmMgJ3NlbGYnICd1bnNhZmUtaW5saW5lJzsgaW1nLXNyYyAnc2VsZicgZGF0YTo7IGNvbm5lY3Qtc3JjICdub25lJzsgZm9ybS1hY3Rpb24gJ25vbmUnOyBiYXNlLXVyaSAnbm9uZSciPg==">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DnxQD2KIgDyW3nnIMphM5XPtLWA524nHtatX6FzaGsg=' 'sha256-4VmEdl5fHkhnRTX0mLkKGH0T6wNBQ6aw9AD/WKbvVG8=' 'sha256-sn3vTmZQhI/HSbgZY4gS/QHh+JNtEORioUNknTq2VGo=' https://cdn.jsdelivr.net https://cdn.sheetjs.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'" data-single-tag="PG1ldGEgaHR0cC1lcXVpdj0iQ29udGVudC1TZWN1cml0eS1Qb2xpY3kiIGNvbnRlbnQ9ImRlZmF1bHQtc3JjICdub25lJzsgc2NyaXB0LXNyYyAnc2VsZicgJ3NoYTI1Ni1zbjN2VG1aUWhJL0hTYmdaWTRnUy9RSGgrSk50RU9SaW9VTmtuVHEyVkdvPScgaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0IGh0dHBzOi8vY2RuLnNoZWV0anMuY29tOyBzdHlsZS1zcmMgJ3NlbGYnICd1bnNhZmUtaW5saW5lJzsgaW1nLXNyYyAnc2VsZicgZGF0YTo7IGNvbm5lY3Qtc3JjICdub25lJzsgZm9ybS1hY3Rpb24gJ25vbmUnOyBiYXNlLXVyaSAnbm9uZSciPg==">
 <title>企業財務分析｜佑全 6929</title>
 <style>
 :root{color-scheme:light;--paper:#f4f3ee;--card:#fcfbf7;--ink:#2a3933;--dark:#283b34;--muted:#55615b;--line:#cdd4cc;--soft:#e9ede6;--accent:#8d6247;--good:#33604d;--bad:#8a444e;--radius:20px 20px 20px 7px}
@@ -26,7 +26,7 @@ a{color:#345346;text-underline-offset:.18em}a:hover{text-decoration-thickness:2p
 .top.shell{flex-wrap:wrap}
 @media(max-width:640px){.lp-nav{gap:8px 13px!important}.lp-nav>a{font-size:.84rem!important}}
 </style>
-<style data-single-tag="PGxpbmsgcmVsPSJzdHlsZXNoZWV0IiBocmVmPSJhc3NldHMvYWktYXNzaXN0YW50LmNzcz92PTIwMjYxMjI5LWZpeGVkLWRvY2smYW1wO211dGVkPTIwMjYxMjI5Ij4=" data-source="assets/ai-assistant.css?v=20261229-fixed-dock&amp;muted=20261229">/* A softly editorial, self-contained portfolio chat widget.
+<style data-single-tag="PGxpbmsgcmVsPSJzdHlsZXNoZWV0IiBocmVmPSJhc3NldHMvYWktYXNzaXN0YW50LmNzcz92PTIwMjYxMjI5LXNpbmdsZS1kb2NrJmFtcDttdXRlZD0yMDI2MTIyOSI+" data-source="assets/ai-assistant.css?v=20261229-single-dock&amp;muted=20261229">/* A softly editorial, self-contained portfolio chat widget.
  * Widget styling is scoped; the pinned-dock clearance is screen-only.
  */
 @media screen {
@@ -548,19 +548,9 @@ a{color:#345346;text-underline-offset:.18em}a:hover{text-decoration-thickness:2p
   }
 }
 
-/* Sibling tools share the same reading offset; only their painted faces move.
-   The original guide keeps its own row above the right-hand assistant. */
+/* The assistant and guide share the reading offset; only their painted faces move. */
 @media screen {
   .bs-ai-root .bs-ai-dock {gap:11px;width:max-content;max-width:calc(100vw - 24px);}
-  .bs-ai-root .bs-ai-calculator {
-    pointer-events:auto;display:inline-flex;flex:0 0 auto;align-self:flex-start;
-    border-radius:999px;color:#3f3c37;text-decoration:none;letter-spacing:.015em;
-  }
-  .bs-ai-root .bs-ai-calculator .bs-ai-launcher-face {
-    background:linear-gradient(135deg,#f8f7f5,#e8ece5);
-  }
-  .bs-ai-root .bs-ai-calculator .bs-ai-launcher-emblem {animation:none;}
-  .bs-ai-root .bs-ai-calculator .bs-ai-launcher-face::after {animation:none;opacity:0;}
   .bs-ai-root .bs-ai-guide-hint {z-index:3;}
   .bs-ai-root .bs-ai-actions {display:flex;gap:4px 12px;}
   .bs-ai-root .bs-ai-actions .bs-ai-action-link {
@@ -716,7 +706,7 @@ a{color:#345346;text-underline-offset:.18em}a:hover{text-decoration-thickness:2p
   }
 }
 @keyframes bs-ai-response-reveal {from{opacity:.45}to{opacity:1}}
-</style><script data-single-tag="PHNjcmlwdCBzcmM9ImFzc2V0cy9haS1hc3Npc3RhbnQuanM/dj0yMDI2MTIyOS1taXgyMDI1IiBkZWZlcj48L3NjcmlwdD4=" data-source="assets/ai-assistant.js?v=20261229-mix2025">document.addEventListener("DOMContentLoaded", () => {
+</style><script data-single-tag="PHNjcmlwdCBzcmM9ImFzc2V0cy9haS1hc3Npc3RhbnQuanM/dj0yMDI2MTIyOS1zaW5nbGUtZG9jayIgZGVmZXI+PC9zY3JpcHQ+" data-source="assets/ai-assistant.js?v=20261229-single-dock">document.addEventListener("DOMContentLoaded", () => {
 /* Portfolio AI guide: entirely local, portfolio guide for GitHub Pages.
  * No external service, API key, analytics or user-message transmission. Only
  * reminder timing and phrase history use tab-local session storage.
@@ -1327,21 +1317,9 @@ a{color:#345346;text-underline-offset:.18em}a:hover{text-decoration-thickness:2p
     const hintFace = element("span", "bs-ai-guide-face");
     hintFace.append(hintText, cursor);
     hint.append(hintFace);
-    const calculator = element("a", "bs-ai-calculator");
-    calculator.href = "calculator.html";
-    const calcFace = element("span", "bs-ai-launcher-face");
-    const calcIcon = element("span", "bs-ai-launcher-emblem");
-    calcIcon.setAttribute("aria-hidden", "true");
-    calcIcon.innerHTML = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="4" y="2" width="12" height="16" rx="2"/><path d="M7 6h6M7 10h1m4 0h1m-6 4h1m4 0h1"/></svg>';
-    const calcCopy = element("span", "bs-ai-launcher-copy");
-    calcCopy.append(element("strong", "bs-ai-launcher-label", "線上損益試算"),
-      element("small", "bs-ai-launcher-caption", "算成本・看損益"));
-    calcFace.append(calcIcon, calcCopy);
-    calculator.append(calcFace);
     const dock = element("div","bs-ai-dock");
     dock.setAttribute("role", "navigation");
     dock.setAttribute("aria-label", "作品集工具");
-    if (pageKind !== "calculator") dock.append(calculator);
     dock.append(launcher, hint);
     root.append(panel, dock);
     const dockClearance = element("div", "bs-ai-dock-clearance");
@@ -1350,8 +1328,8 @@ a{color:#345346;text-underline-offset:.18em}a:hover{text-decoration-thickness:2p
     // Keep the original homepage route as a fallback when JavaScript is disabled.
     document.querySelector("a.home-action-pill--project")?.remove();
 
-    // One frame clock for both faces. A hidden bubble still shares the current
-    // phase when it appears, and neither of the actual buttons is translated.
+    // One frame clock for the assistant and its hint. A hidden bubble still shares the current
+    // phase when it appears, and the actual button is not translated.
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const motionPeriod = 2700, motionHeight = 6;
     let motionFrame = null, lastMotionFrame = null, motionElapsed = 0;
@@ -1785,7 +1763,7 @@ a{color:#345346;text-underline-offset:.18em}a:hover{text-decoration-thickness:2p
 </style><style id="muted-preview-charts">@media screen { canvas { filter:saturate(.84); } }</style></head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
-<header class="top shell" id="top"><a class="lp-mark" href="index.html" lang="en">HUANG BO-SHIH <span>/ PORTFOLIO</span></a><nav aria-label="網站導覽" class="lp-nav"><a href="index.html">首頁</a><a href="trend.html#top">市場研究</a><a href="dashboard.html" aria-current="page">財務分析</a><a href="pitch.html">策略提案</a><a href="contact.html">關於我</a></nav></header>
+<header class="top shell" id="top"><a class="lp-mark" href="index.html" lang="en">HUANG BO-SHIH <span>/ PORTFOLIO</span></a><nav aria-label="網站導覽" class="lp-nav"><a href="index.html">首頁</a><a href="trend.html#top">市場研究</a><a href="calculator.html">損益試算</a><a href="dashboard.html" aria-current="page">財務分析</a><a href="pitch.html">策略提案</a><a href="contact.html">關於我</a></nav></header>
 <main class="shell" id="main">
  <section class="hero" aria-labelledby="title">
   <span class="edition">企業財務 · BUSINESS FINANCE</span>

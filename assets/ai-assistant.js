@@ -608,21 +608,9 @@
     const hintFace = element("span", "bs-ai-guide-face");
     hintFace.append(hintText, cursor);
     hint.append(hintFace);
-    const calculator = element("a", "bs-ai-calculator");
-    calculator.href = "calculator.html";
-    const calcFace = element("span", "bs-ai-launcher-face");
-    const calcIcon = element("span", "bs-ai-launcher-emblem");
-    calcIcon.setAttribute("aria-hidden", "true");
-    calcIcon.innerHTML = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="4" y="2" width="12" height="16" rx="2"/><path d="M7 6h6M7 10h1m4 0h1m-6 4h1m4 0h1"/></svg>';
-    const calcCopy = element("span", "bs-ai-launcher-copy");
-    calcCopy.append(element("strong", "bs-ai-launcher-label", "線上損益試算"),
-      element("small", "bs-ai-launcher-caption", "算成本・看損益"));
-    calcFace.append(calcIcon, calcCopy);
-    calculator.append(calcFace);
     const dock = element("div","bs-ai-dock");
     dock.setAttribute("role", "navigation");
     dock.setAttribute("aria-label", "作品集工具");
-    if (pageKind !== "calculator") dock.append(calculator);
     dock.append(launcher, hint);
     root.append(panel, dock);
     const dockClearance = element("div", "bs-ai-dock-clearance");
@@ -631,8 +619,8 @@
     // Keep the original homepage route as a fallback when JavaScript is disabled.
     document.querySelector("a.home-action-pill--project")?.remove();
 
-    // One frame clock for both faces. A hidden bubble still shares the current
-    // phase when it appears, and neither of the actual buttons is translated.
+    // One frame clock for the assistant and its hint. A hidden bubble still shares the current
+    // phase when it appears, and the actual button is not translated.
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const motionPeriod = 2700, motionHeight = 6;
     let motionFrame = null, lastMotionFrame = null, motionElapsed = 0;

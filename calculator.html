@@ -117,7 +117,7 @@ header:has(>.lp-nav){flex-wrap:wrap}
 @media screen and (min-width:641px){body.layout-preview.page-home #research .portfolio-covers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top-color:#5e7160!important}
 .lp-pitch-cta{display:inline-block;margin-top:10px;color:#394d44;font-weight:800;font-size:.9rem}
-</style><style data-single-tag="PGxpbmsgcmVsPSJzdHlsZXNoZWV0IiBocmVmPSJhc3NldHMvYWktYXNzaXN0YW50LmNzcz92PTIwMjYxMjI5LWZpeGVkLWRvY2smYW1wO211dGVkPTIwMjYxMjI5Ij4=" data-source="assets/ai-assistant.css?v=20261229-fixed-dock&amp;muted=20261229">/* A softly editorial, self-contained portfolio chat widget.
+</style><style data-single-tag="PGxpbmsgcmVsPSJzdHlsZXNoZWV0IiBocmVmPSJhc3NldHMvYWktYXNzaXN0YW50LmNzcz92PTIwMjYxMjI5LXNpbmdsZS1kb2NrJmFtcDttdXRlZD0yMDI2MTIyOSI+" data-source="assets/ai-assistant.css?v=20261229-single-dock&amp;muted=20261229">/* A softly editorial, self-contained portfolio chat widget.
  * Widget styling is scoped; the pinned-dock clearance is screen-only.
  */
 @media screen {
@@ -639,19 +639,9 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
   }
 }
 
-/* Sibling tools share the same reading offset; only their painted faces move.
-   The original guide keeps its own row above the right-hand assistant. */
+/* The assistant and guide share the reading offset; only their painted faces move. */
 @media screen {
   .bs-ai-root .bs-ai-dock {gap:11px;width:max-content;max-width:calc(100vw - 24px);}
-  .bs-ai-root .bs-ai-calculator {
-    pointer-events:auto;display:inline-flex;flex:0 0 auto;align-self:flex-start;
-    border-radius:999px;color:#3f3c37;text-decoration:none;letter-spacing:.015em;
-  }
-  .bs-ai-root .bs-ai-calculator .bs-ai-launcher-face {
-    background:linear-gradient(135deg,#f8f7f5,#e8ece5);
-  }
-  .bs-ai-root .bs-ai-calculator .bs-ai-launcher-emblem {animation:none;}
-  .bs-ai-root .bs-ai-calculator .bs-ai-launcher-face::after {animation:none;opacity:0;}
   .bs-ai-root .bs-ai-guide-hint {z-index:3;}
   .bs-ai-root .bs-ai-actions {display:flex;gap:4px 12px;}
   .bs-ai-root .bs-ai-actions .bs-ai-action-link {
@@ -807,7 +797,7 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
   }
 }
 @keyframes bs-ai-response-reveal {from{opacity:.45}to{opacity:1}}
-</style><script data-single-tag="PHNjcmlwdCBzcmM9ImFzc2V0cy9haS1hc3Npc3RhbnQuanM/dj0yMDI2MTIyOS1taXgyMDI1IiBkZWZlcj48L3NjcmlwdD4=" data-source="assets/ai-assistant.js?v=20261229-mix2025">document.addEventListener("DOMContentLoaded", () => {
+</style><script data-single-tag="PHNjcmlwdCBzcmM9ImFzc2V0cy9haS1hc3Npc3RhbnQuanM/dj0yMDI2MTIyOS1zaW5nbGUtZG9jayIgZGVmZXI+PC9zY3JpcHQ+" data-source="assets/ai-assistant.js?v=20261229-single-dock">document.addEventListener("DOMContentLoaded", () => {
 /* Portfolio AI guide: entirely local, portfolio guide for GitHub Pages.
  * No external service, API key, analytics or user-message transmission. Only
  * reminder timing and phrase history use tab-local session storage.
@@ -1418,21 +1408,9 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
     const hintFace = element("span", "bs-ai-guide-face");
     hintFace.append(hintText, cursor);
     hint.append(hintFace);
-    const calculator = element("a", "bs-ai-calculator");
-    calculator.href = "calculator.html";
-    const calcFace = element("span", "bs-ai-launcher-face");
-    const calcIcon = element("span", "bs-ai-launcher-emblem");
-    calcIcon.setAttribute("aria-hidden", "true");
-    calcIcon.innerHTML = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="4" y="2" width="12" height="16" rx="2"/><path d="M7 6h6M7 10h1m4 0h1m-6 4h1m4 0h1"/></svg>';
-    const calcCopy = element("span", "bs-ai-launcher-copy");
-    calcCopy.append(element("strong", "bs-ai-launcher-label", "線上損益試算"),
-      element("small", "bs-ai-launcher-caption", "算成本・看損益"));
-    calcFace.append(calcIcon, calcCopy);
-    calculator.append(calcFace);
     const dock = element("div","bs-ai-dock");
     dock.setAttribute("role", "navigation");
     dock.setAttribute("aria-label", "作品集工具");
-    if (pageKind !== "calculator") dock.append(calculator);
     dock.append(launcher, hint);
     root.append(panel, dock);
     const dockClearance = element("div", "bs-ai-dock-clearance");
@@ -1441,8 +1419,8 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
     // Keep the original homepage route as a fallback when JavaScript is disabled.
     document.querySelector("a.home-action-pill--project")?.remove();
 
-    // One frame clock for both faces. A hidden bubble still shares the current
-    // phase when it appears, and neither of the actual buttons is translated.
+    // One frame clock for the assistant and its hint. A hidden bubble still shares the current
+    // phase when it appears, and the actual button is not translated.
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const motionPeriod = 2700, motionHeight = 6;
     let motionFrame = null, lastMotionFrame = null, motionElapsed = 0;
@@ -1876,7 +1854,7 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
 </style><style id="muted-preview-charts">@media screen { canvas { filter:saturate(.84); } }</style></head>
 <body>
 <a class="skip" href="#main">跳至主要內容</a>
-<header id="top"><a class="lp-mark" href="index.html" lang="en">HUANG BO-SHIH <span>/ PORTFOLIO</span></a><nav aria-label="網站導覽" class="lp-nav"><a href="index.html">首頁</a><a href="trend.html#top">市場研究</a><a href="dashboard.html">財務分析</a><a href="pitch.html">策略提案</a><a href="contact.html">關於我</a></nav></header>
+<header id="top"><a class="lp-mark" href="index.html" lang="en">HUANG BO-SHIH <span>/ PORTFOLIO</span></a><nav aria-label="網站導覽" class="lp-nav"><a href="index.html">首頁</a><a href="trend.html#top">市場研究</a><a href="calculator.html" aria-current="page">損益試算</a><a href="dashboard.html">財務分析</a><a href="pitch.html">策略提案</a><a href="contact.html">關於我</a></nav></header>
 <main id="main">
 <section class="hero"><div class="eyebrow">門市營運工具 ｜ RETAIL TOOLS</div><div class="calc-title-block"><h1>線上損益試算</h1><span class="calc-title-meta"><span lang="en">ONLINE PROFIT &amp; LOSS CALCULATOR</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">オンライン損益シミュレーション</span></span></div><p class="scenario">情境｜商圈藥妝門市</p><span class="calc-title-meta scenario-meta"><span lang="en">NEIGHBORHOOD DRUGSTORE</span><span aria-hidden="true" class="calc-title-divider">／</span><span lang="ja">商圏のドラッグストア</span></span><p>用損益兩平分析找出門市至少要賣多少才能打平，再透過敏感度分析，看售價、成本或銷量變動時，每月損益會差多少。</p><small>金額以新台幣計。結果依輸入條件試算，不代表實際門市績效。</small></section>
 <div class="layout">

@@ -10,7 +10,7 @@ const marker="  function element(tag,";
 assert.equal(source.split(marker).length,2);
 const context={window:{matchMedia:()=>({matches:true}),location:{pathname:"/index.html"}},document:{readyState:"loading",addEventListener(){}}};
 vm.createContext(context);
-vm.runInContext(source.replace(marker,"  globalThis.guide={answerFor,combine};\n"+marker),context);
+vm.runInContext(source.replace(marker,"  globalThis.guide={answerFor,combine,knowledge,destination,QUICK_QUESTIONS};\n"+marker),context);
 const {answerFor,combine}=context.guide;
 const sites={home:"index.html",contact:"contact.html",trend:"trend.html",dashboard:"dashboard.html",calculator:"calculator.html",pitch:"pitch.html"};
 function check(q, fragment, target, previous=[]){
@@ -204,4 +204,25 @@ test("latest official product mix, historical comparisons and portfolio heading"
   check("那2024年呢","47.7%","trend#product-mix-chart",latest);
   check("2026 年商品銷售結構","尚未公布","trend#product-mix-chart");
   check("你有哪些作品？","四項作品","home#research");
+});
+
+test("every assistant knowledge link resolves to an existing public page and anchor",()=>{
+  const {knowledge,destination,QUICK_QUESTIONS}=context.guide;
+  let checked=0;
+  for(const [topic,item] of Object.entries(knowledge)){
+    for(const [label,page,anchor] of item.links||[]){
+      assert.ok(label && sites[page],topic+" invalid page "+page);
+      const expected=sites[page]+(anchor?"#"+anchor:"");
+      assert.equal(destination(page,anchor),expected,topic);
+      const html=read(sites[page]);
+      if(anchor) assert.ok(html.includes('id="'+anchor+'"'),topic+" missing anchor "+anchor);
+      checked++;
+    }
+  }
+  for(const [,question,topic] of QUICK_QUESTIONS){
+    assert.ok(question && knowledge[topic] && knowledge[topic].links.length,question);
+  }
+  assert.ok(checked>=50,"knowledge link coverage");
+  assert.equal(destination("calculator"),"calculator.html");
+  console.log("Verified "+checked+" knowledge links and five quick topics");
 });
