@@ -54,6 +54,8 @@ Linux 缺系統庫按 workflow 用 `python -m playwright install --with-deps chr
 
 ## 研究改版回歸
 
+關於我已核准依教育背景、核心管理能力、工作經歷、聯絡方式排序；保留三段工作經歷、四項能力、三項聯絡方式及既有原圖來源。公開頁與小助手不再提供居住區域。
+
 既有提案及其互動測試保留在 CI 的固定前版樣本（Git SHA `67106842b6ad0c762b54b8c793c7cb753cd2b8d6`）；正式版用 `_qa/industry_study_browser.py`、頁面雜湊及全站公開／無障礙檢查。兩組都必須通過。
 
 ## 商品品類及高端美妝比較

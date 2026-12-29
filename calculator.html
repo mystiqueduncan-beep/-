@@ -807,7 +807,7 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
   }
 }
 @keyframes bs-ai-response-reveal {from{opacity:.45}to{opacity:1}}
-</style><script data-single-tag="PHNjcmlwdCBzcmM9ImFzc2V0cy9haS1hc3Npc3RhbnQuanM/dj0yMDI2MTIyOS1maXhlZC1kb2NrIiBkZWZlcj48L3NjcmlwdD4=" data-source="assets/ai-assistant.js?v=20261229-fixed-dock">document.addEventListener("DOMContentLoaded", () => {
+</style><script data-single-tag="PHNjcmlwdCBzcmM9ImFzc2V0cy9haS1hc3Npc3RhbnQuanM/dj0yMDI2MTIyOS1hYm91dC1vcmRlciIgZGVmZXI+PC9zY3JpcHQ+" data-source="assets/ai-assistant.js?v=20261229-about-order">document.addEventListener("DOMContentLoaded", () => {
 /* Portfolio AI guide: entirely local, portfolio guide for GitHub Pages.
  * No external service, API key, analytics or user-message transmission. Only
  * reminder timing and phrase history use tab-local session storage.
@@ -868,11 +868,11 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
       links: [["查看教育背景", "contact", "education"]]
     },
     motivation: {
-      answer: "首頁的四項精選作品是藥妝市場研究、線上損益試算、企業財務分析與互動式商務策略提案；工作經歷、核心管理能力、教育背景和聯絡方式集中於「關於我」。",
+      answer: "首頁的四項精選作品是藥妝市場研究、線上損益試算、企業財務分析與互動式商務策略提案；教育背景、核心管理能力、工作經歷和聯絡方式集中於「關於我」。",
       links: [["查看四項精選作品", "home", "research"], ["閱讀市場研究結論", "trend", "conclusion"]]
     },
     resume: {
-      answer: "工作經歷、核心管理能力與教育背景都在「關於我」，可直接閱讀。",
+      answer: "教育背景、核心管理能力與工作經歷都在「關於我」，可直接閱讀。",
       links: [["查看工作經歷", "contact", "career"]]
     },
     contact: {
@@ -882,7 +882,7 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
 
   };
 
-  Object.assign(knowledge, {"market":{"answer":"2025 年藥妝零售營業額為 2,160 億元、年增 1.3%；成長率低於前一年，但高於整體零售。","links":[["查看市場走勢","trend","market"]]},"competition":{"answer":"研究涵蓋五類通路、11 個代表品牌：屈臣氏、康是美；松本清、Tomod’s、日藥本舖、札幌藥粧；寶雅；大樹、丁丁、佑全；杏一。依公開商品與服務比較，不作市占或品質排名。","links":[["查看消費通路","trend","competition"]]},"consumer":{"answer":"2026 年問卷的購買管道選取率：藥妝店 45.2%、網路 42.5%、生活百貨 28.7%、百貨專櫃 24.4%；此題以 697 名使用者為基數，複選比例不是市占率。","links":[["查看購買通路","trend","purchase-channels"]]},"sources":{"answer":"原始資料和研究限制都列在市場研究最後一章。","links":[["查看資料來源","trend","sources"]]},"region":{"answer":"「關於我」整理工作經歷、四項核心管理能力、教育背景與聯絡方式，並標示居住區域為桃園市大園區。","links":[["前往關於我","contact",""]]}});
+  Object.assign(knowledge, {"market":{"answer":"2025 年藥妝零售營業額為 2,160 億元、年增 1.3%；成長率低於前一年，但高於整體零售。","links":[["查看市場走勢","trend","market"]]},"competition":{"answer":"研究涵蓋五類通路、11 個代表品牌：屈臣氏、康是美；松本清、Tomod’s、日藥本舖、札幌藥粧；寶雅；大樹、丁丁、佑全；杏一。依公開商品與服務比較，不作市占或品質排名。","links":[["查看消費通路","trend","competition"]]},"consumer":{"answer":"2026 年問卷的購買管道選取率：藥妝店 45.2%、網路 42.5%、生活百貨 28.7%、百貨專櫃 24.4%；此題以 697 名使用者為基數，複選比例不是市占率。","links":[["查看購買通路","trend","purchase-channels"]]},"sources":{"answer":"原始資料和研究限制都列在市場研究最後一章。","links":[["查看資料來源","trend","sources"]]},"region":{"answer":"「關於我」整理教育背景、四項核心管理能力、工作經歷及聯絡方式。本站不提供居住區域。","links":[["前往關於我","contact",""]]}});
   const patterns = [
     ["region", ["志願區域","區域任職","任職區域","希望在哪些區域","到職與排班"]],
     ["roadmap", ["90天","九十天","推進計畫"]],
@@ -1292,7 +1292,7 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
   const menus = {
     home:["motivation","experience","tomods","skills","research","introduction"],
     trend:["research","market","consumer","competition","conclusion","sources"],
-    contact:["education","contact","region","motivation","experience","introduction"],
+    contact:["education","skills","experience","contact","motivation","introduction"],
     pitch:["pitch"],calculator:["calculator"],dashboard:["dashboard"]
   };
   const sectionDefs = {
@@ -1301,7 +1301,7 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
     pitch:[[".slide:not([hidden])","presentation","pitch","想了解策略提案嗎？"]],
     calculator:[["#main","calculator","calculator","想了解損益試算嗎？"]],
     dashboard:[["#main","dashboard","dashboard","想了解企業財務分析嗎？"]],
-    contact:[["#career","career","experience","想了解工作經歷嗎？"],["#competencies","competencies","skills","想了解管理能力嗎？"],[".candidate-specs-box","profile","region","想看個人資訊嗎？"],["#education","education","education","想了解教育背景嗎？"],["#contact-methods","contact","contact","想找聯絡方式嗎？"]]
+    contact:[["#education","education","education","想了解教育背景嗎？"],["#competencies","competencies","skills","想了解管理能力嗎？"],["#career","career","experience","想了解工作經歷嗎？"],["#contact-methods","contact","contact","想找聯絡方式嗎？"]]
   };
   const highlightKey = "bs-reading-target";
   function revealTarget(section, scroll) {
@@ -1531,7 +1531,6 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
       ["consumer",["trend:consumer"],["想了解消費者行為嗎？","想了解顧客需求嗎？"]],
       ["sources",["trend:sources"],["想查看研究來源嗎？","想了解研究依據嗎？"]],
       ["education",["contact:education"],["想了解教育背景嗎？","想看看學習經歷嗎？"]],
-      ["region",["contact:profile"],["想看個人資訊嗎？"]],
       ["contact",["contact:contact"],["想了解聯絡方式嗎？","想看看聯絡管道嗎？"]],
       ["data",["trend:market","trend:consumer","trend:conclusion","data:*"],["想看看數據分析嗎？","想了解數據重點嗎？"]]
     ];

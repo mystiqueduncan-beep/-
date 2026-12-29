@@ -79,7 +79,7 @@ def test(browser, profile, vendors, full):
     page.on("request", lambda request: requests.append(request.url))
     page.route("**/*", lambda route: route.abort())
     page.route(URL, lambda route: route.fulfill(content_type="text/html; charset=utf-8", body=HTML))
-    local_assets={URL.rsplit("/",1)[0]+"/assets/"+name:ROOT/"assets"/name.split("?",1)[0] for name in ("ai-assistant.css?v=20261229-fixed-dock","ai-assistant.js?v=20261229-fixed-dock","portfolio-site-controls.css?v=20261229-brand")}
+    local_assets={URL.rsplit("/",1)[0]+"/assets/"+name:ROOT/"assets"/name.split("?",1)[0] for name in ("ai-assistant.css?v=20261229-fixed-dock","ai-assistant.js?v=20261229-about-order","portfolio-site-controls.css?v=20261229-brand")}
     def fulfill_local(route):
         path=local_assets[route.request.url]
         route.fulfill(content_type="text/css" if path.suffix==".css" else "application/javascript",body=path.read_bytes())

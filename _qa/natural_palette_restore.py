@@ -24,16 +24,35 @@ RETIRED_RESUME=json.loads(Path(__file__).with_name("retired_resume_approved.json
 
 READING_LAYOUT = json.loads(Path(__file__).with_name("editorial_reading_approved.json").read_text(encoding="utf-8"))
 
+def restore_about_layout(name, html):
+    if name != "contact.html":
+        return html
+    # Recover only the author-approved section order and exact affected fragments.
+    markers=('<div class="container about-subsection"><section class="education-profile"',
+             '<div class="container about-subsection"><section id="competencies"',
+             '  <div class="container lp-career">',
+             '<section class="container about-subsection final-contact"')
+    assert all(html.count(m)==1 for m in markers),(name,"about section anchors")
+    a,b,c,d=(html.index(m) for m in markers)
+    assert a<b<c<d,(name,"approved about order")
+    html=html[:a]+html[c:d]+html[b:c]+html[a:b]+html[d:]
+    changes=json.loads(Path(__file__).with_name("about-layout-approved.json").read_text(encoding="utf-8"))
+    for original, current in reversed(changes):
+        assert html.count(current)==1,(name,"approved about fragment",current[:90])
+        html=html.replace(current,original,1)
+    return html
+
 def restore_dock_cache(name, html):
     # Preserve historical file locks by reversing the two exact approved asset keys.
     if name in ("index.html", "contact.html", "data-visualization.html", "trend.html"):
-        for current, prior in (("assets/ai-assistant.js?v=20261229-fixed-dock", "assets/ai-assistant.js?v=20261229-six-chapters"), ("assets/ai-assistant.css?v=20261229-fixed-dock", "assets/ai-assistant.css?v=20261228-portfolio-guide")):
+        for current, prior in (("assets/ai-assistant.js?v=20261229-about-order", "assets/ai-assistant.js?v=20261229-six-chapters"), ("assets/ai-assistant.css?v=20261229-fixed-dock", "assets/ai-assistant.css?v=20261228-portfolio-guide")):
             assert html.count(current)==1 and prior not in html,(name,"fixed dock release key")
             html=html.replace(current,prior,1)
     return html
 
 def restore_natural_html(name, html):
     html=restore_dock_cache(name, html)
+    html=restore_about_layout(name, html)
     # Exact approved homepage tagline and its added font glyphs.
     if name == "index.html":
         from urllib.parse import quote, unquote
