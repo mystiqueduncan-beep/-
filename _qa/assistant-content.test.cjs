@@ -30,7 +30,7 @@ const cases=[
  ["請問你住哪裡？","本站不提供居住區域","contact"],
  ["你現在在哪工作","未載明目前任職單位","contact#career"],
  ["想應徵哪個職位","未指定應徵公司或職位","contact#career"],
- ["黃博詩現在讀什麼科系","萬能科技大學企業管理系","contact#education"],
+ ["黃博詩現在讀什麼科系","萬能科技大學 企業管理系","contact#education"],
  ["工作經歷","築心動物醫院 4 年","contact#career"],
  ["店長任職幾年","約 3 年擔任門市店長","contact#career"],
  ["Tomods的工作","排班","contact#career"],
@@ -159,12 +159,17 @@ test("product category and prestige research use separate evidence",()=>{
   assert.deepEqual(dashboard,JSON.parse(read("_qa/finance-demo-6929.json")).rows);
 });
 
-test("CAGR is an explicit estimate, and school has the exact class",()=>{
+test("CAGR is an explicit estimate, and school has the approved public label",()=>{
   check("藥妝產業背景","4.5%","trend#background");
   check("4751 和 4752 是什麼","藥品及醫療用品零售","trend#background");
   check("藥妝市場 CAGR","2.76%","trend#market-cagr");
   check("2026年預估全年營業額","2,251 億元","trend#market-cagr");
-  check("哪裡念書","進修部四系1甲","contact#education");
+  check("哪裡念書","萬能科技大學 企業管理系","contact#education");
+  for (const question of ["自我介紹", "哪裡念書", "教育背景"]) {
+    const answer=answerFor(question,{topics:[]}).answer;
+    assert.ok(answer.includes("萬能科技大學 企業管理系"),question);
+    assert.ok(!/進修部|四系1甲|目前就讀|就讀中|2026 年 10 月|2030 年 6 月/.test(answer),question);
+  }
 });
 
 test("consumer evidence routes independently and does not imply shares or earnings",()=>{

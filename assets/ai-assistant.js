@@ -26,7 +26,7 @@
   // dates and the current industry research; answers refer only to published facts.
   const knowledge = {
     introduction: {
-      answer: "黃博詩目前就讀萬能科技大學企業管理系進修部四系1甲，曾任 Tomod’s 門市店長。這是個人作品集，收錄藥妝市場研究、線上損益試算、企業財務分析與互動式商務策略提案。",
+      answer: "黃博詩，萬能科技大學 企業管理系，曾任 Tomod’s 門市店長。這是個人作品集，收錄藥妝市場研究、線上損益試算、企業財務分析與互動式商務策略提案。",
       links: [["查看工作經歷", "contact", "career"], ["了解作品集", "home", "motivation"]]
     },
     experience: {
@@ -54,7 +54,7 @@
       links: [["閱讀完整市場研究", "trend", "background"], ["查看研究結論", "trend", "conclusion"]]
     },
     education: {
-      answer: "目前就讀萬能科技大學企業管理系進修部四系1甲，2026 年 10 月入學，預計 2030 年 6 月畢業。",
+      answer: "萬能科技大學 企業管理系。完整教育背景可於「關於我」查看。",
       links: [["查看教育背景", "contact", "education"]]
     },
     motivation: {

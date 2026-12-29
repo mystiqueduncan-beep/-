@@ -45,7 +45,7 @@ def restore_about_layout(name, html):
 def restore_dock_cache(name, html):
     # Preserve historical file locks by reversing the two exact approved asset keys.
     if name in ("index.html", "contact.html", "data-visualization.html", "trend.html"):
-        for current, prior in (("assets/ai-assistant.js?v=20261229-about-order", "assets/ai-assistant.js?v=20261229-six-chapters"), ("assets/ai-assistant.css?v=20261229-fixed-dock", "assets/ai-assistant.css?v=20261228-portfolio-guide")):
+        for current, prior in (("assets/ai-assistant.js?v=20261229-education-label", "assets/ai-assistant.js?v=20261229-six-chapters"), ("assets/ai-assistant.css?v=20261229-fixed-dock", "assets/ai-assistant.css?v=20261228-portfolio-guide")):
             assert html.count(current)==1 and prior not in html,(name,"fixed dock release key")
             html=html.replace(current,prior,1)
     return html
