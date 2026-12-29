@@ -77,3 +77,5 @@ industry_study_browser.py 確認五章新標題、九個既有 figure、通路�
 ## 期末單檔驗收
 
 `python3 _qa/single_html.py --check` 驗證四頁完整生成結果及 SHA hash，不移除原始內容指紋檢查。`_qa/single_html_browser.py`（亦由現有 market_chartjs_browser 測試執行）把每頁單獨複製到空目錄，以 file:// 開啟並用原 SRI 核對的 CDN 資源驗證圖表、試算、XLSX 匯入、簡報切換、雙懸浮工具、站內跳轉及桌機手機視口。完整網站 HTTP／瀏覽器、PDF 和發布驗證仍必須通過。
+
+來源稽核版：source-integrity 額外驗證經濟部三個精確表頁、屈臣氏及康是美精確來源、財務分析三處／簡報五處個別損益表及三個指定來源，以及研究、財務、簡報全部外部引用的新分頁安全屬性。維持完整原測試和歷史內容鎖。

@@ -40,7 +40,7 @@ def restore_natural_html(name, html):
         assert html.count(current)==1 and old not in html,(name,"approved removal of about shortcuts")
         html=html.replace(current,current+old,1)
     if name in {"index.html","contact.html","data-visualization.html","trend.html"}:
-        current="assets/ai-assistant.js?v=20261229-consumer-insights"
+        current="assets/ai-assistant.js?v=20261229-source-audit"
         assert html.count(current)==1,(name,"consumer research assistant key")
         html=html.replace(current,"assets/ai-assistant.js?v=20261228-portfolio-guide",1)
     if name=="data-visualization.html":
