@@ -375,7 +375,7 @@ for rel,old in base.items():
   for name in ['description']:
    if not any(t=='meta' and a.get('name')==name and a.get('content') for t,a in p.tags):errors.append(rel+': '+name)
   if not any(a.get('name')=='robots' and a.get('content')=='noindex,follow' for t,a in p.tags):errors.append(rel+': indexing privacy')
-  for literal in (['萬能科技大學','企業管理系','2026.10','2030.06'] if rel in ('contact.html','mobile-contact.html') else []):
+  for literal in (['萬能科技大學','企業管理系','2026.10','2030.06'] if rel == 'contact.html' else []):
    if literal not in compact(''.join(p.text)):errors.append(rel+': education '+literal)
 # Unified navigation and destination paths are static, including without JS.
 home=(ROOT/'index.html').read_text(encoding='utf-8')
@@ -387,11 +387,13 @@ for name in ('index.html','trend.html','contact.html','calculator.html','dashboa
   errors.append(name+': inconsistent common navigation')
  if layout.count('class="portfolio-back-to-top__link"')!=1 or 'href="#top" class="portfolio-back-to-top__link"' not in layout:
   errors.append(name+': missing common return-to-top')
- if 'assets/ai-assistant.js?v=20261229-single-dock' not in layout or 'assets/ai-assistant.css?v=20261229-single-dock' not in layout or 'assets/portfolio-site-controls.css?v=20261229-brand' not in layout:
+ if 'assets/ai-assistant.js?v=20261229-current-hints' not in layout or 'assets/ai-assistant.css?v=20261229-single-dock' not in layout or 'assets/portfolio-site-controls.css?v=20261229-brand' not in layout:
   errors.append(name+': missing common controls')
  if 'data-keycap-marquee' in layout:
   errors.append(name+': obsolete duplicated chapter strip')
 contact_source=(ROOT/'contact.html').read_text(encoding='utf-8')
+if '2026 年入學 ｜ 預計 2030 年畢業' not in contact_source or '持續累積管理知識，結合門市營運實務。' in contact_source or '2026.10 入學' in contact_source:
+ errors.append('contact.html: current approved education year-only text')
 if not re.search(r'<section id="career"|<section id="career" ', contact_source) or 'href="contact.html#career"' not in home:
  errors.append('career content or former home fallback missing')
 if re.search(r'<section id="career" ',home):
