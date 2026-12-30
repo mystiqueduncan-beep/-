@@ -10,7 +10,7 @@
 4. 在 PR 的 Checks 看**最新 head**。有 `gh` 可跑 `gh pr view <PR>`、`gh pr checks <PR> --watch`。確認 main 沒有造成新衝突、核准審查符合 repo 設定。有新提交就重新確認測試結果，不以舊 head 綠燈合併。
 5. 已授權且檢查全通過才選 GitHub 網頁 *Squash and merge*（若現行分支政策要求其他方式，按規則），或 `gh pr merge <PR> --squash --match-head-commit <reviewed-head-sha>`。禁止 `--admin`、force push、手動停用工作流或跳過 required checks。只有建立 PR 授權就停在 PR。
 6. 合併不等於已上線。確認 GitHub Pages 這次部署為 success 且 SHA 符合；核對 main Actions 全通過，然後從實際網址打開受影響頁與互動。純文件 PR 的 HTML/CSS/JS 應與原基準相同；文件則以 GitHub main 連結核對。
-7. 回報 PR、工作分支或 head SHA、合併 SHA、Actions、Pages 部署、實際頁面與未完成項。若遇權限、分支保護或機器環境限制，報告具體卡點及下一位能接手的命令。
+7. 執行者持續追蹤此次 PR 檢查、Pages 發布與正式站驗收；卡點、修正重測及關鍵狀態變更即時回報，不以排程提醒代替。分別標明本機實際瀏覽器測試、GitHub Actions 和正式站驗收；前一版驗收未結束時先記錄下一批需求，不提前修改。最後回報 PR、工作分支或 head SHA、合併 SHA、Actions、Pages 部署、實際頁面與未完成項。若遇權限、分支保護或機器環境限制，報告具體卡點及下一位能接手的命令。
 
 ```sh
 git status --short
@@ -28,13 +28,13 @@ git push -u origin HEAD
 
 ## 發布後逐檔核對
 
-在乾淨 checkout 以預期部署 SHA 執行 `python3 _qa/live_site_smoke.py`。現有 smoke 只覆蓋其常數列出的十個 HTML 及共用資產、並非所有頁面逐位元（不涵蓋試算、圖表索引）。應補驗相關頁面與受影響的版號資產。除非要重現 PR base，不用 `EXPECTED_BASE_SHA` 覆寫比較對象。
+在乾淨 checkout 以預期部署 SHA 執行 `python3 _qa/live_site_smoke.py`。現有 smoke 驗證常數列出的十個 HTML 及共用資產，另有試算、財務分析、圖表索引、策略提案與相關資產的明確逐檔比較；仍非所有網址逐位元。應補驗相關頁面與受影響的版號資產。除非要重現 PR base，不用 `EXPECTED_BASE_SHA` 覆寫比較對象。
 
 ```sh
 sha=$(git rev-parse HEAD)  # 先確認這是此次發布的 SHA
 base='https://mystiqueduncan-beep.github.io/-'
 out=$(mktemp)
-for f in index.html contact.html trend.html data-visualization.html calculator.html resume.html; do
+for f in index.html contact.html trend.html data-visualization.html calculator.html dashboard.html pitch.html assets/home-signature.js assets/home-signature.png; do
   curl -fsSL --retry 2 "$base/$f?verify=$sha" -o "$out" && cmp "$f" "$out" ||
     { printf '發布檔案待確認：%s\n' "$f"; rm -f "$out"; exit 1; }
 done

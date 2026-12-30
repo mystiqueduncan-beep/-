@@ -46,6 +46,14 @@ def restore_signature_palette(name, html):
     # The approved 2026-12-29 home signature and all-page muted colors are
     # exact, position-based edits. Reconstruct only these bytes before the
     # older immutable content checks; every other byte remains guarded.
+    # Roll back only the approved high-resolution logo resource references.
+    if name == "index.html":
+        for current, prior in (
+            ('src="assets/home-signature.png?v=20261230-hires" alt="" width="2802" height="1324"', 'src="assets/home-signature.png" alt="" width="1401" height="662"'),
+            ('src="assets/home-signature.js?v=20261230-hires"', 'src="assets/home-signature.js?v=20261229"'),
+        ):
+            assert html.count(current)==1 and prior not in html,(name,"approved high-resolution signature")
+            html=html.replace(current,prior,1)
     # Reverse the exact approved education, quiet card and assistant-key changes.
     hint_approved=json.loads(Path(__file__).with_name("hint-clean-approved.json").read_text(encoding="utf-8"))
     for offset,current,prior in reversed(hint_approved.get(name,[])):
