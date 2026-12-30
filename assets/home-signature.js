@@ -25,40 +25,53 @@ const sourceBounds={"x":238,"y":86,"width":1401,"height":662};
  const ink='#214b3e',period=2700;
  const colors=[ink,'#4b7b72','#a69ab2','#deb6a2','#faf1d5','#86afa2','#486b62',ink];
  const stops=[0,.19,.34,.44,.50,.62,.81,1];
- // Draw all the small tapered segments and their round caps in one nonzero
- // fill. Overdraw of separate antialiased edges caused uneven granular ink.
- function appendSegment(path,i){
-  const [x,y,w,,start]=points[i];if(start)return;
-  const [X,Y,W]=points[i-1],r=Math.atan2(y-Y,x-X),dx=Math.sin(r),dy=-Math.cos(r);
+ // Construct the same dense tapered stroke segments used by the approved
+ // preview. The final mask fixes the edges; incremental reveal is clipped to it.
+ function appendSegment(path,i,padding=0){
+  const [x,y,actualWidth,,start]=points[i];if(start)return;
+  const [X,Y,previousWidth]=points[i-1],w=actualWidth+padding,W=previousWidth+padding,r=Math.atan2(y-Y,x-X),dx=Math.sin(r),dy=-Math.cos(r);
   path.moveTo(X+dx*W/2,Y+dy*W/2);path.lineTo(x+dx*w/2,y+dy*w/2);
   path.lineTo(x-dx*w/2,y-dy*w/2);path.lineTo(X-dx*W/2,Y-dy*W/2);path.closePath();
   path.moveTo(x+w/2,y);path.arc(x,y,w/2,0,2*Math.PI);path.closePath();
  }
- const fullPath=new Path2D();
- for(let i=1;i<points.length;i++)appendSegment(fullPath,i);
- // The full-resolution transparent mask is rendered once. The display
- // buffer is sized for at least 2x physical screen pixels (bounded at the
- // 2x source mask), avoiding a large blend on every frame on ordinary displays.
- const mask=document.createElement('canvas');mask.width=width*2;mask.height=height*2;
- const m=mask.getContext('2d',{alpha:true});
- m.setTransform(2,0,0,2,-2*ox,-2*oy);m.fillStyle=ink;m.fill(fullPath);
- const renderMask=document.createElement('canvas');
- let sx=1,sy=1;
+ // Reuse the exact approved 2x transparent poster as the finished ink mask.
+ // The fallback builds the same geometry only if the local image failed.
+ const poster=wrap.querySelector('img');
+ function initialize(){
+ let mask=poster;
+ if(!poster||poster.naturalWidth!==width*2||poster.naturalHeight!==height*2){
+  const fullPath=new Path2D();
+  for(let i=1;i<points.length;i++)appendSegment(fullPath,i);
+  mask=document.createElement('canvas');mask.width=width*2;mask.height=height*2;
+  const m=mask.getContext('2d',{alpha:true});
+  m.setTransform(2,0,0,2,-2*ox,-2*oy);m.fillStyle=ink;m.fill(fullPath);
+ }
+ const renderMask=document.createElement('canvas'),reveal=document.createElement('canvas');
+ const revealCtx=reveal.getContext('2d',{alpha:true});
+ let sx=1,sy=1,nextPoint=1;
  function resize(){
   const rect=wrap.getBoundingClientRect();
   const scale=Math.min(2,Math.max(1,Math.ceil((rect.width||1)*Math.max(1,window.devicePixelRatio||1)*2/width*4)/4));
   const w=Math.round(width*scale),h=Math.round(height*scale);
   if(canvas.width===w&&canvas.height===h&&renderMask.width===w&&renderMask.height===h)return false;
-  canvas.width=renderMask.width=w;canvas.height=renderMask.height=h;
-  sx=w/width;sy=h/height;
+  canvas.width=renderMask.width=reveal.width=w;canvas.height=renderMask.height=reveal.height=h;
+  sx=w/width;sy=h/height;nextPoint=1;
   const r=renderMask.getContext('2d',{alpha:true});
   r.imageSmoothingEnabled=true;r.imageSmoothingQuality='high';r.drawImage(mask,0,0,w,h);
+  revealCtx.setTransform(sx,0,0,sy,-ox*sx,-oy*sy);revealCtx.fillStyle=ink;
   return true;
  }
- const writingPath=new Path2D();let nextPoint=1;
  function writing(end){
-  while(nextPoint<points.length&&points[nextPoint][3]<=end*length)appendSegment(writingPath,nextPoint++);
-  ctx.setTransform(sx,0,0,sy,-ox*sx,-oy*sy);ctx.fillStyle=ink;ctx.fill(writingPath);ctx.resetTransform();
+  // Append only newly reached segments. A slightly wider reveal brush
+  // exposes the already-antialiased final ink; the finished mask clips
+  // its edges so the visible shape never gains width or changes geometry.
+  const batch=new Path2D();let added=false;
+  while(nextPoint<points.length&&points[nextPoint][3]<=end*length){
+   appendSegment(batch,nextPoint++,4);added=true;
+  }
+  if(added)revealCtx.fill(batch);
+  ctx.drawImage(renderMask,0,0);ctx.globalCompositeOperation='destination-in';
+  ctx.drawImage(reveal,0,0);ctx.globalCompositeOperation='source-over';
  }
  resize();
  let priorOffset=null,direction=1,lastPhase=0;
@@ -113,4 +126,10 @@ const sourceBounds={"x":238,"y":86,"width":1401,"height":662};
  document.addEventListener('visibilitychange',resume);
  if(preference.addEventListener)preference.addEventListener('change',resume);
  else if(preference.addListener)preference.addListener(resume);
+ }
+ if(!poster||poster.complete)initialize();
+ else {
+  poster.addEventListener('load',initialize,{once:true});
+  poster.addEventListener('error',initialize,{once:true});
+ }
 })();
