@@ -46,6 +46,13 @@ def restore_signature_palette(name, html):
     # The approved 2026-12-29 home signature and all-page muted colors are
     # exact, position-based edits. Reconstruct only these bytes before the
     # older immutable content checks; every other byte remains guarded.
+    # Restore the exact approved vector markup and version keys before
+    # historical byte locks. All other HTML remains unchanged.
+    if name == "index.html":
+        vector = json.loads(Path(__file__).with_name("home-signature-vector-approved.json").read_text(encoding="utf-8"))
+        for prior, current in reversed(vector):
+            assert html.count(current)==1 and prior not in html,(name,"approved vector signature")
+            html=html.replace(current,prior,1)
     # Roll back only the approved high-resolution logo resource references.
     if name == "index.html":
         for current, prior in (
