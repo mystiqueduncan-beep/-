@@ -160,6 +160,29 @@ try:
     changed=changed or now['colors']!=first['colors']
    assert changed,"Pearl color must change across a full 2.7s cycle"
    context.close()
+   # High-resolution logo: actual image pixels and device-density-aware canvas,
+   # not a CSS enlarged bitmap. Resizing must keep the signature complete.
+   for w,h,dpr in ((1440,900,2),(1440,900,3),(390,844,3)):
+    context=browser.new_context(viewport={"width":w,"height":h},device_scale_factor=dpr,reduced_motion="reduce")
+    page=context.new_page();page.route("https://**/*",lambda r:r.abort());page.goto(base+"index.html")
+    poster=page.locator(".pearl-canvas-poster")
+    expect(page.locator(".pearl-canvas-logo")).to_have_attribute("data-writing-complete","true",timeout=7000)
+    assert poster.evaluate("(e)=>e.naturalWidth===2802 && e.naturalHeight===1324"),(engine.name,w,dpr,"high-resolution poster")
+    canvas=page.locator(".pearl-canvas")
+    def quality():
+     return canvas.evaluate("""e=>{const r=e.getBoundingClientRect(), c=e.getContext('2d'), d=c.getImageData(0,0,e.width,e.height).data;
+        return {width:e.width,height:e.height,required:Math.min(2802,Math.ceil(r.width*devicePixelRatio*2)),
+         opaque:d.some((v,i)=>i%4===3&&v===255),corner:d[3],rect:r.toJSON()}}""")
+    q=quality()
+    assert q["width"]>=q["required"] and q["width"]<=2802 and q["corner"]==0 and q["opaque"],(engine.name,w,dpr,q)
+    assert q["rect"]["left"]>=0 and q["rect"]["right"]<=w+1,(engine.name,w,dpr,q)
+    if w==1440:
+     page.set_viewport_size({"width":800,"height":700})
+     expect(page.locator(".pearl-canvas-logo")).to_have_attribute("data-writing-complete","true")
+     page.wait_for_function("Math.abs(document.querySelector('.pearl-canvas').width - 1401*Math.min(2,Math.max(1,Math.ceil(document.querySelector('.pearl-canvas-logo').getBoundingClientRect().width*devicePixelRatio*2/1401*4)/4)))<1")
+     q=quality()
+     assert q["width"]>=q["required"] and q["corner"]==0 and q["opaque"],(engine.name,w,dpr,q)
+    context.close()
    # Short landscape view: the actual screenshot-like size and smaller
    # visible height both preserve the complete text input, footer, and chat.
    for w,h in ((844,390),(768,306),(640,360),(568,280)):
