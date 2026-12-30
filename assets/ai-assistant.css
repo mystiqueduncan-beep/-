@@ -58,6 +58,7 @@
     animation: bs-ai-float 2.7s ease-in-out infinite;
     transition: transform .2s cubic-bezier(.2,.8,.3,1.25);
   }
+  .bs-ai-root .bs-ai-header-icon,
   .bs-ai-root .bs-ai-launcher-emblem {
     display: grid;
     place-items: center;
@@ -70,6 +71,8 @@
     color: #57625a;
     font-size: 1.25rem;
     line-height: 1;
+  }
+  .bs-ai-root .bs-ai-launcher-emblem {
     animation: bs-ai-heartbeat 2.7s ease-in-out infinite;
   }
   .bs-ai-root .bs-ai-launcher-face::after {
@@ -97,12 +100,6 @@
     animation:none;transform:scale(1.025);
   }
   .bs-ai-root .bs-ai-launcher:active .bs-ai-launcher-face {transform:scale(.96);}
-  .bs-ai-root--open .bs-ai-launcher-face,
-  .bs-ai-root--open .bs-ai-launcher-emblem,
-  .bs-ai-root--open .bs-ai-launcher-star,
-  .bs-ai-root--open .bs-ai-launcher-face::after {animation:none!important;transform:none!important;}
-  .bs-ai-root--open .bs-ai-launcher-face::after {opacity:0;}
-  .bs-ai-root--open .bs-ai-launcher-star {opacity:0;}
   .bs-ai-root .bs-ai-panel {
     pointer-events: auto;
     position: absolute;
@@ -129,18 +126,6 @@
     flex: 0 0 auto;
     background: linear-gradient(118deg, #f2f4f1, #ebeee9 69%, #edf0ec);
     border-bottom: 1px solid #d6dcd3;
-  }
-  .bs-ai-root .bs-ai-header-icon {
-    flex: 0 0 44px;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 1.5px dashed #708772;
-    border-radius: 15px;
-    background: #fbfbfa;
-    color: #637865;
-    font-size: 25px;
   }
   .bs-ai-root .bs-ai-title-block { min-width: 0; flex: 1; display: flex; flex-direction: column; }
   .bs-ai-root .bs-ai-title {
@@ -457,7 +442,6 @@
   .bs-ai-root .bs-ai-dock .bs-ai-launcher:active .bs-ai-launcher-face {
     animation:none;transform:translateY(var(--bs-reading-offset,0px));transition:none;
   }
-  .bs-ai-root--open .bs-ai-dock :is(.bs-ai-launcher-face,.bs-ai-guide-face) {transform:none!important;}
   .bs-ai-root .bs-ai-guide-hint {bottom:calc(100% + 11px);transform:none;transition:opacity .6s ease,visibility 0s linear .6s;}
   .bs-ai-root .bs-ai-guide-hint.is-visible {transform:none;transition:opacity .4s ease,visibility 0s;}
   .bs-ai-root .bs-ai-reset {flex-shrink:0;white-space:nowrap;border:1px solid #acb5a8;border-radius:8px;background:#fafaf6;color:#475149;font-size:11px;font-weight:650;min-height:36px;padding:6px 7px;}

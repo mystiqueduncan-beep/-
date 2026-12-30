@@ -538,7 +538,7 @@
     panel.hidden = true;
 
     const header = element("div", "bs-ai-header");
-    const headerIcon = element("span", "bs-ai-header-icon", "✦");
+    const headerIcon = element("span", "bs-ai-header-icon", "♥");
     headerIcon.setAttribute("aria-hidden", "true");
     const titleBlock = element("div", "bs-ai-title-block");
     titleBlock.append(
@@ -647,8 +647,9 @@
     let motionFrame = null, lastMotionFrame = null, motionElapsed = 0;
     let motionHover = matchMedia("(hover: hover)").matches && dock.matches(":hover");
     function updateMotion() {
-      const enabled = panel.hidden && !motionPreference.matches;
-      const paused = !enabled || document.hidden || motionHover || !!dock.querySelector(":focus-visible");
+      const enabled = !motionPreference.matches;
+      const paused = !enabled || document.hidden ||
+        (panel.hidden && (motionHover || !!dock.querySelector(":focus-visible")));
       if (paused) {
         if (motionFrame !== null) cancelAnimationFrame(motionFrame);
         motionFrame = null;
