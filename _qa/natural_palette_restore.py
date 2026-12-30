@@ -43,6 +43,12 @@ def restore_about_layout(name, html):
     return html
 
 def restore_signature_palette(name, html):
+    # Reverse only the user-approved A1 favicon metadata, before positional locks.
+    favicon_changes=json.loads(Path(__file__).with_name("favicon-a1-approved.json").read_text(encoding="utf-8"))
+    if name in favicon_changes:
+        prior,current=favicon_changes[name]
+        assert html.count(current)==1,(name,"approved A1 favicon links")
+        html=html.replace(current,prior,1)
     # The approved 2026-12-29 home signature and all-page muted colors are
     # exact, position-based edits. Reconstruct only these bytes before the
     # older immutable content checks; every other byte remains guarded.

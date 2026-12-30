@@ -18,7 +18,7 @@ PAGES = (
     "index.html", "mobile.html", "contact.html",
     "mobile-contact.html", "trend.html", "mobile-trend.html",
     "resume.html", "mobile/index.html", "mobile/contact.html",
-    "mobile/trend.html",
+    "mobile/trend.html", "calculator.html", "dashboard.html", "data-visualization.html", "pitch.html",
 )
 ASSETS = (
     "assets/site.css",
@@ -75,11 +75,10 @@ def verify():
         # PR checks compare the already-published base; the new versioned icon
         # can only be required after main is merged and Pages deploys it.
         if not BASE_SHA:
-            expected_icon = b'href="../favicon.ico"' if page.startswith("mobile/") else b'href="favicon.ico"'
-            if expected_icon not in unbundle(content.decode()).encode():
-                raise RuntimeError(f"{page}: does not declare the new 16/32 flower ICO")
-            if b'favicon-floral-20261114.svg' in content:
-                raise RuntimeError(f"{page}: still points at the older SVG icon URL")
+            import json
+            approved=json.loads((ROOT/'_qa/favicon-a1-approved.json').read_text())
+            if approved[page][1] not in unbundle(content.decode()):
+                raise RuntimeError(f"{page}: A1 favicon links missing or stale")
         if page in ("index.html", "mobile.html", "trend.html", "mobile-trend.html", "contact.html", "mobile-contact.html") or (not BASE_SHA and (page.startswith("mobile/") or page == "resume.html")):
             if hashlib.sha256(content).digest() != hashlib.sha256(expected_file(page)).digest():
                 raise RuntimeError(f"{page}: published chart/home content differs from expected revision")
@@ -107,17 +106,17 @@ def verify():
     if not BASE_SHA:
         # Compare the new ICO bytes as served by the public site, not merely
         # the repository file. All ten HTML pages must reference it.
-        for path in ("favicon.ico", "assets/favicon-floral-20261114.svg"):
+        for path in ('assets/favicon-a1-20261230.ico', 'assets/favicon-a1-20261230.svg', 'assets/favicon-a1-20261230-16.png', 'assets/favicon-a1-20261230-32.png', 'assets/favicon-a1-20261230-apple.png', 'favicon.ico', 'apple-touch-icon.png', 'assets/favicon.svg'):
             actual = remote_file(path)
             if hashlib.sha256(actual).digest() != hashlib.sha256(expected_file(path)).digest():
-                raise RuntimeError(path + ": published flower differs from latest main")
-            print(f"OK {path}: deployed flower exactly matches main", flush=True)
+                raise RuntimeError(path + ": published A1 favicon differs from latest main")
+            print(f"OK {path}: deployed A1 icon exactly matches main", flush=True)
 
 if __name__ == "__main__":
     for attempt in range(1, 13):
         try:
             verify()
-            print("PASS: GitHub Pages served all 10 pages and verified favicon assets.", flush=True)
+            print("PASS: GitHub Pages served all 14 pages and verified favicon assets.", flush=True)
             break
         except (HTTPError, URLError, RuntimeError, OSError, subprocess.CalledProcessError) as exc:
             print(f"Attempt {attempt}/12: {exc}", flush=True)

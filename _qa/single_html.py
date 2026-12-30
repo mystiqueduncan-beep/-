@@ -46,9 +46,11 @@ def bundle(source):
    media=re.search(r'\bmedia="([^"]+)"',tag)
    return f'<style data-single-tag="{mark(tag)}" data-source="{url}"'+(f' media="{media[1]}"' if media else '')+'>'+content+'</style>'
   if tag.startswith("<link") and 'rel="icon"' in tag:
-   mime='image/svg+xml' if name.endswith('.svg') else 'image/x-icon'
+   mime='image/svg+xml' if name.endswith('.svg') else ('image/png' if name.endswith('.png') else 'image/x-icon')
    raw=base64.b64encode((ROOT/name).read_bytes()).decode()
-   return f'<link rel="icon" type="{mime}" href="data:{mime};base64,{raw}" data-single-tag="{mark(tag)}">'
+   sizes=re.search(r'\bsizes="([^"]+)"',tag)
+   size_attr=f' sizes="{sizes[1]}"' if sizes else ''
+   return f'<link rel="icon" type="{mime}" href="data:{mime};base64,{raw}"{size_attr} data-single-tag="{mark(tag)}">'
   if tag.startswith("<script") and name.endswith('.js'):
    assert 'defer' in tag and 'async' not in tag,tag
    code=(ROOT/name).read_text()
