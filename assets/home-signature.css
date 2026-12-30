@@ -9,10 +9,7 @@ body.page-home.layout-preview .home-cover.clean-logo-cover .hero-personal-logo s
 body.page-home.layout-preview .home-cover.clean-logo-cover .hero-personal-logo{flex-direction:column;gap:clamp(18px,2vw,28px)}
 body.page-home.layout-preview .home-cover.clean-logo-cover .logo-cover-title{color:#38433a;font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:clamp(20px,2.28vw,30px);font-weight:600;line-height:1.4;letter-spacing:.14em;text-indent:.14em}
 @media(max-width:640px){.hero-personal-logo .logo-option{max-width:calc(100vw - 60px)}}
-body.page-home.layout-preview .home-cover.clean-logo-cover .pearl-canvas-logo{display:block;position:relative;aspect-ratio:var(--signature-ratio);height:clamp(142px,13.7vw,194px);width:auto;max-width:100%;overflow:hidden;background:transparent!important}
-.pearl-canvas-logo img,.pearl-canvas-logo canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:transparent!important;mix-blend-mode:normal!important;pointer-events:none}
-.pearl-canvas-logo canvas{visibility:hidden}
-.pearl-canvas-logo[data-canvas-ready=true] canvas{visibility:visible}
-.pearl-canvas-logo[data-canvas-ready=true] img{visibility:hidden}
-@media(max-width:400px){body.page-home.layout-preview .home-cover.clean-logo-cover .pearl-canvas-logo{width:min(294px,100%);height:auto;aspect-ratio:var(--signature-ratio)}}
-@media print{.pearl-canvas-logo canvas{visibility:hidden!important}.pearl-canvas-logo img{visibility:visible!important}}
+body.page-home.layout-preview .home-cover.clean-logo-cover .pearl-vector-logo{display:block;position:relative;aspect-ratio:var(--signature-ratio);height:clamp(142px,13.7vw,194px);width:auto;max-width:100%;overflow:hidden;background:transparent!important}
+.pearl-vector-logo .pearl-vector{position:absolute;inset:0;display:block;width:100%;height:100%;background:transparent!important;mix-blend-mode:normal!important;pointer-events:none}
+@media(max-width:400px){body.page-home.layout-preview .home-cover.clean-logo-cover .pearl-vector-logo{width:min(294px,100%);height:auto;aspect-ratio:var(--signature-ratio)}}
+@media print{.pearl-vector-logo .signature-ink{fill:#26493e!important}}

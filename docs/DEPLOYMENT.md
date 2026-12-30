@@ -34,7 +34,7 @@ git push -u origin HEAD
 sha=$(git rev-parse HEAD)  # 先確認這是此次發布的 SHA
 base='https://mystiqueduncan-beep.github.io/-'
 out=$(mktemp)
-for f in index.html contact.html trend.html data-visualization.html calculator.html dashboard.html pitch.html assets/home-signature.js assets/home-signature.png; do
+for f in index.html contact.html trend.html data-visualization.html calculator.html dashboard.html pitch.html assets/home-signature.js assets/home-signature.css assets/home-signature.png; do
   curl -fsSL --retry 2 "$base/$f?verify=$sha" -o "$out" && cmp "$f" "$out" ||
     { printf '發布檔案待確認：%s\n' "$f"; rm -f "$out"; exit 1; }
 done
