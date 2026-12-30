@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,follow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#203d33">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-yT/Y0rBC0jZEYOF7Hcu3K29+sdyZQ3i072WjlLjCgtc=' 'sha256-4VmEdl5fHkhnRTX0mLkKGH0T6wNBQ6aw9AD/WKbvVG8=' 'sha256-sn3vTmZQhI/HSbgZY4gS/QHh+JNtEORioUNknTq2VGo=' https://cdn.jsdelivr.net https://cdn.sheetjs.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'" data-single-tag="PG1ldGEgaHR0cC1lcXVpdj0iQ29udGVudC1TZWN1cml0eS1Qb2xpY3kiIGNvbnRlbnQ9ImRlZmF1bHQtc3JjICdub25lJzsgc2NyaXB0LXNyYyAnc2VsZicgJ3NoYTI1Ni1zbjN2VG1aUWhJL0hTYmdaWTRnUy9RSGgrSk50RU9SaW9VTmtuVHEyVkdvPScgaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0IGh0dHBzOi8vY2RuLnNoZWV0anMuY29tOyBzdHlsZS1zcmMgJ3NlbGYnICd1bnNhZmUtaW5saW5lJzsgaW1nLXNyYyAnc2VsZicgZGF0YTo7IGNvbm5lY3Qtc3JjICdub25lJzsgZm9ybS1hY3Rpb24gJ25vbmUnOyBiYXNlLXVyaSAnbm9uZSciPg==">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-PLKxnMNHeIsrrkppC74zlruKm07SHIbHuoMjf9xAI2Y=' 'sha256-4VmEdl5fHkhnRTX0mLkKGH0T6wNBQ6aw9AD/WKbvVG8=' 'sha256-sn3vTmZQhI/HSbgZY4gS/QHh+JNtEORioUNknTq2VGo=' https://cdn.jsdelivr.net https://cdn.sheetjs.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'" data-single-tag="PG1ldGEgaHR0cC1lcXVpdj0iQ29udGVudC1TZWN1cml0eS1Qb2xpY3kiIGNvbnRlbnQ9ImRlZmF1bHQtc3JjICdub25lJzsgc2NyaXB0LXNyYyAnc2VsZicgJ3NoYTI1Ni1zbjN2VG1aUWhJL0hTYmdaWTRnUy9RSGgrSk50RU9SaW9VTmtuVHEyVkdvPScgaHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0IGh0dHBzOi8vY2RuLnNoZWV0anMuY29tOyBzdHlsZS1zcmMgJ3NlbGYnICd1bnNhZmUtaW5saW5lJzsgaW1nLXNyYyAnc2VsZicgZGF0YTo7IGNvbm5lY3Qtc3JjICdub25lJzsgZm9ybS1hY3Rpb24gJ25vbmUnOyBiYXNlLXVyaSAnbm9uZSciPg==">
 <title>企業財務分析｜佑全 6929</title>
 <style>
 :root{color-scheme:light;--paper:#f4f3ee;--card:#fcfbf7;--ink:#2a3933;--dark:#283b34;--muted:#55615b;--line:#cdd4cc;--soft:#e9ede6;--accent:#8d6247;--good:#33604d;--bad:#8a444e;--radius:20px 20px 20px 7px}
@@ -86,6 +86,7 @@ a{color:#345346;text-underline-offset:.18em}a:hover{text-decoration-thickness:2p
     animation: bs-ai-float 2.7s ease-in-out infinite;
     transition: transform .2s cubic-bezier(.2,.8,.3,1.25);
   }
+  .bs-ai-root .bs-ai-header-icon,
   .bs-ai-root .bs-ai-launcher-emblem {
     display: grid;
     place-items: center;
@@ -98,6 +99,8 @@ a{color:#345346;text-underline-offset:.18em}a:hover{text-decoration-thickness:2p
     color: #57625a;
     font-size: 1.25rem;
     line-height: 1;
+  }
+  .bs-ai-root .bs-ai-launcher-emblem {
     animation: bs-ai-heartbeat 2.7s ease-in-out infinite;
   }
   .bs-ai-root .bs-ai-launcher-face::after {
@@ -125,12 +128,6 @@ a{color:#345346;text-underline-offset:.18em}a:hover{text-decoration-thickness:2p
     animation:none;transform:scale(1.025);
   }
   .bs-ai-root .bs-ai-launcher:active .bs-ai-launcher-face {transform:scale(.96);}
-  .bs-ai-root--open .bs-ai-launcher-face,
-  .bs-ai-root--open .bs-ai-launcher-emblem,
-  .bs-ai-root--open .bs-ai-launcher-star,
-  .bs-ai-root--open .bs-ai-launcher-face::after {animation:none!important;transform:none!important;}
-  .bs-ai-root--open .bs-ai-launcher-face::after {opacity:0;}
-  .bs-ai-root--open .bs-ai-launcher-star {opacity:0;}
   .bs-ai-root .bs-ai-panel {
     pointer-events: auto;
     position: absolute;
@@ -157,18 +154,6 @@ a{color:#345346;text-underline-offset:.18em}a:hover{text-decoration-thickness:2p
     flex: 0 0 auto;
     background: linear-gradient(118deg, #f2f4f1, #ebeee9 69%, #edf0ec);
     border-bottom: 1px solid #d6dcd3;
-  }
-  .bs-ai-root .bs-ai-header-icon {
-    flex: 0 0 44px;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 1.5px dashed #708772;
-    border-radius: 15px;
-    background: #fbfbfa;
-    color: #637865;
-    font-size: 25px;
   }
   .bs-ai-root .bs-ai-title-block { min-width: 0; flex: 1; display: flex; flex-direction: column; }
   .bs-ai-root .bs-ai-title {
@@ -485,7 +470,6 @@ a{color:#345346;text-underline-offset:.18em}a:hover{text-decoration-thickness:2p
   .bs-ai-root .bs-ai-dock .bs-ai-launcher:active .bs-ai-launcher-face {
     animation:none;transform:translateY(var(--bs-reading-offset,0px));transition:none;
   }
-  .bs-ai-root--open .bs-ai-dock :is(.bs-ai-launcher-face,.bs-ai-guide-face) {transform:none!important;}
   .bs-ai-root .bs-ai-guide-hint {bottom:calc(100% + 11px);transform:none;transition:opacity .6s ease,visibility 0s linear .6s;}
   .bs-ai-root .bs-ai-guide-hint.is-visible {transform:none;transition:opacity .4s ease,visibility 0s;}
   .bs-ai-root .bs-ai-reset {flex-shrink:0;white-space:nowrap;border:1px solid #acb5a8;border-radius:8px;background:#fafaf6;color:#475149;font-size:11px;font-weight:650;min-height:36px;padding:6px 7px;}
@@ -1247,7 +1231,7 @@ a{color:#345346;text-underline-offset:.18em}a:hover{text-decoration-thickness:2p
     panel.hidden = true;
 
     const header = element("div", "bs-ai-header");
-    const headerIcon = element("span", "bs-ai-header-icon", "✦");
+    const headerIcon = element("span", "bs-ai-header-icon", "♥");
     headerIcon.setAttribute("aria-hidden", "true");
     const titleBlock = element("div", "bs-ai-title-block");
     titleBlock.append(
@@ -1356,8 +1340,9 @@ a{color:#345346;text-underline-offset:.18em}a:hover{text-decoration-thickness:2p
     let motionFrame = null, lastMotionFrame = null, motionElapsed = 0;
     let motionHover = matchMedia("(hover: hover)").matches && dock.matches(":hover");
     function updateMotion() {
-      const enabled = panel.hidden && !motionPreference.matches;
-      const paused = !enabled || document.hidden || motionHover || !!dock.querySelector(":focus-visible");
+      const enabled = !motionPreference.matches;
+      const paused = !enabled || document.hidden ||
+        (panel.hidden && (motionHover || !!dock.querySelector(":focus-visible")));
       if (paused) {
         if (motionFrame !== null) cancelAnimationFrame(motionFrame);
         motionFrame = null;

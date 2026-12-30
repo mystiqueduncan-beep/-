@@ -242,6 +242,37 @@ try:
     expect(page.locator(".bs-ai-launcher")).to_be_visible()
     expect(page.locator(".bs-ai-calculator")).to_have_count(0)
     context.close()
+   # Only the painted capsule floats. Opening the panel must keep all four effects.
+   for w,h,path in ((390,844,"trend.html"),(1440,900,"index.html")):
+    context=browser.new_context(viewport={"width":w,"height":h},has_touch=w<900,reduced_motion="no-preference")
+    page=context.new_page();page.route("https://**/*",lambda r:r.abort())
+    page.goto(base+path,wait_until="domcontentloaded")
+    launcher=page.locator(".bs-ai-launcher")
+    launcher.click()
+    expect(page.locator(".bs-ai-panel")).to_be_visible()
+    expect(page.locator(".bs-ai-header-icon")).to_have_text("♥")
+    expect(launcher.locator(".bs-ai-launcher-emblem")).to_have_text("♥")
+    assert launcher.evaluate("""e=>{
+      const face=e.querySelector('.bs-ai-launcher-face');
+      const stars=e.querySelectorAll('.bs-ai-launcher-star');
+      return getComputedStyle(face,'::after').animationName==='bs-ai-halo' &&
+        getComputedStyle(e.querySelector('.bs-ai-launcher-emblem')).animationName==='bs-ai-heartbeat' &&
+        stars.length===2 && [...stars].every(s=>getComputedStyle(s).animationName==='bs-ai-star');
+    }"""),(engine.name,w,"open launcher effects")
+    page.wait_for_timeout(400)
+    spans=launcher.evaluate("""async e=>{
+      const nodes=[e.querySelector('.bs-ai-launcher-face'),e,document.querySelector('.bs-ai-panel')];
+      const samples=nodes.map(()=>[]);
+      for(let i=0;i<20;i++){
+        nodes.forEach((n,j)=>samples[j].push(n.getBoundingClientRect().top));
+        await new Promise(resolve=>setTimeout(resolve,100));
+      }
+      return samples.map(a=>Math.max(...a)-Math.min(...a));
+    }""")
+    assert 2 < spans[0] <= 6.1 and max(spans[1:]) < .5,(engine.name,w,spans)
+    page.locator(".bs-ai-close").click()
+    expect(launcher).to_have_attribute("aria-expanded","false")
+    context.close()
    browser.close()
 finally:
  srv.shutdown()
