@@ -79,7 +79,7 @@ def test(browser, profile, vendors, full):
     page.on("request", lambda request: requests.append(request.url))
     page.route("**/*", lambda route: route.abort())
     page.route(URL, lambda route: route.fulfill(content_type="text/html; charset=utf-8", body=HTML))
-    local_assets={URL.rsplit("/",1)[0]+"/assets/"+name:ROOT/"assets"/name.split("?",1)[0] for name in ("favicon-a1-20261230.ico","ai-assistant.css?v=20261229-single-dock","ai-assistant.css?v=20261229-single-dock&muted=20261229","ai-assistant.js?v=20261231-career-learning","portfolio-site-controls.css?v=20261229-brand","portfolio-site-controls.css?v=20261229-brand&muted=20261229")}
+    local_assets={URL.rsplit("/",1)[0]+"/assets/"+name:ROOT/"assets"/name.split("?",1)[0] for name in ("favicon-a1-20261230.ico","ai-assistant.css?v=20261229-single-dock","ai-assistant.css?v=20261229-single-dock&muted=20261229","ai-assistant.js?v=20261231-career-faq","portfolio-site-controls.css?v=20261229-brand","portfolio-site-controls.css?v=20261229-brand&muted=20261229")}
     def fulfill_local(route):
         path=local_assets[route.request.url]
         route.fulfill(content_type={".css":"text/css",".js":"application/javascript",".ico":"image/x-icon"}[path.suffix],body=path.read_bytes())

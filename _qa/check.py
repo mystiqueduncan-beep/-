@@ -387,7 +387,7 @@ for name in ('index.html','trend.html','contact.html','calculator.html','dashboa
   errors.append(name+': inconsistent common navigation')
  if layout.count('class="portfolio-back-to-top__link"')!=1 or 'href="#top" class="portfolio-back-to-top__link"' not in layout:
   errors.append(name+': missing common return-to-top')
- if 'assets/ai-assistant.js?v=20261231-career-learning' not in layout or 'assets/ai-assistant.css?v=20261229-single-dock' not in layout or 'assets/portfolio-site-controls.css?v=20261229-brand' not in layout:
+ if 'assets/ai-assistant.js?v=20261231-career-faq' not in layout or 'assets/ai-assistant.css?v=20261229-single-dock' not in layout or 'assets/portfolio-site-controls.css?v=20261229-brand' not in layout:
   errors.append(name+': missing common controls')
  if 'data-keycap-marquee' in layout:
   errors.append(name+': obsolete duplicated chapter strip')
@@ -405,6 +405,7 @@ if re.search(r'<section\b[^>]*id="competencies"',home):
 if '<nav class="lp-index"' in contact_source:errors.append('about: removed secondary section shortcuts still present')
 positions=[contact_source.find('id="'+k+'"') for k in ('education','competencies','career','contact-methods')]
 if min(positions)<0 or positions!=sorted(positions):errors.append('about: approved section order missing')
+if 'id="career-goals"' in contact_source or '職涯與學習方向' in contact_source or '作品中的數位工具應用' in contact_source:errors.append('about: removed career/learning block reappeared')
 if '<div class="candidate-specs-box">' in contact_source or '<p class="candidate-intro-lead">' in contact_source:errors.append('about: removed profile blocks reappeared')
 if len(re.findall(r'<section\b[^>]*id="competencies"',contact_source))!=1:errors.append('about: expected one competencies section')
 # Verify all visible version-switch and contact-link labels are consistent.
