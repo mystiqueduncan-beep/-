@@ -97,6 +97,37 @@ test("follow-ups and independent topic changes",()=>{
   check("那康是美呢","OPENPOINT","trend#competition",check("工作經歷","築心","contact#career"));
   check("損益兩平怎麼算","邊際貢獻","calculator",["dashboard"]);
 });
+test("natural work-list, custom calculator inputs and related financial periods",()=>{
+  for (const question of ["你有什麼專案作品？","你做了哪些專案？","你完成了什麼作品？"]) {
+    const r=answerFor(question,{topics:[]});
+    for (const title of ["藥妝市場研究","線上損益試算","企業財務分析","互動式商務策略提案"]) assert.ok(r.answer.includes(title),r.answer);
+    check(question,"四項作品","home#research");
+  }
+  for (const question of ["我想把固定成本調成十萬，要賣幾件？","固定成本10萬元要賣幾件？","如果售價改成200元呢？"]) {
+    const r=answerFor(question,{topics:["calcDefaults"]});
+    assert.ok(r.answer.includes("自訂試算條件"),r.answer);
+    assert.ok(!r.answer.includes("1,334"),r.answer);
+    assert.equal(r.links[0][1],"calculator");
+  }
+  check("試算預設條件","1,334 件","calculator");
+  const conversation={topics:[]};
+  function ask(question) {
+    const r=answerFor(question,conversation);
+    if(!r.keepContext) Object.assign(conversation,{topics:r.topics,financialYear:r.financialYear||null,pendingQuarter:r.pendingQuarter||null});
+    return r;
+  }
+  assert.match(ask("佑全2025年第二季的營收").answer,/2025 Q2.*816,840/);
+  assert.match(ask("那第四季呢？").answer,/2025 Q4.*817,542/);
+  assert.match(ask("那2024年呢？").answer,/3,269,204/);
+  assert.match(ask("那第一季呢？").answer,/2024 Q1.*818,097/);
+  assert.match(ask("2025年臺灣藥妝市場營收是多少？").answer,/2,160 億元/);
+  assert.doesNotMatch(ask("那第四季呢？").answer,/佑全 2024 Q4/);
+  assert.match(ask("佑全第四季財報").answer,/2024 年還是 2025 年/);
+  assert.match(ask("2025年").answer,/2025 Q4.*817,542/);
+  assert.match(ask("那2027年呢？").answer,/沒有該年度/);
+  assert.match(ask("你做了哪些專案？").answer,/四項作品/);
+  assert.equal(conversation.financialYear,null);
+});
 test("explicit financial subjects outrank metric keywords and previous topics",()=>{
   check("2025 年臺灣藥妝市場的毛利率是多少？","沒有提供全產業毛利率","trend#market");
   check("松本清 2025 年營益率多少？","沒有公開該品牌","trend#competition");

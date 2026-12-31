@@ -190,6 +190,18 @@ try:
                     assert '戰情室' not in latest.inner_text()
                     expect(latest.locator('a')).to_have_attribute('href',target)
                     assert latest.locator('a').count()==1
+                for question, value, target in [
+                    ("你做了哪些專案？","四項作品","index.html#research"),
+                    ("佑全2025年第二季的營收","2025 Q2","dashboard.html#table-title"),
+                    ("那第四季呢？","817,542","dashboard.html#table-title"),
+                    ("我想把固定成本調成十萬，要賣幾件？","自訂試算條件","calculator.html"),
+                ]:
+                    prompt.fill(question);prompt.press('Enter')
+                    latest=page.locator('.bs-ai-message--bot').last
+                    expect(latest).to_contain_text(value)
+                    expect(latest.locator('a')).to_have_attribute('href',target)
+                    assert latest.locator('a').count()==1
+                    if "固定成本" in question: assert "1,334" not in latest.inner_text()
                 assert not errors,(engine,width,errors)
                 context.close()
             limited=browser.new_context(viewport={"width":390,"height":844},reduced_motion='reduce')
