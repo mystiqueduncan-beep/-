@@ -387,7 +387,7 @@ for name in ('index.html','trend.html','contact.html','calculator.html','dashboa
   errors.append(name+': inconsistent common navigation')
  if layout.count('class="portfolio-back-to-top__link"')!=1 or 'href="#top" class="portfolio-back-to-top__link"' not in layout:
   errors.append(name+': missing common return-to-top')
- if 'assets/ai-assistant.js?v=20261229-current-hints' not in layout or 'assets/ai-assistant.css?v=20261229-single-dock' not in layout or 'assets/portfolio-site-controls.css?v=20261229-brand' not in layout:
+ if 'assets/ai-assistant.js?v=20261231-career-learning' not in layout or 'assets/ai-assistant.css?v=20261229-single-dock' not in layout or 'assets/portfolio-site-controls.css?v=20261229-brand' not in layout:
   errors.append(name+': missing common controls')
  if 'data-keycap-marquee' in layout:
   errors.append(name+': obsolete duplicated chapter strip')
