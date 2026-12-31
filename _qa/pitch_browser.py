@@ -62,6 +62,13 @@ try:
         page.goto(base+'pitch.html#slide-3')
         page.locator('#chart-box.ready').wait_for(timeout=20000)
         assert page.evaluate('Chart.getChart("trends").data.datasets[0].data.length')==8
+        # Printed chart must stay inside its grid column even after the explicit
+        # beforeprint resize; otherwise it covers the right-hand insight text.
+        page.emulate_media(media="print")
+        page.evaluate('() => window.dispatchEvent(new Event("beforeprint"))')
+        canvas=page.locator('#trends').bounding_box()
+        frame=page.locator('.chart-frame').bounding_box()
+        assert canvas['x']+canvas['width']<=frame['x']+frame['width']+1
         pdf=page.pdf(prefer_css_page_size=True,print_background=True)
         assert len(re.findall(rb'/Type\s*/Page\b',pdf))==6
         browser.close()
