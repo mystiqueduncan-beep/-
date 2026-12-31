@@ -43,6 +43,11 @@ def restore_about_layout(name, html):
     return html
 
 def restore_signature_palette(name, html):
+    # Reverse only the explicit career section and shared cache-key additions.
+    final_review=json.loads(Path(__file__).with_name("final-review-approved.json").read_text(encoding="utf-8"))
+    for prior,current in reversed(final_review.get(name, [])):
+        assert html.count(current)==1,(name,"approved final-review fragment")
+        html=html.replace(current,prior,1)
     # Reverse only the user-approved A1 favicon metadata, before positional locks.
     favicon_changes=json.loads(Path(__file__).with_name("favicon-a1-approved.json").read_text(encoding="utf-8"))
     if name in favicon_changes:

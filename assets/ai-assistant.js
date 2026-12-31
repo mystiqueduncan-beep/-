@@ -177,7 +177,7 @@
   knowledge.growthComparison={answer:"2025 年藥妝業營業額 2,160 億元、年增 1.3%，整體零售則年減 0.2%；2026 年 1–11 月藥妝累計初估 2,049 億元、年增 4.2%，同期整體零售年增 4.8%；11 月藥妝年減 1.5%。",links:[["查看市場走勢","trend","market"]]};
   knowledge.conclusion={answer:"藥妝市場仍擴大但成長率放緩，不等於美妝需求同步成長。部分保養品檔期銷售轉弱；價格及成分、購物體驗及跨境選擇可作為通路比較維度。各資料口徑不同。",links:[["閱讀研究結論","trend","conclusion"]]};
   Object.assign(knowledge, {
-    careerTarget:{answer:"這是個人作品集，未指定應徵公司或職位。「關於我」呈現工作經歷與管理能力。",links:[["查看關於我","contact","career"]]},
+    careerTarget:{answer:"目前尚未鎖定特定職位，先強化數據分析與管理能力，結合既有門市營運經驗，透過企管學習與作品實作探索未來職涯方向。",links:[["查看職涯與學習方向","contact","career-goals"]]},
     currentJob:{answer:"網站列出 Tomod’s、築心動物醫院及 Levi’s 的過往經歷，未載明目前任職單位。",links:[["查看工作經歷","contact","career"]]},
     inventory:{answer:"門市營運能力包括定期盤點、缺貨查補及退換貨流程；這些是公開的管理能力，並非研究頁的執行方案。",links:knowledge.skills.links},
     revenueCost:{answer:"門市店長統整營收、追蹤營業目標，定期檢視耗損與消耗品等營運成本。",links:knowledge.skills.links},
@@ -361,7 +361,7 @@
       if (/敏感度|變動10|變動百分之十/.test(value)) return combine(["calcSensitivity"]);
       return combine(["calculator"]);
     }
-    if (/應徵|職涯目標|求職|區域經理|區域營運經理|目標職位|下一份工作|想去哪工作/.test(value)) return combine(["careerTarget"]);
+    if (/應徵|職涯|未來.*(?:方向|目標|工作|發展)|學習方向|求職|區域經理|區域營運經理|目標職位|下一份工作|想去哪工作/.test(value)) return combine(["careerTarget"]);
     if (/現在.*(?:工作|任職|上班)|目前.*(?:工作|任職|上班)|現職/.test(value)) return combine(["currentJob"]);
     if (/精選作品|專案有哪些|有哪些專案|專案有什麼|作品有哪些|作品有什麼|作品集有什麼|有哪些作品|三項作品|三個作品|四項作品|四個作品|網站.*(?:內容|功能|介紹|介紹什麼|主要是什麼)|作品集.*做什麼/.test(value) || /^(作品集|作品|網站|專案有哪些)$/.test(value)) return combine(["motivation"]);
     if (/^(?:請問)?(?:你|黃博詩)?(?:個人資料|個人資訊|關於我|居住區域|住哪裡|住在哪裡|在哪個地區)(?:呢|嗎)?$/.test(value)) return combine(["region"]);
