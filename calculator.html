@@ -781,7 +781,7 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
   }
 }
 @keyframes bs-ai-response-reveal {from{opacity:.45}to{opacity:1}}
-</style><script data-single-tag="PHNjcmlwdCBzcmM9ImFzc2V0cy9haS1hc3Npc3RhbnQuanM/dj0yMDI2MTIzMS1jYXJlZXItZmFxIiBkZWZlcj48L3NjcmlwdD4=" data-source="assets/ai-assistant.js?v=20261231-career-faq">document.addEventListener("DOMContentLoaded", () => {
+</style><script data-single-tag="PHNjcmlwdCBzcmM9ImFzc2V0cy9haS1hc3Npc3RhbnQuanM/dj0yMDI3MDEwMS1uYXR1cmFsLXFhIiBkZWZlcj48L3NjcmlwdD4=" data-source="assets/ai-assistant.js?v=20270101-natural-qa">document.addEventListener("DOMContentLoaded", () => {
 /* Portfolio AI guide: entirely local, portfolio guide for GitHub Pages.
  * No external service, API key, analytics or user-message transmission. Only
  * reminder timing and phrase history use tab-local session storage.
@@ -1098,7 +1098,7 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
       (previous==="yourchance" && /^(那|所以|接著|請問|它|這家)?(?:20[0-9]{2}年?)?(?:毛利率|營益率|獲利率|稅後淨利|財報|營收|營業額)/.test(value));
     const dashboardSubject = dashboardCompany || /戰情室|財務分析|財報分析|財務看板|bidashboard/.test(value);
     const industrySubject = /市場研究|藥[妝粧](?:零售|產業|市場|業)|(?:臺灣|台灣).*藥[妝粧]|市場(?:規模|營收|營業額|成長|毛利率|營益率)|整體零售|產業(?:營收|營業額|毛利率|營益率)|藥品、?醫療用品及化[妝粧]品零售業/.test(value);
-    const calculatorSubject = /損益|打平|試算|邊際貢獻|安全邊際|固定成本|變動成本|敏感度|break.?even/.test(value);
+    const calculatorSubject = /損益|打平|試算|邊際貢獻|安全邊際|固定成本|變動成本|敏感度|break.?even|(?:售價|銷量)(?:調成|調整為|改成|改為|設定為|變成|提高到|降低到)/.test(value);
     const financialMeasure = /毛利率|營益率|獲利率|淨利率|稅後淨利|營業毛利|營業利益|利潤率|盈餘|財報|獲利|營收|營業額|收入|年增率|成長率|市[占佔]率/.test(value);
     const profitMeasure = /毛利率|營益率|獲利率|淨利率|稅後淨利|營業毛利|營業利益|利潤率|盈餘|財報|獲利|利潤|毛利|淨利|淨益/.test(value);
     const brandContext = ["matsukiyo","matsukiyoCompetition","tomodsBrand","watsons","cosmed","competition","poya","jpmed","satudora","greattree","tintin","yourchance","medfirst"].includes(previous);
@@ -1117,29 +1117,40 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
     const industryFinance = !dashboardSubject && !calculatorSubject && (industrySubject || (marketContext && financialFollow));
     if (industryFinance && profitMeasure) return {...combine(["growthComparison"]),answer:"藥妝市場研究提供營業額、成長率、商品結構與通路等統計，沒有提供全產業毛利率、營益率或獲利金額。"};
     if (/^(?:請)?(?:介紹|看看|查看|前往|開啟)?(?:市場研究|專題研究)(?:是什麼|介紹|嗎)?$/.test(value)) return combine(["research"]);
-    const linkedDashboard = previous.startsWith("dashboard") && /^(那|所以|接著|這|剛剛|請問)?(20[0-9]{2}|毛利率|營益率|營收|稅後|資料|來源|匯入|怎麼算)/.test(value);
+    // Only inherit the company/period on a genuinely related follow-up.
+    // An explicit new subject (industry, another company, or calculator) wins.
+    const relatedPeriod = /^(?:那|所以|接著|請問|想看|我想看)?(?:20[0-9]{2}年?)?(?:第?[一二三四1234]季|q[1-4])(?:的)?(?:財報|營收|營業額|毛利率|營益率|稅後淨利|營業利益|淨利|獲利)?(?:呢|嗎|是多少|多少)?$/.test(value);
+    const linkedDashboard = previous.startsWith("dashboard") && !industrySubject && !calculatorSubject && !brandTopics.length &&
+      (relatedPeriod || /^(那|所以|接著|這|剛剛|請問)?(20[0-9]{2}|毛利率|營益率|營收|稅後|資料|來源|匯入|怎麼算)/.test(value));
     const explicitDashboard = dashboardSubject || /財報|營益率|毛利率|稅後淨利|營業毛利|營業利益|csv|xlsx|excel|樞紐|匯入本公司/.test(value);
     if (/毛利率|獲利率/.test(value) && /店長|門市|工作|管理能力/.test(value) && !/佑全|戰情室|財務分析|財報|6929/.test(value)) return {...combine(["revenueCost"]),answer:"關於我記載營收與成本檢視、耗損及日常成本控管，但沒有公開個別門市毛利率或改善數值。"};
     if (dashboardSubject || (!industryFinance && !calculatorSubject && (explicitDashboard || linkedDashboard))) {
       if (/匯入|上傳|下載.*範本|csv|xlsx|excel|內部資料/.test(value)) return combine(["dashboardImport"]);
       if (/來源|出處|哪來|哪裡來|依據/.test(value)) return combine(["dashboardSources"]);
-      const year = value.match(/20[0-9]{2}/)?.[0];
-      if (year && !["2024","2025"].includes(year)) return {...combine(["dashboard"]),answer:"財務分析頁的公開示範只提供 2024、2025 年八季資料，沒有該年度的公開數值。"};
+      const mentionedYear = value.match(/20[0-9]{2}/)?.[0];
+      if (mentionedYear && !["2024","2025"].includes(mentionedYear)) return {...combine(["dashboard"]),answer:"財務分析頁的公開示範只提供 2024、2025 年八季資料，沒有該年度的公開數值。"};
       const quarter = value.match(/(?:第)?([一二三四1234])季|q([1-4])/);
-      if (year && quarter) {
-        const q = Number(quarter[2] || ({"一":1,"二":2,"三":3,"四":4}[quarter[1]] || quarter[1]));
+      const q = quarter ? Number(quarter[2] || ({"一":1,"二":2,"三":3,"四":4}[quarter[1]] || quarter[1])) :
+        linkedDashboard && mentionedYear && !/全年|年度合計|全年度/.test(value) ? context.pendingQuarter : null;
+      const year = mentionedYear || (q && linkedDashboard ? (context.financialYear || previous.match(/^dashboard(202[45])$/)?.[1]) : null);
+      if (year && q) {
         const row = [[2024,1,818097,295419,11839,10807],[2024,2,823878,278266,-7190,-3295],[2024,3,812587,269211,-23106,-20888],[2024,4,814642,261014,-31554,-33800],[2025,1,797872,269579,-11244,-12425],[2025,2,816840,274236,-4885,-6660],[2025,3,789549,263583,-23416,-26241],[2025,4,817542,260643,-28479,-27886]].find(r=>r[0]===Number(year)&&r[1]===q);
         const [,,revenue,gross,operating,net]=row, fmt=n=>n.toLocaleString("en-US");
-        return {...combine(["dashboardSummary"]),answer:`佑全 ${year} Q${q} 公開個別財報營收 ${fmt(revenue)} 仟元、營業毛利 ${fmt(gross)} 仟元、營業利益 ${fmt(operating)} 仟元、稅後淨利 ${fmt(net)} 仟元，毛利率 ${(gross/revenue*100).toFixed(2)}%、營益率 ${(operating/revenue*100).toFixed(2)}%。`};
+        return {...combine(["dashboardSummary"]),financialYear:year,answer:`佑全 ${year} Q${q} 公開個別財報營收 ${fmt(revenue)} 仟元、營業毛利 ${fmt(gross)} 仟元、營業利益 ${fmt(operating)} 仟元、稅後淨利 ${fmt(net)} 仟元，毛利率 ${(gross/revenue*100).toFixed(2)}%、營益率 ${(operating/revenue*100).toFixed(2)}%。`};
       }
-      if (quarter && !year) return {answer:"你想看 2024 年還是 2025 年的這一季財報？",links:[],topics:["dashboard"]};
-      if (/2024|2025/.test(value) && !/2024.*2025|2025.*2024/.test(value)) return combine([/2024/.test(value)?"dashboard2024":"dashboard2025"]);
+      if (q && !year) return {answer:"你想看 2024 年還是 2025 年的這一季財報？",links:[],topics:["dashboard"],pendingQuarter:q};
+      if (/2024|2025/.test(value) && !/2024.*2025|2025.*2024/.test(value)) return {...combine([/2024/.test(value)?"dashboard2024":"dashboard2025"]),financialYear:mentionedYear};
       if (/毛利率|營益率|獲利率/.test(value)) return combine(["dashboardRates"]);
       if (/合計|總營收|收入|稅後|獲利多少|營業毛利|營業利益/.test(value)) return combine(["dashboardSummary"]);
       return combine(["dashboard"]);
     }
-    if (/損益|打平|試算|邊際貢獻|安全邊際|固定成本|變動成本|敏感度|break.?even/.test(value) ||
-        (previous.startsWith("calc") && /^(那|所以|請問)?(預設|成本|售價|銷量|利潤|獲利)/.test(value))) {
+    if (calculatorSubject ||
+        (previous.startsWith("calc") && /^(?:那|所以|請問|如果|假設|若)?(?:預設|成本|固定成本|變動成本|售價|銷量|利潤|獲利)/.test(value))) {
+      const customConditions = /(?:調成|調整為|改成|改為|設定為|變成|提高到|降低到|如果|假設|若|以我的|自訂|目前輸入|現在輸入)/.test(value) ||
+        /(?:固定成本|變動成本|售價|銷量)(?:是|為|等於|大約|約|設定)?(?:[0-9]+|[零一二三四五六七八九十百千萬兩]+)(?:元|塊|萬|件)?/.test(value);
+      if (customConditions && !/預設條件是什麼|預設值是多少/.test(value)) {
+        return {...combine(["calculator"]),answer:"這是自訂試算條件。請在線上損益試算輸入你的售價、單位變動成本、每月固定成本與銷量，即可看到正確的損益兩平件數及預估獲利；不能直接套用預設結果。"};
+      }
       if (/預設|幾件|多少件|多少錢|多少元|獲利多少|一個月賺|每月賺|條件/.test(value) && !/怎麼算|公式|如果/.test(value)) return combine(["calcDefaults"]);
       if (/安全邊際|邊際貢獻/.test(value)) return combine(["calcMargin"]);
       if (/敏感度|變動10|變動百分之十/.test(value)) return combine(["calcSensitivity"]);
@@ -1147,7 +1158,7 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
     }
     if (/應徵|職涯|未來.*(?:方向|目標|工作|發展)|學習方向|求職|區域經理|區域營運經理|目標職位|下一份工作|想去哪工作/.test(value)) return combine(["careerTarget"]);
     if (/現在.*(?:工作|任職|上班)|目前.*(?:工作|任職|上班)|現職/.test(value)) return combine(["currentJob"]);
-    if (/精選作品|專案有哪些|有哪些專案|專案有什麼|作品有哪些|作品有什麼|作品集有什麼|有哪些作品|三項作品|三個作品|四項作品|四個作品|網站.*(?:內容|功能|介紹|介紹什麼|主要是什麼)|作品集.*做什麼/.test(value) || /^(作品集|作品|網站|專案有哪些)$/.test(value)) return combine(["motivation"]);
+    if (/精選作品|專案有哪些|有哪些專案|專案有什麼|作品有哪些|作品有什麼|作品集有什麼|有哪些作品|(?:做了?|完成了?|製作了?|有)(?:哪些|哪幾個|什麼|甚麼)(?:專案作品|專案|作品)|三項作品|三個作品|四項作品|四個作品|網站.*(?:內容|功能|介紹|介紹什麼|主要是什麼)|作品集.*做什麼/.test(value) || /^(作品集|作品|網站|專案有哪些)$/.test(value)) return combine(["motivation"]);
     if (/^(?:請問)?(?:你|黃博詩)?(?:個人資料|個人資訊|關於我|居住區域|住哪裡|住在哪裡|在哪個地區)(?:呢|嗎)?$/.test(value)) return combine(["region"]);
     if (/使用者|訪客/.test(value) && /電話|信箱|地址/.test(value)) return {answer:"本站不提供訪客的私人資訊；小助手僅依作品集的公開內容回答。",links:[],topics:[]};
     if (/問卷|調查/.test(value) && /樣本|調查期間|受訪|多少人|幾人|幾份|對象/.test(value)) return combine(["survey"]);
@@ -1760,7 +1771,11 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
         typing.remove();
         const response = quickTopic ? combine([quickTopic]) : answerFor(question,conversation);
         const topics=response.topics||[];
-        if (!response.keepContext) conversation.topics = topics;
+        if (!response.keepContext) {
+          conversation.topics = topics;
+          conversation.financialYear = response.financialYear || null;
+          conversation.pendingQuarter = response.pendingQuarter || null;
+        }
         const reply = message("bot", response.answer, response.links);
         if (!motionPreference.matches) reply.classList.add("bs-ai-message--revealed");
         setBusy(false);
