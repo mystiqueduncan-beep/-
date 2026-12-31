@@ -40,8 +40,8 @@ try:
                 assert page.locator('#career .career-entry-card').count()==3
                 assert page.locator('#career,#competencies,#education,#contact-methods').evaluate_all("(els)=>els.map(x=>x.id)")==["education","competencies","career","contact-methods"]
                 assert page.locator('#competencies .editorial-card').count()==4
-                expect(page.locator("#career-goals")).to_contain_text("尚未鎖定特定職位")
-                assert page.locator("#career-goals a").count()==4
+                expect(page.locator("#career-goals")).to_have_count(0)
+                expect(page.get_by_role("heading",name="職涯與學習方向")).to_have_count(0)
                 assert page.locator('#contact-methods .method-card').count()==3
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
                 page.locator('nav.lp-nav a[href="dashboard.html"]').click()
@@ -158,7 +158,7 @@ try:
                     ("佑全財報","6929","dashboard.html"),
                     ("損益兩平怎麼算？","邊際貢獻","calculator.html"),
                     ("核心管理能力","四項核心管理能力","contact.html#competencies"),
-                    ("你未來的職涯目標是什麼？","強化數據分析與管理能力","contact.html#career-goals"),
+                    ("你未來的職涯目標是什麼？","尚未設定特定職涯目標","contact.html#education"),
                     ("你有哪些作品？","四項作品","index.html#research"),
                     ("互動式商務策略提案","示範目標","pitch.html#slide-1"),
                     ("策略提案的行動方案","Q1","pitch.html#slide-5"),

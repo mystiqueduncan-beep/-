@@ -43,7 +43,7 @@ def restore_about_layout(name, html):
     return html
 
 def restore_signature_palette(name, html):
-    # Reverse only the explicit career section and shared cache-key additions.
+    # Reverse only the approved shared assistant cache key; the career section was removed.
     final_review=json.loads(Path(__file__).with_name("final-review-approved.json").read_text(encoding="utf-8"))
     for prior,current in reversed(final_review.get(name, [])):
         assert html.count(current)==1,(name,"approved final-review fragment")
