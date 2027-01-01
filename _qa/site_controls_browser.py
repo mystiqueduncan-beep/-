@@ -123,23 +123,31 @@ try:
     context.close()
    # Force a current, known reminder via ordinary session-local reminder state.
    # The widget uses its real scheduling and UI, never a fake DOM or simulated answer.
-   for w,h in ((1440,900),(390,844)):
+   for w,h,target,phrase,question,answer,link_label,anchor in (
+       (1440,900,"productMix","想看看商品銷售結構嗎？","2025 年商品銷售結構","48.2%","查看商品結構圖","product-mix-chart"),
+       (390,844,"productMix","想看看商品銷售結構嗎？","2025 年商品銷售結構","48.2%","查看商品結構圖","product-mix-chart"),
+       (1440,900,"productTechnology","想了解商品技術嗎？","商品與技術趨勢","成品試驗","查看商品與配方技術","product-technology"),
+       (390,844,"international","想看看國際市場嗎？","國際市場觀察","Ulta","查看國際市場觀察","international")):
     context=browser.new_context(viewport={"width":w,"height":h},has_touch=w<900,reduced_motion="reduce")
     page=context.new_page();page.route("https://**/*",lambda r:r.abort())
-    page.add_init_script("""(()=>{try{sessionStorage.setItem('bs-ai-guide-timing-v1',JSON.stringify({seen:true,nextAt:Date.now()+1500,last:'',lastTarget:'',used:[],usedTargets:['introduction','motivation','skills','experience','research','industryBackground','market','competition','consumerDecisions','conclusion','sources','calculator','dashboard','pitch','education','contact']}))}catch(e){}})()""")
+    # Mark every other current reminder used so that the real widget offers the requested topic.
+    targets=['introduction','motivation','skills','experience','research','industryBackground','market','productMix','productTechnology','international','competition','consumerDecisions','conclusion','sources','calculator','dashboard','pitch','education','contact']
+    used=[t for t in targets if t!=target]
+    import json
+    page.add_init_script("""(()=>{try{sessionStorage.setItem('bs-ai-guide-timing-v1',JSON.stringify({seen:true,nextAt:Date.now()+1500,last:'',lastTarget:'',used:[],usedTargets:"""+json.dumps(used)+"""}))}catch(e){}})()""")
     page.goto(base+"calculator.html")
     hint=page.locator(".bs-ai-guide-hint")
     expect(hint).to_have_class("bs-ai-guide-hint is-visible",timeout=15000)
-    expect(hint).to_have_attribute("data-target","productMix")
-    expect(hint.locator(".bs-ai-guide-hint-text")).to_have_text("想看看商品銷售結構嗎？")
+    expect(hint).to_have_attribute("data-target",target)
+    expect(hint.locator(".bs-ai-guide-hint-text")).to_have_text(phrase)
     assert hint.evaluate("""e=>{const r=e.getBoundingClientRect(),a=document.querySelector('.bs-ai-launcher').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.bottom<=a.top+2&&r.top>=0}"""),(engine.name,w,"reminder geometry")
     hint.click();expect(page.locator(".bs-ai-panel")).to_be_visible()
     prompt=page.get_by_role("textbox",name="輸入作品集相關問題")
-    prompt.fill("2025 年商品銷售結構");prompt.press("Enter")
-    expect(page.get_by_role("log")).to_contain_text("48.2%")
-    link=page.get_by_role("link",name="查看商品結構圖")
-    expect(link).to_have_attribute("href","trend.html#product-mix-chart")
-    link.click();expect(page).to_have_url(base+"trend.html#product-mix-chart")
+    prompt.fill(question);prompt.press("Enter")
+    expect(page.get_by_role("log")).to_contain_text(answer)
+    link=page.get_by_role("link",name=link_label)
+    expect(link).to_have_attribute("href","trend.html#"+anchor)
+    link.click();expect(page).to_have_url(base+"trend.html#"+anchor)
     context.close()
    # Observe each actual DOM animation frame from document startup. A future
    # segment cannot appear before the pen reaches it: every intermediate path
