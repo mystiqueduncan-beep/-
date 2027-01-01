@@ -36,7 +36,7 @@ try:
       expect(page.locator("#competencies .lp-meta [lang=ja]")).to_have_text("マネジメントの中核スキル")
       expect(page.locator(".final-contact .lp-meta [lang=ja]")).to_have_text("連絡先")
      if name=="trend.html":
-      expect(page.locator(".hero [lang=ja]")).to_contain_text("台湾のドラッグストア・美容消費市場調査")
+      expect(page.locator(".hero [lang=ja]")).to_contain_text("台湾のドラッグストア・美容産業調査")
      if name=="dashboard.html":
       expect(page.locator(".subtitle [lang=ja]")).to_have_text(["財務分析","四半期業績概要","四半期財務比較"])
      if name=="pitch.html":
