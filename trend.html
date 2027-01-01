@@ -1262,17 +1262,29 @@ body.page-trend .inline-research-viz :is(.viz-ring-value,.viz-channel-value){opa
     if(years.length>2)return {answer:"財務分析僅提供 2024 與 2025 年，請指定欲比較的期間。",links:[],topics:["dashboard"]};
     const newYear=years[0];
     const rememberedYear=Number(context.financialYear||0);
-    const year=newYear||((qs.length||linkedDashboard&&metric>=0)&&rememberedYear?rememberedYear:0);
-    if(!qs.length&&newYear&&linkedDashboard&&context.pendingQuarter&&!/全年|全年度|年度合計/.test(value))qs=[context.pendingQuarter];
-    if(!qs.length&&!newYear&&linkedDashboard&&metric>=0&&context.financialQuarters?.length)qs=context.financialQuarters.slice();
+    const year=newYear||((qs.length||linkedDashboard&&(metric>=0||/季增率|季比|環比|較上季/.test(value)))&&rememberedYear?rememberedYear:0);
+    if(!qs.length&&newYear&&linkedDashboard&&!/全年|全年度|年度合計/.test(value)){
+      if(context.pendingQuarter)qs=[context.pendingQuarter];
+      else if(!context.financialYear&&context.financialQuarters?.length)qs=context.financialQuarters.slice();
+    }
+    if(!qs.length&&!newYear&&linkedDashboard&&(metric>=0||/季增率|季比|環比|較上季/.test(value))&&context.financialQuarters?.length)qs=context.financialQuarters.slice();
     if(qs.length&&!year){
-      return {answer:"你想看 2024 年還是 2025 年的這一季財報？",links:[],topics:["dashboard"],pendingQuarter:qs.length===1?qs[0]:null,financialQuarters:qs};
+      return {answer:"你想看 2024 年還是 2025 年的"+(qs.length===1?"這一季":"這段期間")+"財報？",links:[],topics:["dashboard"],pendingQuarter:qs.length===1?qs[0]:null,financialQuarters:qs};
     }
     if(year&&compare&&/同期|年增|同比|年比|成長多少|增長多少/.test(value)){
       if(year!==2025)return {...combine(["dashboard"]),answer:"本站只有 2024、2025 年，沒有 2023 年可供同期間年比。"};
       return financeCompare([2024,qs.length?qs:all],[2025,qs.length?qs:all],metric);
     }
-    if(year&&compare&&qs.length===2&&!/(?:季|q[1-4])[~～－—–\-至到]/.test(raw)&&!months)return financeCompare([year,[qs[0]]],[year,[qs[1]]],metric);
+    if(year&&compare&&qs.length===2&&!/(?:季|q[1-4])[~～－—–\-至到]/.test(raw)&&!months){
+      const ordered=qs.slice().sort((a,b)=>a-b);
+      return financeCompare([year,[ordered[0]]],[year,[ordered[1]]],metric);
+    }
+    if(year&&qs.length===1&&/季增率|季比|環比|較上季/.test(value)){
+      const q=qs[0],priorYear=q===1?year-1:year,priorQ=q===1?4:q-1;
+      if(priorYear<2024)return {...combine(["dashboard"]),answer:"本站沒有 2023 年第四季財報，無法計算 2024 年第一季與上季的變化。"};
+      const r=financeCompare([priorYear,[priorQ]],[year,[q]],metric);
+      return {...r,financialYear:String(year),financialQuarters:qs,answer:(metric<0?"若指營收季比，":"以上季為基準，")+r.answer};
+    }
     if(year){
       const selected=qs.length?qs:all;
       const row=summarizeFinance(year,selected);
@@ -1372,7 +1384,7 @@ body.page-trend .inline-research-viz :is(.viz-ring-value,.viz-channel-value){opa
       if(brandTopics.length||/市場|產業/.test(value))return {answer:"統一超、其他公司的財報與藥妝市場是不同統計口徑；本作品集的財務分析現以佑全（6929）為示範。",links:[],topics:[]};
       return {...combine(["dashboard"]),answer:"財務分析頁目前示範佑全（6929）個別財報，不提供統一超的財務數值。"};
     }
-    const dashboardCompany = /6929/.test(value) || (/佑全/.test(value) && /財報|財務|營收|營業額|營業收入|營益率|毛利|淨利|獲利|營業利益|虧損|盈餘|年.*季|第?[一二三四1-4]季|上半年|下半年|q[1-4]|月.*收入/.test(value) && !/市[占佔]率|佑全保健藥妝/.test(value)) ||
+    const dashboardCompany = /6929/.test(value) || (/佑全/.test(value) && /財報|財務|營收|營業額|營業收入|營益率|毛利|淨利|獲利|營業利益|虧損|盈餘|季增率|季比|環比|eps|股息|股利|資產負債|現金流|市值|年.*季|第?[一二三四1-4]季|上半年|下半年|q[1-4]|月.*收入/.test(value) && !/市[占佔]率|佑全保健藥妝/.test(value)) ||
       (previous==="yourchance" && /^(那|所以|接著|請問|它|這家)?(?:20[0-9]{2}年?)?(?:毛利率|營益率|獲利率|稅後淨利|財報|營收|營業額)/.test(value));
     const dashboardSubject = dashboardCompany || /戰情室|財務分析|財報分析|財務看板|bidashboard/.test(value);
     const industrySubject = /市場研究|藥[妝粧](?:零售|產業|市場|業)|(?:臺灣|台灣).*藥[妝粧]|市場(?:規模|營收|營業額|成長|毛利率|營益率)|整體零售|產業(?:營收|營業額|毛利率|營益率)|藥品、?醫療用品及化[妝粧]品零售業/.test(value);
@@ -1399,7 +1411,7 @@ body.page-trend .inline-research-viz :is(.viz-ring-value,.viz-channel-value){opa
     // An explicit new subject (industry, another company, or calculator) wins.
     const relatedPeriod = /^(?:那|所以|接著|請問|想看|我想看)?(?:20[0-9]{2}年?)?(?:第?[一二三四1234]季|q[1-4])(?:的)?(?:財報|營收|營業額|營業收入|毛利率|營益率|稅後淨利|營業利益|淨利|獲利)?(?:呢|嗎|是多少|多少)?$/.test(value);
     const linkedDashboard = previous.startsWith("dashboard") && !industrySubject && !calculatorSubject && !brandTopics.length &&
-      (relatedPeriod || /^(那|所以|接著|這|剛剛|請問)?(20[0-9]{2}|毛利率|營益率|淨利率|營收|營業收入|營業利益|營業毛利|淨利|稅後|資料|來源|匯入|怎麼算|每股盈餘|eps|市[占佔]率)/.test(value));
+      (relatedPeriod || /^(那|所以|接著|這|剛剛|請問)?(20[0-9]{2}|毛利率|營益率|淨利率|營收|營業收入|營業利益|營業毛利|淨利|稅後|資料|來源|匯入|怎麼算|每股盈餘|eps|市[占佔]率|季增率|季比|環比|較上季)/.test(value));
     const explicitDashboard = dashboardSubject || /財報|營益率|毛利率|稅後淨利|營業毛利|營業利益|csv|xlsx|excel|樞紐|匯入本公司/.test(value);
     if (/毛利率|獲利率/.test(value) && /店長|門市|工作|管理能力/.test(value) && !/佑全|戰情室|財務分析|財報|6929/.test(value)) return {...combine(["revenueCost"]),answer:"關於我記載營收與成本檢視、耗損及日常成本控管，但沒有公開個別門市毛利率或改善數值。"};
     if (dashboardSubject || (!industryFinance && !calculatorSubject && (explicitDashboard || linkedDashboard))) {
@@ -1566,6 +1578,21 @@ body.page-trend .inline-research-viz :is(.viz-ring-value,.viz-channel-value){opa
     if(previous.startsWith("dashboard")&&onlyPeriod&&years.length===1)
       return financeAnswer(value,period,context,true);
     if (employers.includes(previous)&&workFinance&&!explicitCompany) return {...combine([previous]),answer:"作品集未公開任職門市的實際營業額、成本或獲利數字，不能以產業統計代替個別門市績效。"};
+    const beautyOnly=/美妝|化妝品|化粧品/.test(value)&&!/藥[妝粧]|藥品|醫療用品|475|全球|國際|跨境|保養品|進口|香氛|ulta|品牌|專櫃/.test(value);
+    if(beautyOnly&&/網路銷售額|網銷|電商銷售額|電商營收|網購營業額|電商成長率/.test(value))
+      return {...combine(["onlineSales"]),answer:"本站的網路銷售統計口徑是藥品、醫療用品及化粧品零售業（475），未提供單獨美妝電商的銷售額或成長率，不能將兩者等同。"};
+    if(beautyOnly&&/營業額|營收|市場規模|cagr|年複合成長率/.test(value)&&!/使用率|購買管道|關注|實購|銷售指數|問卷/.test(value))
+      return {...combine(["growthComparison"]),answer:"本站市場營業額主要採藥品、醫療用品及化粧品零售業（475），包含醫藥品類，並非單獨美妝市場規模；未收錄單獨美妝的同口徑營業額或推估。"};
+    const overallOnly=/整體零售|全體零售/.test(value)&&!/藥[妝粧]|比較|差距|領先|跑贏/.test(value);
+    if(overallOnly&&(months||quarters.length||period.multipleMonths)){
+      if(years.length===1&&years[0]===2026&&months?.[0]===1&&months?.[1]===11)
+        return {...combine(["growthComparison"]),answer:"經濟部 2026 年 1–11 月整體零售累計年增 4.8%，不同於藥妝零售同期的 4.2%。"};
+      return {...combine(["growthComparison"]),answer:"研究列示整體零售全年成長率與 2026 年前十一月累計成長率，未收錄你詢問的整體零售單月、季度或其他累計期間；不能以藥妝零售年增率代替。"};
+    }
+    if(overallOnly&&years.length===1&&/年增率|成長率/.test(value)){
+      const y=years[0],r=annualMarket[y];
+      return {...combine(["growthComparison"]),answer:r?y+" 年整體零售營業額年增率 "+(r[2]<0?"−":"")+Math.abs(r[2]).toFixed(1)+"%。":y===2026?"2026 年 1–11 月整體零售累計年增 4.8%，並非全年。":"研究未收錄該年度的整體零售年增率。"};
+    }
     const onlineAsk=/網銷|網路銷售|線上銷售|網購(?:營業額|成長率|年增率|銷售額|占比|佔比)|電商(?:占比|佔比|銷售額|年增率|成長率)/.test(value);
     if (!explicitCompany&&(onlineAsk||onlineContext&&onlyPeriod)&&!/跨境|全球|國際|美國|ulta/.test(value)) {
       if(years.length===1){

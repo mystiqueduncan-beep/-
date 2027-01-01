@@ -190,6 +190,14 @@ try:
                     assert '戰情室' not in latest.inner_text()
                     expect(latest.locator('a')).to_have_attribute('href',target)
                     assert latest.locator('a').count()==1
+                prompt.fill("佑全上半年營收");prompt.press('Enter')
+                latest=page.locator('.bs-ai-message--bot').last
+                expect(latest).to_contain_text("這段期間財報")
+                assert latest.locator('a').count()==0
+                prompt.fill("2025年");prompt.press('Enter')
+                latest=page.locator('.bs-ai-message--bot').last
+                expect(latest).to_contain_text("1,614,712")
+                expect(latest.locator('a')).to_have_attribute('href','dashboard.html#table-title')
                 for question, value, target in [
                     ("你做了哪些專案？","四項作品","index.html#research"),
                     ("佑全2025年第二季的營收","2025 Q2","dashboard.html#table-title"),

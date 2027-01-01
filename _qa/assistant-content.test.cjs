@@ -295,6 +295,10 @@ test("market periods and distinct evidence never substitute another period or me
     ["2024年網路銷售額多少","沒有你詢問年度","trend#online-sales"],
     ["2024至2025年藥妝市場CAGR","1.31%","trend#market-cagr"],
     ["2019年藥妝市場CAGR","請指定起始及結束年度","trend#market-cagr"],
+    ["2026年11月台灣整體零售年增率","不能以藥妝零售年增率代替","trend#market"],
+    ["2026年1-11月整體零售年增率","整體零售累計年增 4.8%","trend#market"],
+    ["台灣2025年美妝電商銷售額","未提供單獨美妝電商","trend#online-sales"],
+    ["2026全年美妝營收預估","未收錄單獨美妝","trend#market"],
   ];
   for(const c of cases)check(...c);
   assert.doesNotMatch(answerFor("2025年11月藥妝市場營業額",{topics:[]}).answer,/191 億元/);
@@ -313,6 +317,9 @@ test("finance period ranges, comparisons and unsupported company or metric",()=>
     ["佑全2025年淨利率","−2.27%","dashboard#table-title"],
     ["佑全2025年全年營業收入","3,221,803","dashboard#table-title"],
     ["佑全2025年每股盈餘","未收錄你詢問","dashboard"],
+    ["佑全2025年EPS","未收錄你詢問","dashboard"],
+    ["佑全2025 Q2相比Q1營收","增加 2.38%","dashboard#table-title"],
+    ["佑全2025年Q3季增率","減少 3.34%","dashboard#table-title"],
     ["台積電2025年毛利率","未收錄你詢問的其他公司","dashboard"],
   ])check(...c);
   const compare=answerFor("佑全2024年Q1和2025年Q1營收比較",{topics:[]}).answer;
@@ -327,6 +334,8 @@ test("related follow-ups preserve the exact period or source and do not rely on 
     if(!r.keepContext)conversation={topics:r.topics,financialYear:r.financialYear||null,pendingQuarter:r.pendingQuarter||null,financialQuarters:r.financialQuarters||null,marketYear:r.marketYear||null,marketMonthRange:r.marketMonthRange||null};
     return r.answer;
   }
+  assert.match(ask("佑全上半年營收"),/2024 年還是 2025 年/);
+  assert.match(ask("2025年"),/1,614,712/);
   assert.match(ask("佑全2025年第二季營收"),/816,840/);
   assert.match(ask("那毛利率呢？"),/2025 Q2 毛利率 33.57%/);
   assert.match(ask("那稅後淨利呢？"),/2025 Q2 稅後淨利 -6,660/);
