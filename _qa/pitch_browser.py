@@ -20,6 +20,19 @@ try:
             for width,height in [(1440,900),(390,844),(320,650),(844,390)]:
                 context=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce')
                 page=context.new_page()
+                # Install the print spy before the pitch document loads; the
+                # HTML button has id="print", so a late window property
+                # assignment is not reliable across browser named properties.
+                page.add_init_script("""(() => {
+                    Object.defineProperty(window, "print", {
+                        configurable: true,
+                        writable: true,
+                        value: () => {
+                            const el = document.documentElement;
+                            el.dataset.qaPrintCalls = String(Number(el.dataset.qaPrintCalls || 0) + 1);
+                        }
+                    });
+                })()""")
                 page.route('https://**/*',lambda route:route.abort())
                 errors=[]
                 page.on('pageerror',lambda e:errors.append(str(e)))
@@ -30,11 +43,11 @@ try:
                 print_button=page.get_by_role("button",name="列印 / 匯出 PDF",exact=True)
                 expect(print_button).to_be_visible()
                 assert page.locator("#download-pdf").count()==0
-                # Stub only the native dialog in this browser test, then prove
-                # the real user click invokes the browser print function.
-                page.evaluate("window.__printCalls = 0; window.print = () => { window.__printCalls += 1; }")
+                # Verify that the actual click invokes the instrumented
+                # native print function, not merely that the button exists.
+                assert page.evaluate('typeof window.print === "function"'), (name,width,errors)
                 print_button.click()
-                assert page.evaluate("window.__printCalls")==1
+                expect(page.locator("html")).to_have_attribute("data-qa-print-calls","1")
 
                 expect(page.locator('#prev')).to_be_disabled()
                 page.locator('#next').click()
