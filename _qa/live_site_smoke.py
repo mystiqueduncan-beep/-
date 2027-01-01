@@ -97,7 +97,7 @@ def verify():
                                + ("PR base" if BASE_SHA else "latest main"))
         print(f"OK {path}: published bytes match "
               + ("PR base" if BASE_SHA else "latest main"), flush=True)
-    for path in ("calculator.html","dashboard.html","data-visualization.html","pitch.html","assets/portfolio-site-controls.css","assets/market-chartjs.css","assets/market-chartjs.js","assets/home-signature.js","assets/home-signature.css","assets/home-signature.png"):
+    for path in ("calculator.html","dashboard.html","data-visualization.html","pitch.html","assets/pitch-6929-2024-2025.pdf","assets/portfolio-site-controls.css","assets/market-chartjs.css","assets/market-chartjs.js","assets/home-signature.js","assets/home-signature.css","assets/home-signature.png"):
         if BASE_SHA and subprocess.run(["git","cat-file","-e",f"{BASE_SHA}:{path}"],cwd=ROOT,capture_output=True).returncode != 0:
             continue
         if remote_file(path)!=expected_file(path):

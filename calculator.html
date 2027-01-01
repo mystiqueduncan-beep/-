@@ -781,7 +781,7 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
   }
 }
 @keyframes bs-ai-response-reveal {from{opacity:.45}to{opacity:1}}
-</style><script data-single-tag="PHNjcmlwdCBzcmM9ImFzc2V0cy9haS1hc3Npc3RhbnQuanM/dj0yMDI3MDEwMS1uYXR1cmFsLXFhIiBkZWZlcj48L3NjcmlwdD4=" data-source="assets/ai-assistant.js?v=20270101-natural-qa">document.addEventListener("DOMContentLoaded", () => {
+</style><script data-single-tag="PHNjcmlwdCBzcmM9ImFzc2V0cy9haS1hc3Npc3RhbnQuanM/dj0yMDI3MDEwMS1wZXJpb2QtcWEiIGRlZmVyPjwvc2NyaXB0Pg==" data-source="assets/ai-assistant.js?v=20270101-period-qa">document.addEventListener("DOMContentLoaded", () => {
 /* Portfolio AI guide: entirely local, portfolio guide for GitHub Pages.
  * No external service, API key, analytics or user-message transmission. Only
  * reminder timing and phrase history use tab-local session storage.
@@ -1024,7 +1024,144 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
     motivation:["動機","職涯","目標"]
   }).flatMap(([topic,words])=>words.map(word=>[normalize(word),topic])));
 
-  function answerFor(question, context) {
+  // Periods and metrics are resolved before generic keyword matching. Keep
+  // months, quarters, years and sampled research datasets distinct.
+  const financeRows = [
+    [2024,1,818097,295419,11839,10807],[2024,2,823878,278266,-7190,-3295],[2024,3,812587,269211,-23106,-20888],[2024,4,814642,261014,-31554,-33800],
+    [2025,1,797872,269579,-11244,-12425],[2025,2,816840,274236,-4885,-6660],[2025,3,789549,263583,-23416,-26241],[2025,4,817542,260643,-28479,-27886]
+  ];
+  // Same MOEA 2026/12/23 table 2 linked in the market research. Amounts
+  // are published in rounded NT$ billions (億元); November 2026 is preliminary.
+  const annualMarket = {2021:[1908,-1.6,4.1],2022:[2019,5.8,8.3],2023:[2068,2.4,6.2],2024:[2132,3.1,2.6],2025:[2160,1.3,-0.2]};
+  const monthlyMarket = {
+    2025:{6:[178,-0.9],7:[164,2.6],8:[173,2.0],9:[195,-3.7],10:[197,2.0],11:[194,0.6],12:[194,-2.6]},
+    2026:{1:[180,0.7],2:[173,9.6],3:[192,5.5],4:[184,6.5],5:[185,5.6],6:[182,2.6],7:[176,7.5],8:[181,4.5],9:[201,3.2],10:[205,4.0],11:[191,-1.5]}
+  };
+  const fmtNum=n=>n.toLocaleString("en-US");
+  const fmtPct=n=>(n<0?"−":"")+Math.abs(n).toFixed(2)+"%";
+  const monthNames={"一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9,"十":10,"十一":11,"十二":12};
+  const toMonth=m=>monthNames[m]||Number(m);
+  function parseYears(raw) {
+    let years=[...raw.matchAll(/20[0-9]{2}/g)].map(m=>Number(m[0]));
+    for(const m of raw.matchAll(/(?:^|[^0-9])(?:民國)?(1[0-9]{2})\s*年/g))years.push(Number(m[1])+1911);
+    if (/今年|去年|前年/.test(raw)) {
+      const current=Number(new Intl.DateTimeFormat("en",{year:"numeric",timeZone:"Asia/Taipei"}).format(new Date()));
+      const anchor=years.length===1?years[0]:current;
+      for (const m of raw.matchAll(/今年|去年|前年/g)) years.push((m[0]==="今年"?current:anchor)-({"今年":0,"去年":1,"前年":2}[m[0]]));
+    }
+    return [...new Set(years)];
+  }
+  function parsePeriod(question) {
+    const raw=String(question).normalize("NFKC").toLowerCase().replace(/\s/g,"");
+    const years=parseYears(raw);
+    const range=raw.match(/(?:^|[^\d])([1-9]|1[0-2]|十[一二]?|[一二三四五六七八九])(?:月)?[~～－—–\-至到]([1-9]|1[0-2]|十[一二]?|[一二三四五六七八九])月/);
+    const prefix=raw.match(/(?:前|累計至|截至)(1[0-2]|[1-9]|十[一二]?|[一二三四五六七八九])(?:個)?月/);
+    const singles=[...raw.matchAll(/(?:^|[^\d])(1[0-2]|[1-9]|十[一二]?|[一二三四五六七八九])月/g)].map(m=>toMonth(m[1]));
+    const half=raw.match(/上半年|下半年/);
+    const monthRange=range?[toMonth(range[1]),toMonth(range[2])]:prefix?[1,toMonth(prefix[1])]:half?(half[0]==="上半年"?[1,6]:[7,12]):singles.length===1?[singles[0],singles[0]]:null;
+    const qTokens=[...raw.matchAll(/(?:第)?([一二三四1-4])(?:季度|季)|q([1-4])/g)].map(m=>Number(m[2]||monthNames[m[1]]||m[1]));
+    const qList=[...new Set(qTokens)];
+    if (/前(?:三|3)季/.test(raw))qList.splice(0,qList.length,1,2,3);
+    if (/前(?:兩|二|2)季/.test(raw))qList.splice(0,qList.length,1,2);
+    if(qList.length===2&&/(?:季|q[1-4])[~～－—–\-至到](?:第)?(?:[一二三四1-4]季|q[1-4])/.test(raw)&&qList[0]<=qList[1])qList.splice(0,qList.length,...Array.from({length:qList[1]-qList[0]+1},(_,i)=>qList[0]+i));
+    return {raw,years,months:monthRange,quarters:qList,qTokens,multipleMonths:!monthRange&&singles.length>1};
+  }
+  function summarizeFinance(year,quarters) {
+    const rows=financeRows.filter(r=>r[0]===year&&quarters.includes(r[1]));
+    return rows.reduce((a,row)=>a.map((n,i)=>n+row[i+2]),[0,0,0,0]);
+  }
+  const financeLabel=(y,qs)=>qs.length===4?`${y} 年`:qs.length===1?`${y} Q${qs[0]}`:`${y} 年 ${qs.map(q=>"Q"+q).join("、")} 合計`;
+  const financeMath=(row,i)=>i<4?row[i]:i===4?row[1]/row[0]*100:i===5?row[2]/row[0]*100:row[3]/row[0]*100;
+  function financeMetric(value) {
+    if (/每股盈餘|每股淨利|eps|股息|股利|股價|市值|資產負債|現金流/.test(value))return -2;
+    if (/淨利率|稅後利潤率/.test(value))return 6;
+    if (/營益率|營業利益率/.test(value))return 5;
+    if (/毛利率/.test(value))return 4;
+    if (/稅後淨利|淨利|淨損/.test(value))return 3;
+    if (/營業利益|營業損益|營業淨損/.test(value))return 2;
+    if (/營業毛利|毛利/.test(value))return 1;
+    if (/營收|營業額|營業收入|收入/.test(value))return 0;
+    return -1;
+  }
+  const financeMetricNames=["營收","營業毛利","營業利益","稅後淨利","毛利率","營益率","淨利率"];
+  const financeDisplay=(row,i)=>i<4?fmtNum(row[i])+" 仟元":fmtPct(financeMath(row,i));
+  function financeCompare(first,second,metric) {
+    const [y1,q1]=first,[y2,q2]=second,a=summarizeFinance(y1,q1),b=summarizeFinance(y2,q2);
+    const i=metric<0?0:metric,x=financeMath(a,i),y=financeMath(b,i),diff=y-x;
+    let trend;
+    if(i>=4)trend=`相差 ${diff<0?"−":"+"}${Math.abs(diff).toFixed(2)} 個百分點`;
+    else if(x>0&&y>=0)trend=`${financeMetricNames[i]}${diff<0?"減少":"增加"} ${Math.abs(diff/x*100).toFixed(2)}%`;
+    else if(x<0&&y<0)trend=`${i===3?"淨損":i===2?"營業虧損":"負值"}${diff<0?"擴大":"收斂"} ${Math.abs(diff/x*100).toFixed(2)}%`;
+    else trend=`差額 ${diff<0?"−":"+"}${fmtNum(Math.abs(diff))} 仟元`;
+    return {...combine(["dashboardSummary"]),answer:`佑全 ${financeLabel(y1,q1)} ${financeMetricNames[i]} ${financeDisplay(a,i)}；${financeLabel(y2,q2)} ${financeDisplay(b,i)}，${trend}。${i===6?"淨利率由稅後淨利除以營收計算。":""}`};
+  }
+  function financeAnswer(value,period,context,linkedDashboard) {
+    const {years,months,quarters,qTokens,multipleMonths,raw}=period;
+    const metric=financeMetric(value);
+    if (/市[占佔]率|市[占佔]/.test(value))return {...combine(["dashboard"]),answer:"佑全示範財報沒有提供市場占有率；本站不能以企業營收或通路品牌數量推算市占率。"};
+    if (metric===-2)return {...combine(["dashboard"]),answer:"本站企業財務分析僅收錄營收、毛利、營業利益、稅後淨利與其獲利率，未收錄你詢問的這項指標。"};
+    if (years.some(y=>y!==2024&&y!==2025))return {...combine(["dashboard"]),answer:"財務分析頁的公開示範只提供 2024、2025 年八季資料，沒有該年度的公開數值。"};
+    let qs=quarters.slice();
+    if(months||multipleMonths){
+      if(qs.length||multipleMonths||!months||months[0]>months[1]||(months[0]-1)%3!==0||months[1]%3!==0)
+        return {...combine(["dashboard"]),answer:"企業財務分析提供完整單季及年度財報，不提供單月或非完整季度的數值。"};
+      qs=Array.from({length:(months[1]-months[0]+1)/3},(_,i)=>(months[0]+2)/3+i);
+    }
+    const compare=/比較|相比|相較|差多少|成長多少|增長多少|年增|\bvs\b|同期|較.*年|和.*比|跟.*比/.test(raw)||quarters.length===2&&/和|與|及|跟/.test(raw)&&!/合計|總計/.test(raw);
+    const all=[1,2,3,4];
+    if(years.length===2){
+      if(qTokens.length>1&&new Set(qTokens).size>1&&qs.length!==1){
+        const pairs=years.map(y=>[y,raw.match(new RegExp(y+"(?:年)?(?:第)?([一二三四1-4])季|"+y+"(?:年)?q([1-4])"))]);
+        if(pairs.every(p=>p[1]))return financeCompare(...pairs.sort((a,b)=>a[0]-b[0]).map(([y,m])=>[y,[Number(m[2]||monthNames[m[1]]||m[1])]]),metric);
+        return {answer:"請確認要比較兩個年度的哪一個季度，或兩個年度全年。",links:[],topics:["dashboard"]};
+      }
+      const sorted=years.slice().sort((a,b)=>a-b);
+      return financeCompare([sorted[0],qs.length?qs:all],[sorted[1],qs.length?qs:all],metric);
+    }
+    if(years.length>2)return {answer:"財務分析僅提供 2024 與 2025 年，請指定欲比較的期間。",links:[],topics:["dashboard"]};
+    const newYear=years[0];
+    const rememberedYear=Number(context.financialYear||0);
+    const year=newYear||((qs.length||linkedDashboard&&metric>=0)&&rememberedYear?rememberedYear:0);
+    if(!qs.length&&newYear&&linkedDashboard&&context.pendingQuarter&&!/全年|全年度|年度合計/.test(value))qs=[context.pendingQuarter];
+    if(!qs.length&&!newYear&&linkedDashboard&&metric>=0&&context.financialQuarters?.length)qs=context.financialQuarters.slice();
+    if(qs.length&&!year){
+      return {answer:"你想看 2024 年還是 2025 年的這一季財報？",links:[],topics:["dashboard"],pendingQuarter:qs.length===1?qs[0]:null,financialQuarters:qs};
+    }
+    if(year&&compare&&/同期|年增|同比|年比|成長多少|增長多少/.test(value)){
+      if(year!==2025)return {...combine(["dashboard"]),answer:"本站只有 2024、2025 年，沒有 2023 年可供同期間年比。"};
+      return financeCompare([2024,qs.length?qs:all],[2025,qs.length?qs:all],metric);
+    }
+    if(year&&compare&&qs.length===2&&!/(?:季|q[1-4])[~～－—–\-至到]/.test(raw)&&!months)return financeCompare([year,[qs[0]]],[year,[qs[1]]],metric);
+    if(year){
+      const selected=qs.length?qs:all;
+      const row=summarizeFinance(year,selected);
+      const [revenue,gross,operating,net]=row;
+      const answer=selected.length===4?knowledge["dashboard"+year].answer:`佑全 ${financeLabel(year,selected)} 公開個別財報營收 ${fmtNum(revenue)} 仟元、營業毛利 ${fmtNum(gross)} 仟元、營業利益 ${fmtNum(operating)} 仟元、稅後淨利 ${fmtNum(net)} 仟元，毛利率 ${(gross/revenue*100).toFixed(2)}%、營益率 ${(operating/revenue*100).toFixed(2)}%。`;
+      return {...combine([selected.length===4?"dashboard"+year:"dashboardSummary"]),financialYear:String(year),financialQuarters:selected,answer:!newYear&&linkedDashboard&&metric>=0&&!quarters.length&&!months?"佑全 "+financeLabel(year,selected)+" "+financeMetricNames[metric]+" "+financeDisplay(row,metric)+"（公開個別財報"+(metric===6?"；由稅後淨利÷營收計算":"")+"）。":metric===6?answer+` 淨利率為 ${fmtPct(net/revenue*100)}（稅後淨利÷營收）。`:answer};
+    }
+    if (/毛利率|營益率|獲利率/.test(value))return combine(["dashboardRates"]);
+    if (/合計|總營收|收入|稅後|獲利多少|營業毛利|營業利益/.test(value))return combine(["dashboardSummary"]);
+    return combine(["dashboard"]);
+  }
+  function marketPeriodAnswer(period,context){
+    const {years,months,quarters,multipleMonths}=period;
+    const year=years[0]||Number(context.marketYear||0);
+    let range=months;
+    if(!range&&quarters.length===1)range=[(quarters[0]-1)*3+1,quarters[0]*3];
+    if(!range&&!multipleMonths&&quarters.length===0)return null;
+    if(years.length>1||multipleMonths||!range||range[0]>range[1])return {...combine(["monthlyMarket"]),answer:"請指定單一年份及月份，或明確的連續起訖月份；才能查對同一個統計期間。"};
+    if(!year)return {...combine(["monthlyMarket"]),answer:"請問要查哪一年？經濟部原表提供 2025 年部分月份及 2026 年 1–11 月。",marketMonthRange:range};
+    const [start,end]=range, label=start===end?`${year} 年 ${start} 月`:`${year} 年 ${start}–${end} 月`;
+    const base={...combine(["monthlyMarket"]),marketYear:String(year),marketMonthRange:range};
+    if(start===1&&end===11&&year===2026)return {...base,answer:knowledge.monthlyMarket.answer};
+    if(start===1&&end===11&&year===2025)return {...base,answer:"經濟部 2026/12/23 表 2：2025 年 1–11 月藥妝零售營業額約 1,966 億元（按原表四捨五入後的全年 2,160 億元扣除 12 月 194 億元），非全年。"};
+    const rows=Array.from({length:end-start+1},(_,i)=>monthlyMarket[year]?.[start+i]);
+    if(rows.some(r=>!r))return {...base,answer:`本研究引用的經濟部表 2 未提供完整的 ${label} 數值，不能拿其他月份或全年代替。`};
+    if(start===end){const [n,g]=rows[0];return {...base,answer:`經濟部表 2：${label}藥妝零售營業額${year===2026&&start===11?"初估 ":" "}${fmtNum(n)} 億元、年${g<0?"減":"增"} ${Math.abs(g).toFixed(1)}%。`};}
+    return {...base,answer:`經濟部表 2：${label}藥妝零售營業額合計約 ${fmtNum(rows.reduce((n,r)=>n+r[0],0))} 億元（以原表各月四捨五入數值加總${year===2026&&end===11?"，含 11 月初步統計":""}）。`};
+  }
+
+  function answerCore(question, context) {
     const value = normalize(question);
     // With two plausible subjects in the last answer, don't silently choose
     // one for a pronoun or a duration question.
@@ -1094,7 +1231,7 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
       if(brandTopics.length||/市場|產業/.test(value))return {answer:"統一超、其他公司的財報與藥妝市場是不同統計口徑；本作品集的財務分析現以佑全（6929）為示範。",links:[],topics:[]};
       return {...combine(["dashboard"]),answer:"財務分析頁目前示範佑全（6929）個別財報，不提供統一超的財務數值。"};
     }
-    const dashboardCompany = /6929/.test(value) || (/佑全/.test(value) && /財報|財務|營收|營業額|營益率|毛利|淨利|獲利|營業利益|虧損|盈餘/.test(value) && !/市[占佔]率|佑全保健藥妝/.test(value)) ||
+    const dashboardCompany = /6929/.test(value) || (/佑全/.test(value) && /財報|財務|營收|營業額|營業收入|營益率|毛利|淨利|獲利|營業利益|虧損|盈餘|年.*季|第?[一二三四1-4]季|上半年|下半年|q[1-4]|月.*收入/.test(value) && !/市[占佔]率|佑全保健藥妝/.test(value)) ||
       (previous==="yourchance" && /^(那|所以|接著|請問|它|這家)?(?:20[0-9]{2}年?)?(?:毛利率|營益率|獲利率|稅後淨利|財報|營收|營業額)/.test(value));
     const dashboardSubject = dashboardCompany || /戰情室|財務分析|財報分析|財務看板|bidashboard/.test(value);
     const industrySubject = /市場研究|藥[妝粧](?:零售|產業|市場|業)|(?:臺灣|台灣).*藥[妝粧]|市場(?:規模|營收|營業額|成長|毛利率|營益率)|整體零售|產業(?:營收|營業額|毛利率|營益率)|藥品、?醫療用品及化[妝粧]品零售業/.test(value);
@@ -1119,30 +1256,19 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
     if (/^(?:請)?(?:介紹|看看|查看|前往|開啟)?(?:市場研究|專題研究)(?:是什麼|介紹|嗎)?$/.test(value)) return combine(["research"]);
     // Only inherit the company/period on a genuinely related follow-up.
     // An explicit new subject (industry, another company, or calculator) wins.
-    const relatedPeriod = /^(?:那|所以|接著|請問|想看|我想看)?(?:20[0-9]{2}年?)?(?:第?[一二三四1234]季|q[1-4])(?:的)?(?:財報|營收|營業額|毛利率|營益率|稅後淨利|營業利益|淨利|獲利)?(?:呢|嗎|是多少|多少)?$/.test(value);
+    const relatedPeriod = /^(?:那|所以|接著|請問|想看|我想看)?(?:20[0-9]{2}年?)?(?:第?[一二三四1234]季|q[1-4])(?:的)?(?:財報|營收|營業額|營業收入|毛利率|營益率|稅後淨利|營業利益|淨利|獲利)?(?:呢|嗎|是多少|多少)?$/.test(value);
     const linkedDashboard = previous.startsWith("dashboard") && !industrySubject && !calculatorSubject && !brandTopics.length &&
-      (relatedPeriod || /^(那|所以|接著|這|剛剛|請問)?(20[0-9]{2}|毛利率|營益率|營收|稅後|資料|來源|匯入|怎麼算)/.test(value));
+      (relatedPeriod || /^(那|所以|接著|這|剛剛|請問)?(20[0-9]{2}|毛利率|營益率|淨利率|營收|營業收入|營業利益|營業毛利|淨利|稅後|資料|來源|匯入|怎麼算|每股盈餘|eps|市[占佔]率)/.test(value));
     const explicitDashboard = dashboardSubject || /財報|營益率|毛利率|稅後淨利|營業毛利|營業利益|csv|xlsx|excel|樞紐|匯入本公司/.test(value);
     if (/毛利率|獲利率/.test(value) && /店長|門市|工作|管理能力/.test(value) && !/佑全|戰情室|財務分析|財報|6929/.test(value)) return {...combine(["revenueCost"]),answer:"關於我記載營收與成本檢視、耗損及日常成本控管，但沒有公開個別門市毛利率或改善數值。"};
     if (dashboardSubject || (!industryFinance && !calculatorSubject && (explicitDashboard || linkedDashboard))) {
+      if (/台積電|2330|全家(?:便利商店)?|5903|中華電(?:信)?|2412/.test(value))return {...combine(["dashboard"]),answer:"本站的財務示範只有佑全（6929）個別財報，未收錄你詢問的其他公司。"};
+      if (!dashboardSubject&&!linkedDashboard&&parsePeriod(question).years.length&&!/公式|怎麼算|如何計算/.test(value))
+        return {...combine(["dashboard"]),answer:"本站只收錄佑全（6929）2024、2025 年個別財報。請確認要查佑全的哪個年度及指標。"};
       if (/匯入|上傳|下載.*範本|csv|xlsx|excel|內部資料/.test(value)) return combine(["dashboardImport"]);
       if (/來源|出處|哪來|哪裡來|依據/.test(value)) return combine(["dashboardSources"]);
-      const mentionedYear = value.match(/20[0-9]{2}/)?.[0];
-      if (mentionedYear && !["2024","2025"].includes(mentionedYear)) return {...combine(["dashboard"]),answer:"財務分析頁的公開示範只提供 2024、2025 年八季資料，沒有該年度的公開數值。"};
-      const quarter = value.match(/(?:第)?([一二三四1234])季|q([1-4])/);
-      const q = quarter ? Number(quarter[2] || ({"一":1,"二":2,"三":3,"四":4}[quarter[1]] || quarter[1])) :
-        linkedDashboard && mentionedYear && !/全年|年度合計|全年度/.test(value) ? context.pendingQuarter : null;
-      const year = mentionedYear || (q && linkedDashboard ? (context.financialYear || previous.match(/^dashboard(202[45])$/)?.[1]) : null);
-      if (year && q) {
-        const row = [[2024,1,818097,295419,11839,10807],[2024,2,823878,278266,-7190,-3295],[2024,3,812587,269211,-23106,-20888],[2024,4,814642,261014,-31554,-33800],[2025,1,797872,269579,-11244,-12425],[2025,2,816840,274236,-4885,-6660],[2025,3,789549,263583,-23416,-26241],[2025,4,817542,260643,-28479,-27886]].find(r=>r[0]===Number(year)&&r[1]===q);
-        const [,,revenue,gross,operating,net]=row, fmt=n=>n.toLocaleString("en-US");
-        return {...combine(["dashboardSummary"]),financialYear:year,answer:`佑全 ${year} Q${q} 公開個別財報營收 ${fmt(revenue)} 仟元、營業毛利 ${fmt(gross)} 仟元、營業利益 ${fmt(operating)} 仟元、稅後淨利 ${fmt(net)} 仟元，毛利率 ${(gross/revenue*100).toFixed(2)}%、營益率 ${(operating/revenue*100).toFixed(2)}%。`};
-      }
-      if (q && !year) return {answer:"你想看 2024 年還是 2025 年的這一季財報？",links:[],topics:["dashboard"],pendingQuarter:q};
-      if (/2024|2025/.test(value) && !/2024.*2025|2025.*2024/.test(value)) return {...combine([/2024/.test(value)?"dashboard2024":"dashboard2025"]),financialYear:mentionedYear};
-      if (/毛利率|營益率|獲利率/.test(value)) return combine(["dashboardRates"]);
-      if (/合計|總營收|收入|稅後|獲利多少|營業毛利|營業利益/.test(value)) return combine(["dashboardSummary"]);
-      return combine(["dashboard"]);
+      if (/怎麼算|如何計算|公式/.test(value) && /毛利率|營益率|獲利率/.test(value)) return combine(["dashboardRates"]);
+      return financeAnswer(value,parsePeriod(question),context,linkedDashboard);
     }
     if (calculatorSubject ||
         (previous.startsWith("calc") && /^(?:那|所以|請問|如果|假設|若)?(?:預設|成本|固定成本|變動成本|售價|銷量|利潤|獲利)/.test(value))) {
@@ -1264,6 +1390,124 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
       !((best==="research" && ["strategy","market"].includes(item.key)) ||
         (best==="experience" && item.key==="skills") || (best==="skills" && item.key==="experience")));
     return combine(two && /還有|以及|順便|和|跟|同時|分別|另外|與|，|；/.test(question) ? [best,two.key] : [best]);
+  }
+
+  const evidencePeriods={
+    crossBorderBeauty:{years:[2026],months:[9],quarters:[3],label:"2026 年 9 月 @cosme 會員調查"},
+    shoppingExperience:{years:[2026],months:[7],quarters:[3],label:"2026 年 7 月 CMRI 調查"},
+    categoryInterest:{years:[2026],quarters:[3],label:"2026 年第三季 @cosme 瀏覽資料"},
+    consumerDecisions:{years:[2026],months:[3],quarters:[1],label:"2026 年 3 月創市際問卷"},
+    beautyUse:{years:[2026],months:[3],quarters:[1],label:"2026 年 3 月創市際問卷"},
+    consumer:{years:[2026],months:[3],quarters:[1],label:"2026 年 3 月創市際問卷"},
+    survey:{years:[2026],months:[3],quarters:[1],label:"2026 年 3 月創市際問卷"},
+    retailFormat:{years:[2025],label:"2025 年營利事業家數統計"},
+    ulta:{years:[2026],quarters:[3],label:"Ulta Beauty 截至 2026/10/31 的財年第三季財報"},
+    beautyGlobal:{years:[2025,2026],label:"2025 年全球電商資料及 2026 年產業研究"},
+    beautyImports:{years:[2023,2024],label:"2023 年及 2024 年 1–10 月進口統計"},
+    fragranceTrend:{years:[2020,2025,2026],label:"2020、2025 全年及 2026 年前九月專賣業統計"}
+  };
+  function answerFor(question,context) {
+    const period=parsePeriod(question),{raw,years,months,quarters}=period,value=normalize(question);
+    const previous=context.topics.length===1?context.topics[0]:"";
+    const workFinance=/^(?:那|所以|接著|請問|這家)?(?:營業額|營收|毛利率|淨利|營益率|獲利|收入|成本)(?:呢|嗎|是多少|多少)?$/.test(value);
+    const explicitCompany=/台積電|2330|全家|5903|中華電|2412|佑全|6929|統一超|2912|松本清|tomods|三友|屈臣氏|康是美|寶雅|日藥本舖|札幌|大樹|丁丁|杏一|ulta|[0-9]{4}(?:股票|股價)/.test(value);
+    const researchContext=["market","monthlyMarket","growthComparison","marketInterpretation","marketCagr"].includes(previous);
+    const onlineContext=["onlineSales","digital"].includes(previous);
+    const dataFollow=/^(?:那|所以|接著|請問)?(?:這個|這份|該|剛剛的)?(?:調查|問卷|資料|來源|樣本|受訪者|對象|時間|日期|期間|年份|多少人|幾人|幾份|來源是哪|數據哪來)/.test(value);
+    const onlyPeriod=/^(?:那|所以|接著|請問|想看)?(?:20[0-9]{2}|民國1[0-9]{2}|今年|去年|前年)(?:年)?(?:[一二三四五六七八九十0-9]+月)?(?:呢|嗎|的呢)?$/.test(value);
+    const monthFollow=/^(?:那|所以|接著|請問|想看)?(?:前)?(?:[一二三四五六七八九十0-9]+月|上半年|下半年)(?:呢|嗎|的呢|營業額|營收)?$/.test(value);
+    if ((/提案|簡報|投影片|pitch/.test(value)||previous.startsWith("pitch")||/^(下載|列印|匯出)(pdf)?(?:呢|嗎)?$/.test(value))&&
+        /下載|列印|匯出|pdf/.test(value)&&!/履歷|簡歷|試算|財務分析|市場研究/.test(value)){
+      return {...combine(["pitch"]),answer:"策略提案頁右上方「下載」與「列印」皆使用同一份六頁橫式 PDF；下載可儲存檔案，列印會開啟 PDF 供列印。"};
+    }
+    if(/^(?:那|所以|接著|請問)?(?:提案|行動|策略提案)?(?:kpi|指標)(?:呢|嗎|有哪些|是什麼)?$/.test(value)&&(previous.startsWith("pitch")||/提案/.test(value)))
+      return {...combine(["pitchAction"]),answer:"提案目標：Q1 資料完整率至少 95%；Q2–Q3 試點單店營益率提升至少 0.20 個百分點、缺貨率不升；Q4 擴大方案 100% 通過門檻。皆為示範 KPI，不是佑全實績。"};
+    if(previous.startsWith("dashboard")&&onlyPeriod&&years.length===1)
+      return financeAnswer(value,period,context,true);
+    if (employers.includes(previous)&&workFinance&&!explicitCompany) return {...combine([previous]),answer:"作品集未公開任職門市的實際營業額、成本或獲利數字，不能以產業統計代替個別門市績效。"};
+    const onlineAsk=/網銷|網路銷售|線上銷售|網購(?:營業額|成長率|年增率|銷售額|占比|佔比)|電商(?:占比|佔比|銷售額|年增率|成長率)/.test(value);
+    if (!explicitCompany&&(onlineAsk||onlineContext&&onlyPeriod)&&!/跨境|全球|國際|美國|ulta/.test(value)) {
+      if(years.length===1){
+        const y=years[0],shares={2019:"4.0",2020:"5.6",2021:"7.5",2022:"7.3",2023:"7.2",2024:"7.3",2025:"7.5"};
+        if(months||quarters.length)return {...combine(["onlineSales"]),answer:"本站引用的是全年藥妝零售網路銷售資料，沒有提供單月或單季網銷。"};
+        if(/銷售額|營業額|年增|成長率|增長率/.test(value)&&!/占比|佔比/.test(value)){
+          return {...combine(["onlineSales"]),answer:y===2025?"2025 年藥妝零售網路銷售額 162 億元、年增 4.9%，占當年營業額 7.5%。":"本站僅列出 2025 年網路銷售額與年增率、2019–2025 年各年網銷占比，沒有你詢問年度的網銷金額或年增率。"};
+        }
+        return {...combine(["onlineSales"]),answer:shares[y]?`${y} 年藥妝零售網路銷售占當年營業額 ${shares[y]}%；這不是問卷選取率。`:"研究的七年網銷占比為 2019–2025 年，未提供你詢問的年度。"};
+      }
+      if(years.length>1)return {...combine(["onlineSales"]),answer:"請指定一個年度，或在研究頁直接比較 2019–2025 年網銷占比。"};
+      if(!years.length&&/年增|成長率|增長率/.test(value))return {...combine(["onlineSales"]),answer:"2025 年藥妝零售網路銷售額 162 億元、年增 4.9%，占營業額 7.5%。"};
+    }
+    const productAsk=/商品結構|商品組成|商品占比|商品銷售結構/.test(value);
+    if(!explicitCompany&&(productAsk||previous==="productMix"&&onlyPeriod)&&years.length===1){
+      const y=years[0],rows={2019:["56.9","16.8"],2024:["47.7","21.4"]};
+      if(months||quarters.length)return {...combine(["productMix"]),answer:"商品銷售結構為年度調查，沒有提供單月或季度占比。"};
+      if(y===2025)return combine(["productMix"]);
+      if(rows[y])return {...combine(["productMix"]),answer:y+" 年個人清潔、化粧保養占 "+rows[y][0]+"%，藥品及醫療用品占 "+rows[y][1]+"%；是產業商品營業額組成。"};
+      return {...combine(["productMix"]),answer:"研究僅比較 2019、2024、2025 年兩大品類占比，未提供該年度；2026 年完整商品銷售結構尚未公布。"};
+    }
+    if(!explicitCompany&&/整體零售.*營業額|整體零售.*營收/.test(value)&&!/藥[妝粧]|比較|年增率|成長率/.test(value))
+      return {...combine(["growthComparison"]),answer:"本站圖表比較藥妝業營業額與整體零售年增率，未列整體零售營業額總值；可點入經濟部原表查看正確統計業別。"};
+    const marketAsk=!explicitCompany&&!/保養品|彩妝|美妝實購|跨境|香氛|購買管道|使用率|商品結構|品牌市占|業態|進口|ulta|財報|固定成本|損益|全球|國際/.test(value)&&
+      (/藥[妝粧]|整體零售|臺灣零售|台灣零售/.test(value)&&/市場|零售|營收|營業額|成長率|年增率/.test(value)||/市場(?:規模|營業額|成長率|營收)/.test(value)||researchContext&&(onlyPeriod||monthFollow||workFinance));
+    if(!explicitCompany&&/cagr|年複合成長率|年複合增長率|複合年成長率/.test(value)&&!/財報|損益試算/.test(value)){
+      if(years.length===2){
+        const sorted=years.slice().sort((a,b)=>a-b),[from,to]=sorted;
+        if(from===2024&&to===2026&&!months&&!quarters.length)return combine(["marketCagr"]);
+        if(annualMarket[from]&&annualMarket[to]&&!months&&!quarters.length){
+          const a=annualMarket[from][0],b=annualMarket[to][0],cagr=(Math.pow(b/a,1/(to-from))-1)*100;
+          return {...combine(["marketCagr"]),answer:`${from}–${to} 年藥妝零售全年營業額由 ${fmtNum(a)} 億元至 ${fmtNum(b)} 億元，依經濟部原表四捨五入數值計算 CAGR 約 ${cagr.toFixed(2)}%。`};
+        }
+        return {...combine(["marketCagr"]),answer:"請指定研究已收錄的兩個完整年度（2021–2025），或 2024–2026 的全年推估；不可將部分月份當作全年實績。"};
+      }
+      if(years.length===1||months||quarters.length)return {...combine(["marketCagr"]),answer:"複合年成長率需要至少兩個明確的完整年度；請指定起始及結束年度。"};
+    }
+    if(marketAsk&&!/毛利率|營益率|淨利|獲利|市[占佔]率|占整體零售|佔整體零售|業別定義|產業背景/.test(value)){
+      if(months||quarters.length||period.multipleMonths){
+        // A bare November question refers to the latest explicitly reported
+        // month, but a dated question must never be silently replaced.
+        const p=!years.length&&!context.marketYear&&months?.[0]===11&&months?.[1]===11?{...period,years:[2026]}:period;
+        return marketPeriodAnswer(p,context);
+      }
+      if(previous==="monthlyMarket"&&onlyPeriod&&context.marketMonthRange&&years.length===1&&!/全年/.test(value))
+        return marketPeriodAnswer({...period,months:context.marketMonthRange},context);
+      if(years.length===1&&!/為什麼|為何|原因|放緩|估計|預估|推估|cagr/.test(value)&&
+          (onlyPeriod||/營收|營業額|市場規模|年增率|成長率|全年/.test(value))){
+        const y=years[0],row=annualMarket[y];
+        if(row)return {...combine(["growthComparison"]),marketYear:String(y),answer:y+" 年藥妝營業額 "+fmtNum(row[0])+" 億元，年增率 "+(row[1]<0?"−":"")+Math.abs(row[1]).toFixed(1)+"%，整體零售年增率 "+(row[2]<0?"−":"")+Math.abs(row[2]).toFixed(1)+"%。"};
+        if(y===2026)return {...combine(["growthComparison"]),marketYear:"2026",answer:"2026 年 1–11 月初步統計：藥妝營業額累計 2,049 億元、年增 4.2%，並非全年實績。"};
+        return {...combine(["growthComparison"]),answer:"研究提供 2021–2025 年全年及 2026 年 1–11 月初步統計，未提供該年度。"};
+      }
+      if(years.length===2){
+        const [a,b]=years.slice().sort((x,y)=>x-y);
+        if(annualMarket[a]&&annualMarket[b]){
+          const x=annualMarket[a][0],y=annualMarket[b][0],change=(y/x-1)*100;
+          return {...combine(["growthComparison"]),answer:`${a} 年藥妝零售營業額 ${fmtNum(x)} 億元，${b} 年 ${fmtNum(y)} 億元，兩年度累計${change<0?"下降":"增加"}約 ${Math.abs(change).toFixed(2)}%（非複合年增率）。`};
+        }
+        return {...combine(["growthComparison"]),answer:"本站目前提供 2021–2025 全年及 2026 年 1–11 月初步統計，不宜把不同完整程度的期間直接作年度比較。"};
+      }
+    }
+    // A follow-up asking about a survey's sample/period/authority stays with
+    // the already identified source, rather than selecting a generic survey.
+    let result;
+    if(evidencePeriods[previous]&&!explicitCompany&&(onlyPeriod||dataFollow)&&
+      !/跨境|購物體驗|購買管道|商品結構|使用率|保養品|市場營業額|產業背景|其他調查/.test(value)) result=combine([previous]);
+    else result=answerCore(question,context);
+    const topic=result.topics?.length===1?result.topics[0]:"";
+    const evidence=evidencePeriods[topic];
+    if(evidence && !(topic==="beautyImports"&&years.some(y=>y>=2025)) && (years.some(y=>!evidence.years.includes(y))||
+      months && !(topic==="beautyImports"&&years.length===1&&years[0]===2024&&months[0]===1&&months[1]===10||topic==="fragranceTrend"&&years.length===1&&years[0]===2026&&months[0]===1&&months[1]===9) && (!evidence.months||months[0]!==months[1]||!evidence.months.includes(months[0]))||
+      quarters.length&&(!evidence.quarters||quarters.some(q=>!evidence.quarters.includes(q)))||period.multipleMonths))
+      return {...result,answer:`本站這項資料的期間是 ${evidence.label}，未收錄你詢問的其他期間；不能以不同期別代替。`};
+    if(topic==="industryBackground"&&years.some(y=>y!==2025)&&/占整體零售|佔整體零售|占比|比重/.test(value))
+      return {...result,answer:"本站產業背景引用 2025 年業別營收占整體零售約 4.5%；未收錄其他年度的同口徑占比。"};
+    if(topic==="beautyPurchases"&&years.length){
+      const supported=years.every(y=>[2024,2025,2026].includes(y));
+      if(!supported||quarters.length&&quarters.some(q=>q!==3)||months&&!(years.length===1&&years[0]===2026&&months[0]===9&&months[1]===11))return {...result,answer:"本站僅列 invosData 2024–2026 年第三季美妝保養銷售指數，以及 2026 年 9–11 月五項保養品合計銷售變化，未收錄所詢期別。"};
+      if(years.length===1&&years[0]!==2026&&!months){const y=years[0],n={2024:100,2025:102,2026:100}[y];return {...result,answer:`invosData ${y} 年第三季美妝保養銷售指數約 ${n}（2024 Q3＝100）；公開摘要未完整揭露樣本與通路口徑，不代表全臺美妝營業額。`};}
+    }
+    if(["market","growthComparison","marketInterpretation"].includes(topic)&&years.length===1)result.marketYear=String(years[0]);
+    return result;
   }
 
   function element(tag, className, textValue) {
@@ -1775,6 +2019,9 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
           conversation.topics = topics;
           conversation.financialYear = response.financialYear || null;
           conversation.pendingQuarter = response.pendingQuarter || null;
+          conversation.financialQuarters = response.financialQuarters || null;
+          conversation.marketYear = response.marketYear || null;
+          conversation.marketMonthRange = response.marketMonthRange || null;
         }
         const reply = message("bot", response.answer, response.links);
         if (!motionPreference.matches) reply.classList.add("bs-ai-message--revealed");
@@ -1967,6 +2214,11 @@ document.head.append(chartScript);
  document.addEventListener("click", event => {
    const link=event.target.closest?.("a[href]");
    if (!link) return;
+   if (link.hasAttribute("data-pitch-pdf")) {
+     const pdf=link.getAttribute("href");
+     if (pdf.startsWith("assets/pitch-")) link.href="https://mystiqueduncan-beep.github.io/-/"+pdf;
+     return;
+   }
    const href=link.getAttribute("href"), match=/^(index|contact|trend|calculator|dashboard|pitch|data-visualization)\.html(#[^\s]*)?$/.exec(href);
    if (!match) return;
    if (match[1]+".html" === location.pathname.split("/").pop()) {

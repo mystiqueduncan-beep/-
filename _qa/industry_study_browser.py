@@ -193,7 +193,16 @@ try:
                 for question, value, target in [
                     ("你做了哪些專案？","四項作品","index.html#research"),
                     ("佑全2025年第二季的營收","2025 Q2","dashboard.html#table-title"),
+                    ("那毛利率呢？","33.57%","dashboard.html#table-title"),
+                    ("那稅後淨利呢？","-6,660","dashboard.html#table-title"),
                     ("那第四季呢？","817,542","dashboard.html#table-title"),
+                    ("佑全2025年上半年營收","1,614,712","dashboard.html#table-title"),
+                    ("2025年11月藥妝市場營業額是多少？","194 億元","trend.html#market"),
+                    ("2026年10月藥妝市場營業額是多少？","205 億元","trend.html#market"),
+                    ("2025年跨境美妝購買調查","未收錄你詢問的其他期間","trend.html#cross-border-beauty"),
+                    ("專櫃試用購物體驗","656","trend.html#shopping-experience"),
+                    ("那調查的樣本多少人？","656","trend.html#shopping-experience"),
+                    ("簡報可以下載PDF嗎","同一份六頁橫式 PDF","pitch.html#slide-1"),
                     ("我想把固定成本調成十萬，要賣幾件？","自訂試算條件","calculator.html"),
                 ]:
                     prompt.fill(question);prompt.press('Enter')
