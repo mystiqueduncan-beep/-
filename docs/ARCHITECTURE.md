@@ -32,7 +32,7 @@
 
 ## 研究章節契約與載入
 
-`trend.html` 正式正文順序為 `background`（產業背景／六商品領域）、`market`（市場走勢、商品結構／進口）、`consumer`（消費需求）、`competition`（消費通路／高端美妝案例）、`conclusion`（市場展望與研究結論）、`sources`（資料來源與限制）。六個主章節目錄與正文 ID 一一對應。既有圖表 ID 及舊錨點不刪除；以前的門市執行方案深連結（如 `#cases`、`#proposal`）仍落於研究結論。現行資料與互動由 `industry-study.css/js`、`industry-categories.css`、`market-chartjs.css/js` 增強；九個 figure 保留且 Chart.js 互動有 SVG 備援，不載入舊版十一章腳本。
+`trend.html` 正式正文順序為 `background`（產業背景與價值鏈）、`market`（規模、走勢與商品結構）、`products`（商品版圖、進口、品類關注及技術）、`consumer`（消費者行為）、`competition`（通路與競爭格局）、`international`（國際市場與高端通路案例）、`conclusion`（研究結論與展望）、`sources`（資料來源與限制）。八個主章節目錄與正文 ID 一一對應。既有圖表 ID 及舊錨點不刪除；以前的門市執行方案深連結（如 `#cases`、`#proposal`）仍落於研究結論。現行資料與互動由 `industry-study.css/js`、`industry-categories.css`、`market-chartjs.css/js` 增強；九個 figure 保留且 Chart.js 互動有 SVG 備援，不載入舊版十一章腳本。
 
 頁內先提供可讀語意 HTML，再由 JS 補上操作；既有圖片使用適合的 WebP／延遲載入與尺寸設定，外部 Google Fonts 保有字型備援，延後載入的 JS 及資產版號應保留。效能修改優先減少冗餘載入、位移和重複計算，不在整頁範圍新增 JS 框架或不必要的遮罩。
 

@@ -44,6 +44,17 @@ def restore_about_layout(name, html):
     return html
 
 def restore_signature_palette(name, html):
+    # Reverse only the explicitly approved deep-research changes, then retain all historical guards.
+    if name in ("index.html","contact.html","data-visualization.html","trend.html","calculator.html","dashboard.html","pitch.html"):
+        current="assets/ai-assistant.js?v=20270102-deep-research"
+        prior="assets/ai-assistant.js?v=20270101-site-optimization"
+        assert html.count(current)==1 and prior not in html,(name,"approved research assistant cache key")
+        html=html.replace(current,prior,1)
+    if name=="trend.html":
+        approved=json.loads(Path(__file__).with_name("deep-research-approved.json").read_text(encoding="utf-8"))
+        for prior,current in reversed(approved):
+            assert html.count(current)==1,(name,"exact approved deep-research fragment")
+            html=html.replace(current,prior,1)
     # Reverse only the approved shared assistant cache key; the career section was removed.
     final_review=json.loads(Path(__file__).with_name("final-review-approved.json").read_text(encoding="utf-8"))
     for prior,current in reversed(final_review.get(name, [])):
