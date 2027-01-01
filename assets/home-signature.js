@@ -56,46 +56,40 @@ function outlineAt(f){
  return out.join(' ');
 }
 
- let priorOffset=null,direction=1,lastPhase=0;
- // The existing AI dock paints its shared 2.7 s cosine offset; infer the phase
- // without changing any behavior of either floating button.
- function dockPhase(elapsed){
-  const dock=document.querySelector('#bs-ai-root .bs-ai-dock');
-  const offset=dock?parseFloat(dock.style.getPropertyValue('--bs-reading-offset')):NaN;
-  if(!Number.isFinite(offset)){priorOffset=null;return (elapsed%period)/period;}
-  const half=Math.acos(Math.max(-1,Math.min(1,1+offset/3)))/(2*Math.PI);
-  if(priorOffset!==null){
-   const delta=offset-priorOffset;
-   if(delta < -0.001)direction=1;
-   if(delta > 0.001)direction=-1;
-   if(Math.abs(delta) <= .001)return lastPhase;
-  }else direction=1;
-  priorOffset=offset;lastPhase=direction===1?half:1-half;return lastPhase;
- }
-
+ // Keep the approved 2.7 s pearl duration, but perform one pass after
+ // handwriting. The gleam settles at the right edge instead of wrapping.
  const preference=matchMedia('(prefers-reduced-motion: reduce)');
- const start=performance.now();let frame=null,completed=false;
+ const start=performance.now();let frame=null,completed=false,sweepStart=null,sweepComplete=false;
  function finish(){
   path.setAttribute('d',finalShape);
   completed=true;wrap.dataset.writingComplete="true";
  }
+ function finishSweep(){
+  sweepComplete=true;wrap.dataset.pearlComplete="true";
+ }
  function paint(now){
   const elapsed=now-start,p=Math.max(0,Math.min(1,(elapsed/1000-.12)/2.95));
-  if(preference.matches){if(!completed)finish();path.setAttribute('fill',ink);return;}
+  if(preference.matches){if(!completed)finish();finishSweep();path.setAttribute('fill',ink);return;}
   if(p<1&&!completed){
    const eased=.68*p+.32*(.5-.5*Math.cos(Math.PI*p));
    path.setAttribute('d',outlineAt(eased));path.setAttribute('fill',ink);
   }else{
    if(!completed)finish();
-   const phase=dockPhase(elapsed),gx=940+(phase-.48)*3600;
+   if(sweepStart===null)sweepStart=now;
+   const phase=sweepComplete?1:Math.min(1,Math.max(0,(now-sweepStart)/period));
+   const gx=-788+(1600+788)*phase;
    gradient.setAttribute('x1',gx-480);gradient.setAttribute('x2',gx+380);
    path.setAttribute('fill','url(#hbs-signature-pearl)');
+   if(phase===1&&!sweepComplete)finishSweep();
   }
  }
- function tick(now){paint(now);if(!preference.matches&&!document.hidden)frame=requestAnimationFrame(tick);else frame=null;}
+ function tick(now){
+  paint(now);
+  frame=!sweepComplete&&!preference.matches&&!document.hidden?requestAnimationFrame(tick):null;
+ }
  function resume(){
   if(frame!==null)cancelAnimationFrame(frame);frame=null;
-  if(preference.matches)paint(performance.now());
+  if(preference.matches||sweepComplete)paint(performance.now());
   else if(!document.hidden)frame=requestAnimationFrame(tick);
  }
  // Print the complete solid vector even if the dialog opens mid-writing.
