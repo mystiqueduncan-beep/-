@@ -171,21 +171,40 @@ try:
     previous=len(drawn)
    assert frames[-1]["d"]==full
    assert len(segments)==19 and any(0<f["d"].count("M")<4 for f in frames)
-   # Finished geometry is fixed, with one native moving gradient synchronized
-   # to the dock; no canvas, bitmap, mask, clip path or CSS raster filter.
-   sample="""()=>{const e=document.querySelector('.pearl-vector'),p=e.querySelector('.signature-ink'),g=e.querySelector('linearGradient');return {d:p.getAttribute('d'),x1:g.getAttribute('x1'),fill:p.getAttribute('fill'),mask:p.hasAttribute('mask'),filter:getComputedStyle(e).filter,dock:document.querySelector('.bs-ai-dock')?.style.getPropertyValue('--bs-reading-offset')}}"""
+   # The native pearl gradient travels once, then keeps a static sheen.
+   # Preserve geometry and the independent moving dock.
+   sample="""()=>{const e=document.querySelector('.pearl-vector'),p=e.querySelector('.signature-ink'),g=e.querySelector('linearGradient');return {d:p.getAttribute('d'),x1:g.getAttribute('x1'),x2:g.getAttribute('x2'),fill:p.getAttribute('fill'),mask:p.hasAttribute('mask'),filter:getComputedStyle(e).filter,dock:document.querySelector('.bs-ai-dock')?.style.getPropertyValue('--bs-reading-offset')}}"""
    first=page.evaluate(sample)
    assert first['d']==full and first['dock'] and first['fill']=='url(#hbs-signature-pearl)' and not first['mask'] and first['filter']=='none',first
-   changed=False
+   positions=[float(first['x1'])]
    for _ in range(5):
-    page.wait_for_timeout(550)
+    page.wait_for_timeout(400)
     now=page.evaluate(sample)
     assert now['d']==full and not now['mask'] and now['filter']=='none'
-    changed=changed or now['x1']!=first['x1']
-   assert changed,"Pearl must move across the 2.7s cycle"
+    positions.append(float(now['x1']))
+   assert positions==sorted(positions) and positions[-1]>positions[0],(engine.name,positions)
+   expect(wrap).to_have_attribute("data-pearl-complete","true",timeout=4500)
+   settled=page.evaluate(sample)
+   assert settled['x1']=='1120' and settled['x2']=='1980' and settled['fill']=='url(#hbs-signature-pearl)'
+   # Observe two old cycles: no repeat and no effect on the dock.
+   dock_positions=[]
+   for _ in range(6):
+    page.wait_for_timeout(930)
+    now=page.evaluate(sample)
+    assert all(now[k]==settled[k] for k in ('d','x1','x2','fill','mask','filter'))
+    dock_positions.append(now['dock'])
+   assert len(set(dock_positions))>1,(engine.name,dock_positions)
    page.emulate_media(media="print")
    expect(ink).to_have_attribute("d",full)
    expect(ink).to_have_css("fill","rgb(38, 73, 62)")
+   page.emulate_media(media="screen")
+   expect(ink).to_have_attribute("fill","url(#hbs-signature-pearl)")
+   page.emulate_media(reduced_motion="reduce")
+   expect(ink).to_have_attribute("fill","#26493e")
+   page.emulate_media(reduced_motion="no-preference")
+   expect(ink).to_have_attribute("fill","url(#hbs-signature-pearl)")
+   page.wait_for_timeout(400)
+   assert all(page.evaluate(sample)[k]==settled[k] for k in ('d','x1','x2','fill'))
    context.close()
    # Direct native vector at each pixel density, before/after viewport resize.
    for w,h,dpr in ((1440,900,2),(1440,900,3),(390,844,3)):
@@ -204,6 +223,14 @@ try:
      q=quality()
      assert q["native"] and q["d"]==full and not q["mask"] and q["bitmap"]==0 and q["rect"]["right"]<=801
     context.close()
+   context=browser.new_context(viewport={"width":390,"height":844},device_scale_factor=3,has_touch=True,reduced_motion="no-preference")
+   page=context.new_page();page.route("https://**/*",lambda r:r.abort());page.goto(base+"index.html")
+   expect(page.locator(".pearl-vector-logo")).to_have_attribute("data-pearl-complete","true",timeout=9000)
+   settled=page.evaluate(sample)
+   assert settled['d']==full and settled['x1']=='1120' and settled['fill']=='url(#hbs-signature-pearl)'
+   page.wait_for_timeout(2800)
+   assert all(page.evaluate(sample)[k]==settled[k] for k in ('d','x1','x2','fill'))
+   context.close()
    # Static fallback is native vector, even with script disabled.
    context=browser.new_context(viewport={"width":1440,"height":900},java_script_enabled=False)
    page=context.new_page();page.route("https://**/*",lambda r:r.abort());page.goto(base+"index.html")
