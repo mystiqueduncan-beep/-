@@ -7,6 +7,10 @@
     [
       "assets/ai-assistant.js?v=20270101-natural-qa",
       "assets/ai-assistant.js?v=20270101-period-qa"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-period-qa",
+      "assets/ai-assistant.js?v=20270101-handbook-pdf"
     ]
   ],
   "contact.html": [
@@ -17,6 +21,10 @@
     [
       "assets/ai-assistant.js?v=20270101-natural-qa",
       "assets/ai-assistant.js?v=20270101-period-qa"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-period-qa",
+      "assets/ai-assistant.js?v=20270101-handbook-pdf"
     ]
   ],
   "data-visualization.html": [
@@ -27,6 +35,10 @@
     [
       "assets/ai-assistant.js?v=20270101-natural-qa",
       "assets/ai-assistant.js?v=20270101-period-qa"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-period-qa",
+      "assets/ai-assistant.js?v=20270101-handbook-pdf"
     ]
   ],
   "trend.html": [
@@ -45,6 +57,10 @@
     [
       "https://www.norbelbaby.com.tw/InvestorZone/product.jsp",
       "https://www.norbelbaby.com.tw/InvestorZone/product.jsp?lang=zh"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-period-qa",
+      "assets/ai-assistant.js?v=20270101-handbook-pdf"
     ]
   ],
   "calculator.html": [
@@ -55,6 +71,10 @@
     [
       "assets/ai-assistant.js?v=20270101-natural-qa",
       "assets/ai-assistant.js?v=20270101-period-qa"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-period-qa",
+      "assets/ai-assistant.js?v=20270101-handbook-pdf"
     ]
   ],
   "dashboard.html": [
@@ -65,6 +85,10 @@
     [
       "assets/ai-assistant.js?v=20270101-natural-qa",
       "assets/ai-assistant.js?v=20270101-period-qa"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-period-qa",
+      "assets/ai-assistant.js?v=20270101-handbook-pdf"
     ]
   ],
   "pitch.html": [
@@ -75,6 +99,10 @@
     [
       "assets/ai-assistant.js?v=20270101-natural-qa",
       "assets/ai-assistant.js?v=20270101-period-qa"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-period-qa",
+      "assets/ai-assistant.js?v=20270101-handbook-pdf"
     ]
   ]
 }

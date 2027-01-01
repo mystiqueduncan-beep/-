@@ -13,8 +13,6 @@ from roadmap_approval import restore_approved_roadmap
 from footer_badge_labels import restore_historical_footer_badge, restore_approved_footer_layout
 ROOT=Path(__file__).resolve().parents[1]
 verify_single_html()
-from pitch_pdf_check import verify as verify_pitch_pdf
-verify_pitch_pdf()
 RETIRED={"mobile.html","mobile-contact.html","mobile-trend.html","mobile/index.html","mobile/contact.html","mobile/trend.html"}
 class Page(HTMLParser):
  def __init__(self,s):
@@ -389,10 +387,13 @@ for name in ('index.html','trend.html','contact.html','calculator.html','dashboa
   errors.append(name+': inconsistent common navigation')
  if layout.count('class="portfolio-back-to-top__link"')!=1 or 'href="#top" class="portfolio-back-to-top__link"' not in layout:
   errors.append(name+': missing common return-to-top')
- if 'assets/ai-assistant.js?v=20270101-period-qa' not in layout or 'assets/ai-assistant.css?v=20261229-single-dock' not in layout or 'assets/portfolio-site-controls.css?v=20261229-brand' not in layout:
+ if 'assets/ai-assistant.js?v=20270101-handbook-pdf' not in layout or 'assets/ai-assistant.css?v=20261229-single-dock' not in layout or 'assets/portfolio-site-controls.css?v=20261229-brand' not in layout:
   errors.append(name+': missing common controls')
  if 'data-keycap-marquee' in layout:
   errors.append(name+': obsolete duplicated chapter strip')
+pitch_source=unbundle((ROOT/"pitch.html").read_text(encoding="utf-8"))
+if pitch_source.count('<button type="button" id="print" class="js-only">列印 / 匯出 PDF</button>')!=1 or 'id="download-pdf"' in pitch_source or 'document.querySelector("#print").addEventListener("click",()=>window.print());' not in pitch_source:
+ errors.append("pitch.html: handbook print/export control is not restored")
 contact_source=(ROOT/'contact.html').read_text(encoding='utf-8')
 if '2026 年入學 ｜ 預計 2030 年畢業' not in contact_source or '持續累積管理知識，結合門市營運實務。' in contact_source or '2026.10 入學' in contact_source:
  errors.append('contact.html: current approved education year-only text')

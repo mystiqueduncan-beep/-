@@ -16,11 +16,6 @@ OFFLINE="""(() => {
  document.addEventListener("click", event => {
    const link=event.target.closest?.("a[href]");
    if (!link) return;
-   if (link.hasAttribute("data-pitch-pdf")) {
-     const pdf=link.getAttribute("href");
-     if (pdf.startsWith("assets/pitch-")) link.href="https://mystiqueduncan-beep.github.io/-/"+pdf;
-     return;
-   }
    const href=link.getAttribute("href"), match=/^(index|contact|trend|calculator|dashboard|pitch|data-visualization)\\.html(#[^\\s]*)?$/.exec(href);
    if (!match) return;
    if (match[1]+".html" === location.pathname.split("/").pop()) {

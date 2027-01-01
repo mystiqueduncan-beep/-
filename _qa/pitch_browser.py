@@ -18,8 +18,21 @@ try:
         for name in ('chromium','webkit'):
             browser=getattr(p,name).launch()
             for width,height in [(1440,900),(390,844),(320,650),(844,390)]:
-                context=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce',accept_downloads=True)
+                context=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce')
                 page=context.new_page()
+                # Install the print spy before the pitch document loads; the
+                # HTML button has id="print", so a late window property
+                # assignment is not reliable across browser named properties.
+                page.add_init_script("""(() => {
+                    Object.defineProperty(window, "print", {
+                        configurable: true,
+                        writable: true,
+                        value: () => {
+                            const el = document.documentElement;
+                            el.dataset.qaPrintCalls = String(Number(el.dataset.qaPrintCalls || 0) + 1);
+                        }
+                    });
+                })()""")
                 page.route('https://**/*',lambda route:route.abort())
                 errors=[]
                 page.on('pageerror',lambda e:errors.append(str(e)))
@@ -27,24 +40,14 @@ try:
                 page.locator('#research a[href="pitch.html"]').click()
                 expect(page.locator('.slide:visible')).to_have_count(1)
                 expect(page.locator('#slide-1')).to_be_visible()
-                download=page.locator("#download-pdf")
-                printer=page.locator("#print")
-                expect(download).to_have_text("下載")
-                expect(printer).to_have_text("列印")
-                expect(download).to_be_visible()
-                expect(printer).to_be_visible()
-                pdf_url=download.get_attribute("href")
-                assert pdf_url==printer.get_attribute("href")
-                assert printer.get_attribute("target")=="_blank"
-                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-                if width==1440:
-                    response=page.request.get(base+pdf_url)
-                    assert response.ok and response.headers["content-type"].startswith("application/pdf")
-                    expected=(ROOT/"assets/pitch-6929-2024-2025.pdf").read_bytes()
-                    assert response.body()==expected
-                    with page.expect_download() as event:
-                        download.click()
-                    assert Path(event.value.path()).read_bytes()==expected
+                print_button=page.get_by_role("button",name="列印 / 匯出 PDF",exact=True)
+                expect(print_button).to_be_visible()
+                assert page.locator("#download-pdf").count()==0
+                # Verify that the actual click invokes the instrumented
+                # native print function, not merely that the button exists.
+                assert page.evaluate('typeof window.print === "function"'), (name,width,errors)
+                print_button.click()
+                expect(page.locator("html")).to_have_attribute("data-qa-print-calls","1")
 
                 expect(page.locator('#prev')).to_be_disabled()
                 page.locator('#next').click()
