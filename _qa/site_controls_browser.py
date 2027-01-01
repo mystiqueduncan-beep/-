@@ -171,7 +171,7 @@ try:
     previous=len(drawn)
    assert frames[-1]["d"]==full
    assert len(segments)==19 and any(0<f["d"].count("M")<4 for f in frames)
-   # The native pearl gradient travels once, then keeps a static sheen.
+   # The pearl gradient travels completely out of the logo, then returns to solid ink.
    # Preserve geometry and the independent moving dock.
    sample="""()=>{const e=document.querySelector('.pearl-vector'),p=e.querySelector('.signature-ink'),g=e.querySelector('linearGradient');return {d:p.getAttribute('d'),x1:g.getAttribute('x1'),x2:g.getAttribute('x2'),fill:p.getAttribute('fill'),mask:p.hasAttribute('mask'),filter:getComputedStyle(e).filter,dock:document.querySelector('.bs-ai-dock')?.style.getPropertyValue('--bs-reading-offset')}}"""
    first=page.evaluate(sample)
@@ -185,7 +185,11 @@ try:
    assert positions==sorted(positions) and positions[-1]>positions[0],(engine.name,positions)
    expect(wrap).to_have_attribute("data-pearl-complete","true",timeout=4500)
    settled=page.evaluate(sample)
-   assert settled['x1']=='1120' and settled['x2']=='1980' and settled['fill']=='url(#hbs-signature-pearl)'
+   assert settled['x1']=='2332' and settled['x2']=='3192' and settled['fill']=='#26493e'
+   # All four viewBox corners are before the gradient start at the final
+   # frame; the fallback fill must be exactly the original ink.
+   assert wrap.evaluate("""e=>{const svg=e.querySelector('svg'),g=svg.querySelector('linearGradient'),b=svg.viewBox.baseVal,x=+g.getAttribute('x1'),y=+g.getAttribute('y1'),dx=+g.getAttribute('x2')-x,dy=+g.getAttribute('y2')-y;return [b.x,b.x+b.width].every(i=>[b.y,b.y+b.height].every(j=>(i-x)*dx+(j-y)*dy<0))}""")
+   final_logo=wrap.locator("svg").screenshot()
    # Observe two old cycles: no repeat and no effect on the dock.
    dock_positions=[]
    for _ in range(6):
@@ -198,11 +202,12 @@ try:
    expect(ink).to_have_attribute("d",full)
    expect(ink).to_have_css("fill","rgb(38, 73, 62)")
    page.emulate_media(media="screen")
-   expect(ink).to_have_attribute("fill","url(#hbs-signature-pearl)")
+   expect(ink).to_have_attribute("fill","#26493e")
    page.emulate_media(reduced_motion="reduce")
    expect(ink).to_have_attribute("fill","#26493e")
+   assert wrap.locator("svg").screenshot()==final_logo,(engine.name,"final solid logo differs from reduced-motion logo")
    page.emulate_media(reduced_motion="no-preference")
-   expect(ink).to_have_attribute("fill","url(#hbs-signature-pearl)")
+   expect(ink).to_have_attribute("fill","#26493e")
    page.wait_for_timeout(400)
    assert all(page.evaluate(sample)[k]==settled[k] for k in ('d','x1','x2','fill'))
    context.close()
@@ -227,9 +232,13 @@ try:
    page=context.new_page();page.route("https://**/*",lambda r:r.abort());page.goto(base+"index.html")
    expect(page.locator(".pearl-vector-logo")).to_have_attribute("data-pearl-complete","true",timeout=9000)
    settled=page.evaluate(sample)
-   assert settled['d']==full and settled['x1']=='1120' and settled['fill']=='url(#hbs-signature-pearl)'
+   assert settled['d']==full and settled['x1']=='2332' and settled['fill']=='#26493e'
+   mobile_logo=page.locator(".pearl-vector").screenshot()
    page.wait_for_timeout(2800)
    assert all(page.evaluate(sample)[k]==settled[k] for k in ('d','x1','x2','fill'))
+   page.emulate_media(reduced_motion="reduce")
+   expect(page.locator(".signature-ink")).to_have_attribute("fill","#26493e")
+   assert page.locator(".pearl-vector").screenshot()==mobile_logo,(engine.name,"mobile logo has residual sheen")
    context.close()
    # Static fallback is native vector, even with script disabled.
    context=browser.new_context(viewport={"width":1440,"height":900},java_script_enabled=False)
