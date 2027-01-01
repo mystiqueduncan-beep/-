@@ -57,7 +57,7 @@ function outlineAt(f){
 }
 
  // Keep the approved 2.7 s pearl duration, but perform one pass after
- // handwriting. The gleam settles at the right edge instead of wrapping.
+ // handwriting. The gleam must travel completely out of the SVG before stopping.
  const preference=matchMedia('(prefers-reduced-motion: reduce)');
  const start=performance.now();let frame=null,completed=false,sweepStart=null,sweepComplete=false;
  function finish(){
@@ -70,17 +70,20 @@ function outlineAt(f){
  function paint(now){
   const elapsed=now-start,p=Math.max(0,Math.min(1,(elapsed/1000-.12)/2.95));
   if(preference.matches){if(!completed)finish();finishSweep();path.setAttribute('fill',ink);return;}
+  if(sweepComplete){path.setAttribute('fill',ink);return;}
   if(p<1&&!completed){
    const eased=.68*p+.32*(.5-.5*Math.cos(Math.PI*p));
    path.setAttribute('d',outlineAt(eased));path.setAttribute('fill',ink);
   }else{
    if(!completed)finish();
    if(sweepStart===null)sweepStart=now;
-   const phase=sweepComplete?1:Math.min(1,Math.max(0,(now-sweepStart)/period));
-   const gx=-788+(1600+788)*phase;
+   const phase=Math.min(1,Math.max(0,(now-sweepStart)/period));
+   // Both gradient endpoints move beyond the right edge; at phase 1 the
+   // gradient already displays the original dark green across the entire SVG.
+   const gx=-788+3600*phase;
    gradient.setAttribute('x1',gx-480);gradient.setAttribute('x2',gx+380);
    path.setAttribute('fill','url(#hbs-signature-pearl)');
-   if(phase===1&&!sweepComplete)finishSweep();
+   if(phase===1){path.setAttribute('fill',ink);finishSweep();}
   }
  }
  function tick(now){
