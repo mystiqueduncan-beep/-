@@ -11,6 +11,10 @@
     [
       "assets/ai-assistant.js?v=20270101-period-qa",
       "assets/ai-assistant.js?v=20270101-handbook-pdf"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-handbook-pdf",
+      "assets/ai-assistant.js?v=20270101-site-optimization"
     ]
   ],
   "contact.html": [
@@ -25,6 +29,14 @@
     [
       "assets/ai-assistant.js?v=20270101-period-qa",
       "assets/ai-assistant.js?v=20270101-handbook-pdf"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-handbook-pdf",
+      "assets/ai-assistant.js?v=20270101-site-optimization"
+    ],
+    [
+      "</head>",
+      "<style id=\"about-quiet-transition\">@view-transition { navigation: none; }</style></head>"
     ]
   ],
   "data-visualization.html": [
@@ -39,6 +51,14 @@
     [
       "assets/ai-assistant.js?v=20270101-period-qa",
       "assets/ai-assistant.js?v=20270101-handbook-pdf"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-handbook-pdf",
+      "assets/ai-assistant.js?v=20270101-site-optimization"
+    ],
+    [
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "<meta name=\"robots\" content=\"noindex,follow\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
     ]
   ],
   "trend.html": [
@@ -61,6 +81,18 @@
     [
       "assets/ai-assistant.js?v=20270101-period-qa",
       "assets/ai-assistant.js?v=20270101-handbook-pdf"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-handbook-pdf",
+      "assets/ai-assistant.js?v=20270101-site-optimization"
+    ],
+    [
+      "<nav class=\"toc lp-index\" aria-label=\"本頁目錄\"><a href=\"#background\">產業背景</a><a href=\"#market\">市場走勢</a><a href=\"#consumer\">消費需求</a><a href=\"#competition\">消費通路</a><a href=\"#conclusion\">市場展望</a><a href=\"#sources\">資料來源</a></nav></div></header><main",
+      "</div></header><div class=\"research-toc-band\"><div class=\"wrap\"><nav class=\"toc lp-index\" aria-label=\"本頁目錄\"><a href=\"#background\">產業背景</a><a href=\"#market\">市場走勢</a><a href=\"#consumer\">消費需求</a><a href=\"#competition\">消費通路</a><a href=\"#conclusion\">市場展望</a><a href=\"#sources\">資料來源</a></nav></div></div><main"
+    ],
+    [
+      "assets/industry-study.css?v=20261229-six-chapters&amp;muted=20261229",
+      "assets/industry-study.css?v=20270101-reading&amp;muted=20261229"
     ]
   ],
   "calculator.html": [
@@ -75,6 +107,10 @@
     [
       "assets/ai-assistant.js?v=20270101-period-qa",
       "assets/ai-assistant.js?v=20270101-handbook-pdf"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-handbook-pdf",
+      "assets/ai-assistant.js?v=20270101-site-optimization"
     ]
   ],
   "dashboard.html": [
@@ -89,6 +125,10 @@
     [
       "assets/ai-assistant.js?v=20270101-period-qa",
       "assets/ai-assistant.js?v=20270101-handbook-pdf"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-handbook-pdf",
+      "assets/ai-assistant.js?v=20270101-site-optimization"
     ]
   ],
   "pitch.html": [
@@ -103,6 +143,10 @@
     [
       "assets/ai-assistant.js?v=20270101-period-qa",
       "assets/ai-assistant.js?v=20270101-handbook-pdf"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-handbook-pdf",
+      "assets/ai-assistant.js?v=20270101-site-optimization"
     ]
   ]
 }

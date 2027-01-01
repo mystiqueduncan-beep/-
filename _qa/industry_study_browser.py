@@ -102,6 +102,26 @@ try:
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),(engine,width,'overflow')
                 page.locator('.lp-index a[href="#consumer"]').click()
                 expect(page).to_have_url(base+"trend.html#consumer")
+                # The original six links remain the only chapter navigation.
+                # Verify their pinned reading position and that anchor headings
+                # lie below the sticky band; compact/short viewports stay in flow.
+                band=page.locator(".research-toc-band")
+                assert band.locator(".lp-index a").count()==6
+                pinned=(width>=901 and height>=560) or (width<=900 and height>=700)
+                if pinned:
+                    assert band.evaluate("(e)=>getComputedStyle(e).position")=="sticky"
+                    page.wait_for_function("Math.abs(document.querySelector('.research-toc-band').getBoundingClientRect().top)<2")
+                    assert page.locator("#consumer-title").evaluate("(e)=>e.getBoundingClientRect().top")>=band.bounding_box()["height"]-1
+                    band.locator('a[href="#market"]').click()
+                    expect(page).to_have_url(base+"trend.html#market")
+                    page.wait_for_function("document.querySelector('#market-title').getBoundingClientRect().top >= document.querySelector('.research-toc-band').getBoundingClientRect().bottom - 1")
+                else:
+                    assert band.evaluate("(e)=>getComputedStyle(e).position")=="relative"
+                if width>=1200:
+                    ring=page.locator("#product-mix-chart .viz-ring")
+                    legend=page.locator("#product-mix-chart .viz-ring-legend")
+                    assert ring.bounding_box()["x"]+ring.bounding_box()["width"]<=legend.bounding_box()["x"]+1
+                    assert page.locator("#product-mix-chart").evaluate("(e)=>e.scrollWidth<=e.clientWidth+1")
                 for css, count in [(".viz-key",6),(".viz-channel-button",4)]:
                     collection=page.locator(css)
                     assert collection.count()==count

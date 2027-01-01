@@ -287,9 +287,11 @@
     return rows.reduce((a,row)=>a.map((n,i)=>n+row[i+2]),[0,0,0,0]);
   }
   const financeLabel=(y,qs)=>qs.length===4?`${y} 年`:qs.length===1?`${y} Q${qs[0]}`:`${y} 年 ${qs.map(q=>"Q"+q).join("、")} 合計`;
-  const financeMath=(row,i)=>i<4?row[i]:i===4?row[1]/row[0]*100:i===5?row[2]/row[0]*100:row[3]/row[0]*100;
+  const financeMath=(row,i)=>i<4?row[i]:i===7?row[0]-row[1]:i===8?row[1]-row[2]:i===4?row[1]/row[0]*100:i===5?row[2]/row[0]*100:row[3]/row[0]*100;
   function financeMetric(value) {
     if (/每股盈餘|每股淨利|eps|股息|股利|股價|市值|資產負債|現金流/.test(value))return -2;
+    if (/營業費用/.test(value))return 8;
+    if (/營業成本/.test(value))return 7;
     if (/淨利率|稅後利潤率/.test(value))return 6;
     if (/營益率|營業利益率/.test(value))return 5;
     if (/毛利率/.test(value))return 4;
@@ -299,17 +301,18 @@
     if (/營收|營業額|營業收入|收入/.test(value))return 0;
     return -1;
   }
-  const financeMetricNames=["營收","營業毛利","營業利益","稅後淨利","毛利率","營益率","淨利率"];
-  const financeDisplay=(row,i)=>i<4?fmtNum(row[i])+" 仟元":fmtPct(financeMath(row,i));
+  const financeMetricNames=["營收","營業毛利","營業利益","稅後淨利","毛利率","營益率","淨利率","營業成本","營業費用"];
+  const financeCostBasis=(i)=>i===7?"營收減營業毛利":"營業毛利減營業利益";
+  const financeDisplay=(row,i)=>i<4||i>=7?fmtNum(financeMath(row,i))+" 仟元":fmtPct(financeMath(row,i));
   function financeCompare(first,second,metric) {
     const [y1,q1]=first,[y2,q2]=second,a=summarizeFinance(y1,q1),b=summarizeFinance(y2,q2);
     const i=metric<0?0:metric,x=financeMath(a,i),y=financeMath(b,i),diff=y-x;
     let trend;
-    if(i>=4)trend=`相差 ${diff<0?"−":"+"}${Math.abs(diff).toFixed(2)} 個百分點`;
+    if(i>=4&&i<=6)trend=`相差 ${diff<0?"−":"+"}${Math.abs(diff).toFixed(2)} 個百分點`;
     else if(x>0&&y>=0)trend=`${financeMetricNames[i]}${diff<0?"減少":"增加"} ${Math.abs(diff/x*100).toFixed(2)}%`;
     else if(x<0&&y<0)trend=`${i===3?"淨損":i===2?"營業虧損":"負值"}${diff<0?"擴大":"收斂"} ${Math.abs(diff/x*100).toFixed(2)}%`;
     else trend=`差額 ${diff<0?"−":"+"}${fmtNum(Math.abs(diff))} 仟元`;
-    return {...combine(["dashboardSummary"]),answer:`佑全 ${financeLabel(y1,q1)} ${financeMetricNames[i]} ${financeDisplay(a,i)}；${financeLabel(y2,q2)} ${financeDisplay(b,i)}，${trend}。${i===6?"淨利率由稅後淨利除以營收計算。":""}`};
+    return {...combine(["dashboardSummary"]),answer:`佑全 ${financeLabel(y1,q1)} ${financeMetricNames[i]} ${financeDisplay(a,i)}；${financeLabel(y2,q2)} ${financeDisplay(b,i)}，${trend}。${i===6?"淨利率由稅後淨利除以營收計算。":i>=7?`依公開個別財報，以${financeCostBasis(i)}計算。`:""}`};
   }
   function financeAnswer(value,period,context,linkedDashboard) {
     const {years,months,quarters,qTokens,multipleMonths,raw}=period;
@@ -360,9 +363,11 @@
       const r=financeCompare([priorYear,[priorQ]],[year,[q]],metric);
       return {...r,financialYear:String(year),financialQuarters:qs,answer:(metric<0?"若指營收季比，":"以上季為基準，")+r.answer};
     }
+    if(metric>=7&&!year)return {answer:"你想查 2024 年還是 2025 年的"+financeMetricNames[metric]+"？也可以指定季度。",links:[],topics:["dashboard"]};
     if(year){
       const selected=qs.length?qs:all;
       const row=summarizeFinance(year,selected);
+      if(metric>=7)return {...combine(["dashboardSummary"]),financialYear:String(year),financialQuarters:selected,answer:`佑全 ${financeLabel(year,selected)} ${financeMetricNames[metric]} ${financeDisplay(row,metric)}（依公開個別財報，以${financeCostBasis(metric)}計算）。`};
       const [revenue,gross,operating,net]=row;
       const answer=selected.length===4?knowledge["dashboard"+year].answer:`佑全 ${financeLabel(year,selected)} 公開個別財報營收 ${fmtNum(revenue)} 仟元、營業毛利 ${fmtNum(gross)} 仟元、營業利益 ${fmtNum(operating)} 仟元、稅後淨利 ${fmtNum(net)} 仟元，毛利率 ${(gross/revenue*100).toFixed(2)}%、營益率 ${(operating/revenue*100).toFixed(2)}%。`;
       return {...combine([selected.length===4?"dashboard"+year:"dashboardSummary"]),financialYear:String(year),financialQuarters:selected,answer:!newYear&&linkedDashboard&&metric>=0&&!quarters.length&&!months?"佑全 "+financeLabel(year,selected)+" "+financeMetricNames[metric]+" "+financeDisplay(row,metric)+"（公開個別財報"+(metric===6?"；由稅後淨利÷營收計算":"")+"）。":metric===6?answer+` 淨利率為 ${fmtPct(net/revenue*100)}（稅後淨利÷營收）。`:answer};
@@ -455,17 +460,17 @@
     // A named company, industry, or calculation is a subject, not a synonym
     // for the dashboard's accounting measures. Resolve it before old context.
     const retiredCompany=/統一超|2912/.test(value);
-    if(retiredCompany && /財報|財務|營收|營業額|獲利|毛利|淨利|營益|收入|營業利益/.test(value)){
+    if(retiredCompany && /營業成本|營業費用|財報|財務|營收|營業額|獲利|毛利|淨利|營益|收入|營業利益/.test(value)){
       if(brandTopics.length||/市場|產業/.test(value))return {answer:"統一超、其他公司的財報與藥妝市場是不同統計口徑；本作品集的財務分析現以佑全（6929）為示範。",links:[],topics:[]};
       return {...combine(["dashboard"]),answer:"財務分析頁目前示範佑全（6929）個別財報，不提供統一超的財務數值。"};
     }
-    const dashboardCompany = /6929/.test(value) || (/佑全/.test(value) && /財報|財務|營收|營業額|營業收入|營益率|毛利|淨利|獲利|營業利益|虧損|盈餘|季增率|季比|環比|eps|股息|股利|資產負債|現金流|市值|年.*季|第?[一二三四1-4]季|上半年|下半年|q[1-4]|月.*收入/.test(value) && !/市[占佔]率|佑全保健藥妝/.test(value)) ||
-      (previous==="yourchance" && /^(那|所以|接著|請問|它|這家)?(?:20[0-9]{2}年?)?(?:毛利率|營益率|獲利率|稅後淨利|財報|營收|營業額)/.test(value));
+    const dashboardCompany = /6929/.test(value) || (/佑全/.test(value) && /營業成本|營業費用|財報|財務|營收|營業額|營業收入|營益率|毛利|淨利|獲利|營業利益|虧損|盈餘|季增率|季比|環比|eps|股息|股利|資產負債|現金流|市值|年.*季|第?[一二三四1-4]季|上半年|下半年|q[1-4]|月.*收入/.test(value) && !/市[占佔]率|佑全保健藥妝/.test(value)) ||
+      (previous==="yourchance" && /^(那|所以|接著|請問|它|這家)?(?:20[0-9]{2}年?)?(?:毛利率|營益率|獲利率|稅後淨利|營業成本|營業費用|財報|營收|營業額)/.test(value));
     const dashboardSubject = dashboardCompany || /戰情室|財務分析|財報分析|財務看板|bidashboard/.test(value);
     const industrySubject = /市場研究|藥[妝粧](?:零售|產業|市場|業)|(?:臺灣|台灣).*藥[妝粧]|市場(?:規模|營收|營業額|成長|毛利率|營益率)|整體零售|產業(?:營收|營業額|毛利率|營益率)|藥品、?醫療用品及化[妝粧]品零售業/.test(value);
     const calculatorSubject = /損益|打平|試算|邊際貢獻|安全邊際|固定成本|變動成本|敏感度|break.?even|(?:售價|銷量)(?:調成|調整為|改成|改為|設定為|變成|提高到|降低到)/.test(value);
-    const financialMeasure = /毛利率|營益率|獲利率|淨利率|稅後淨利|營業毛利|營業利益|利潤率|盈餘|財報|獲利|營收|營業額|收入|年增率|成長率|市[占佔]率/.test(value);
-    const profitMeasure = /毛利率|營益率|獲利率|淨利率|稅後淨利|營業毛利|營業利益|利潤率|盈餘|財報|獲利|利潤|毛利|淨利|淨益/.test(value);
+    const financialMeasure = /營業成本|營業費用|毛利率|營益率|獲利率|淨利率|稅後淨利|營業毛利|營業利益|利潤率|盈餘|財報|獲利|營收|營業額|收入|年增率|成長率|市[占佔]率/.test(value);
+    const profitMeasure = /營業成本|營業費用|毛利率|營益率|獲利率|淨利率|稅後淨利|營業毛利|營業利益|利潤率|盈餘|財報|獲利|利潤|毛利|淨利|淨益/.test(value);
     const brandContext = ["matsukiyo","matsukiyoCompetition","tomodsBrand","watsons","cosmed","competition","poya","jpmed","satudora","greattree","tintin","yourchance","medfirst"].includes(previous);
     const marketContext = ["market","growthComparison","marketInterpretation","research","conclusion","productMix","consumer","onlineSales","digital","retailFormat","sources"].includes(previous);
     const financialFollow = /^(?:(?:那|所以|接著|請問|它|這家|這個市場))?(?:20[0-9]{2}年?)?(?:的)?(?:毛利率|營益率|獲利率|淨利率|稅後淨利|營業毛利|營業利益|利潤率|財報|獲利|營收|營業額|收入|年增率|成長率|市[占佔]率)/.test(value);
@@ -484,10 +489,10 @@
     if (/^(?:請)?(?:介紹|看看|查看|前往|開啟)?(?:市場研究|專題研究)(?:是什麼|介紹|嗎)?$/.test(value)) return combine(["research"]);
     // Only inherit the company/period on a genuinely related follow-up.
     // An explicit new subject (industry, another company, or calculator) wins.
-    const relatedPeriod = /^(?:那|所以|接著|請問|想看|我想看)?(?:20[0-9]{2}年?)?(?:第?[一二三四1234]季|q[1-4])(?:的)?(?:財報|營收|營業額|營業收入|毛利率|營益率|稅後淨利|營業利益|淨利|獲利)?(?:呢|嗎|是多少|多少)?$/.test(value);
+    const relatedPeriod = /^(?:那|所以|接著|請問|想看|我想看)?(?:20[0-9]{2}年?)?(?:第?[一二三四1234]季|q[1-4])(?:的)?(?:財報|營收|營業額|營業收入|毛利率|營益率|稅後淨利|營業利益|營業成本|營業費用|淨利|獲利)?(?:呢|嗎|是多少|多少)?$/.test(value);
     const linkedDashboard = previous.startsWith("dashboard") && !industrySubject && !calculatorSubject && !brandTopics.length &&
-      (relatedPeriod || /^(那|所以|接著|這|剛剛|請問)?(20[0-9]{2}|毛利率|營益率|淨利率|營收|營業收入|營業利益|營業毛利|淨利|稅後|資料|來源|匯入|怎麼算|每股盈餘|eps|市[占佔]率|季增率|季比|環比|較上季)/.test(value));
-    const explicitDashboard = dashboardSubject || /財報|營益率|毛利率|稅後淨利|營業毛利|營業利益|csv|xlsx|excel|樞紐|匯入本公司/.test(value);
+      (relatedPeriod || /^(那|所以|接著|這|剛剛|請問)?(20[0-9]{2}|毛利率|營益率|淨利率|營收|營業收入|營業利益|營業毛利|營業成本|營業費用|淨利|稅後|資料|來源|匯入|怎麼算|每股盈餘|eps|市[占佔]率|季增率|季比|環比|較上季)/.test(value));
+    const explicitDashboard = dashboardSubject || /營業成本|營業費用|財報|營益率|毛利率|稅後淨利|營業毛利|營業利益|csv|xlsx|excel|樞紐|匯入本公司/.test(value);
     if (/毛利率|獲利率/.test(value) && /店長|門市|工作|管理能力/.test(value) && !/佑全|戰情室|財務分析|財報|6929/.test(value)) return {...combine(["revenueCost"]),answer:"關於我記載營收與成本檢視、耗損及日常成本控管，但沒有公開個別門市毛利率或改善數值。"};
     if (dashboardSubject || (!industryFinance && !calculatorSubject && (explicitDashboard || linkedDashboard))) {
       if (/台積電|2330|全家(?:便利商店)?|5903|中華電(?:信)?|2412/.test(value))return {...combine(["dashboard"]),answer:"本站的財務示範只有佑全（6929）個別財報，未收錄你詢問的其他公司。"};
@@ -512,7 +517,7 @@
     }
     if (/應徵|職涯|未來.*(?:方向|目標|工作|發展)|學習方向|求職|區域經理|區域營運經理|目標職位|下一份工作|想去哪工作/.test(value)) return combine(["careerTarget"]);
     if (/現在.*(?:工作|任職|上班)|目前.*(?:工作|任職|上班)|現職/.test(value)) return combine(["currentJob"]);
-    if (/精選作品|專案有哪些|有哪些專案|專案有什麼|作品有哪些|作品有什麼|作品集有什麼|有哪些作品|(?:做了?|完成了?|製作了?|有)(?:哪些|哪幾個|什麼|甚麼)(?:專案作品|專案|作品)|三項作品|三個作品|四項作品|四個作品|網站.*(?:內容|功能|介紹|介紹什麼|主要是什麼)|作品集.*做什麼/.test(value) || /^(作品集|作品|網站|專案有哪些)$/.test(value)) return combine(["motivation"]);
+    if (/精選作品|專案有哪些|有哪些專案|專案有什麼|作品有哪些|作品有什麼|作品集有什麼|有哪些作品|(?:做了?|完成了?|製作了?|有)(?:哪些|哪幾個|什麼|甚麼)(?:專案作品|專案|作品)|三項作品|三個作品|四項作品|四個作品|網站.*(?:內容|功能|介紹|介紹什麼|主要是什麼)|作品集.*(?:做什麼|有什麼功能|有哪些功能|有哪些作品|有哪些專案)/.test(value) || /^(作品集|作品|網站|專案有哪些)$/.test(value)) return combine(["motivation"]);
     if (/^(?:請問)?(?:你|黃博詩)?(?:個人資料|個人資訊|關於我|居住區域|住哪裡|住在哪裡|在哪個地區)(?:呢|嗎)?$/.test(value)) return combine(["region"]);
     if (/使用者|訪客/.test(value) && /電話|信箱|地址/.test(value)) return {answer:"本站不提供訪客的私人資訊；小助手僅依作品集的公開內容回答。",links:[],topics:[]};
     if (/問卷|調查/.test(value) && /樣本|調查期間|受訪|多少人|幾人|幾份|對象/.test(value)) return combine(["survey"]);
@@ -637,13 +642,27 @@
   function answerFor(question,context) {
     const period=parsePeriod(question),{raw,years,months,quarters}=period,value=normalize(question);
     const previous=context.topics.length===1?context.topics[0]:"";
-    const workFinance=/^(?:那|所以|接著|請問|這家)?(?:營業額|營收|毛利率|淨利|營益率|獲利|收入|成本)(?:呢|嗎|是多少|多少)?$/.test(value);
+    const workFinance=/^(?:那|所以|接著|請問|這家)?(?:營業額|營收|毛利率|淨利|營益率|獲利|收入|成本|營業成本|營業費用)(?:呢|嗎|是多少|多少)?$/.test(value);
     const explicitCompany=/台積電|2330|全家|5903|中華電|2412|佑全|6929|統一超|2912|松本清|tomods|三友|屈臣氏|康是美|寶雅|日藥本舖|札幌|大樹|丁丁|杏一|ulta|[0-9]{4}(?:股票|股價)/.test(value);
     const researchContext=["market","monthlyMarket","growthComparison","marketInterpretation","marketCagr"].includes(previous);
     const onlineContext=["onlineSales","digital"].includes(previous);
     const dataFollow=/^(?:那|所以|接著|請問)?(?:這個|這份|該|剛剛的)?(?:調查|問卷|資料|來源|樣本|受訪者|對象|時間|日期|期間|年份|多少人|幾人|幾份|來源是哪|數據哪來)/.test(value);
     const onlyPeriod=/^(?:那|所以|接著|請問|想看)?(?:20[0-9]{2}|民國1[0-9]{2}|今年|去年|前年)(?:年)?(?:[一二三四五六七八九十0-9]+月)?(?:呢|嗎|的呢)?$/.test(value);
     const monthFollow=/^(?:那|所以|接著|請問|想看)?(?:前)?(?:[一二三四五六七八九十0-9]+月|上半年|下半年)(?:呢|嗎|的呢|營業額|營收)?$/.test(value);
+    if ((/匯入|上傳/.test(value) && /(?:自己|自家|我們|我的|本)的?公司|自有|內部資料|(?:我|你|使用者)?匯入的資料/.test(value)) ||
+        (/^(?:請問|那)?(?:我|我們|自己|自家|本)的?公司/.test(value) && /營收|營業額|營業收入|毛利|營業利益|營益率|淨利|營業成本|營業費用|獲利/.test(value))) {
+      return {...combine(["dashboardImport"]),answer:"請在企業財務分析頁使用匯入功能，依 CSV 範本整理自己的單季 CSV／Excel，再從裝置選取檔案。資料只在目前分頁處理，不會上傳或儲存；匯入後請直接閱讀看板的即時結果，小助手不會讀取你匯入的資料。"};
+    }
+    if (/^(?:請問)?營業(?:成本|費用)(?:怎麼算|如何計算|如何算|計算公式|公式)(?:呢|嗎)?$/.test(value)) {
+      return {...combine(["dashboardSummary"]),answer:/營業成本/.test(value)?
+        "依本站個別損益表，營業成本＝營業收入減營業毛利；請到財務分析查對原始財報及所選期間。":
+        "依本站個別損益表，營業費用＝營業毛利減營業利益；請到財務分析查對原始財報及所選期間。"};
+    }
+    if (/下載|列印|匯出|儲存|存成/.test(value) && !/簡報|提案|履歷|簡歷/.test(value) &&
+        (/市場研究|研究資料|研究頁(?:面)?|藥[妝粧](?:市場|研究)|產業研究/.test(value) ||
+          (["research","sources","growthComparison","market","researchDownload"].includes(previous) && /^(?:那|所以|請問)?(?:可以|能|如何|怎麼)?(?:下載|列印|匯出|儲存|存成)/.test(value)))) {
+      return {...combine(["sources"]),topics:["researchDownload"],answer:"市場研究沒有獨立的整頁 PDF 下載。要保存研究頁，可用瀏覽器的「列印」並選「儲存為 PDF」；個別原始報告可到「資料來源與限制」開啟來源連結。"};
+    }
     if ((/提案|簡報|投影片|pitch/.test(value)||previous.startsWith("pitch")||/^(下載|列印|匯出)(pdf)?(?:呢|嗎)?$/.test(value))&&
         /下載|列印|匯出|pdf/.test(value)&&!/履歷|簡歷|試算|財務分析|市場研究/.test(value)){
       return {...combine(["pitch"]),answer:"策略提案頁右上方「列印 / 匯出 PDF」會開啟瀏覽器的列印介面，可選擇儲存為 PDF（六頁 A4 橫式），並保留圖表及引用；實際儲存方式依瀏覽器或裝置而異。"};

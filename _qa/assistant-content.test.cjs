@@ -360,3 +360,22 @@ test("handbook PDF export guides visitors to the proposal, not the retired resum
   check("提案KPI有哪些","95%","pitch#slide-5");
   check("下載履歷PDF","可直接閱讀","contact#career");
 });
+
+test("routes operating costs and expenses to official individual statements",()=>{
+  check("2025年佑全營業費用是多少？","1,136,065 仟元","dashboard#table-title");
+  check("2025年佑全營業成本是多少？","2,153,762 仟元","dashboard#table-title");
+  check("比較佑全2024和2025年營業費用","1,153,921 仟元","dashboard#table-title");
+  check("佑全2026年營業成本","沒有該年度","dashboard");
+  check("營業費用怎麼算","營業毛利減營業利益","dashboard#table-title");
+  check("營業成本怎麼算","營業收入減營業毛利","dashboard#table-title");
+});
+
+test("distinguishes research PDF from pitch and local company imports",()=>{
+  for(const q of ["研究資料PDF可下載嗎","市場研究可以下載嗎","如何儲存市場研究PDF","研究頁面怎麼列印"]){
+    check(q,"沒有獨立的整頁 PDF 下載","trend#sources");
+  }
+  check("可以匯入自己公司的資料嗎？","不會上傳或儲存","dashboard#source-heading");
+  check("我匯入的資料毛利率是多少","小助手不會讀取你匯入的資料","dashboard#source-heading");
+  check("我的公司營業費用多少","小助手不會讀取你匯入的資料","dashboard#source-heading");
+  check("你的作品集中有什麼功能","四項作品","home#research");
+});
