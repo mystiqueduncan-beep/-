@@ -210,7 +210,7 @@ try:
                     ("2025年跨境美妝購買調查","未收錄你詢問的其他期間","trend.html#cross-border-beauty"),
                     ("專櫃試用購物體驗","656","trend.html#shopping-experience"),
                     ("那調查的樣本多少人？","656","trend.html#shopping-experience"),
-                    ("簡報可以下載PDF嗎","同一份六頁橫式 PDF","pitch.html#slide-1"),
+                    ("簡報可以下載PDF嗎","儲存為 PDF","pitch.html#slide-1"),
                     ("我想把固定成本調成十萬，要賣幾件？","自訂試算條件","calculator.html"),
                 ]:
                     prompt.fill(question);prompt.press('Enter')

@@ -352,11 +352,11 @@ test("related follow-ups preserve the exact period or source and do not rely on 
   assert.match(ask("那2025年呢"),/197 億元/);
   assert.match(ask("介紹商務策略提案"),/示範目標/);
   assert.match(ask("提案KPI有哪些"),/95%/);
-  assert.match(ask("那下載呢"),/同一份六頁橫式 PDF/);
+  assert.match(ask("那下載呢"),/儲存為 PDF/);
 });
-test("new PDF entry guides visitors to the existing proposal, not the retired resume",()=>{
-  check("簡報可以下載PDF嗎","同一份六頁橫式 PDF","pitch#slide-1");
-  check("下載PDF","同一份六頁橫式 PDF","pitch#slide-1");
+test("handbook PDF export guides visitors to the proposal, not the retired resume",()=>{
+  check("簡報可以下載PDF嗎","儲存為 PDF","pitch#slide-1");
+  check("下載PDF","儲存為 PDF","pitch#slide-1");
   check("提案KPI有哪些","95%","pitch#slide-5");
   check("下載履歷PDF","可直接閱讀","contact#career");
 });

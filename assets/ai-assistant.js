@@ -646,7 +646,7 @@
     const monthFollow=/^(?:那|所以|接著|請問|想看)?(?:前)?(?:[一二三四五六七八九十0-9]+月|上半年|下半年)(?:呢|嗎|的呢|營業額|營收)?$/.test(value);
     if ((/提案|簡報|投影片|pitch/.test(value)||previous.startsWith("pitch")||/^(下載|列印|匯出)(pdf)?(?:呢|嗎)?$/.test(value))&&
         /下載|列印|匯出|pdf/.test(value)&&!/履歷|簡歷|試算|財務分析|市場研究/.test(value)){
-      return {...combine(["pitch"]),answer:"策略提案頁右上方「下載」與「列印」皆使用同一份六頁橫式 PDF；下載可儲存檔案，列印會開啟 PDF 供列印。"};
+      return {...combine(["pitch"]),answer:"策略提案頁右上方「列印 / 匯出 PDF」會開啟瀏覽器的列印介面，可選擇儲存為 PDF（六頁 A4 橫式），並保留圖表及引用；實際儲存方式依瀏覽器或裝置而異。"};
     }
     if(/^(?:那|所以|接著|請問)?(?:提案|行動|策略提案)?(?:kpi|指標)(?:呢|嗎|有哪些|是什麼)?$/.test(value)&&(previous.startsWith("pitch")||/提案/.test(value)))
       return {...combine(["pitchAction"]),answer:"提案目標：Q1 資料完整率至少 95%；Q2–Q3 試點單店營益率提升至少 0.20 個百分點、缺貨率不升；Q4 擴大方案 100% 通過門檻。皆為示範 KPI，不是佑全實績。"};

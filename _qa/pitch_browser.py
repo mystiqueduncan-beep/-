@@ -18,7 +18,7 @@ try:
         for name in ('chromium','webkit'):
             browser=getattr(p,name).launch()
             for width,height in [(1440,900),(390,844),(320,650),(844,390)]:
-                context=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce',accept_downloads=True)
+                context=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce')
                 page=context.new_page()
                 page.route('https://**/*',lambda route:route.abort())
                 errors=[]
@@ -27,24 +27,14 @@ try:
                 page.locator('#research a[href="pitch.html"]').click()
                 expect(page.locator('.slide:visible')).to_have_count(1)
                 expect(page.locator('#slide-1')).to_be_visible()
-                download=page.locator("#download-pdf")
-                printer=page.locator("#print")
-                expect(download).to_have_text("下載")
-                expect(printer).to_have_text("列印")
-                expect(download).to_be_visible()
-                expect(printer).to_be_visible()
-                pdf_url=download.get_attribute("href")
-                assert pdf_url==printer.get_attribute("href")
-                assert printer.get_attribute("target")=="_blank"
-                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-                if width==1440:
-                    response=page.request.get(base+pdf_url)
-                    assert response.ok and response.headers["content-type"].startswith("application/pdf")
-                    expected=(ROOT/"assets/pitch-6929-2024-2025.pdf").read_bytes()
-                    assert response.body()==expected
-                    with page.expect_download() as event:
-                        download.click()
-                    assert Path(event.value.path()).read_bytes()==expected
+                print_button=page.get_by_role("button",name="列印 / 匯出 PDF",exact=True)
+                expect(print_button).to_be_visible()
+                assert page.locator("#download-pdf").count()==0
+                # Stub only the native dialog in this browser test, then prove
+                # the real user click invokes the browser print function.
+                page.evaluate("window.__printCalls = 0; window.print = () => { window.__printCalls += 1; }")
+                print_button.click()
+                assert page.evaluate("window.__printCalls")==1
 
                 expect(page.locator('#prev')).to_be_disabled()
                 page.locator('#next').click()

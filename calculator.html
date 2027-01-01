@@ -781,7 +781,7 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
   }
 }
 @keyframes bs-ai-response-reveal {from{opacity:.45}to{opacity:1}}
-</style><script data-single-tag="PHNjcmlwdCBzcmM9ImFzc2V0cy9haS1hc3Npc3RhbnQuanM/dj0yMDI3MDEwMS1wZXJpb2QtcWEiIGRlZmVyPjwvc2NyaXB0Pg==" data-source="assets/ai-assistant.js?v=20270101-period-qa">document.addEventListener("DOMContentLoaded", () => {
+</style><script data-single-tag="PHNjcmlwdCBzcmM9ImFzc2V0cy9haS1hc3Npc3RhbnQuanM/dj0yMDI3MDEwMS1oYW5kYm9vay1wZGYiIGRlZmVyPjwvc2NyaXB0Pg==" data-source="assets/ai-assistant.js?v=20270101-handbook-pdf">document.addEventListener("DOMContentLoaded", () => {
 /* Portfolio AI guide: entirely local, portfolio guide for GitHub Pages.
  * No external service, API key, analytics or user-message transmission. Only
  * reminder timing and phrase history use tab-local session storage.
@@ -1430,7 +1430,7 @@ body.layout-preview.page-home #research .portfolio-covers .work-pitch{border-top
     const monthFollow=/^(?:那|所以|接著|請問|想看)?(?:前)?(?:[一二三四五六七八九十0-9]+月|上半年|下半年)(?:呢|嗎|的呢|營業額|營收)?$/.test(value);
     if ((/提案|簡報|投影片|pitch/.test(value)||previous.startsWith("pitch")||/^(下載|列印|匯出)(pdf)?(?:呢|嗎)?$/.test(value))&&
         /下載|列印|匯出|pdf/.test(value)&&!/履歷|簡歷|試算|財務分析|市場研究/.test(value)){
-      return {...combine(["pitch"]),answer:"策略提案頁右上方「下載」與「列印」皆使用同一份六頁橫式 PDF；下載可儲存檔案，列印會開啟 PDF 供列印。"};
+      return {...combine(["pitch"]),answer:"策略提案頁右上方「列印 / 匯出 PDF」會開啟瀏覽器的列印介面，可選擇儲存為 PDF（六頁 A4 橫式），並保留圖表及引用；實際儲存方式依瀏覽器或裝置而異。"};
     }
     if(/^(?:那|所以|接著|請問)?(?:提案|行動|策略提案)?(?:kpi|指標)(?:呢|嗎|有哪些|是什麼)?$/.test(value)&&(previous.startsWith("pitch")||/提案/.test(value)))
       return {...combine(["pitchAction"]),answer:"提案目標：Q1 資料完整率至少 95%；Q2–Q3 試點單店營益率提升至少 0.20 個百分點、缺貨率不升；Q4 擴大方案 100% 通過門檻。皆為示範 KPI，不是佑全實績。"};
@@ -2241,11 +2241,6 @@ document.head.append(chartScript);
  document.addEventListener("click", event => {
    const link=event.target.closest?.("a[href]");
    if (!link) return;
-   if (link.hasAttribute("data-pitch-pdf")) {
-     const pdf=link.getAttribute("href");
-     if (pdf.startsWith("assets/pitch-")) link.href="https://mystiqueduncan-beep.github.io/-/"+pdf;
-     return;
-   }
    const href=link.getAttribute("href"), match=/^(index|contact|trend|calculator|dashboard|pitch|data-visualization)\.html(#[^\s]*)?$/.exec(href);
    if (!match) return;
    if (match[1]+".html" === location.pathname.split("/").pop()) {
