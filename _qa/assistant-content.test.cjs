@@ -272,7 +272,7 @@ test("reminder bubble targets reflect current portfolio topics, not retired sect
   }
   assert.ok(!names.includes("data")&&!names.includes("roadmap")&&!names.includes("resume"));
   assert.deepEqual(Array.from(sections.home,d=>d[1]),["profile","research"]);
-  assert.deepEqual(Array.from(sections.trend,d=>d[1]),["background","market","consumer","competition","conclusion","sources"]);
+  assert.deepEqual(Array.from(sections.trend,d=>d[1]),["background","market","products","consumer","competition","international","conclusion","sources"]);
   assert.equal(knowledge.introduction.links[1][2],"research");
 });
 
@@ -378,4 +378,17 @@ test("distinguishes research PDF from pitch and local company imports",()=>{
   check("我匯入的資料毛利率是多少","小助手不會讀取你匯入的資料","dashboard#source-heading");
   check("我的公司營業費用多少","小助手不會讀取你匯入的資料","dashboard#source-heading");
   check("你的作品集中有什麼功能","四項作品","home#research");
+});
+
+test("deep research topics use the approved section and never infer formula performance",()=>{
+  for(const [q,match,link] of [
+    ["介紹市場研究","八章","trend#background"],
+    ["產業價值鏈是什麼","四個環節","trend#industry-chain"],
+    ["商品與技術趨勢","成品試驗","trend#product-technology"],
+    ["SPF和PA有什麼不同","UVB","trend#product-technology"],
+    ["防曬市場規模是多少","不能以整體藥妝數字代替","trend#product-technology"],
+    ["定妝成膜及控油粉體","成膜與吸附","trend#product-technology"],
+    ["什麼是化粧品PIF","不是政府","trend#product-technology"],
+    ["國際市場觀察","Ulta","trend#international"]
+  ])check(q,match,link);
 });

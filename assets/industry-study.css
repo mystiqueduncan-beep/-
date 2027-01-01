@@ -295,3 +295,18 @@ body.page-trend .inline-research-viz :is(.viz-ring-value,.viz-channel-value){opa
  body.industry-edition #product-mix-chart .viz-ring-legend {margin:0;grid-column:2}
  body.industry-edition #product-mix-chart :is(.market-canvas-ring,.viz-ring) {grid-column:1;grid-row:2;min-width:0}
 }
+
+/* Eight-chapter industry research: original chart styles unchanged. */
+
+body.page-trend .toc{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0.55rem!important}
+body.page-trend .toc a{white-space:normal;text-align:center;display:flex;align-items:center;justify-content:center;min-height:43px}
+@media(max-width:630px){body.page-trend .toc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.value-chain{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);padding:0;margin:1rem 0;gap:1px;background:#d4dcd3;border:1px solid #d4dcd3;border-radius:14px;overflow:hidden}.value-chain li{background:#edf1eb;padding:1.2rem;display:flex;flex-direction:column;gap:.55rem}.value-chain strong{color:#26493e;font-size:1.08rem}.value-chain span{font-size:.90rem;line-height:1.6}.technology-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.technology-grid article{padding:1.2rem;min-width:0}.technology-grid h4{font-size:1.16rem;margin:.5rem 0}.technology-grid p{margin:.5rem 0;line-height:1.75}.evidence-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.2rem 0}.evidence-flow>div{border-left:1px solid #a7b6aa;padding:0 .9rem}.evidence-flow p{margin:.5rem 0;font-size:.93rem}.research-format-table{padding:1rem;overflow:auto}.research-format-table table{width:100%;border-collapse:collapse;table-layout:fixed}.research-format-table th,.research-format-table td{padding:.8rem .8rem;border-bottom:1px solid #dce1d9;text-align:left;vertical-align:top;overflow-wrap:anywhere;line-height:1.7}.research-format-table th:first-child{width:22%}.research-format-table thead{background:#e8ede5}.research-intro{max-width:65ch}.research-watch{padding-left:1.2rem;line-height:1.8}.research-watch li+li{margin-top:.4rem}.research-format-table a{white-space:normal}
+@media(max-width:700px){.value-chain{grid-template-columns:repeat(2,1fr)}.technology-grid,.evidence-flow{grid-template-columns:1fr}.research-format-table th,.research-format-table td{padding:.55rem .4rem;font-size:.86rem}.research-format-table th:first-child{width:24%}}
+
+body.page-trend .research-format-table .compact-brand{display:block;margin:.2rem 0 .65rem;line-height:1.45}body.page-trend .research-format-table .compact-brand small{display:block;margin-top:.2rem;font-size:.82rem;font-weight:normal}body.page-trend .research-format-table .compact-brand .format-ref{display:inline;font-size:.73rem;white-space:normal}body.page-trend .research-format-table .compact-brand strong{font-size:.95rem}body.page-trend .research-format-table .compact-brand small a{white-space:normal}body.page-trend .research-format-table .compact-brand:last-child{margin-bottom:0}
+
+@media screen and (min-width:901px) and (min-height:560px){html:has(body.industry-edition){scroll-padding-top:132px}}
+@media screen and (min-width:631px) and (max-width:900px) and (min-height:700px){html:has(body.industry-edition){scroll-padding-top:132px}}
+@media screen and (max-width:630px) and (min-height:700px){html:has(body.industry-edition){scroll-padding-top:238px}}
+@media print{body.page-trend .research-toc-band .toc{display:none!important}.value-chain,.technology-grid,.evidence-flow{display:block}.research-format-table{overflow:visible}}

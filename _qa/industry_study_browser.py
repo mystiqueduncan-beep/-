@@ -15,7 +15,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 server=http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Handler,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}/-/"
-sections=["background","market","consumer","competition","conclusion","sources"]
+sections=["background","market","products","consumer","competition","international","conclusion","sources"]
 try:
     with sync_playwright() as p:
         for engine in os.environ.get('INDUSTRY_BROWSERS','chromium,webkit').split(','):
@@ -52,7 +52,7 @@ try:
                 assert page.locator('main > section').evaluate_all("(list)=>list.map(x=>x.id)")==sections
                 assert page.locator('.lp-index a').evaluate_all("(list)=>list.map(x=>x.hash.slice(1))")==sections
                 assert page.locator('main figure').count()==9
-                expect(page.locator('main > section > header h2')).to_have_text(["產業背景","市場走勢","消費需求","消費通路","市場展望與研究結論","資料來源與限制"])
+                expect(page.locator('main > section > header h2')).to_have_text(["產業背景","市場規模與走勢","商品與技術趨勢","消費者行為","通路與競爭格局","國際市場觀察","研究結論與展望","資料來源與限制"])
                 for target, texts in [
                     ("#consumer-decisions",["46.3%","79.7%","33.5%","66.1%","28.3%","61.0%","1,106","價格及成分"]),
                     ("#beauty-purchases",["2024 年第三季","約 102","2026 年第三季約回到 100","未完整揭露","−5.2%"]),
@@ -71,13 +71,17 @@ try:
                     assert table.evaluate("(e)=>e.scrollWidth<=e.clientWidth+1"),(engine,width,"demand table overflow")
                 assert page.locator("#competition #purchase-channels").count()==1
                 assert page.locator("#competition #online-sales").count()==1
-                assert page.locator("#competition #premium-beauty").count()==1
-                assert page.locator("#background #product-categories").count()==1
-                assert page.locator("#market #product-mix-chart, #market #beauty-imports").count()==2
-                assert page.locator("#consumer #consumer-decisions, #consumer #beauty-purchases, #consumer #category-interest, #consumer #fragrance-trend").count()==4
+                assert page.locator("#international #premium-beauty").count()==1
+                assert page.locator("#products #product-categories").count()==1
+                assert page.locator("#market #product-mix-chart, #products #beauty-imports").count()==2
+                assert page.locator("#consumer #consumer-decisions, #consumer #beauty-purchases, #products #category-interest, #products #fragrance-trend").count()==4
                 expect(page.locator("#background")).to_contain_text("4.5%")
                 assert page.locator("#background a[href*='stat.gov.tw'][target='_blank'][rel='noopener noreferrer']").count()==1
                 assert page.locator("#brand-landscape .format-brand").count()==11
+                assert page.locator("#background #industry-chain li").count()==4
+                assert page.locator("#products #product-technology .technology-grid article").count()==3
+                assert page.locator("#international #global-beauty-trends").count()==1
+                assert page.locator("#product-technology a[target='_blank'][rel='noopener noreferrer']").count()==5
                 assert page.locator('main figure:not(.category-trends)').count()==8
                 assert page.locator('#product-categories .category-grid li').count()==6
                 assert page.locator('#beauty-imports .category-growth-row').count()==5
@@ -89,12 +93,12 @@ try:
                 assert '預計 2027/01/30 開幕' in page.locator('#premium-beauty').inner_text()
                 for block in page.locator('#product-categories .category-grid, #beauty-imports .category-trends, #premium-beauty .premium-table').all():
                     assert block.evaluate('(el)=>el.scrollWidth<=el.clientWidth+1'),(engine,width,'category or comparison overflow')
-                assert page.locator('.format-card').count()==5
+                assert page.locator('.research-format-table tbody tr').count()==5
                 assert page.locator('.format-brand').count()==11
                 assert page.locator('.format-brand strong').all_text_contents()==[
                     '屈臣氏','康是美','松本清','Tomod’s（三友藥妝）','日藥本舖','札幌藥粧','寶雅','大樹藥局','丁丁藥局','佑全保健藥妝','杏一']
                 assert page.locator('.format-brand a[target="_blank"][rel="noopener noreferrer"]').count() >= 11
-                for card in page.locator('.format-card').all():
+                for card in page.locator('.research-format-table tbody tr').all():
                     assert card.evaluate("(el)=>el.scrollWidth<=el.clientWidth+1"),(engine,width,'brand card overflow')
                 assert not page.locator('.preview-note').count()
                 assert '研究頁完整預覽' not in page.locator('body').inner_text()
@@ -102,11 +106,11 @@ try:
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),(engine,width,'overflow')
                 page.locator('.lp-index a[href="#consumer"]').click()
                 expect(page).to_have_url(base+"trend.html#consumer")
-                # The original six links remain the only chapter navigation.
+                # The eight chapter links remain the only chapter navigation.
                 # Verify their pinned reading position and that anchor headings
                 # lie below the sticky band; compact/short viewports stay in flow.
                 band=page.locator(".research-toc-band")
-                assert band.locator(".lp-index a").count()==6
+                assert band.locator(".lp-index a").count()==8
                 pinned=(width>=901 and height>=560) or (width<=900 and height>=700)
                 if pinned:
                     assert band.evaluate("(e)=>getComputedStyle(e).position")=="sticky"
@@ -159,6 +163,12 @@ try:
                     ("網路銷售占比？","162 億元","trend.html#online-sales"),
                     ("藥妝有哪些商品品類？","六大領域","trend.html#product-categories"),
                     ("化妝品進口趨勢？","48.3%","trend.html#beauty-imports"),
+                    ("產業價值鏈是什麼？","四個環節","trend.html#industry-chain"),
+                    ("商品與技術趨勢","產品標示","trend.html#product-technology"),
+                    ("SPF和PA有什麼不同？","UVB","trend.html#product-technology"),
+                    ("什麼是化粧品PIF？","不是政府","trend.html#product-technology"),
+                    ("成膜與控油粉體差異","成膜與吸附","trend.html#product-technology"),
+                    ("國際市場觀察","Ulta","trend.html#international"),
                     ("日本藥妝店引進專櫃品牌嗎？","預計 2027/01/30","trend.html#premium-beauty"),
                     ("藥局和美粧店家數？","17,590","trend.html#competition"),
                     ("市場成長與整體零售比較？","1.3%","trend.html#market"),
@@ -247,7 +257,7 @@ try:
             limited.close()
             static=browser.new_context(java_script_enabled=False)
             page=static.new_page();page.goto(base+'trend.html#cases')
-            expect(page.get_by_role('heading',name='市場展望與研究結論',exact=True)).to_be_visible()
+            expect(page.get_by_role('heading',name='研究結論與展望',exact=True)).to_be_visible()
             assert page.locator('.viz-key:disabled').count()==6
             assert page.locator('.ledger-cell').count()==7
             assert page.locator('.format-brand').count()==11
