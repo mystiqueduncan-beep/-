@@ -190,10 +190,27 @@ try:
                     assert '戰情室' not in latest.inner_text()
                     expect(latest.locator('a')).to_have_attribute('href',target)
                     assert latest.locator('a').count()==1
+                prompt.fill("佑全上半年營收");prompt.press('Enter')
+                latest=page.locator('.bs-ai-message--bot').last
+                expect(latest).to_contain_text("這段期間財報")
+                assert latest.locator('a').count()==0
+                prompt.fill("2025年");prompt.press('Enter')
+                latest=page.locator('.bs-ai-message--bot').last
+                expect(latest).to_contain_text("1,614,712")
+                expect(latest.locator('a')).to_have_attribute('href','dashboard.html#table-title')
                 for question, value, target in [
                     ("你做了哪些專案？","四項作品","index.html#research"),
                     ("佑全2025年第二季的營收","2025 Q2","dashboard.html#table-title"),
+                    ("那毛利率呢？","33.57%","dashboard.html#table-title"),
+                    ("那稅後淨利呢？","-6,660","dashboard.html#table-title"),
                     ("那第四季呢？","817,542","dashboard.html#table-title"),
+                    ("佑全2025年上半年營收","1,614,712","dashboard.html#table-title"),
+                    ("2025年11月藥妝市場營業額是多少？","194 億元","trend.html#market"),
+                    ("2026年10月藥妝市場營業額是多少？","205 億元","trend.html#market"),
+                    ("2025年跨境美妝購買調查","未收錄你詢問的其他期間","trend.html#cross-border-beauty"),
+                    ("專櫃試用購物體驗","656","trend.html#shopping-experience"),
+                    ("那調查的樣本多少人？","656","trend.html#shopping-experience"),
+                    ("簡報可以下載PDF嗎","同一份六頁橫式 PDF","pitch.html#slide-1"),
                     ("我想把固定成本調成十萬，要賣幾件？","自訂試算條件","calculator.html"),
                 ]:
                     prompt.fill(question);prompt.press('Enter')

@@ -3,42 +3,78 @@
     [
       "assets/ai-assistant.js?v=20261229-current-hints",
       "assets/ai-assistant.js?v=20270101-natural-qa"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-natural-qa",
+      "assets/ai-assistant.js?v=20270101-period-qa"
     ]
   ],
   "contact.html": [
     [
       "assets/ai-assistant.js?v=20261229-current-hints",
       "assets/ai-assistant.js?v=20270101-natural-qa"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-natural-qa",
+      "assets/ai-assistant.js?v=20270101-period-qa"
     ]
   ],
   "data-visualization.html": [
     [
       "assets/ai-assistant.js?v=20261229-current-hints",
       "assets/ai-assistant.js?v=20270101-natural-qa"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-natural-qa",
+      "assets/ai-assistant.js?v=20270101-period-qa"
     ]
   ],
   "trend.html": [
     [
       "assets/ai-assistant.js?v=20261229-current-hints",
       "assets/ai-assistant.js?v=20270101-natural-qa"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-natural-qa",
+      "assets/ai-assistant.js?v=20270101-period-qa"
+    ],
+    [
+      "https://www.watsons.com.tw/terms-conditions",
+      "https://www.watsons.com.tw/member-point"
+    ],
+    [
+      "https://www.norbelbaby.com.tw/InvestorZone/product.jsp",
+      "https://www.norbelbaby.com.tw/InvestorZone/product.jsp?lang=zh"
     ]
   ],
   "calculator.html": [
     [
       "assets/ai-assistant.js?v=20261229-current-hints",
       "assets/ai-assistant.js?v=20270101-natural-qa"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-natural-qa",
+      "assets/ai-assistant.js?v=20270101-period-qa"
     ]
   ],
   "dashboard.html": [
     [
       "assets/ai-assistant.js?v=20261229-current-hints",
       "assets/ai-assistant.js?v=20270101-natural-qa"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-natural-qa",
+      "assets/ai-assistant.js?v=20270101-period-qa"
     ]
   ],
   "pitch.html": [
     [
       "assets/ai-assistant.js?v=20261229-current-hints",
       "assets/ai-assistant.js?v=20270101-natural-qa"
+    ],
+    [
+      "assets/ai-assistant.js?v=20270101-natural-qa",
+      "assets/ai-assistant.js?v=20270101-period-qa"
     ]
   ]
 }

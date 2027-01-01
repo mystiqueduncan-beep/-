@@ -275,3 +275,88 @@ test("reminder bubble targets reflect current portfolio topics, not retired sect
   assert.deepEqual(Array.from(sections.trend,d=>d[1]),["background","market","consumer","competition","conclusion","sources"]);
   assert.equal(knowledge.introduction.links[1][2],"research");
 });
+
+test("market periods and distinct evidence never substitute another period or metric",()=>{
+  const cases=[
+    ["2025年11月藥妝市場營業額是多少？","194 億元","trend#market"],
+    ["2026年1月藥妝市場營業額是多少？","180 億元","trend#market"],
+    ["2026年10月藥妝市場營業額是多少？","205 億元","trend#market"],
+    ["2025年1至11月藥妝市場營業額？","約 1,966 億元","trend#market"],
+    ["2024年11月藥妝市場營業額是多少？","未提供完整的 2024 年 11 月","trend#market"],
+    ["2027年11月藥妝市場營業額是多少？","未提供完整的 2027 年 11 月","trend#market"],
+    ["2025年跨境美妝購買調查","未收錄你詢問的其他期間","trend#cross-border-beauty"],
+    ["2025年專櫃試用購物體驗","未收錄你詢問的其他期間","trend#shopping-experience"],
+    ["2025年購買管道調查","未收錄你詢問的其他期間","trend#purchase-channels"],
+    ["2025年美妝保養品使用率","未收錄你詢問的其他期間","trend#consumer-decisions"],
+    ["2024年藥妝產業占整體零售比重","未收錄其他年度","trend#background"],
+    ["2025年網路銷售額多少","162 億元","trend#online-sales"],
+    ["2025年網銷成長率","年增 4.9%","trend#online-sales"],
+    ["2025年藥妝市場網購成長率","年增 4.9%","trend#online-sales"],
+    ["2024年網路銷售額多少","沒有你詢問年度","trend#online-sales"],
+    ["2024至2025年藥妝市場CAGR","1.31%","trend#market-cagr"],
+    ["2019年藥妝市場CAGR","請指定起始及結束年度","trend#market-cagr"],
+    ["2026年11月台灣整體零售年增率","不能以藥妝零售年增率代替","trend#market"],
+    ["2026年1-11月整體零售年增率","整體零售累計年增 4.8%","trend#market"],
+    ["台灣2025年美妝電商銷售額","未提供單獨美妝電商","trend#online-sales"],
+    ["2026全年美妝營收預估","未收錄單獨美妝","trend#market"],
+  ];
+  for(const c of cases)check(...c);
+  assert.doesNotMatch(answerFor("2025年11月藥妝市場營業額",{topics:[]}).answer,/191 億元/);
+  assert.doesNotMatch(answerFor("2025年跨境美妝購買調查",{topics:[]}).answer,/64.1%/);
+});
+
+test("finance period ranges, comparisons and unsupported company or metric",()=>{
+  for(const c of [
+    ["佑全2025年上半年營收","1,614,712","dashboard#table-title"],
+    ["佑全2025年1-6月營收","1,614,712","dashboard#table-title"],
+    ["佑全2025年2月營收","不提供單月","dashboard"],
+    ["佑全2025年第2季到第4季的營業收入","2,423,931","dashboard#table-title"],
+    ["2025年佑全營收較2024年成長多少？","1.45%","dashboard#table-title"],
+    ["佑全2024年Q1和2025年Q1營收比較","2.47%","dashboard#table-title"],
+    ["佑全6929 2025年市占率","沒有提供市場占有率","dashboard"],
+    ["佑全2025年淨利率","−2.27%","dashboard#table-title"],
+    ["佑全2025年全年營業收入","3,221,803","dashboard#table-title"],
+    ["佑全2025年每股盈餘","未收錄你詢問","dashboard"],
+    ["佑全2025年EPS","未收錄你詢問","dashboard"],
+    ["佑全2025 Q2相比Q1營收","增加 2.38%","dashboard#table-title"],
+    ["佑全2025年Q3季增率","減少 3.34%","dashboard#table-title"],
+    ["台積電2025年毛利率","未收錄你詢問的其他公司","dashboard"],
+  ])check(...c);
+  const compare=answerFor("佑全2024年Q1和2025年Q1營收比較",{topics:[]}).answer;
+  assert.match(compare,/818,097/);assert.match(compare,/797,872/);
+  const annual=answerFor("佑全2025年營收較2024年成長多少？",{topics:[]}).answer;
+  assert.match(annual,/3,269,204/);assert.match(annual,/3,221,803/);
+});
+test("related follow-ups preserve the exact period or source and do not rely on old unrelated content",()=>{
+  let conversation={topics:[]};
+  function ask(q){
+    const r=answerFor(q,conversation);
+    if(!r.keepContext)conversation={topics:r.topics,financialYear:r.financialYear||null,pendingQuarter:r.pendingQuarter||null,financialQuarters:r.financialQuarters||null,marketYear:r.marketYear||null,marketMonthRange:r.marketMonthRange||null};
+    return r.answer;
+  }
+  assert.match(ask("佑全上半年營收"),/2024 年還是 2025 年/);
+  assert.match(ask("2025年"),/1,614,712/);
+  assert.match(ask("佑全2025年第二季營收"),/816,840/);
+  assert.match(ask("那毛利率呢？"),/2025 Q2 毛利率 33.57%/);
+  assert.match(ask("那稅後淨利呢？"),/2025 Q2 稅後淨利 -6,660/);
+  assert.match(ask("那第四季呢？"),/817,542/);
+  assert.match(ask("佑全2025年全年營收"),/3,221,803/);
+  assert.match(ask("那營業利益呢？"),/2025 年 營業利益 -68,024/);
+  assert.match(ask("專櫃試用購物體驗"),/656/);
+  assert.match(ask("那調查的樣本多少人？"),/656/);
+  assert.doesNotMatch(ask("那調查的樣本多少人？"),/1,106/);
+  assert.match(ask("你以前在Tomods當店長多久"),/約 3 年/);
+  assert.match(ask("那營業額呢？"),/未公開任職門市/);
+  assert.match(ask("2026年11月藥妝市場營業額"),/191 億元/);
+  assert.match(ask("那10月呢"),/205 億元/);
+  assert.match(ask("那2025年呢"),/197 億元/);
+  assert.match(ask("介紹商務策略提案"),/示範目標/);
+  assert.match(ask("提案KPI有哪些"),/95%/);
+  assert.match(ask("那下載呢"),/同一份六頁橫式 PDF/);
+});
+test("new PDF entry guides visitors to the existing proposal, not the retired resume",()=>{
+  check("簡報可以下載PDF嗎","同一份六頁橫式 PDF","pitch#slide-1");
+  check("下載PDF","同一份六頁橫式 PDF","pitch#slide-1");
+  check("提案KPI有哪些","95%","pitch#slide-5");
+  check("下載履歷PDF","可直接閱讀","contact#career");
+});

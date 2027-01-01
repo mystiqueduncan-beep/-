@@ -13,6 +13,8 @@ from roadmap_approval import restore_approved_roadmap
 from footer_badge_labels import restore_historical_footer_badge, restore_approved_footer_layout
 ROOT=Path(__file__).resolve().parents[1]
 verify_single_html()
+from pitch_pdf_check import verify as verify_pitch_pdf
+verify_pitch_pdf()
 RETIRED={"mobile.html","mobile-contact.html","mobile-trend.html","mobile/index.html","mobile/contact.html","mobile/trend.html"}
 class Page(HTMLParser):
  def __init__(self,s):
@@ -387,7 +389,7 @@ for name in ('index.html','trend.html','contact.html','calculator.html','dashboa
   errors.append(name+': inconsistent common navigation')
  if layout.count('class="portfolio-back-to-top__link"')!=1 or 'href="#top" class="portfolio-back-to-top__link"' not in layout:
   errors.append(name+': missing common return-to-top')
- if 'assets/ai-assistant.js?v=20270101-natural-qa' not in layout or 'assets/ai-assistant.css?v=20261229-single-dock' not in layout or 'assets/portfolio-site-controls.css?v=20261229-brand' not in layout:
+ if 'assets/ai-assistant.js?v=20270101-period-qa' not in layout or 'assets/ai-assistant.css?v=20261229-single-dock' not in layout or 'assets/portfolio-site-controls.css?v=20261229-brand' not in layout:
   errors.append(name+': missing common controls')
  if 'data-keycap-marquee' in layout:
   errors.append(name+': obsolete duplicated chapter strip')
@@ -456,7 +458,7 @@ for filename in ("trend.html","dashboard.html","pitch.html"):
    errors.append(filename+": unsafe external citation "+a["href"])
  hrefs=[a["href"] for a in references]
  if filename=="trend.html":
-  for required in ("https://www.stat.gov.tw/StandardIndustrialClassificationContent.aspx?Level=3&PID=NDc1&RID=11&n=3144&sms=11195","https://www.moea.gov.tw/Mns/populace/news/wHandNews_File.ashx?file_id=128488#page=16",report_url+"2",report_url+"9",report_url+"11","https://www.watsons.com.tw/clickandcollect","https://shop.cosmed.com.tw/v2/official/SalePageCategory/461476"):
+  for required in ("https://www.stat.gov.tw/StandardIndustrialClassificationContent.aspx?Level=3&PID=NDc1&RID=11&n=3144&sms=11195","https://www.moea.gov.tw/Mns/populace/news/wHandNews_File.ashx?file_id=128488#page=16",report_url+"2",report_url+"9",report_url+"11","https://www.watsons.com.tw/clickandcollect","https://shop.cosmed.com.tw/v2/official/SalePageCategory/461476","https://www.watsons.com.tw/member-point","https://www.norbelbaby.com.tw/InvestorZone/product.jsp?lang=zh"):
    if required not in hrefs:errors.append(filename+": missing verified citation "+required)
   if report_url+"3" in hrefs or "2026 年 1–11 月・初步統計" not in reference_source or "預計 2027/01/30 開幕（尚未營運）" not in reference_source:
    errors.append(filename+": preliminary statistics/planned opening misrepresented")

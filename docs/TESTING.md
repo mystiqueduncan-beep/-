@@ -85,3 +85,10 @@ industry_study_browser.py 確認六章標題、九個既有 figure、通路移�
 首頁 HBS 標誌：七頁瀏覽器驗收需確認標誌透明、完整可見，減少動態時呈現靜態完成稿；正常動態須等待一次手寫完成，檢查後續 2.7 秒循環的筆畫 alpha 完全一致、顏色改變、卡片邊緣靜態並保留浮動工具。全站配色変更使用精準逆向核對已核准的 HTML 變更，不重設歷史內容指紋。
 
 現行氣泡提醒應以實際頁面主題及知識庫有效連結為準。新增逐項核對提醒目標、桌機及窄版氣泡出現與點擊開啟、2025 商品結構問答及站內跳轉；教育背景只顯示年份，首頁四卡無彩色上緣但保留淡色細邊、入口及 Logo。
+
+## 策略提案 PDF 同步及期別問答（2027-01-01）
+
+- `python3 _qa/pitch_pdf_check.py` 檢查六頁 PDF、PDF SHA-256、投影片內容／自身列印樣式／財務資料指紋與兩個一致的版本化 PDF 入口；`_qa/check.py` 亦執行此檢查。不要在 PDF 過期時僅重設指紋。
+- `python3 _qa/pitch_browser.py` 另外檢查 Chromium、WebKit 四種視口的兩個按鈕、HTTP PDF MIME 與真實下載 bytes，以及原有六頁網頁列印和圖表。下載／列印均指向相同資產；瀏覽器 PDF 檢視器的列印操作依裝置而異，不宣稱實機 iPhone 已測。
+- 若投影片內容、財務圖表資料或列印樣式有獲准變更，先依既有測試環境執行 `PITCH_PDF_OUTPUT=/tmp/pitch-new.pdf python3 _qa/pitch_browser.py` 產出暫存 PDF。逐頁檢查六張 A4 橫式頁面、圖表、文字、引用連結、資料值和無私人附加資訊後，才替換 `assets/pitch-6929-2024-2025.pdf`、依 `_qa/pitch_pdf_check.py` 的 `digest()` 與 `source_digest()` 更新 `_qa/pitch-pdf-approved.json`，並將兩個 href 的 v 更新為新 PDF SHA 前 12 碼。執行 `python3 _qa/single_html.py`、完整檢查和正式站檔案驗證。PDF 不因小助手或首頁變更無故重產。
+- `node _qa/assistant-content.test.cjs` 增加月份、季度、半年、年度比較、CAGR、網銷金額／占比、錯年份及錯資料集拒答、相關追問和提案 PDF 回答；現行研究瀏覽器測試同步操作代表案例。保留所有已核准問答、快捷、82 個既有知識連結及歷史測試。
