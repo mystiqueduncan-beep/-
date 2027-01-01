@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 
 from mobile_font_subset import subset_page
+from home_css_scope import restore_home_css
 
 EDITORIAL_PATCHES=json.loads(Path(__file__).with_name("editorial_style_approved.json").read_text(encoding="utf-8"))
 CONTACT_PATCHES=json.loads(Path(__file__).with_name("contact_specs_approved.json").read_text(encoding="utf-8"))
@@ -115,6 +116,8 @@ def restore_dock_cache(name, html, *, restore_signature=True):
     return html
 
 def restore_natural_html(name, html):
+    if name == "index.html":
+        html = restore_home_css(html)
     html = restore_signature_palette(name, html)
     if name == "index.html":
         # Reverse only the approved four-card markup and its stylesheet link.

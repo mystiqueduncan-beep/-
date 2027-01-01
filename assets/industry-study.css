@@ -258,3 +258,40 @@ body.page-trend .inline-research-viz :is(.viz-ring-value,.viz-channel-value){opa
  .format-card:nth-child(4) .format-brands li:nth-child(2){border-right:0;padding-right:0}
  .format-card:nth-child(4) .format-brands li:nth-child(3){border-top:1px solid #dee3db;padding-top:8px}
 }
+
+/* Reuse the single chapter index while reading. In short landscape windows it
+   remains in normal flow; there is no new floating button or duplicate menu.
+   Print retains its existing hidden navigation and chart layout. */
+@media screen {
+ .industry-edition .hero {border-bottom:0}
+ .industry-edition .research-toc-band {
+  background:var(--sage);border-bottom:1px solid var(--line);
+  position:relative;z-index:5;
+ }
+ .industry-edition .research-toc-band .toc {padding:8px 0 12px}
+ .industry-edition .research-toc-band .toc a {min-height:44px}
+}
+@media screen and (min-width:901px) and (min-height:560px) {
+ html:has(body.industry-edition) {scroll-padding-top:76px}
+ .industry-edition .research-toc-band {position:sticky;top:0}
+}
+@media screen and (max-width:900px) and (min-height:700px) {
+ html:has(body.industry-edition) {scroll-padding-top:128px}
+ .industry-edition .research-toc-band {position:sticky;top:0}
+ .industry-edition .research-toc-band .toc {gap:6px;padding:6px 0 8px}
+}
+@media print {
+ .industry-edition .research-toc-band {display:none!important}
+}
+/* Desktop-only: place the existing six accessible legend choices beside the
+   ring (including its SVG fallback); leave phone and paper unchanged. */
+@media screen and (min-width:1200px) {
+ body.industry-edition #product-mix-chart {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:10px 16px;align-items:center;
+ }
+ body.industry-edition #product-mix-chart .inline-research-viz__caption,
+ body.industry-edition #product-mix-chart .feature-card-text {grid-column:1/-1}
+ body.industry-edition #product-mix-chart .viz-ring-legend {margin:0;grid-column:2}
+ body.industry-edition #product-mix-chart :is(.market-canvas-ring,.viz-ring) {grid-column:1;grid-row:2;min-width:0}
+}

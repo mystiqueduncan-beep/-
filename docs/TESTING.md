@@ -91,3 +91,9 @@ industry_study_browser.py 確認六章標題、九個既有 figure、通路移�
 - `python3 _qa/pitch_browser.py` 確認只有一個「列印 / 匯出 PDF」按鈕，點擊確實呼叫原生列印，並維持 Chromium / WebKit 四種視口、六頁 A4 橫式、圖表及可點擊引用驗收。獨立 PDF 下載按鈕與網站 PDF 資產已依擁有者指示撤回；用瀏覽器列印介面儲存 PDF。
 - 如需另交作業 PDF，依測試環境使用 `PITCH_PDF_OUTPUT=/tmp/pitch-new.pdf python3 _qa/pitch_browser.py` 產出 PDF，逐頁確認六張 A4 橫式頁面、圖表及原始引用。此檔非網站運行依賴，不自動發布。
 - `node _qa/assistant-content.test.cjs` 增加月份、季度、半年、年度比較、CAGR、網銷金額／占比、錯年份及錯資料集拒答、相關追問和提案 PDF 回答；現行研究瀏覽器測試同步操作代表案例。保留所有已核准問答、快捷、82 個既有知識連結及歷史測試。
+
+### 全站操作再驗收（2027-01-01）
+
+以 `_qa/industry_study_browser.py` 驗證原六章目錄於桌機與手機長視窗黏附且錨點不遮標題、短橫向視窗維持文流、寬桌面圖例與圖並排及原有互動。以 `_qa/assistant-content.test.cjs` 驗證營業成本／費用、研究 PDF、匯入資料邊界；`_qa/check.py` 確保七頁一致 noindex,follow。
+
+首頁專用 CSS 以 `python3 _qa/home_css_scope.py --check` 驗證；精簡前後須比對 320/390/768/1440 寬度、一般及減少動態、禁用 JavaScript 的可見畫面與互動。在同環境及相同冷快取、網路節流條件多次比較，避免以單次 Lighthouse 分數宣稱正式站或實機速度。

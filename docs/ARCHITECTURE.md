@@ -45,3 +45,7 @@
 ## 期末單一 HTML 正式版
 
 `trend.html`、`calculator.html`、`dashboard.html`、`pitch.html` 是四個可離開 repo 個別開啟的正式 HTML，不另設重複的手機版本或公開頁面。以同一頁原 HTML 及 `assets/` 作為編輯來源。 `_qa/single_html.py` 依原載入順序把本地 stylesheet、defer JS 與 icon 內嵌；生成標記能無損還原原始標籤，`--check` 比較完整生成檔。原 CSP 只增加該頁精確 inline script hash，原 CDN SRI／CSP 與資料安全限制均保留。下載檔模式仍可操作本頁；跨頁連結會導向同一正式網站。
+
+### 首頁樣式載入
+
+首頁的 pastel-details.css 與 portfolio-polish.css 使用保守、可重現的首頁專用精簡檔，只移除所有選擇器明確正向限定其他頁 body 的區塊；共用來源檔及其他頁的引用不變。修改這兩份來源 CSS 後執行 `python3 _qa/home_css_scope.py` 重新生成，再執行 `python3 _qa/home_css_scope.py --check` 驗證。不要直接修改產生檔。保留 CSS 順序、列印、內嵌樣式與獨立 HTML。
